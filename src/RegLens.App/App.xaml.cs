@@ -83,6 +83,12 @@ public partial class App : Application
             sp.GetRequiredService<ILogger<AdmxIngestionService>>()));
         services.AddSingleton<TemplateIngestionRunner>();
         services.AddSingleton<RegFileAnalyzer>();
+        services.AddSingleton<RegLens.Core.Ai.ICredentialStore, WindowsCredentialStore>();
+        services.AddSingleton(_ => new RegLens.AI.ResearchRequestBuilder(new RegLens.Core.Privacy.SensitiveDataRedactor()));
+        services.AddSingleton(sp => new RegLens.AI.KnowledgeEnrichmentService(sp.GetRequiredService<IKnowledgeRepository>(),
+            sp.GetRequiredService<IUserDataRepository>(), KnowledgeRecordValidator.Validate,
+            sp.GetRequiredService<ILogger<RegLens.AI.KnowledgeEnrichmentService>>()));
+        services.AddSingleton<AiResearchServices>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<MainWindow>();
