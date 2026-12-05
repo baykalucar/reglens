@@ -1,0 +1,65 @@
+<Window x:Class="RegLens.App.Views.EditValueDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource DialogWindow}"
+        Title="{Binding Title}">
+    <StackPanel Margin="12" Width="440">
+        <Label Content="Value _name:" Padding="0" Margin="0,0,0,3" Target="{Binding ElementName=NameBox}" Foreground="{DynamicResource Window.Foreground}" />
+        <TextBox x:Name="NameBox" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsNameEditable, Converter={StaticResource Not}}"
+                 AutomationProperties.Name="Value name" Margin="0,0,0,10" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <Label Content="{Binding DataLabel}" Padding="0" Margin="0,0,0,3" Target="{Binding ElementName=DataBox}" Foreground="{DynamicResource Window.Foreground}" />
+                <TextBox x:Name="DataBox" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsReadOnly}"
+                         AutomationProperties.Name="Value data" />
+            </StackPanel>
+            <GroupBox Grid.Column="1" Header="Base" Margin="12,0,0,0" Padding="6,4" Visibility="{Binding IsNumber, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <RadioButton Content="_Hexadecimal" IsChecked="{Binding IsHex}" Margin="0,0,0,4" />
+                    <RadioButton Content="_Decimal" IsChecked="{Binding IsDecimal}" />
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <TextBlock Text="The data does not match the format of its type, so it is shown as bytes. Saving keeps the type."
+                   Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Visibility="{Binding IsFallbackBinary, Converter={StaticResource BoolToVisibility}}" />
+        <TextBlock Text="Empty lines are removed: a multi-string value cannot contain empty strings."
+                   Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Visibility="{Binding HasEmptyLines, Converter={StaticResource BoolToVisibility}}" />
+
+        <StackPanel Margin="0,10,0,0" Visibility="{Binding HasChoices, Converter={StaticResource BoolToVisibility}}">
+            <Label Content="{Binding ChoicesCaption}" ContentStringFormat="{}{0}:" Padding="0" Margin="0,0,0,3" Target="{Binding ElementName=Choices}"
+                   Foreground="{DynamicResource Window.Foreground}" />
+            <ListBox x:Name="Choices" ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedChoice}" DisplayMemberPath="Display"
+                     MaxHeight="120" AutomationProperties.Name="Documented values" IsEnabled="{Binding IsReadOnly, Converter={StaticResource Not}}" />
+        </StackPanel>
+
+        <Border Style="{StaticResource NoteBar}" Margin="0,10,0,0" Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVisibility}}">
+            <ItemsControl ItemsSource="{Binding Warnings}" AutomationProperties.Name="Warnings">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource Risk.High}" TextWrapping="Wrap" Margin="0,8,0,0"
+                   Visibility="{Binding Error, Converter={StaticResource VisibleWhen}}" AutomationProperties.LiveSetting="Polite" />
+        <TextBlock Text="RegLens is in read-only mode. Choose Edit > Enable Editing to change this value."
+                   Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                   Visibility="{Binding IsReadOnly, Converter={StaticResource BoolToVisibility}}" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="OkButton" Content="OK" IsDefault="True" Click="OnOk" Margin="0,0,6,0" IsEnabled="{Binding CanAccept}"
+                    Visibility="{Binding IsReadOnly, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}" />
+            <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

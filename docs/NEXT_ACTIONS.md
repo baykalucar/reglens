@@ -8,7 +8,7 @@ Update this list as work completes. The first unchecked item is the next task.
        (sorting, optional columns, copy).
 3. [x] Registry Inspector (Overview, Examples, Technical, Sources) bound to the knowledge resolver.
 4. [x] ADMX/ADML ingestion (RegLens.Documentation) as a cancellable background task with progress.
-5. [ ] Editing: Enable Editing toggle, edit dialogs (string, DWORD/QWORD with knowledge options, multi-string,
+5. [x] Editing: Enable Editing toggle, edit dialogs (string, DWORD/QWORD with knowledge options, multi-string,
        binary), new/rename/delete key and value, change preview dialog, undo, change history window,
        Restart as Administrator.
 6. [ ] Find (registry search) window and Knowledge Search window.

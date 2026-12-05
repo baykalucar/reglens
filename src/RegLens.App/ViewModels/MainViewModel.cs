@@ -25,7 +25,7 @@ public enum ValueSortColumn
 }
 
 /// <summary>Main window state: tree, value list, Inspector, navigation history and status.</summary>
-public sealed class MainViewModel : ObservableObject
+public sealed partial class MainViewModel : ObservableObject
 {
     public const string ComputerLabel = "Computer";
 
@@ -62,12 +62,13 @@ public sealed class MainViewModel : ObservableObject
     private bool _isBusy;
     private string? _pendingNotice;
     private RegistryKeyInfo? _currentKeyInfo;
+    private KnowledgeResolutionResult? _keyKnowledge;
     private string? _backgroundStatus;
     private double _backgroundProgress;
 
     public MainViewModel(RegistryBrowser browser, IKnowledgeResolver resolver, IKnowledgeRepository knowledge, IUserDataRepository userData,
         SettingsStore settings, AccessModeState accessMode, ThemeManager theme, IDialogService dialogs, TemplateIngestionRunner templates,
-        ILogger<MainViewModel> logger)
+        RegistryChangeService changes, AppPaths paths, ILogger<MainViewModel> logger)
     {
         _browser = browser;
         _resolver = resolver;
@@ -78,12 +79,19 @@ public sealed class MainViewModel : ObservableObject
         _theme = theme;
         _dialogs = dialogs;
         _templates = templates;
+        _changes = changes;
+        _paths = paths;
         _logger = logger;
         _view = Environment.Is64BitOperatingSystem ? settings.Current.General.DefaultView : RegistryViewKind.Default;
         _computer = CreateComputer();
         Roots = [_computer];
 
-        _accessMode.Changed += (_, _) => OnPropertyChanged(nameof(AccessModeText));
+        _accessMode.Changed += (_, _) =>
+        {
+            OnPropertyChanged(nameof(AccessModeText));
+            OnPropertyChanged(nameof(IsEditingEnabled));
+            CommandManager.InvalidateRequerySuggested();
+        };
         _knowledge.Changed += (_, _) => Application.Current?.Dispatcher.BeginInvoke(RefreshKnowledgeStatus);
 
         NavigateCommand = new AsyncRelayCommand(() => NavigateToTextAsync(AddressText), onError: ReportError);
@@ -109,6 +117,7 @@ public sealed class MainViewModel : ObservableObject
         CancelBackgroundCommand = new RelayCommand(_templates.Cancel, () => _templates.IsRunning);
         NavigateToRelatedCommand = new AsyncRelayCommand(p => p is string s ? NavigateToTextAsync(s) : Task.CompletedTask, onError: ReportError);
 
+        InitializeEditing();
         RefreshKnowledgeStatus();
         RefreshFavorites();
         RefreshRecent();
@@ -525,6 +534,7 @@ public sealed class MainViewModel : ObservableObject
         Values = [];
         ValueListMessage = null;
         _currentKeyInfo = null;
+        _keyKnowledge = null;
 
         if (node.Path is not { } path)
         {
@@ -554,6 +564,7 @@ public sealed class MainViewModel : ObservableObject
 
             var keyResult = await Task.Run(() => _resolver.Resolve(RegistryEntryIdentity.ForKey(path, _view)), token);
             if (version != _loadVersion) return;
+            _keyKnowledge = keyResult;
             _keyInspector = InspectorViewModel.ForKey(path, _view, keyResult, info);
             if (_selectedValue is null) Inspector = _keyInspector;
 
@@ -765,6 +776,7 @@ public sealed class MainViewModel : ObservableObject
         var results = await Task.Run(() => items.Select(i => _resolver.Resolve(i.Identity)).ToArray());
         if (!ReferenceEquals(node, _selectedNode)) return;
         for (var i = 0; i < items.Length; i++) items[i].Knowledge = results[i];
+        _keyKnowledge = keyResult;
         _keyInspector = InspectorViewModel.ForKey(path, _view, keyResult, _currentKeyInfo);
         if (_selectedValue is null) Inspector = _keyInspector;
         else Inspector = InspectorViewModel.ForValue(_selectedValue, _selectedValue.Knowledge!);

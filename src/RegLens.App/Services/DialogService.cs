@@ -1,4 +1,6 @@
 using System.Windows;
+using RegLens.App.Infrastructure;
+using RegLens.App.ViewModels;
 using RegLens.App.Views;
 
 namespace RegLens.App.Services;
@@ -9,11 +11,28 @@ public interface IDialogService
     void ShowInfo(string message, string? title = null);
     bool Confirm(string message, string title, bool warning = false);
     string? Prompt(string title, string label, string initialText);
+
+    /// <summary>Shows the value editor. Returns true when the user accepted valid data.</summary>
+    bool EditValue(EditValueViewModel editor);
+
+    /// <summary>Shows the change preview. Returns true only on explicit approval.</summary>
+    bool ApproveChange(ChangePreviewViewModel preview);
+
+    void ShowChangeHistory(ChangeHistoryViewModel history);
 }
 
 /// <summary>Native message boxes and small modal dialogs owned by the active window.</summary>
-public sealed class DialogService : IDialogService
+public sealed class DialogService(ThemeManager theme) : IDialogService
 {
+    private T Prepare<T>(T window, Window? owner) where T : Window
+    {
+        window.Owner = owner;
+        // WindowStartupLocation is not a dependency property, so it cannot be set by the DialogWindow style.
+        window.WindowStartupLocation = owner is null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner;
+        theme.Attach(window);
+        return window;
+    }
+
     private static Window? Owner => Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
 
     public void ShowError(string message, string? title = null) =>
@@ -27,8 +46,24 @@ public sealed class DialogService : IDialogService
 
     public string? Prompt(string title, string label, string initialText)
     {
-        var dialog = new InputDialog(title, label, initialText) { Owner = Owner };
+        var dialog = Prepare(new InputDialog(title, label, initialText), Owner);
         return dialog.ShowDialog() == true ? dialog.Text : null;
+    }
+
+    public bool EditValue(EditValueViewModel editor) => Prepare(new EditValueDialog(editor), Owner).ShowDialog() == true;
+
+    public bool ApproveChange(ChangePreviewViewModel preview) => Prepare(new ChangePreviewDialog(preview), Owner).ShowDialog() == true;
+
+    public void ShowChangeHistory(ChangeHistoryViewModel history)
+    {
+        var existing = Application.Current?.Windows.OfType<ChangeHistoryWindow>().FirstOrDefault();
+        if (existing is not null)
+        {
+            history.Refresh();
+            existing.Activate();
+            return;
+        }
+        Prepare(new ChangeHistoryWindow(history), Application.Current?.MainWindow).Show();
     }
 
     private static MessageBoxResult Show(string message, string title, MessageBoxButton buttons, MessageBoxImage image, MessageBoxResult defaultResult = MessageBoxResult.OK)

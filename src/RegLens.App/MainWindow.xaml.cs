@@ -45,6 +45,10 @@ public partial class MainWindow : Window
         InputBindings.Add(new KeyBinding(new RelayCommand(FocusAddressBar), Key.D, ModifierKeys.Alt));
         InputBindings.Add(new KeyBinding(new RelayCommand(() => _vm.InspectorVisible = !_vm.InspectorVisible), Key.I, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new RelayCommand(CycleFocus), Key.F6, ModifierKeys.None));
+        ValueList.GotKeyboardFocus += (_, _) => _valueListFocusedLast = true;
+        Tree.GotKeyboardFocus += (_, _) => _valueListFocusedLast = false;
+        InputBindings.Add(new KeyBinding(vm.UndoLastCommand, Key.Z, ModifierKeys.Control));
+        InputBindings.Add(new KeyBinding(vm.ShowHistoryCommand, Key.H, ModifierKeys.Control));
         MouseDown += OnMouseNavigation;
         Closing += OnClosing;
     }
@@ -252,6 +256,62 @@ public partial class MainWindow : Window
     }
 
     private void OnAddressFocused(object sender, KeyboardFocusChangedEventArgs e) => AddressBox.SelectAll();
+
+    // ---------------------------------------------------------------- editing shortcuts
+
+    private static void Run(ICommand command)
+    {
+        if (command.CanExecute(null)) command.Execute(null);
+    }
+
+    private void OnValueDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        // Only a double-click on a row edits; double-clicking empty space or a header does nothing.
+        if (e.OriginalSource is DependencyObject source && ItemsControl.ContainerFromElement(ValueList, source) is ListViewItem)
+        {
+            Run(_vm.ModifyValueCommand);
+            e.Handled = true;
+        }
+    }
+
+    private void OnValueListKeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers != ModifierKeys.None) return;
+        ICommand? command = e.Key switch
+        {
+            Key.Enter => _vm.ModifyValueCommand,
+            Key.Delete => _vm.DeleteValueCommand,
+            Key.F2 => _vm.RenameValueCommand,
+            _ => null,
+        };
+        if (command is null) return;
+        Run(command);
+        e.Handled = true;
+    }
+
+    private void OnTreeKeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers != ModifierKeys.None) return;
+        ICommand? command = e.Key switch
+        {
+            Key.Delete => _vm.DeleteKeyCommand,
+            Key.F2 => _vm.RenameKeyCommand,
+            _ => null,
+        };
+        if (command is null) return;
+        Run(command);
+        e.Handled = true;
+    }
+
+    /// <summary>Edit > Delete and Rename act on the value list when it has focus, otherwise on the selected key.</summary>
+    /// <remarks>The menu takes keyboard focus while open, so the pane that had focus last is remembered.</remarks>
+    private bool ValueListHasFocus => _valueListFocusedLast && _vm.SelectedValue is not null;
+
+    private bool _valueListFocusedLast;
+
+    private void OnDeleteClick(object sender, RoutedEventArgs e) => Run(ValueListHasFocus ? _vm.DeleteValueCommand : _vm.DeleteKeyCommand);
+
+    private void OnRenameClick(object sender, RoutedEventArgs e) => Run(ValueListHasFocus ? _vm.RenameValueCommand : _vm.RenameKeyCommand);
 
     private void OnAddressKeyDown(object sender, KeyEventArgs e)
     {

@@ -22,7 +22,14 @@
 - **Settings outside administrative templates** (for example Security Settings such as certificate auto-enrollment)
   are not described by ADMX files and remain unknown unless curated knowledge covers them.
 
+- **Menus are not covered by automated UI tests** (popups cannot open in the non-interactive session). Editing
+  commands are tested through the in-process harness; menu wiring needs a manual check on a desktop.
+- **Backups do not include security descriptors.** Undo restores keys, values and data types but not permissions.
+  The preview states this limitation.
+
 ## Resolved
 
 - Value list rows were announced by their type name to screen readers; rows now expose the value name.
 - Navigation notices ("Key not found", "cannot be listed") were overwritten by the asynchronous key load.
+- All dialogs failed to open: the `DialogWindow` style set `WindowStartupLocation`, which is not a dependency
+  property. The startup location is now set by `DialogService`.

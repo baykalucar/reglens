@@ -20,9 +20,34 @@
         <!-- ============================================================ Menu -->
         <Menu DockPanel.Dock="Top" AutomationProperties.Name="Main menu">
             <MenuItem Header="_File">
+                <MenuItem Header="Restart as _Administrator..." Command="{Binding RestartAsAdminCommand}"
+                          Visibility="{Binding CanRestartAsAdmin, Converter={StaticResource BoolToVisibility}}" />
+                <Separator Visibility="{Binding CanRestartAsAdmin, Converter={StaticResource BoolToVisibility}}" />
                 <MenuItem Header="E_xit" InputGestureText="Alt+F4" Click="OnExit" />
             </MenuItem>
             <MenuItem Header="_Edit">
+                <MenuItem Header="_Enable Editing" IsCheckable="False" IsChecked="{Binding IsEditingEnabled, Mode=OneWay}" Command="{Binding ToggleEditingCommand}" />
+                <Separator />
+                <MenuItem Header="_Undo Last Change..." InputGestureText="Ctrl+Z" Command="{Binding UndoLastCommand}" />
+                <MenuItem Header="Change _History" InputGestureText="Ctrl+H" Command="{Binding ShowHistoryCommand}" />
+                <Separator />
+                <MenuItem Header="_Modify..." InputGestureText="Enter" Command="{Binding ModifyValueCommand}" />
+                <MenuItem Header="Modify _Binary Data..." Command="{Binding ModifyBinaryCommand}" />
+                <Separator />
+                <MenuItem Header="_New" IsEnabled="{Binding IsEditingEnabled}">
+                    <MenuItem Header="_Key" Command="{Binding NewKeyCommand}" />
+                    <Separator />
+                    <MenuItem Header="_String Value" Command="{Binding NewValueCommand}" CommandParameter="String" />
+                    <MenuItem Header="_Binary Value" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
+                    <MenuItem Header="_DWORD (32-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
+                    <MenuItem Header="_QWORD (64-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
+                    <MenuItem Header="_Multi-String Value" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
+                    <MenuItem Header="_Expandable String Value" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="_Delete" InputGestureText="Del" Click="OnDeleteClick" />
+                <MenuItem Header="_Rename" InputGestureText="F2" Click="OnRenameClick" />
+                <Separator />
                 <MenuItem Header="_Copy Key Name" InputGestureText="Ctrl+Shift+C" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
                 <MenuItem Header="Copy _Short Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="short" />
                 <MenuItem Header="Copy Value _Name" Command="{Binding CopyValueNameCommand}" />
@@ -132,7 +157,7 @@
 
             <Border BorderBrush="{DynamicResource Pane.Border}" BorderThickness="0,0,1,0">
                 <TreeView x:Name="Tree" ItemsSource="{Binding Roots}" AutomationProperties.Name="Registry keys"
-                          SelectedItemChanged="OnTreeSelectionChanged"
+                          SelectedItemChanged="OnTreeSelectionChanged" PreviewKeyDown="OnTreeKeyDown"
                           VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Item">
                     <TreeView.ItemContainerStyle>
                         <Style TargetType="TreeViewItem" BasedOn="{StaticResource RegLensTreeViewItem}">
@@ -156,6 +181,20 @@
                     </TreeView.ItemTemplate>
                     <TreeView.ContextMenu>
                         <ContextMenu>
+                            <MenuItem Header="_New" IsEnabled="{Binding IsEditingEnabled}">
+                                <MenuItem Header="_Key" Command="{Binding NewKeyCommand}" />
+                                <Separator />
+                                <MenuItem Header="_String Value" Command="{Binding NewValueCommand}" CommandParameter="String" />
+                                <MenuItem Header="_Binary Value" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
+                                <MenuItem Header="_DWORD (32-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
+                                <MenuItem Header="_QWORD (64-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
+                                <MenuItem Header="_Multi-String Value" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
+                                <MenuItem Header="_Expandable String Value" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem Header="_Delete" InputGestureText="Del" Command="{Binding DeleteKeyCommand}" />
+                            <MenuItem Header="Re_name" InputGestureText="F2" Command="{Binding RenameKeyCommand}" />
+                            <Separator />
                             <MenuItem Header="_Copy Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
                             <MenuItem Header="Copy _Short Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="short" />
                             <Separator />
@@ -178,6 +217,7 @@
 
                 <Grid Background="{DynamicResource Window.Background}">
                     <ListView x:Name="ValueList" ItemsSource="{Binding Values}" SelectedItem="{Binding SelectedValue}" SelectionMode="Single"
+                              MouseDoubleClick="OnValueDoubleClick" PreviewKeyDown="OnValueListKeyDown"
                               AutomationProperties.Name="Values">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
@@ -228,6 +268,23 @@
                         </ListView.View>
                         <ListView.ContextMenu>
                             <ContextMenu>
+                                <MenuItem Header="_Modify..." Command="{Binding ModifyValueCommand}" FontWeight="SemiBold" />
+                                <MenuItem Header="Modify _Binary Data..." Command="{Binding ModifyBinaryCommand}" />
+                                <Separator />
+                                <MenuItem Header="_New" IsEnabled="{Binding IsEditingEnabled}">
+                                    <MenuItem Header="_Key" Command="{Binding NewKeyCommand}" />
+                                    <Separator />
+                                    <MenuItem Header="_String Value" Command="{Binding NewValueCommand}" CommandParameter="String" />
+                                    <MenuItem Header="_Binary Value" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
+                                    <MenuItem Header="_DWORD (32-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
+                                    <MenuItem Header="_QWORD (64-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
+                                    <MenuItem Header="_Multi-String Value" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
+                                    <MenuItem Header="_Expandable String Value" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
+                                </MenuItem>
+                                <Separator />
+                                <MenuItem Header="_Delete" InputGestureText="Del" Command="{Binding DeleteValueCommand}" />
+                                <MenuItem Header="_Rename" InputGestureText="F2" Command="{Binding RenameValueCommand}" />
+                                <Separator />
                                 <MenuItem Header="Copy Value _Name" Command="{Binding CopyValueNameCommand}" />
                                 <MenuItem Header="Copy Value _Data" Command="{Binding CopyValueDataCommand}" />
                                 <MenuItem Header="_Copy Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />

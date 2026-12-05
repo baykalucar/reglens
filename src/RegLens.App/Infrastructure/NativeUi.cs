@@ -140,6 +140,13 @@ public static class ShellLauncher
         return true;
     }
 
+    /// <summary>Opens a local folder in File Explorer.</summary>
+    public static void OpenFolder(string path)
+    {
+        if (!Directory.Exists(path)) return;
+        Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { path }, UseShellExecute = false });
+    }
+
     /// <summary>Shows a local file in File Explorer.</summary>
     public static void RevealFile(string path)
     {

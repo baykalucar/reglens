@@ -89,3 +89,23 @@ ingested, the database shrank from 75 MB to 54 MB and full ingestion dropped fro
 ## D17. Relaxed JSON escaping for stored records
 Records are serialized with `UnsafeRelaxedJsonEscaping` because they are stored in SQLite and package files and are
 never embedded in HTML or script. Localized text is stored as-is instead of as escape sequences.
+
+## D18. Editing user interface
+- Edit commands are disabled in read-only mode; Modify then opens the editor as a read-only viewer (useful for long
+  data). Enable Editing asks for confirmation once per session; restarting starts read-only again.
+- Every change shows the preview dialog. High and Critical risk changes and key deletions additionally require an
+  acknowledgement check box, and Enter does not apply them.
+- Knowledge influences the preview only when it is Verified: its risk rating can raise the assessed risk and its
+  documented values, ranges, types and flags produce advisory warnings (`ValueConstraintChecker`). AI-inferred or
+  community knowledge never changes confirmation behavior, and warnings never block raw editing.
+- Data that the type's editor cannot reproduce byte-for-byte (missing terminators, embedded empty strings, wrong
+  lengths) is edited as binary and keeps its type, so opening and saving never silently changes data.
+- Edit > Undo Last Change (Ctrl+Z) only undoes changes made in the current session; older changes are undone from the
+  Change History window. Both use the change service's conflict checks.
+
+## D19. UI tests by in-process harness
+Menus and context menus open popups, which cannot be created in the non-interactive development session, and posted
+keystrokes are ignored by inactive WPF windows. The editing workflow is therefore tested by a .NET file-based app
+(`tests/UiHarness/EditingHarness.cs`) that hosts the real application, executes its commands and operates the real
+dialogs; native message boxes are answered by a helper thread. It is not part of `dotnet test` because it needs a
+window station and writes to the registry (test namespace only).
