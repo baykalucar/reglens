@@ -95,7 +95,8 @@ public class ResolverTests : IDisposable
         _db.Knowledge.Upsert(Records.Key("run", @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run"), "test");
         var result = Resolver().Resolve(RegistryEntryIdentity.ForKey(RegistryPath.Parse(@"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run")));
         Assert.Equal(KnowledgeMatchType.Alias, result.MatchType);
-        Assert.Contains(result.Warnings, w => w.Contains("WOW64"));
+        Assert.Contains("WOW64", result.Primary!.MatchNote);
+        Assert.DoesNotContain(result.Warnings, w => w.Contains("WOW64"));
     }
 
     [Fact]

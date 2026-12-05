@@ -17,7 +17,7 @@ _Last updated: 2026-12-05_
 | Registry access (raw-type reader/writer, change service, backups, undo, search) | Done, integration-tested |
 | Persistence (SQLite, migrations, FTS5, knowledge + user data repositories, corruption recovery) | Done, tested |
 | Knowledge (patterns, aliases, resolver, packages, 5 seed packages / 109 entries) | Done, tested |
-| Phase 1 UI (native WPF explorer) | Not started |
+| Phase 1 UI (native WPF explorer: tree, values, Inspector, navigation, favorites, themes) | Done; polish items in NEXT_ACTIONS |
 | Phase 3 ADMX/ADML ingestion | Not started |
 | Phase 4 AI enrichment | Not started |
 | Phase 5 editing UI | Back end done; UI not started |
@@ -25,4 +25,12 @@ _Last updated: 2026-12-05_
 
 ## Test results
 
-- `dotnet test RegLens.sln`: 131 passed (119 unit, 12 registry integration), 0 failed.
+- `dotnet test RegLens.sln`: 143 passed (131 unit, 12 registry integration), 0 failed.
+
+## Verification of the UI
+
+The application was launched with an isolated data folder (`--data=<folder>`) and driven through UI Automation:
+startup navigation (`--path=`), tree expansion, value listing with Registry Editor formatting, `(Default)` row,
+knowledge resolution (pattern match for a service's `Start` value, current data matched to its documented
+meaning), access-denied keys, and the status bar (knowledge counts, read-only mode, 64-bit view).
+Pixel-level review is pending (see KNOWN_ISSUES).

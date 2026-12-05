@@ -1,13 +1,188 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Windows;
+﻿using System.Windows;
+using System.Windows.Threading;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using RegLens.App.Infrastructure;
+using RegLens.App.Services;
+using RegLens.App.ViewModels;
+using RegLens.Core.Abstractions;
+using RegLens.Knowledge;
+using RegLens.Persistence;
+using RegLens.Registry;
 
 namespace RegLens.App;
 
-/// <summary>
-/// Interaction logic for App.xaml
-/// </summary>
+/// <summary>Composition root: settings, logging, databases, services and the main window.</summary>
 public partial class App : Application
 {
+    private ServiceProvider? _services;
+    private FileLoggerProvider? _fileLogger;
+    private ILogger<App>? _logger;
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException += (_, args) => _logger?.LogCritical(args.ExceptionObject as Exception, "Unhandled exception");
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            _logger?.LogError(args.Exception, "Unobserved task exception");
+            args.SetObserved();
+        };
+
+        var arguments = CommandLine.Parse(e.Args);
+        AppPaths paths;
+        SettingsStore settings;
+        try
+        {
+            paths = new AppPaths(arguments.DataDirectory);
+            settings = new SettingsStore(paths.SettingsFile, Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"RegLens could not prepare its data folder.\n\n{ex.Message}", "RegLens", MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown(1);
+            return;
+        }
+
+        var level = Enum.TryParse<LogLevel>(settings.Current.Advanced.LogLevel, true, out var parsed) ? parsed : LogLevel.Information;
+        _fileLogger = new FileLoggerProvider(paths.Logs, level, settings.Current.Privacy.LogRetentionDays);
+
+        var theme = new ThemeManager(this);
+        theme.Apply(settings.Current.Appearance.Theme);
+
+        var services = new ServiceCollection();
+        services.AddLogging(b =>
+        {
+            b.ClearProviders();
+            b.SetMinimumLevel(level);
+            b.AddProvider(_fileLogger);
+        });
+        services.AddSingleton(paths);
+        services.AddSingleton(settings);
+        services.AddSingleton(theme);
+        services.AddSingleton(sp => new KnowledgeRepository(
+            string.IsNullOrWhiteSpace(settings.Current.Knowledge.DatabasePath) ? paths.DefaultKnowledgeDatabase : settings.Current.Knowledge.DatabasePath,
+            sp.GetRequiredService<ILogger<KnowledgeRepository>>()));
+        services.AddSingleton<IKnowledgeRepository>(sp => sp.GetRequiredService<KnowledgeRepository>());
+        services.AddSingleton<IKnowledgePackageRegistry>(sp => sp.GetRequiredService<KnowledgeRepository>());
+        services.AddSingleton(sp => new UserDataRepository(paths.UserDataDatabase, sp.GetRequiredService<ILogger<UserDataRepository>>()));
+        services.AddSingleton<IUserDataRepository>(sp => sp.GetRequiredService<UserDataRepository>());
+        services.AddSingleton<IRegistryReader, WindowsRegistryReader>();
+        services.AddSingleton<IRegistryWriter, WindowsRegistryWriter>();
+        services.AddSingleton<IWindowsVersionProvider, WindowsVersionProvider>();
+        services.AddSingleton<AccessModeState>();
+        services.AddSingleton(_ => new RegistryBackupStore(paths.Backups));
+        services.AddSingleton<RegistryChangeService>();
+        services.AddSingleton<RegistrySearchService>();
+        services.AddSingleton<IKnowledgeResolver, KnowledgeResolver>();
+        services.AddSingleton<SeedKnowledge>();
+        services.AddSingleton<RegistryBrowser>();
+        services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<MainViewModel>();
+        services.AddSingleton<MainWindow>();
+        _services = services.BuildServiceProvider();
+        _logger = _services.GetRequiredService<ILogger<App>>();
+        _logger.LogInformation("RegLens starting (elevated: {Elevated})", Elevation.IsElevated);
+
+        if (!InitializeData(_services, settings)) return;
+
+        var access = _services.GetRequiredService<AccessModeState>();
+        access.IsEditingEnabled = settings.Current.Security.StartWithEditingEnabled;
+
+        var window = _services.GetRequiredService<MainWindow>();
+        theme.Attach(window);
+        MainWindow = window;
+        window.Show();
+        _ = window.Dispatcher.BeginInvoke(async () =>
+        {
+            try
+            {
+                await _services.GetRequiredService<MainViewModel>().InitializeAsync(arguments.StartPath);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Initial navigation failed");
+            }
+        }, DispatcherPriority.Loaded);
+    }
+
+    /// <summary>Opens both databases and installs the bundled knowledge. Returns false if RegLens cannot run.</summary>
+    private bool InitializeData(IServiceProvider services, SettingsStore settings)
+    {
+        var dialogs = services.GetRequiredService<IDialogService>();
+        var knowledge = services.GetRequiredService<KnowledgeRepository>();
+        var userData = services.GetRequiredService<UserDataRepository>();
+        try
+        {
+            knowledge.Initialize();
+            userData.Initialize();
+        }
+        catch (Exception ex)
+        {
+            _logger!.LogCritical(ex, "Database initialization failed");
+            dialogs.ShowError($"RegLens could not open its databases.\n\n{ex.Message}");
+            Shutdown(1);
+            return false;
+        }
+
+        foreach (var notice in new[] { knowledge.RecoveryNotice, userData.RecoveryNotice })
+        {
+            if (notice is not null) dialogs.ShowInfo(notice, "Database recovered");
+        }
+
+        try
+        {
+            var installed = services.GetRequiredService<SeedKnowledge>().EnsureInstalled();
+            if (installed > 0) _logger!.LogInformation("Installed {Count} bundled knowledge packages", installed);
+        }
+        catch (Exception ex)
+        {
+            // Browsing works without knowledge; report and continue.
+            _logger!.LogError(ex, "Bundled knowledge could not be installed");
+            dialogs.ShowError($"The bundled knowledge base could not be installed. Browsing still works, but descriptions may be missing.\n\n{ex.Message}");
+        }
+
+        try
+        {
+            var pruned = services.GetRequiredService<RegistryBackupStore>().Prune(TimeSpan.FromDays(Math.Max(1, settings.Current.Security.BackupRetentionDays)));
+            if (pruned > 0) _logger!.LogInformation("Removed {Count} expired backups", pruned);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _logger!.LogWarning(ex, "Backup pruning failed");
+        }
+        return true;
+    }
+
+    private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+    {
+        _logger?.LogError(e.Exception, "Unhandled UI exception");
+        MessageBox.Show($"An unexpected error occurred. Details were written to the log.\n\n{e.Exception.Message}", "RegLens", MessageBoxButton.OK, MessageBoxImage.Error);
+        e.Handled = true;
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _logger?.LogInformation("RegLens exiting");
+        _services?.Dispose();
+        _fileLogger?.Dispose();
+        base.OnExit(e);
+    }
 }
 
+/// <summary>Command-line options: <c>--path=&lt;registry path&gt;</c> and <c>--data=&lt;folder&gt;</c>, or a bare path.</summary>
+public sealed record CommandLine(string? StartPath, string? DataDirectory)
+{
+    public static CommandLine Parse(IReadOnlyList<string> args)
+    {
+        string? path = null, data = null;
+        foreach (var arg in args)
+        {
+            if (arg.StartsWith("--path=", StringComparison.OrdinalIgnoreCase)) path = arg[7..];
+            else if (arg.StartsWith("--data=", StringComparison.OrdinalIgnoreCase)) data = arg[7..];
+            else if (!arg.StartsWith('-')) path ??= arg;
+        }
+        return new CommandLine(string.IsNullOrWhiteSpace(path) ? null : path, string.IsNullOrWhiteSpace(data) ? null : data);
+    }
+}

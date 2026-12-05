@@ -1,0 +1,84 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="Window.Background" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Window.Foreground" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="Chrome.Background" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="Chrome.Border" Color="#D5D5D5" />
+    <SolidColorBrush x:Key="Pane.Border" Color="#C8C8C8" />
+    <SolidColorBrush x:Key="Text.Secondary" Color="#5D5D5D" />
+    <SolidColorBrush x:Key="Text.Disabled" Color="#A0A0A0" />
+
+    <!-- Selection (File Explorer style) -->
+    <SolidColorBrush x:Key="Selection.Background" Color="#CCE8FF" />
+    <SolidColorBrush x:Key="Selection.Border" Color="#99D1FF" />
+    <SolidColorBrush x:Key="Selection.Foreground" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="SelectionInactive.Background" Color="#D9D9D9" />
+    <SolidColorBrush x:Key="Hover.Background" Color="#E5F3FF" />
+
+    <!-- Controls -->
+    <SolidColorBrush x:Key="Control.Background" Color="#E1E1E1" />
+    <SolidColorBrush x:Key="Control.Border" Color="#ADADAD" />
+    <SolidColorBrush x:Key="Control.HoverBackground" Color="#E5F1FB" />
+    <SolidColorBrush x:Key="Control.HoverBorder" Color="#0078D7" />
+    <SolidColorBrush x:Key="Control.PressedBackground" Color="#CCE4F7" />
+    <SolidColorBrush x:Key="Control.PressedBorder" Color="#005499" />
+    <SolidColorBrush x:Key="Input.Background" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Input.Border" Color="#9A9A9A" />
+    <SolidColorBrush x:Key="Input.HoverBorder" Color="#4D4D4D" />
+    <SolidColorBrush x:Key="Input.FocusBorder" Color="#0078D7" />
+    <SolidColorBrush x:Key="Input.ReadOnlyBackground" Color="#F7F7F7" />
+    <SolidColorBrush x:Key="Accent" Color="#0078D4" />
+    <SolidColorBrush x:Key="Accent.Foreground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Link.Foreground" Color="#0063B1" />
+
+    <!-- Menus -->
+    <SolidColorBrush x:Key="Menu.Background" Color="#F9F9F9" />
+    <SolidColorBrush x:Key="Menu.Border" Color="#CCCCCC" />
+    <SolidColorBrush x:Key="Menu.HoverBackground" Color="#E5F3FF" />
+    <SolidColorBrush x:Key="Menu.HoverBorder" Color="#CCE8FF" />
+    <SolidColorBrush x:Key="Menu.Separator" Color="#D7D7D7" />
+
+    <!-- Lists -->
+    <SolidColorBrush x:Key="Header.Background" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Header.Hover" Color="#D9EBF9" />
+    <SolidColorBrush x:Key="Header.Pressed" Color="#BCDCF4" />
+    <SolidColorBrush x:Key="Header.Separator" Color="#E5E5E5" />
+    <SolidColorBrush x:Key="Header.Foreground" Color="#4C607A" />
+
+    <!-- Scroll bars -->
+    <SolidColorBrush x:Key="ScrollBar.Track" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="ScrollBar.Thumb" Color="#C2C2C2" />
+    <SolidColorBrush x:Key="ScrollBar.ThumbHover" Color="#A0A0A0" />
+
+    <!-- Status and information -->
+    <SolidColorBrush x:Key="Info.Background" Color="#FFF4CE" />
+    <SolidColorBrush x:Key="Info.Border" Color="#E9D58F" />
+    <SolidColorBrush x:Key="Note.Background" Color="#F2F7FC" />
+    <SolidColorBrush x:Key="Note.Border" Color="#C9DCEF" />
+    <SolidColorBrush x:Key="Code.Background" Color="#F7F7F7" />
+    <SolidColorBrush x:Key="Code.Border" Color="#DCDCDC" />
+
+    <SolidColorBrush x:Key="Risk.Unknown" Color="#6E6E6E" />
+    <SolidColorBrush x:Key="Risk.Low" Color="#107C10" />
+    <SolidColorBrush x:Key="Risk.Medium" Color="#8A5A00" />
+    <SolidColorBrush x:Key="Risk.High" Color="#C42B1C" />
+    <SolidColorBrush x:Key="Risk.Critical" Color="#A4000A" />
+
+    <SolidColorBrush x:Key="Status.Verified" Color="#107C10" />
+    <SolidColorBrush x:Key="Status.Community" Color="#0F6CBD" />
+    <SolidColorBrush x:Key="Status.AIInferred" Color="#8A5A00" />
+    <SolidColorBrush x:Key="Status.Conflicting" Color="#C42B1C" />
+    <SolidColorBrush x:Key="Status.Unknown" Color="#6E6E6E" />
+
+    <SolidColorBrush x:Key="Icon.String" Color="#B5332A" />
+    <SolidColorBrush x:Key="Icon.Binary" Color="#2457A6" />
+    <SolidColorBrush x:Key="Icon.Glyph" Color="#3B3B3B" />
+
+    <!-- System color overrides used by stock WPF templates (for example the ScrollViewer corner). -->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.GrayTextBrushKey}" Color="#A0A0A0" />
+</ResourceDictionary>

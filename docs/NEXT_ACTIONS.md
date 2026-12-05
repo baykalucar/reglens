@@ -2,15 +2,17 @@
 
 Update this list as work completes. The first unchecked item is the next task.
 
-1. [ ] WPF application shell: composition root (DI, configuration, logging), themes (light/dark), main window
-       layout (menu, toolbar, address bar, tree, value list, Inspector, status bar), persisted window state.
-2. [ ] Registry tree (lazy loading, icons, access-denied indicators, keyboard, context menu) and value list
+1. [x] WPF application shell: composition root (DI, configuration, logging), themes (light/dark/high contrast),
+       main window layout (menu, toolbar, address bar, tree, value list, Inspector, status bar), persisted window state.
+2. [x] Registry tree (lazy loading, stock icons, access-denied indicators, keyboard, context menu) and value list
        (sorting, optional columns, copy).
-3. [ ] Registry Inspector (Overview, Examples, Technical, Sources) bound to the knowledge resolver.
-4. [ ] Navigation: address bar parsing, back/forward/up, history persistence, favorites menu, 32/64-bit view.
+3. [x] Registry Inspector (Overview, Examples, Technical, Sources) bound to the knowledge resolver.
+4. [ ] Navigation polish: address bar autocomplete for subkeys, Favorites folders and an Organize Favorites dialog,
+       sort indicators in column headers.
 5. [ ] ADMX/ADML ingestion (RegLens.Documentation) as a cancellable background task with progress.
 6. [ ] Editing: Enable Editing toggle, edit dialogs (string, DWORD/QWORD with knowledge options, multi-string,
-       binary), new/rename/delete key and value, change preview dialog, undo, change history window.
+       binary), new/rename/delete key and value, change preview dialog, undo, change history window,
+       Restart as Administrator.
 7. [ ] Find (registry search) window and Knowledge Search window.
 8. [ ] Smart .reg file viewer with preview-before-apply import; export key to .reg.
 9. [ ] AI enrichment (provider abstraction, OpenAI-compatible + Anthropic providers, credential storage,
