@@ -75,8 +75,6 @@ public sealed class SecuritySettings
 {
     /// <summary>Start in editing mode. Defaults to read-only.</summary>
     public bool StartWithEditingEnabled { get; set; }
-    /// <summary>Show the change preview for every change, including low-risk ones.</summary>
-    public bool ConfirmLowRiskChanges { get; set; } = true;
     public int BackupRetentionDays { get; set; } = 90;
 }
 
