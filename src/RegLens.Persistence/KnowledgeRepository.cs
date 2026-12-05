@@ -116,6 +116,23 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
             tokenize = 'porter unicode61 remove_diacritics 2'
         );
         """,
+        // Version 2: contentless full-text index keyed by a stable integer, so description text is not stored twice
+        // and index rows are deleted by key instead of by scanning. Snippets are produced from the record instead.
+        """
+        ALTER TABLE entry ADD COLUMN fts_rowid INTEGER NULL;
+        UPDATE entry SET fts_rowid = rowid;
+        CREATE UNIQUE INDEX ix_entry_fts_rowid ON entry(fts_rowid);
+        CREATE VIRTUAL TABLE entry_fts2 USING fts5(
+            title, path, value_name, descriptions, category, components, examples, meanings,
+            content = '', contentless_delete = 1,
+            tokenize = 'porter unicode61 remove_diacritics 2'
+        );
+        INSERT INTO entry_fts2(rowid, title, path, value_name, descriptions, category, components, examples, meanings)
+            SELECT e.fts_rowid, f.title, f.path, f.value_name, f.descriptions, f.category, f.components, f.examples, f.meanings
+            FROM entry_fts f JOIN entry e ON e.id = f.entry_id;
+        DROP TABLE entry_fts;
+        ALTER TABLE entry_fts2 RENAME TO entry_fts;
+        """,
     ];
 
     private static string Iso(DateTimeOffset value) => value.UtcDateTime.ToString("O", CultureInfo.InvariantCulture);
@@ -234,9 +251,9 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
             cmd.Transaction = tx;
             cmd.CommandText = """
                 INSERT INTO entry(id, kind, path, path_norm, is_pattern, value_name, value_name_norm, origin, status, risk, category, title,
-                    short_description, priority, min_build, max_build, provenance, revision, created_utc, updated_utc, schema_version, data_json)
+                    short_description, priority, min_build, max_build, provenance, revision, created_utc, updated_utc, schema_version, data_json, fts_rowid)
                 VALUES ($id, $kind, $path, $pnorm, $pat, $vn, $vnorm, $origin, $status, $risk, $cat, $title, $short, $prio, $min, $max, $prov,
-                    $rev, $created, $updated, $schema, $json);
+                    $rev, $created, $updated, $schema, $json, (SELECT COALESCE(MAX(fts_rowid), 0) + 1 FROM entry));
                 """;
             cmd.Parameters.AddWithValue("$id", record.Id);
             cmd.Parameters.AddWithValue("$kind", (int)record.Kind);
@@ -308,8 +325,8 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
         {
             fts.Transaction = tx;
             fts.CommandText = """
-                INSERT INTO entry_fts(entry_id, title, path, value_name, descriptions, category, components, examples, meanings)
-                VALUES ($id, $title, $path, $vn, $desc, $cat, $comp, $ex, $mean);
+                INSERT INTO entry_fts(rowid, title, path, value_name, descriptions, category, components, examples, meanings)
+                VALUES ((SELECT fts_rowid FROM entry WHERE id = $id), $title, $path, $vn, $desc, $cat, $comp, $ex, $mean);
                 """;
             fts.Parameters.AddWithValue("$id", record.Id);
             fts.Parameters.AddWithValue("$title", record.Title ?? string.Empty);
@@ -372,7 +389,7 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
     {
         using var cmd = c.CreateCommand();
         cmd.Transaction = tx;
-        cmd.CommandText = "DELETE FROM entry_fts WHERE entry_id = $id; DELETE FROM entry WHERE id = $id;";
+        cmd.CommandText = "DELETE FROM entry_fts WHERE rowid = (SELECT fts_rowid FROM entry WHERE id = $id); DELETE FROM entry WHERE id = $id;";
         cmd.Parameters.AddWithValue("$id", id);
         cmd.ExecuteNonQuery();
     }
@@ -393,7 +410,7 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
         using (var fts = c.CreateCommand())
         {
             fts.Transaction = tx;
-            fts.CommandText = "DELETE FROM entry_fts WHERE entry_id IN (SELECT id FROM entry WHERE provenance = $p);";
+            fts.CommandText = "DELETE FROM entry_fts WHERE rowid IN (SELECT fts_rowid FROM entry WHERE provenance = $p);";
             fts.Parameters.AddWithValue("$p", provenance);
             fts.ExecuteNonQuery();
         }
@@ -418,8 +435,9 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
     {
         var terms = Tokenize(query);
         if (terms.Count == 0) return [];
-        var hits = SearchCore(string.Join(" AND ", terms), limit);
-        if (hits.Count == 0 && terms.Count > 1) hits = SearchCore(string.Join(" OR ", terms), limit);
+        var words = terms.Select(t => t.Trim('"', '*')).ToList();
+        var hits = SearchCore(string.Join(" AND ", terms), limit, words);
+        if (hits.Count == 0 && terms.Count > 1) hits = SearchCore(string.Join(" OR ", terms), limit, words);
         return hits;
     }
 
@@ -458,14 +476,13 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
         return words.Take(16).ToList();
     }
 
-    private List<KnowledgeSearchHit> SearchCore(string match, int limit)
+    private List<KnowledgeSearchHit> SearchCore(string match, int limit, IReadOnlyList<string> words)
     {
         using var c = Open();
         using var cmd = c.CreateCommand();
         cmd.CommandText = """
-            SELECT e.data_json, bm25(entry_fts, 0.0, 6.0, 3.0, 4.0, 2.0, 1.5, 1.5, 1.0, 1.5) AS rank,
-                   snippet(entry_fts, 4, '', '', '…', 16)
-            FROM entry_fts JOIN entry e ON e.id = entry_fts.entry_id
+            SELECT e.data_json, bm25(entry_fts, 6.0, 3.0, 4.0, 2.0, 1.5, 1.5, 1.0, 1.5) AS rank
+            FROM entry_fts JOIN entry e ON e.fts_rowid = entry_fts.rowid
             WHERE entry_fts MATCH $q
             ORDER BY e.is_pattern ASC, rank ASC
             LIMIT $limit;
@@ -478,7 +495,8 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
         {
             try
             {
-                hits.Add(new KnowledgeSearchHit(KnowledgeJson.Deserialize(r.GetString(0)), r.GetDouble(1), GetStringOrNull(r, 2)));
+                var record = KnowledgeJson.Deserialize(r.GetString(0));
+                hits.Add(new KnowledgeSearchHit(record, r.GetDouble(1), MakeSnippet(record, words)));
             }
             catch (System.Text.Json.JsonException)
             {
@@ -486,6 +504,29 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
         }
         // Prefer exact entries, then best rank; patterns stay in the result list.
         return hits.OrderBy(h => h.Rank).ToList();
+    }
+
+    /// <summary>About 16 words of description around the first query word, or the start of the description.</summary>
+    public static string? MakeSnippet(KnowledgeRecord record, IReadOnlyList<string> words)
+    {
+        var text = record.ShortDescription ?? record.PlainLanguageDescription ?? record.TechnicalDescription;
+        foreach (var candidate in new[] { record.ShortDescription, record.PlainLanguageDescription, record.TechnicalDescription, record.Purpose })
+        {
+            if (candidate is not null && words.Any(w => candidate.Contains(w, StringComparison.CurrentCultureIgnoreCase)))
+            {
+                text = candidate;
+                break;
+            }
+        }
+        if (string.IsNullOrWhiteSpace(text)) return null;
+        var tokens = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        var index = Array.FindIndex(tokens, t => words.Any(w => t.Contains(w, StringComparison.CurrentCultureIgnoreCase)));
+        var start = Math.Max(0, index < 0 ? 0 : index - 6);
+        var take = Math.Min(16, tokens.Length - start);
+        var snippet = string.Join(' ', tokens, start, take);
+        if (start > 0) snippet = "…" + snippet;
+        if (start + take < tokens.Length) snippet += "…";
+        return snippet;
     }
 
     public IReadOnlyList<KnowledgeRevision> GetRevisions(string id)
@@ -583,7 +624,7 @@ public sealed class KnowledgeRepository : SqliteDatabase, IKnowledgeRepository, 
         using var cmd = c.CreateCommand();
         cmd.Transaction = tx;
         cmd.CommandText = $"""
-            DELETE FROM entry_fts WHERE entry_id IN (SELECT id FROM entry WHERE origin = {(int)KnowledgeOrigin.AdministrativeTemplate});
+            DELETE FROM entry_fts WHERE rowid IN (SELECT fts_rowid FROM entry WHERE origin = {(int)KnowledgeOrigin.AdministrativeTemplate});
             DELETE FROM entry WHERE origin = {(int)KnowledgeOrigin.AdministrativeTemplate};
             DELETE FROM ingestion;
             """;

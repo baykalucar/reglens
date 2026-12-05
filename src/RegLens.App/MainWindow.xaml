@@ -55,6 +55,11 @@
             <MenuItem x:Name="FavoritesMenu" Header="F_avorites" SubmenuOpened="OnFavoritesOpened">
                 <MenuItem Header="Placeholder" />
             </MenuItem>
+            <MenuItem Header="_Tools">
+                <MenuItem Header="_Update Administrative Template Knowledge" Command="{Binding UpdateTemplatesCommand}" />
+                <MenuItem Header="_Rebuild Administrative Template Knowledge..." Command="{Binding RebuildTemplatesCommand}" />
+                <MenuItem Header="_Cancel Background Task" Command="{Binding CancelBackgroundCommand}" />
+            </MenuItem>
             <MenuItem Header="_Help">
                 <MenuItem Header="_About RegLens" Click="OnAbout" />
             </MenuItem>
@@ -104,6 +109,14 @@
                 <TextBlock Text="{Binding KnowledgeStatusText}" />
             </StatusBarItem>
             <Separator DockPanel.Dock="Right" Style="{StaticResource StatusSeparator}" />
+            <StatusBarItem DockPanel.Dock="Right" Visibility="{Binding BackgroundStatus, Converter={StaticResource VisibleWhen}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding BackgroundStatus}" MaxWidth="320" TextTrimming="CharacterEllipsis" Margin="0,0,6,0" />
+                    <ProgressBar Width="90" Value="{Binding BackgroundProgress, Mode=OneWay}" AutomationProperties.Name="Background task progress" />
+                    <Button Style="{StaticResource ToolButton}" Content="&#xE711;" FontSize="9" Width="18" Height="16" Margin="2,0,0,0"
+                            Command="{Binding CancelBackgroundCommand}" ToolTip="Cancel" AutomationProperties.Name="Cancel background task" />
+                </StackPanel>
+            </StatusBarItem>
             <StatusBarItem>
                 <TextBlock Text="{Binding StatusText}" TextTrimming="CharacterEllipsis" />
             </StatusBarItem>

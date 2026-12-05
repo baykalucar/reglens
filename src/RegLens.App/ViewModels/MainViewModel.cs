@@ -8,6 +8,7 @@ using RegLens.App.Services;
 using RegLens.Core.Abstractions;
 using RegLens.Core.Knowledge;
 using RegLens.Core.Registry;
+using RegLens.Documentation;
 using RegLens.Knowledge;
 using RegLens.Registry;
 
@@ -36,6 +37,7 @@ public sealed class MainViewModel : ObservableObject
     private readonly AccessModeState _accessMode;
     private readonly ThemeManager _theme;
     private readonly IDialogService _dialogs;
+    private readonly TemplateIngestionRunner _templates;
     private readonly ILogger<MainViewModel> _logger;
 
     private readonly List<RegistryPath?> _back = [];
@@ -59,9 +61,13 @@ public sealed class MainViewModel : ObservableObject
     private bool _sortDescending;
     private bool _isBusy;
     private string? _pendingNotice;
+    private RegistryKeyInfo? _currentKeyInfo;
+    private string? _backgroundStatus;
+    private double _backgroundProgress;
 
     public MainViewModel(RegistryBrowser browser, IKnowledgeResolver resolver, IKnowledgeRepository knowledge, IUserDataRepository userData,
-        SettingsStore settings, AccessModeState accessMode, ThemeManager theme, IDialogService dialogs, ILogger<MainViewModel> logger)
+        SettingsStore settings, AccessModeState accessMode, ThemeManager theme, IDialogService dialogs, TemplateIngestionRunner templates,
+        ILogger<MainViewModel> logger)
     {
         _browser = browser;
         _resolver = resolver;
@@ -71,6 +77,7 @@ public sealed class MainViewModel : ObservableObject
         _accessMode = accessMode;
         _theme = theme;
         _dialogs = dialogs;
+        _templates = templates;
         _logger = logger;
         _view = Environment.Is64BitOperatingSystem ? settings.Current.General.DefaultView : RegistryViewKind.Default;
         _computer = CreateComputer();
@@ -97,6 +104,9 @@ public sealed class MainViewModel : ObservableObject
         OpenRecentCommand = new AsyncRelayCommand(p => p is string s ? NavigateToTextAsync(s) : Task.CompletedTask, onError: ReportError);
         ClearHistoryCommand = new RelayCommand(() => { _userData.ClearHistory(); RefreshRecent(); });
         OpenUrlCommand = new RelayCommand(p => ShellLauncher.OpenUrl(p as string));
+        UpdateTemplatesCommand = new AsyncRelayCommand(() => RunTemplateIngestionAsync(rebuild: false, interactive: true), () => !_templates.IsRunning, ReportError);
+        RebuildTemplatesCommand = new AsyncRelayCommand(RebuildTemplatesAsync, () => !_templates.IsRunning, ReportError);
+        CancelBackgroundCommand = new RelayCommand(_templates.Cancel, () => _templates.IsRunning);
         NavigateToRelatedCommand = new AsyncRelayCommand(p => p is string s ? NavigateToTextAsync(s) : Task.CompletedTask, onError: ReportError);
 
         RefreshKnowledgeStatus();
@@ -132,6 +142,22 @@ public sealed class MainViewModel : ObservableObject
     public ICommand ClearHistoryCommand { get; }
     public ICommand OpenUrlCommand { get; }
     public ICommand NavigateToRelatedCommand { get; }
+    public ICommand UpdateTemplatesCommand { get; }
+    public ICommand RebuildTemplatesCommand { get; }
+    public ICommand CancelBackgroundCommand { get; }
+
+    /// <summary>Progress text for background work such as template ingestion; null when idle.</summary>
+    public string? BackgroundStatus
+    {
+        get => _backgroundStatus;
+        private set => Set(ref _backgroundStatus, value);
+    }
+
+    public double BackgroundProgress
+    {
+        get => _backgroundProgress;
+        private set => Set(ref _backgroundProgress, value);
+    }
 
     public AppSettings Settings => _settings.Current;
 
@@ -498,6 +524,7 @@ public sealed class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedValue));
         Values = [];
         ValueListMessage = null;
+        _currentKeyInfo = null;
 
         if (node.Path is not { } path)
         {
@@ -519,6 +546,7 @@ public sealed class MainViewModel : ObservableObject
             ValueListMessage = contents.Error;
 
             var info = contents.Info;
+            _currentKeyInfo = info;
             StatusText = _pendingNotice ?? (contents.AccessDenied
                 ? "Access denied"
                 : string.Create(CultureInfo.CurrentCulture, $"{info.SubKeyCount} subkeys, {info.ValueCount} values"));
@@ -675,6 +703,71 @@ public sealed class MainViewModel : ObservableObject
         if (!_dialogs.Confirm($"Remove '{favorite.Name}' from Favorites?", "Remove Favorite")) return;
         _userData.RemoveFavorite(favorite.Id);
         RefreshFavorites();
+    }
+
+    // ---------------------------------------------------------------- administrative templates
+
+    /// <summary>Indexes administrative templates in the background. Unchanged templates are skipped quickly.</summary>
+    public async Task RunTemplateIngestionAsync(bool rebuild, bool interactive)
+    {
+        BackgroundStatus = "Checking administrative templates…";
+        BackgroundProgress = 0;
+        CommandManager.InvalidateRequerySuggested();
+        var progress = new Progress<AdmxIngestionProgress>(p =>
+        {
+            if (p.Total == 0) return;
+            BackgroundProgress = 100.0 * p.Processed / p.Total;
+            BackgroundStatus = string.IsNullOrEmpty(p.CurrentFile) ? "Finishing…" : $"Indexing administrative templates: {p.CurrentFile}";
+        });
+        try
+        {
+            var summary = await _templates.RunAsync(rebuild, progress);
+            if (summary is null)
+            {
+                if (interactive) StatusText = "Administrative template indexing was cancelled.";
+                return;
+            }
+            if (summary.ChangedAnything)
+            {
+                _resolver.Invalidate();
+                RefreshKnowledgeStatus();
+                if (_selectedNode is { } node) await ReloadKnowledgeAsync(node);
+            }
+            if (interactive || summary.ChangedAnything || summary.FilesFailed > 0)
+            {
+                StatusText = summary.FilesFound == 0
+                    ? "No administrative templates were found in the configured folders."
+                    : string.Create(CultureInfo.CurrentCulture,
+                        $"Administrative templates: {summary.FilesIngested} indexed, {summary.FilesUnchanged} unchanged, {summary.FilesFailed} failed ({summary.RecordsWritten} entries).");
+            }
+        }
+        finally
+        {
+            BackgroundStatus = null;
+            BackgroundProgress = 0;
+            CommandManager.InvalidateRequerySuggested();
+        }
+    }
+
+    private async Task RebuildTemplatesAsync()
+    {
+        if (!_dialogs.Confirm("Remove all knowledge derived from administrative templates and index the templates again?\n\nCurated knowledge is not affected.",
+                "Rebuild Template Knowledge")) return;
+        await RunTemplateIngestionAsync(rebuild: true, interactive: true);
+    }
+
+    /// <summary>Re-resolves knowledge for the current key and values without re-reading the registry.</summary>
+    private async Task ReloadKnowledgeAsync(RegistryNodeViewModel node)
+    {
+        if (node.Path is not { } path || !ReferenceEquals(node, _selectedNode)) return;
+        var items = Values.ToArray();
+        var keyResult = await Task.Run(() => _resolver.Resolve(RegistryEntryIdentity.ForKey(path, _view)));
+        var results = await Task.Run(() => items.Select(i => _resolver.Resolve(i.Identity)).ToArray());
+        if (!ReferenceEquals(node, _selectedNode)) return;
+        for (var i = 0; i < items.Length; i++) items[i].Knowledge = results[i];
+        _keyInspector = InspectorViewModel.ForKey(path, _view, keyResult, _currentKeyInfo);
+        if (_selectedValue is null) Inspector = _keyInspector;
+        else Inspector = InspectorViewModel.ForValue(_selectedValue, _selectedValue.Knowledge!);
     }
 
     // ---------------------------------------------------------------- appearance and status

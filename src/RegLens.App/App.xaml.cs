@@ -6,6 +6,7 @@ using RegLens.App.Infrastructure;
 using RegLens.App.Services;
 using RegLens.App.ViewModels;
 using RegLens.Core.Abstractions;
+using RegLens.Documentation;
 using RegLens.Knowledge;
 using RegLens.Persistence;
 using RegLens.Registry;
@@ -78,6 +79,9 @@ public partial class App : Application
         services.AddSingleton<IKnowledgeResolver, KnowledgeResolver>();
         services.AddSingleton<SeedKnowledge>();
         services.AddSingleton<RegistryBrowser>();
+        services.AddSingleton(sp => new AdmxIngestionService(sp.GetRequiredService<IKnowledgeRepository>(), KnowledgeRecordValidator.Validate,
+            sp.GetRequiredService<ILogger<AdmxIngestionService>>()));
+        services.AddSingleton<TemplateIngestionRunner>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<MainWindow>();
@@ -98,7 +102,10 @@ public partial class App : Application
         {
             try
             {
-                await _services.GetRequiredService<MainViewModel>().InitializeAsync(arguments.StartPath);
+                var vm = _services.GetRequiredService<MainViewModel>();
+                await vm.InitializeAsync(arguments.StartPath);
+                if (settings.Current.Knowledge.IngestTemplatesAutomatically)
+                    await vm.RunTemplateIngestionAsync(rebuild: false, interactive: false);
             }
             catch (Exception ex)
             {
@@ -165,6 +172,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _logger?.LogInformation("RegLens exiting");
+        _services?.GetService<TemplateIngestionRunner>()?.Cancel();
         _services?.Dispose();
         _fileLogger?.Dispose();
         base.OnExit(e);

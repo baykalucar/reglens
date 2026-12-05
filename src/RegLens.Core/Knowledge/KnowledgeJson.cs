@@ -21,6 +21,9 @@ public static class KnowledgeJson
             AllowTrailingCommas = true,
             PropertyNameCaseInsensitive = true,
             AllowOutOfOrderMetadataProperties = true,
+            // Records are stored in SQLite and package files, never embedded in HTML or script, so quotes and
+            // non-ASCII text (localized ADML) do not need escaping. This keeps the knowledge database much smaller.
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         };
         options.Converters.Add(new JsonStringEnumConverter());
         return options;

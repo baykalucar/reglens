@@ -167,14 +167,20 @@ public sealed class KnowledgeResolver : IKnowledgeResolver
             .ThenBy(c => c.Record.Id, StringComparer.Ordinal)
             .ToList();
 
+    /// <summary>
+    /// Trust tiers in the documented resolution order: verified knowledge (exact, then pattern, ordered by match type
+    /// afterwards), then documentation-derived knowledge (administrative templates), then community, unknown and
+    /// AI-inferred knowledge.
+    /// </summary>
     private static int TrustRank(KnowledgeRecord record) => record.Verification.Status switch
     {
+        VerificationStatus.Verified when record.Origin == KnowledgeOrigin.AdministrativeTemplate => 1,
         VerificationStatus.Verified => 0,
-        VerificationStatus.CommunityValidated => 1,
-        VerificationStatus.Conflicting => 2,
-        VerificationStatus.Unknown => 3,
-        VerificationStatus.AIInferred => 4,
-        _ => 5,
+        VerificationStatus.CommunityValidated => 2,
+        VerificationStatus.Conflicting => 3,
+        VerificationStatus.Unknown => 4,
+        VerificationStatus.AIInferred => 5,
+        _ => 6,
     };
 
     private static int BestAuthority(KnowledgeRecord record) =>
@@ -188,12 +194,17 @@ public sealed class KnowledgeResolver : IKnowledgeResolver
             _ => 5,
         });
 
-    /// <summary>Two verified, directly matching value records that define different supported values are in conflict.</summary>
+    /// <summary>
+    /// Two verified, directly matching value records that define different supported values are in conflict.
+    /// Administrative-template records are excluded: they describe the data one policy writes, not every valid value,
+    /// so different value sets from different policies are expected.
+    /// </summary>
     private static string? DetectConflict(List<ResolvedKnowledge> ranked)
     {
         var verified = ranked
             .Where(c => c.MatchType is KnowledgeMatchType.Exact or KnowledgeMatchType.Alias &&
                         c.Compatibility != CompatibilityStatus.Incompatible &&
+                        c.Record.Origin != KnowledgeOrigin.AdministrativeTemplate &&
                         c.Record.Verification.Status == VerificationStatus.Verified)
             .Select(c => c.Record)
             .OfType<RegistryValueKnowledge>()
