@@ -1,0 +1,347 @@
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Microsoft.Extensions.Logging.Abstractions;
+using RegLens.AI;
+using RegLens.Core.Ai;
+using RegLens.Core.Knowledge;
+using RegLens.Core.Privacy;
+using RegLens.Core.Registry;
+using RegLens.Knowledge;
+
+namespace RegLens.Tests.AI;
+
+public class ResearchTests
+{
+    private const string Advanced = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced";
+    private static readonly SensitiveDataRedactor Redactor = new("jdoe-test", "WKS-TEST-01");
+
+    private static ResearchPlan Plan(RegistryEntryIdentity identity, KnowledgeRecord? local = null, RegistryValueData? value = null, bool include = false) =>
+        new ResearchRequestBuilder(Redactor).Build(new ResearchContext
+        {
+            Identity = identity,
+            WindowsVersion = "Windows 11 (build 26100)",
+            LocalKnowledge = local,
+            CurrentValue = value,
+            IncludeCurrentValue = include,
+        }, 4000);
+
+    private static RegistryEntryIdentity HideFileExt => RegistryEntryIdentity.ForValue(RegistryPath.Parse(Advanced), "HideFileExt", (uint)RegValueType.DWord);
+
+    private static string Answer(Action<JsonObject>? change = null)
+    {
+        var answer = new JsonObject
+        {
+            ["schemaVersion"] = 1,
+            ["recognized"] = true,
+            ["title"] = "Hide extensions for known file types",
+            ["shortDescription"] = "Controls whether File Explorer hides known file extensions.",
+            ["plainLanguageDescription"] = null,
+            ["technicalDescription"] = null,
+            ["purpose"] = null,
+            ["category"] = "File Explorer",
+            ["scope"] = "CurrentUser",
+            ["affectedComponents"] = new JsonArray("File Explorer"),
+            ["interpretation"] = "Boolean",
+            ["supportedValues"] = new JsonArray(new JsonObject { ["value"] = "0", ["meaning"] = "Show extensions" }, new JsonObject { ["value"] = "1", ["meaning"] = "Hide extensions" }),
+            ["defaultValue"] = null,
+            ["absentBehavior"] = null,
+            ["modificationImpact"] = null,
+            ["deletionImpact"] = null,
+            ["securityImplications"] = null,
+            ["restartRequirement"] = null,
+            ["riskLevel"] = "Low",
+            ["examples"] = new JsonArray(),
+            ["sources"] = new JsonArray(
+                new JsonObject { ["title"] = "Invented page", ["publisher"] = "Somebody", ["url"] = "https://example.invalid/made-up" },
+                new JsonObject { ["title"] = "Provided page", ["publisher"] = null, ["url"] = "https://learn.microsoft.com/provided" }),
+            ["uncertainty"] = null,
+        };
+        change?.Invoke(answer);
+        return answer.ToJsonString();
+    }
+
+    [Fact]
+    public void Request_contains_only_metadata_unless_the_value_is_approved()
+    {
+        var value = RegistryValueData.FromDWord("HideFileExt", 1);
+        var plan = Plan(HideFileExt, value: value);
+        Assert.Contains(Advanced, plan.PreviewText);
+        Assert.Contains("Value name: HideFileExt", plan.PreviewText);
+        Assert.Contains("Value type: REG_DWORD", plan.PreviewText);
+        Assert.Contains("Windows 11 (build 26100)", plan.PreviewText);
+        Assert.DoesNotContain("registry-data", plan.PreviewText);
+        Assert.False(plan.IncludesCurrentValue);
+        Assert.Equal(plan.PreviewText, plan.Prompt.User);
+
+        var approved = Plan(HideFileExt, value: value, include: true);
+        Assert.True(approved.IncludesCurrentValue);
+        Assert.Contains("0x00000001 (1)", approved.PreviewText);
+        Assert.Equal(plan.RecordId, approved.RecordId);
+    }
+
+    [Fact]
+    public void Identifying_path_segments_are_redacted_and_stored_as_a_pattern()
+    {
+        var path = RegistryPath.Parse(@"HKEY_USERS\S-1-5-21-1111111111-2222222222-3333333333-1001\Software\jdoe-test");
+        var plan = Plan(RegistryEntryIdentity.ForKey(path));
+        Assert.DoesNotContain("1111111111", plan.PreviewText);
+        Assert.DoesNotContain("jdoe-test", plan.PreviewText, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Security identifier", plan.Redactions);
+        Assert.True(plan.CanStore);
+        Assert.True(plan.TargetIsPattern);
+        Assert.Equal(@"HKEY_USERS\{SID}\Software\{Segment1}", plan.TargetPath);
+        Assert.DoesNotContain("1111111111", plan.RecordId);
+
+        var named = Plan(RegistryEntryIdentity.ForValue(RegistryPath.Parse(Advanced), "Path for jdoe-test", 1));
+        Assert.False(named.CanStore);
+    }
+
+    [Fact]
+    public void Local_documentation_is_sent_as_reference_material_but_AI_knowledge_is_not()
+    {
+        var local = Records.Value("local.hide", Advanced, "HideFileExt");
+        local.Sources[0].Url = "https://learn.microsoft.com/provided";
+        var plan = Plan(HideFileExt, local);
+        Assert.Contains("<documentation>", plan.PreviewText);
+        Assert.Contains("https://learn.microsoft.com/provided", plan.KnownSourceUrls);
+
+        var ai = Records.Value("ai.x", Advanced, "HideFileExt", VerificationStatus.AIInferred, origin: KnowledgeOrigin.AI);
+        Assert.DoesNotContain("<documentation>", Plan(HideFileExt, ai).PreviewText);
+    }
+
+    [Fact]
+    public void Valid_answer_becomes_AI_inferred_knowledge_without_unverifiable_links()
+    {
+        var local = Records.Value("local.hide", Advanced, "HideFileExt");
+        local.Sources[0].Url = "https://learn.microsoft.com/provided";
+        var plan = Plan(HideFileExt, local);
+        var result = ResearchResponseParser.Parse(Answer(), plan, "Test (model)", DateTimeOffset.UtcNow);
+
+        var record = Assert.IsType<RegistryValueKnowledge>(result.Record);
+        Assert.Equal(KnowledgeOrigin.AI, record.Origin);
+        Assert.Equal(VerificationStatus.AIInferred, record.Verification.Status);
+        Assert.Equal(plan.RecordId, record.Id);
+        Assert.Equal(Advanced, record.Target.Path);
+        Assert.Equal("HideFileExt", record.Target.ValueName);
+        Assert.Equal(["REG_DWORD"], record.Target.ValueTypes);
+        Assert.Equal(ValueInterpretation.Boolean, record.Interpretation);
+        Assert.Equal(2, record.SupportedValues.Count);
+        Assert.Null(record.Sources[0].Url);
+        Assert.Equal("https://learn.microsoft.com/provided", record.Sources[1].Url);
+        Assert.All(record.Sources, s => Assert.Equal(SourceAuthority.AIGenerated, s.Authority));
+        Assert.Single(result.Notes);
+        Assert.Empty(KnowledgeRecordValidator.Validate(record));
+    }
+
+    [Fact]
+    public void Unrecognized_entries_stay_unknown()
+    {
+        var result = ResearchResponseParser.Parse(Answer(a => { a["recognized"] = false; a["uncertainty"] = "No information."; }), Plan(HideFileExt), "Test", DateTimeOffset.UtcNow);
+        Assert.False(result.Recognized);
+        Assert.Null(result.Record);
+        Assert.Equal("No information.", result.Uncertainty);
+    }
+
+    [Theory]
+    [InlineData("not json")]
+    [InlineData("[]")]
+    [InlineData("extra")]
+    [InlineData("missing")]
+    [InlineData("version")]
+    [InlineData("risk")]
+    [InlineData("type")]
+    [InlineData("nodescription")]
+    public void Malformed_answers_are_rejected(string defect)
+    {
+        var json = defect switch
+        {
+            "not json" => "Sure! Here is the JSON you asked for",
+            "[]" => "[]",
+            "extra" => Answer(a => a["verificationStatus"] = "Verified"),
+            "missing" => Answer(a => a.Remove("riskLevel")),
+            "version" => Answer(a => a["schemaVersion"] = 2),
+            "risk" => Answer(a => a["riskLevel"] = "Harmless"),
+            "type" => Answer(a => a["title"] = 5),
+            _ => Answer(a => a["shortDescription"] = null),
+        };
+        var ex = Assert.Throws<AiProviderException>(() => ResearchResponseParser.Parse(json, Plan(HideFileExt), "Test", DateTimeOffset.UtcNow));
+        Assert.Equal(AiFailureKind.InvalidResponse, ex.Kind);
+    }
+
+    [Fact]
+    public void Schema_closes_every_object_and_requires_every_property()
+    {
+        static void Check(JsonElement schema)
+        {
+            if (schema.TryGetProperty("properties", out var properties))
+            {
+                Assert.False(schema.GetProperty("additionalProperties").GetBoolean());
+                var required = schema.GetProperty("required").EnumerateArray().Select(e => e.GetString()).ToHashSet();
+                foreach (var p in properties.EnumerateObject())
+                {
+                    Assert.Contains(p.Name, required);
+                    Check(p.Value);
+                }
+            }
+            if (schema.TryGetProperty("items", out var items)) Check(items);
+        }
+        Check(ResearchResponseSchema.Schema);
+    }
+
+    private sealed class FakeProvider(Func<string> answer) : IAiProvider
+    {
+        public int Calls;
+        public TaskCompletionSource? Gate;
+        public string DisplayName => "Fake (model)";
+
+        public async Task<AiCompletion> CompleteAsync(AiPrompt prompt, CancellationToken cancellationToken)
+        {
+            Interlocked.Increment(ref Calls);
+            if (Gate is not null) await Gate.Task.WaitAsync(cancellationToken);
+            return new AiCompletion(answer(), 100, 50, "model");
+        }
+    }
+
+    private static KnowledgeEnrichmentService Service(TempDatabase db) =>
+        new(db.Knowledge, db.UserData, KnowledgeRecordValidator.Validate, NullLogger<KnowledgeEnrichmentService>.Instance);
+
+    [Fact]
+    public async Task Research_stores_validated_knowledge_and_counts_usage()
+    {
+        using var db = new TempDatabase();
+        var service = Service(db);
+        var plan = Plan(HideFileExt);
+        var provider = new FakeProvider(() => Answer());
+
+        Assert.Null(service.GetStored(plan));
+        var outcome = await service.ResearchAsync(plan, provider, new AiUsageLimits(10, null), CancellationToken.None);
+
+        Assert.True(outcome.Recognized);
+        Assert.True(outcome.Stored);
+        var stored = service.GetStored(plan);
+        Assert.NotNull(stored);
+        Assert.Equal(VerificationStatus.AIInferred, stored.Verification.Status);
+        Assert.Equal(new AiUsage(1, 150), service.GetUsage());
+
+        // Resolution prefers verified knowledge over the stored AI answer.
+        db.Knowledge.Upsert(Records.Value("verified.hide", Advanced, "HideFileExt"), "test");
+        var resolver = new KnowledgeResolver(db.Knowledge, new FixedVersion(26100));
+        Assert.Equal("verified.hide", resolver.Resolve(HideFileExt).Record!.Id);
+    }
+
+    [Fact]
+    public async Task Unrecognized_answers_are_not_stored()
+    {
+        using var db = new TempDatabase();
+        var service = Service(db);
+        var plan = Plan(HideFileExt);
+        var outcome = await service.ResearchAsync(plan, new FakeProvider(() => Answer(a => a["recognized"] = false)), new AiUsageLimits(10, null), CancellationToken.None);
+        Assert.False(outcome.Recognized);
+        Assert.Null(service.GetStored(plan));
+    }
+
+    [Fact]
+    public async Task Limits_are_enforced_before_sending()
+    {
+        using var db = new TempDatabase();
+        var service = Service(db);
+        var provider = new FakeProvider(() => Answer());
+        await service.ResearchAsync(Plan(HideFileExt), provider, new AiUsageLimits(1, null), CancellationToken.None);
+
+        var ex = await Assert.ThrowsAsync<AiProviderException>(() => service.ResearchAsync(Plan(HideFileExt), provider, new AiUsageLimits(1, null), CancellationToken.None));
+        Assert.Equal(AiFailureKind.LimitReached, ex.Kind);
+        ex = await Assert.ThrowsAsync<AiProviderException>(() => service.ResearchAsync(Plan(HideFileExt), provider, new AiUsageLimits(10, 100), CancellationToken.None));
+        Assert.Equal(AiFailureKind.LimitReached, ex.Kind);
+        Assert.Equal(1, provider.Calls);
+        Assert.NotNull(service.CheckLimits(new AiUsageLimits(0, null)));
+    }
+
+    [Fact]
+    public async Task Concurrent_requests_for_the_same_entry_are_deduplicated()
+    {
+        using var db = new TempDatabase();
+        var service = Service(db);
+        var provider = new FakeProvider(() => Answer()) { Gate = new TaskCompletionSource() };
+        var limits = new AiUsageLimits(10, null);
+        var first = service.ResearchAsync(Plan(HideFileExt), provider, limits, CancellationToken.None);
+        var second = service.ResearchAsync(Plan(HideFileExt), provider, limits, CancellationToken.None);
+        provider.Gate.SetResult();
+        await Task.WhenAll(first, second);
+        Assert.Same(first, second);
+        Assert.Equal(1, provider.Calls);
+
+        // After completion a new request is sent again (explicit refresh).
+        provider.Gate = null;
+        await service.ResearchAsync(Plan(HideFileExt), provider, limits, CancellationToken.None);
+        Assert.Equal(2, provider.Calls);
+    }
+
+    private sealed class StubHandler(HttpStatusCode status, string body) : HttpMessageHandler
+    {
+        public HttpRequestMessage? Request;
+        public string? RequestBody;
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Request = request;
+            RequestBody = await request.Content!.ReadAsStringAsync(cancellationToken);
+            return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        }
+    }
+
+    private static OpenAICompatibleProvider OpenAI(StubHandler handler, string endpoint = "https://api.example.test/v1/chat/completions") =>
+        new(new AiProviderOptions("test-model", endpoint, TimeSpan.FromSeconds(5), () => "secret-key"), handler);
+
+    private static readonly AiPrompt TestPrompt = new("system", "user", ResearchResponseSchema.Name, ResearchResponseSchema.Schema, 1000);
+
+    [Fact]
+    public async Task OpenAI_compatible_provider_requests_strict_json_and_reads_usage()
+    {
+        var handler = new StubHandler(HttpStatusCode.OK,
+            """{"model":"test-model-1","choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"{\"a\":1}"}}],"usage":{"prompt_tokens":12,"completion_tokens":3}}""");
+        var completion = await OpenAI(handler).CompleteAsync(TestPrompt, CancellationToken.None);
+
+        Assert.Equal("{\"a\":1}", completion.Text);
+        Assert.Equal(12, completion.InputTokens);
+        Assert.Equal(3, completion.OutputTokens);
+        Assert.Equal("Bearer", handler.Request!.Headers.Authorization!.Scheme);
+        using var body = JsonDocument.Parse(handler.RequestBody!);
+        Assert.Equal("json_schema", body.RootElement.GetProperty("response_format").GetProperty("type").GetString());
+        Assert.True(body.RootElement.GetProperty("response_format").GetProperty("json_schema").GetProperty("strict").GetBoolean());
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.Unauthorized, "{\"error\":{\"message\":\"bad key\"}}", AiFailureKind.Authentication)]
+    [InlineData(HttpStatusCode.TooManyRequests, "{}", AiFailureKind.RateLimited)]
+    [InlineData(HttpStatusCode.InternalServerError, "oops", AiFailureKind.ServerError)]
+    [InlineData(HttpStatusCode.OK, "{\"choices\":[{\"finish_reason\":\"length\",\"message\":{\"content\":\"{\"}}]}", AiFailureKind.Truncated)]
+    [InlineData(HttpStatusCode.OK, "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":null,\"refusal\":\"no\"}}]}", AiFailureKind.Refused)]
+    [InlineData(HttpStatusCode.OK, "<html>", AiFailureKind.InvalidResponse)]
+    public async Task OpenAI_compatible_failures_are_classified(HttpStatusCode status, string body, AiFailureKind kind)
+    {
+        var ex = await Assert.ThrowsAsync<AiProviderException>(() => OpenAI(new StubHandler(status, body)).CompleteAsync(TestPrompt, CancellationToken.None));
+        Assert.Equal(kind, ex.Kind);
+        Assert.DoesNotContain("secret-key", ex.Message);
+    }
+
+    [Fact]
+    public async Task Plain_http_is_refused_except_for_this_computer()
+    {
+        Assert.False(OpenAICompatibleProvider.IsAllowedEndpoint("http://api.example.test/v1", out _));
+        Assert.True(OpenAICompatibleProvider.IsAllowedEndpoint("http://localhost:11434/v1/chat/completions", out _));
+        var handler = new StubHandler(HttpStatusCode.OK, "{}");
+        var ex = await Assert.ThrowsAsync<AiProviderException>(() => OpenAI(handler, "http://api.example.test/v1").CompleteAsync(TestPrompt, CancellationToken.None));
+        Assert.Equal(AiFailureKind.NotConfigured, ex.Kind);
+        Assert.Null(handler.Request);
+    }
+
+    [Fact]
+    public async Task Anthropic_provider_requires_a_key_before_sending()
+    {
+        var provider = new AnthropicProvider(new AiProviderOptions(AnthropicProvider.DefaultModel, null, TimeSpan.FromSeconds(5), () => null));
+        var ex = await Assert.ThrowsAsync<AiProviderException>(() => provider.CompleteAsync(TestPrompt, CancellationToken.None));
+        Assert.Equal(AiFailureKind.NotConfigured, ex.Kind);
+    }
+}

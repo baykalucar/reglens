@@ -59,11 +59,14 @@ public sealed class AiSettings
 {
     /// <summary>Master switch. AI requests are impossible while disabled.</summary>
     public bool Enabled { get; set; }
-    public string Provider { get; set; } = "OpenAICompatible";
-    public string Endpoint { get; set; } = "https://api.openai.com/v1/chat/completions";
-    public string Model { get; set; } = string.Empty;
-    public int TimeoutSeconds { get; set; } = 90;
-    public int MaxOutputTokens { get; set; } = 2000;
+    /// <summary>"Anthropic" or "OpenAICompatible".</summary>
+    public string Provider { get; set; } = "Anthropic";
+    /// <summary>Endpoint address. Empty uses the provider's standard endpoint (Anthropic only).</summary>
+    public string Endpoint { get; set; } = string.Empty;
+    public string Model { get; set; } = "claude-opus-5-5";
+    public int TimeoutSeconds { get; set; } = 120;
+    /// <summary>Output token limit per request. Reasoning models count their thinking against it.</summary>
+    public int MaxOutputTokens { get; set; } = 16000;
     public int MaxRequestsPerDay { get; set; } = 50;
     /// <summary>Optional monthly token budget (input + output). Null means no limit.</summary>
     public long? MonthlyTokenBudget { get; set; }

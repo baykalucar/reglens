@@ -1,0 +1,155 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using RegLens.Core.Ai;
+
+namespace RegLens.AI;
+
+/// <summary>
+/// Chat Completions endpoints that follow the OpenAI wire format (OpenAI, Azure OpenAI deployments, local servers
+/// such as llama.cpp or Ollama in compatible mode). Structured output is requested with a strict JSON schema; servers
+/// that ignore it are still validated by <see cref="ResearchResponseParser"/>.
+/// </summary>
+public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMessageHandler? handler = null) : IAiProvider
+{
+    public string DisplayName => "OpenAI-compatible (" + options.Model + ")";
+
+    /// <summary>Endpoints must use HTTPS, except loopback addresses used by local models.</summary>
+    public static bool IsAllowedEndpoint(string? endpoint, out Uri? uri)
+    {
+        uri = null;
+        if (!Uri.TryCreate(endpoint?.Trim(), UriKind.Absolute, out var parsed)) return false;
+        if (parsed.Scheme == Uri.UriSchemeHttps || (parsed.Scheme == Uri.UriSchemeHttp && parsed.IsLoopback))
+        {
+            uri = parsed;
+            return true;
+        }
+        return false;
+    }
+
+    public async Task<AiCompletion> CompleteAsync(AiPrompt prompt, CancellationToken cancellationToken)
+    {
+        if (!IsAllowedEndpoint(options.Endpoint, out var uri))
+            throw new AiProviderException(AiFailureKind.NotConfigured, "The endpoint must be an HTTPS address (HTTP is allowed only for this computer).");
+        var key = options.ApiKey();
+        if (string.IsNullOrWhiteSpace(key) && !uri!.IsLoopback)
+            throw new AiProviderException(AiFailureKind.NotConfigured, "No API key is stored for this provider. Enter one in Tools > AI Provider Settings.");
+
+        var body = new JsonObject
+        {
+            ["model"] = options.Model,
+            ["max_tokens"] = prompt.MaxOutputTokens,
+            ["messages"] = new JsonArray
+            {
+                new JsonObject { ["role"] = "system", ["content"] = prompt.System },
+                new JsonObject { ["role"] = "user", ["content"] = prompt.User },
+            },
+            ["response_format"] = new JsonObject
+            {
+                ["type"] = "json_schema",
+                ["json_schema"] = new JsonObject
+                {
+                    ["name"] = prompt.SchemaName,
+                    ["strict"] = true,
+                    ["schema"] = JsonNode.Parse(prompt.Schema.GetRawText()),
+                },
+            },
+        };
+
+        using var http = handler is null ? new HttpClient() : new HttpClient(handler, disposeHandler: false);
+        http.Timeout = options.Timeout;
+        using var request = new HttpRequestMessage(HttpMethod.Post, uri) { Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json") };
+        if (!string.IsNullOrWhiteSpace(key))
+        {
+            // Azure OpenAI uses an api-key header; other services use a bearer token.
+            if (uri!.Host.EndsWith(".openai.azure.com", StringComparison.OrdinalIgnoreCase)) request.Headers.Add("api-key", key);
+            else request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", key);
+        }
+
+        HttpResponseMessage response;
+        string text;
+        try
+        {
+            response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+            text = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (TaskCanceledException ex)
+        {
+            throw new AiProviderException(AiFailureKind.Timeout, "The request timed out.", ex);
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new AiProviderException(AiFailureKind.Network, "The provider could not be reached: " + ex.Message, ex);
+        }
+
+        using (response)
+        {
+            if (!response.IsSuccessStatusCode)
+            {
+                var detail = ErrorMessage(text);
+                throw response.StatusCode switch
+                {
+                    HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => new AiProviderException(AiFailureKind.Authentication, "The API key was rejected." + detail),
+                    HttpStatusCode.TooManyRequests => new AiProviderException(AiFailureKind.RateLimited, "The provider's rate or spending limit was reached. Try again later." + detail),
+                    HttpStatusCode.NotFound => new AiProviderException(AiFailureKind.InvalidRequest, $"The model '{options.Model}' or endpoint was not found." + detail),
+                    >= HttpStatusCode.InternalServerError => new AiProviderException(AiFailureKind.ServerError, "The provider reported a server error." + detail),
+                    _ => new AiProviderException(AiFailureKind.InvalidRequest, $"The provider rejected the request ({(int)response.StatusCode})." + detail),
+                };
+            }
+            return ParseCompletion(text, options.Model);
+        }
+    }
+
+    internal static AiCompletion ParseCompletion(string text, string requestedModel)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(text);
+            var root = document.RootElement;
+            var choice = root.GetProperty("choices")[0];
+            var message = choice.GetProperty("message");
+            var finish = choice.TryGetProperty("finish_reason", out var f) && f.ValueKind == JsonValueKind.String ? f.GetString() : null;
+            if (message.TryGetProperty("refusal", out var refusal) && refusal.ValueKind == JsonValueKind.String)
+                throw new AiProviderException(AiFailureKind.Refused, "The provider declined to answer this request.");
+            if (finish == "content_filter") throw new AiProviderException(AiFailureKind.Refused, "The provider's content filter blocked the answer.");
+            if (finish == "length") throw new AiProviderException(AiFailureKind.Truncated, "The answer exceeded the output token limit. Increase it in Tools > AI Provider Settings.");
+            var content = message.TryGetProperty("content", out var c) && c.ValueKind == JsonValueKind.String ? c.GetString()! : string.Empty;
+            long input = 0, output = 0;
+            if (root.TryGetProperty("usage", out var usage) && usage.ValueKind == JsonValueKind.Object)
+            {
+                if (usage.TryGetProperty("prompt_tokens", out var p) && p.TryGetInt64(out var pi)) input = pi;
+                if (usage.TryGetProperty("completion_tokens", out var o) && o.TryGetInt64(out var oi)) output = oi;
+            }
+            var model = root.TryGetProperty("model", out var m) && m.ValueKind == JsonValueKind.String ? m.GetString()! : requestedModel;
+            return new AiCompletion(content, input, output, model);
+        }
+        catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or IndexOutOfRangeException)
+        {
+            throw new AiProviderException(AiFailureKind.InvalidResponse, "The provider's response could not be read.", ex);
+        }
+    }
+
+    private static string ErrorMessage(string body)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(body);
+            if (document.RootElement.TryGetProperty("error", out var error))
+            {
+                var message = error.ValueKind == JsonValueKind.Object && error.TryGetProperty("message", out var m) ? m.GetString()
+                    : error.ValueKind == JsonValueKind.String ? error.GetString() : null;
+                if (!string.IsNullOrWhiteSpace(message)) return " " + (message.Length > 300 ? message[..300] + "…" : message);
+            }
+        }
+        catch (JsonException)
+        {
+        }
+        return string.Empty;
+    }
+}
