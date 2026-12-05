@@ -21,12 +21,12 @@ _Last updated: 2026-12-06_
 | Phase 3 ADMX/ADML ingestion | Done: 225 templates, 8,606 records in 3-4 s; unchanged re-check 0.3 s |
 | Phase 4 AI enrichment | Not started |
 | Phase 5 editing UI | Done: editors, preview, approval, undo, history, elevation restart; verified by UI harness |
-| Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Not started |
+| Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Find and Knowledge Search done; .reg viewer, installer pending |
 
 ## Test results
 
 - `dotnet test RegLens.sln`: 173 passed (161 unit, 12 registry integration), 0 failed.
-- `tests/UiHarness/EditingHarness.cs`: 27 checks of the editing workflow in the real application, all passed.
+- `tests/UiHarness/WorkflowHarness.cs`: 36 checks of the editing, undo, history, Find and Knowledge Search workflows in the real application, all passed.
 
 ## Verification of the UI
 
@@ -36,8 +36,9 @@ knowledge resolution (pattern match for a service's `Start` value, current data 
 meaning), access-denied keys, and the status bar (knowledge counts, read-only mode, 64-bit view).
 Pixel-level review is pending (see KNOWN_ISSUES).
 
-Editing is verified by `tests/UiHarness/EditingHarness.cs`, which hosts the real application in-process (menus cannot
+Editing and search are verified by `tests/UiHarness/WorkflowHarness.cs`, which hosts the real application in-process (menus cannot
 be opened in the non-interactive session) and exercises commands, dialogs, bindings and the change service under
 `HKCU\Software\RegLensTests\<guid>`: DWORD/QWORD/string/multi-string editing and validation, hexadecimal/decimal
 switching, preview cancel, new/rename/delete of values and keys, acknowledgement for key deletion, subtree backup and
-undo, undo refusal after a concurrent change, change history and read-only enforcement.
+undo, undo refusal after a concurrent change, change history, read-only enforcement, Find (key names, path fragments, data,
+go to value) and Knowledge Search (natural-language query, go to entry, unknown stays unknown).

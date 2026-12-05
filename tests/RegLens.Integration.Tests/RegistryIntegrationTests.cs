@@ -231,6 +231,10 @@ public sealed class RegistryIntegrationTests : IDisposable
         Assert.Contains(matches, m => m.Kind == RegistrySearchMatchKind.ValueName && m.ValueName == "NeedleValue");
         Assert.Contains(matches, m => m.Kind == RegistrySearchMatchKind.ValueData && m.ValueName == "Haystack");
 
+        var byPath = new List<RegistrySearchMatch>();
+        await search.SearchAsync(_root, View, new RegistrySearchCriteria(@"alpha\needlekey", MatchValueNames: false, MatchData: false), byPath.Add, null, CancellationToken.None);
+        Assert.Equal("NeedleKey", Assert.Single(byPath).KeyPath.Name);
+
         var numeric = 0L;
         await search.SearchAsync(_root, View, new RegistrySearchCriteria("42", MatchKeys: false, MatchValueNames: false), _ => numeric++, null, CancellationToken.None);
         Assert.Equal(1, numeric);

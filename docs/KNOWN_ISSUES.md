@@ -27,6 +27,9 @@
 - **Backups do not include security descriptors.** Undo restores keys, values and data types but not permissions.
   The preview states this limitation.
 
+- **Knowledge search ranking** uses FTS5 BM25 weights. Seed entries are titled with their value names (for example
+  `HideFileExt`), so a descriptive query can rank a related entry first; the intended entry appears near the top.
+
 ## Resolved
 
 - Value list rows were announced by their type name to screen readers; rows now expose the value name.

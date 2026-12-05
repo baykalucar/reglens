@@ -48,6 +48,9 @@
                 <MenuItem Header="_Delete" InputGestureText="Del" Click="OnDeleteClick" />
                 <MenuItem Header="_Rename" InputGestureText="F2" Click="OnRenameClick" />
                 <Separator />
+                <MenuItem Header="_Find..." InputGestureText="Ctrl+F" Command="{Binding FindCommand}" />
+                <MenuItem Header="Search _Knowledge..." InputGestureText="Ctrl+Shift+F" Command="{Binding SearchKnowledgeCommand}" />
+                <Separator />
                 <MenuItem Header="_Copy Key Name" InputGestureText="Ctrl+Shift+C" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
                 <MenuItem Header="Copy _Short Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="short" />
                 <MenuItem Header="Copy Value _Name" Command="{Binding CopyValueNameCommand}" />

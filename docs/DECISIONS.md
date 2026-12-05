@@ -106,6 +106,12 @@ never embedded in HTML or script. Localized text is stored as-is instead of as e
 ## D19. UI tests by in-process harness
 Menus and context menus open popups, which cannot be created in the non-interactive development session, and posted
 keystrokes are ignored by inactive WPF windows. The editing workflow is therefore tested by a .NET file-based app
-(`tests/UiHarness/EditingHarness.cs`) that hosts the real application, executes its commands and operates the real
+(`tests/UiHarness/WorkflowHarness.cs`) that hosts the real application, executes its commands and operates the real
 dialogs; native message boxes are answered by a helper thread. It is not part of `dotnet test` because it needs a
 window station and writes to the registry (test namespace only).
+
+## D20. Find and Knowledge Search windows
+Both are modeless tool windows (one instance each) so results stay available while browsing. Find searches the
+current key or all root keys on a background thread with streamed results, progress, Stop, and a cap of 10,000
+results; text containing a backslash also matches key paths. Knowledge Search queries the local FTS index only
+(debounced as you type) and never calls AI. Pattern entries open the deepest fixed part of their path.

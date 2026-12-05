@@ -19,6 +19,9 @@ public interface IDialogService
     bool ApproveChange(ChangePreviewViewModel preview);
 
     void ShowChangeHistory(ChangeHistoryViewModel history);
+
+    /// <summary>Shows a single modeless tool window, creating it on first use.</summary>
+    void ShowToolWindow<TWindow>(Func<TWindow> create) where TWindow : Window;
 }
 
 /// <summary>Native message boxes and small modal dialogs owned by the active window.</summary>
@@ -64,6 +67,19 @@ public sealed class DialogService(ThemeManager theme) : IDialogService
             return;
         }
         Prepare(new ChangeHistoryWindow(history), Application.Current?.MainWindow).Show();
+    }
+
+    public void ShowToolWindow<TWindow>(Func<TWindow> create) where TWindow : Window
+    {
+        var existing = Application.Current?.Windows.OfType<TWindow>().FirstOrDefault();
+        if (existing is not null)
+        {
+            if (existing.WindowState == WindowState.Minimized) existing.WindowState = WindowState.Normal;
+            existing.Activate();
+            return;
+        }
+        var window = Prepare(create(), Application.Current?.MainWindow);
+        window.Show();
     }
 
     private static MessageBoxResult Show(string message, string title, MessageBoxButton buttons, MessageBoxImage image, MessageBoxResult defaultResult = MessageBoxResult.OK)

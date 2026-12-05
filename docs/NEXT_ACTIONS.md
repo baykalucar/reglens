@@ -11,7 +11,7 @@ Update this list as work completes. The first unchecked item is the next task.
 5. [x] Editing: Enable Editing toggle, edit dialogs (string, DWORD/QWORD with knowledge options, multi-string,
        binary), new/rename/delete key and value, change preview dialog, undo, change history window,
        Restart as Administrator.
-6. [ ] Find (registry search) window and Knowledge Search window.
+6. [x] Find (registry search) window and Knowledge Search window.
 7. [ ] Smart .reg file viewer with preview-before-apply import; export key to .reg.
 8. [ ] AI enrichment (provider abstraction, OpenAI-compatible + Anthropic providers, credential storage,
        privacy preview, validation, caching, cost limits) and "Research this entry".

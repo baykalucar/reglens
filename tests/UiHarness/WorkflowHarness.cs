@@ -5,9 +5,9 @@
 #:property ManagePackageVersionsCentrally=false
 #:project ../../src/RegLens.App/RegLens.App.csproj
 
-// Editing workflow UI test. Run from the repository root (writes only under HKCU\Software\RegLensTests\<guid>):
-//   dotnet build tests/UiHarness/EditingHarness.cs
-//   <built EditingHarness exe> --data=<empty folder containing settings.json with StartWithEditingEnabled=true>
+// Workflow UI test (editing, undo, history, Find, Knowledge Search). Run from the repository root (writes only under HKCU\Software\RegLensTests\<guid>):
+//   dotnet build tests/UiHarness/WorkflowHarness.cs
+//   <built WorkflowHarness exe> --data=<empty folder containing settings.json with StartWithEditingEnabled=true>
 //                       --path=HKCU\Software\RegLensTests\<new guid> --log=<log file>
 // The process exits when done; the log lists PASS/FAIL lines and ends with ALL PASSED.
 //
@@ -263,7 +263,55 @@ var ui = new Thread(() =>
         Check("undo refused on conflict", (Val("Mode2") as string) == "changed elsewhere" && Val("Mode") is null);
         history.Close();
 
+        // n. Find: key names, path fragments and data under the current key; Go to selects the value.
+        await vm.NavigateToTextAsync(pathArg);
+        await Task.Delay(800);
+        Expect<RegLens.App.Views.FindWindow>(_ => { });
+        vm.FindCommand.Execute(null);
+        await Task.Delay(1000);
+        var find = app.Windows.OfType<RegLens.App.Views.FindWindow>().Single();
+        var fvm = (FindViewModel)find.DataContext;
+        async Task<List<FindResultRow>> RunFind(string text)
+        {
+            fvm.Text = text;
+            fvm.FindCommand.Execute(null);
+            await Task.Delay(300);
+            for (var i = 0; i < 100 && fvm.IsSearching; i++) await Task.Delay(100);
+            Log($"FIND '{text}': {fvm.Status} -> " + string.Join("; ", fvm.Results.Select(r => $"{r.Kind} {r.KeyPath.Split('\\')[^1]} {r.ValueName} {r.Data}")));
+            return fvm.Results.ToList();
+        }
+        Check("find key name", (await RunFind("deeper")).Any(r => r.Kind == "Key" && r.KeyPath.EndsWith(@"Sub\Deeper")));
+        Check("find path fragment", (await RunFind(@"sub\deeper")).Count(r => r.Kind == "Key") == 1);
+        var dataHits = await RunFind("changed elsewhere");
+        Check("find data", dataHits.Any(r => r.Kind == "Data" && r.ValueName == "Mode2"));
+        fvm.SelectedResult = fvm.Results.First(r => r.ValueName == "Mode2");
+        fvm.GoToCommand.Execute(null);
+        await WaitFor(() => vm.SelectedValue?.ValueName == "Mode2", "go to selects the found value");
+        find.Close();
+
+        // o. Knowledge search: words, not names, find the entry; Go to opens it.
+        Expect<RegLens.App.Views.KnowledgeSearchWindow>(_ => { });
+        vm.SearchKnowledgeCommand.Execute(null);
+        await Task.Delay(1000);
+        var ks = app.Windows.OfType<RegLens.App.Views.KnowledgeSearchWindow>().Single();
+        var kvm = (KnowledgeSearchViewModel)ks.DataContext;
+        kvm.Query = "file extension visibility";
+        await kvm.SearchAsync();
+        Log("KNOWLEDGE: " + kvm.Status + " -> " + string.Join("; ", kvm.Results.Take(5).Select(r => $"{r.Title} [{r.Entry}] {r.Status}")));
+        var ext = kvm.Results.FirstOrDefault(r => r.Record.Target.ValueName == "HideFileExt");
+        Check("knowledge search finds HideFileExt in the top five", ext is not null && kvm.Results.IndexOf(ext) < 5);
+        kvm.SelectedResult = ext;
+        Log("DETAIL: " + kvm.Detail.Replace("\n", " / "));
+        kvm.GoToCommand.Execute(null);
+        await WaitFor(() => vm.SelectedNode?.Path?.Name == "Advanced", "go to opens the entry's key");
+        kvm.Query = "zzqqxx";
+        await kvm.SearchAsync();
+        Check("no match stays unknown", kvm.Results.Count == 0 && kvm.Status.StartsWith("No local knowledge"));
+        ks.Close();
+
         // m. Read-only mode: viewer only, editing commands disabled.
+        await vm.NavigateToTextAsync(pathArg);
+        await Task.Delay(800);
         vm.ToggleEditingCommand.Execute(null);
         Check("read-only after toggle", !vm.IsEditingEnabled);
         Check("delete disabled in read-only mode", !vm.DeleteValueCommand.CanExecute(null));

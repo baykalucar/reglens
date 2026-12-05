@@ -43,6 +43,8 @@ public sealed class RegistrySearchService(IRegistryReader reader)
         bool Matches(string? candidate) => candidate is not null &&
             (criteria.MatchWholeString ? string.Equals(candidate, criteria.Text, comparison) : candidate.Contains(criteria.Text, comparison));
 
+        // Text with a backslash is a path fragment, such as "Explorer\Advanced": keys whose path contains it also match.
+        var matchPaths = criteria.Text.Contains('\\');
         long visited = 0, matches = 0, denied = 0;
         var lastReport = Environment.TickCount64;
         var stack = new Stack<RegistryPath>();
@@ -54,7 +56,7 @@ public sealed class RegistrySearchService(IRegistryReader reader)
             var path = stack.Pop();
             visited++;
 
-            if (path != root && criteria.MatchKeys && Matches(path.Name))
+            if (path != root && criteria.MatchKeys && (Matches(path.Name) || (matchPaths && (Matches(path.FullPath) || Matches(path.ShortPath)))))
             {
                 matches++;
                 onMatch(new RegistrySearchMatch(path, RegistrySearchMatchKind.Key, null, null));
