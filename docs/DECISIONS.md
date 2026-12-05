@@ -64,3 +64,28 @@ MSI built with the WiX Toolset SDK (NuGet). Packages are unsigned; signing is do
 ## D13. File-based C# tools
 Developer utilities (for example `tools/MakeIcon.cs`) use .NET 10 file-based apps (`dotnet run file.cs`) instead of
 PowerShell scripts or extra projects.
+
+## D14. Administrative templates are documentation-derived knowledge with literal semantics
+ADMX/ADML files are parsed (DTDs prohibited, size bounded) and converted to knowledge records whose origin is
+`AdministrativeTemplate`. Records are Verified because they cite the installed template file (Official for
+`Microsoft.*` namespaces, Vendor otherwise). Only data stated in the template is used: when a template does not state
+the data written for an enabled/disabled state or a check box, the record says so instead of assuming 1 and 0.
+Categories and supportedOn texts are resolved across files. One record is generated per policy, hive and value, plus
+one key record per policy key and file. Ingestion is incremental by SHA-256 of ADMX + selected ADML + generator
+version; removed templates are purged. ADML language: setting, then the display language, its parent, then en-US.
+
+## D15. Resolution tiers
+Ranking follows the specification: curated verified knowledge (exact before pattern) outranks
+documentation-derived (template) knowledge, which outranks community, unknown and AI-inferred knowledge.
+Template records are excluded from conflict detection because they describe what one policy writes, not the full
+value domain.
+
+## D16. Contentless full-text index
+Schema version 2 replaces the FTS5 table with a contentless one (`contentless_delete=1`, SQLite 3.43+; the bundled
+version is 3.53) keyed by a stable `entry.fts_rowid` column. Text is no longer stored twice and index rows are
+deleted by key instead of by scanning. Search snippets are computed from the record. With all 225 Windows templates
+ingested, the database shrank from 75 MB to 54 MB and full ingestion dropped from about 20 s to 3-4 s.
+
+## D17. Relaxed JSON escaping for stored records
+Records are serialized with `UnsafeRelaxedJsonEscaping` because they are stored in SQLite and package files and are
+never embedded in HTML or script. Localized text is stored as-is instead of as escape sequences.

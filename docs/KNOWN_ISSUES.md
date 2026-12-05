@@ -13,6 +13,15 @@
   Expand/Collapse pattern instead.
 - **Favorites** support folders in the data model, but the Favorites menu does not yet offer folder management.
 
+- **Template context across files.** Category names and "supported on" texts declared in one template (for example
+  `Windows.admx`) are used when indexing other templates. If only the declaring file changes, records from other
+  files keep the old texts until they change themselves or the user runs Tools > Rebuild Administrative Template
+  Knowledge.
+- **Knowledge database size.** With all 225 Windows templates indexed the database is about 54 MB, mostly policy
+  explanation text (each element of a policy carries the policy's explanation so the Inspector is self-contained).
+- **Settings outside administrative templates** (for example Security Settings such as certificate auto-enrollment)
+  are not described by ADMX files and remain unknown unless curated knowledge covers them.
+
 ## Resolved
 
 - Value list rows were announced by their type name to screen readers; rows now expose the value name.
