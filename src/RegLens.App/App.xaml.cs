@@ -82,6 +82,7 @@ public partial class App : Application
         services.AddSingleton(sp => new AdmxIngestionService(sp.GetRequiredService<IKnowledgeRepository>(), KnowledgeRecordValidator.Validate,
             sp.GetRequiredService<ILogger<AdmxIngestionService>>()));
         services.AddSingleton<TemplateIngestionRunner>();
+        services.AddSingleton<RegFileAnalyzer>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<MainWindow>();
@@ -104,6 +105,7 @@ public partial class App : Application
             {
                 var vm = _services.GetRequiredService<MainViewModel>();
                 await vm.InitializeAsync(arguments.StartPath);
+                if (arguments.RegFile is not null) await vm.OpenRegFileAsync(arguments.RegFile);
                 if (settings.Current.Knowledge.IngestTemplatesAutomatically)
                     await vm.RunTemplateIngestionAsync(rebuild: false, interactive: false);
             }
@@ -179,18 +181,22 @@ public partial class App : Application
     }
 }
 
-/// <summary>Command-line options: <c>--path=&lt;registry path&gt;</c> and <c>--data=&lt;folder&gt;</c>, or a bare path.</summary>
-public sealed record CommandLine(string? StartPath, string? DataDirectory)
+/// <summary>
+/// Command-line options: <c>--path=&lt;registry path&gt;</c>, <c>--data=&lt;folder&gt;</c>, a bare registry path, or a .reg file
+/// to open in the viewer (never imported automatically).
+/// </summary>
+public sealed record CommandLine(string? StartPath, string? DataDirectory, string? RegFile = null)
 {
     public static CommandLine Parse(IReadOnlyList<string> args)
     {
-        string? path = null, data = null;
+        string? path = null, data = null, regFile = null;
         foreach (var arg in args)
         {
             if (arg.StartsWith("--path=", StringComparison.OrdinalIgnoreCase)) path = arg[7..];
             else if (arg.StartsWith("--data=", StringComparison.OrdinalIgnoreCase)) data = arg[7..];
+            else if (!arg.StartsWith('-') && arg.EndsWith(".reg", StringComparison.OrdinalIgnoreCase) && File.Exists(arg)) regFile ??= Path.GetFullPath(arg);
             else if (!arg.StartsWith('-')) path ??= arg;
         }
-        return new CommandLine(string.IsNullOrWhiteSpace(path) ? null : path, string.IsNullOrWhiteSpace(data) ? null : data);
+        return new CommandLine(string.IsNullOrWhiteSpace(path) ? null : path, string.IsNullOrWhiteSpace(data) ? null : data, regFile);
     }
 }

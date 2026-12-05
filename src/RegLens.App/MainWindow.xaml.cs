@@ -50,6 +50,7 @@ public partial class MainWindow : Window
         InputBindings.Add(new KeyBinding(vm.UndoLastCommand, Key.Z, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(vm.ShowHistoryCommand, Key.H, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(vm.FindCommand, Key.F, ModifierKeys.Control));
+        InputBindings.Add(new KeyBinding(vm.OpenRegFileCommand, Key.O, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(vm.SearchKnowledgeCommand, Key.F, ModifierKeys.Control | ModifierKeys.Shift));
         vm.ActivateRequested += (_, _) =>
         {

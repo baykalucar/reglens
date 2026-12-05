@@ -21,12 +21,12 @@ _Last updated: 2026-12-06_
 | Phase 3 ADMX/ADML ingestion | Done: 225 templates, 8,606 records in 3-4 s; unchanged re-check 0.3 s |
 | Phase 4 AI enrichment | Not started |
 | Phase 5 editing UI | Done: editors, preview, approval, undo, history, elevation restart; verified by UI harness |
-| Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Find and Knowledge Search done; .reg viewer, installer pending |
+| Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Find, Knowledge Search, .reg viewer/import/export done; installer pending |
 
 ## Test results
 
-- `dotnet test RegLens.sln`: 173 passed (161 unit, 12 registry integration), 0 failed.
-- `tests/UiHarness/WorkflowHarness.cs`: 36 checks of the editing, undo, history, Find and Knowledge Search workflows in the real application, all passed.
+- `dotnet test RegLens.sln`: 177 passed (165 unit, 12 registry integration), 0 failed.
+- `tests/UiHarness/WorkflowHarness.cs`: 42 checks of the editing, undo, history, Find, Knowledge Search and registry file workflows in the real application, all passed.
 
 ## Verification of the UI
 
@@ -41,4 +41,6 @@ be opened in the non-interactive session) and exercises commands, dialogs, bindi
 `HKCU\Software\RegLensTests\<guid>`: DWORD/QWORD/string/multi-string editing and validation, hexadecimal/decimal
 switching, preview cancel, new/rename/delete of values and keys, acknowledgement for key deletion, subtree backup and
 undo, undo refusal after a concurrent change, change history, read-only enforcement, Find (key names, path fragments, data,
-go to value) and Knowledge Search (natural-language query, go to entry, unknown stays unknown).
+go to value) and Knowledge Search (natural-language query, go to entry, unknown stays unknown), and the registry file viewer
+(effects against the current state, no change on open, malformed files refused, confirmed import with acknowledgement).
+Export uses the common Save dialog, which the harness does not drive; the writer and snapshots are covered by tests.

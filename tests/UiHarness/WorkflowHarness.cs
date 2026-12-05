@@ -309,6 +309,57 @@ var ui = new Thread(() =>
         Check("no match stays unknown", kvm.Results.Count == 0 && kvm.Status.StartsWith("No local knowledge"));
         ks.Close();
 
+        // p. Registry file viewer: analysis without changes, invalid files refused, confirmed import with acknowledgement.
+        var dataDir = args.First(a => a.StartsWith("--data=")).Substring(7);
+        var regPath = Path.Combine(dataDir, "import.reg");
+        File.WriteAllText(regPath,
+            "Windows Registry Editor Version 5.00\r\n\r\n" +
+            $"[{pathArg.Replace("HKCU", "HKEY_CURRENT_USER")}]\r\n" +
+            "\"Count\"=dword:00000010\r\n" +
+            "\"Mode2\"=\"changed elsewhere\"\r\n" +
+            "\"Big\"=-\r\n" +
+            "\"FromFile\"=hex(7):61,00,00,00,62,00,00,00,00,00\r\n" +
+            $"[{pathArg.Replace("HKCU", "HKEY_CURRENT_USER")}\\Imported\\Deep]\r\n" +
+            "@=\"default text\"\r\n" +
+            $"[-{pathArg.Replace("HKCU", "HKEY_CURRENT_USER")}\\Renamed]\r\n",
+            new System.Text.UnicodeEncoding(false, true));
+        var countBefore = Val("Count");
+        Expect<RegLens.App.Views.RegFileWindow>(_ => { });
+        await vm.OpenRegFileAsync(regPath);
+        await Task.Delay(800);
+        var regWindow = app.Windows.OfType<RegLens.App.Views.RegFileWindow>().Single();
+        var rvm = (RegFileViewModel)regWindow.DataContext;
+        foreach (var row in rvm.Rows) Log($"REG line {row.Line}: {row.Operation} {row.KeyPath.Split('\\')[^1]} {row.ValueName} | {row.Existing} -> {row.Proposed} | {row.Effect} | {row.Risk} | {row.KnowledgeStatus}");
+        Log("REG summary: " + rvm.Summary);
+        Check("viewing does not change the registry", Equals(Val("Count"), countBefore) && Val("FromFile") is null);
+        Check("effects computed", rvm.Rows.Select(r => r.Effect).SequenceEqual(new[]
+            { "No change", "Modifies value", "No change", "Deletes value", "Creates value", "Creates key", "Creates value", "Deletes key" }));
+        Check("import possible", rvm.CanImport);
+        Expect<RegLens.App.Views.ConfirmDialog>(d =>
+        {
+            Log("CONFIRM: " + ((TextBlock)d.FindName("Message")).Text.Replace("\n", " / "));
+            var ok = (Button)d.FindName("OkButton");
+            Check("import needs acknowledgement for key deletion", !ok.IsEnabled);
+            ((CheckBox)d.FindName("Acknowledge")).IsChecked = true;
+            Press(ok);
+        });
+        rvm.ImportCommand.Execute(null);
+        await WaitFor(() => Val("Count") is 16 && Val("Big") is null && Val("FromFile") is string[] m && m.SequenceEqual(new[] { "a", "b" }), "import applied values");
+        await WaitFor(() => { using var k = Key(); using var d = k.OpenSubKey(@"Imported\Deep"); return d?.GetValue("") is "default text" && k.OpenSubKey("Renamed") is null; }, "import applied keys");
+        await WaitFor(() => rvm.Rows.All(r => !r.ChangesRegistry), "after import every row shows no change");
+        await WaitFor(() => { lock (log) return log.ToString().Contains("MESSAGEBOX [Import Registry File] 6 change(s) applied"); }, "import reports the result");
+        regWindow.Close();
+
+        File.WriteAllText(regPath, "Windows Registry Editor Version 5.00\r\n\r\n[HKEY_CURRENT_USER\\Software\\RegLensTests\\x]\r\n\"Bad\"=dword:xyz\r\n");
+        Expect<RegLens.App.Views.RegFileWindow>(_ => { });
+        await vm.OpenRegFileAsync(regPath);
+        await Task.Delay(800);
+        var badWindow = app.Windows.OfType<RegLens.App.Views.RegFileWindow>().Single();
+        var bvm = (RegFileViewModel)badWindow.DataContext;
+        Log("BAD: " + string.Join("; ", bvm.Errors));
+        Check("malformed file cannot be imported", bvm.HasErrors && !bvm.CanImport);
+        badWindow.Close();
+
         // m. Read-only mode: viewer only, editing commands disabled.
         await vm.NavigateToTextAsync(pathArg);
         await Task.Delay(800);

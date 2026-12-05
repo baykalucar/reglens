@@ -12,7 +12,7 @@ Update this list as work completes. The first unchecked item is the next task.
        binary), new/rename/delete key and value, change preview dialog, undo, change history window,
        Restart as Administrator.
 6. [x] Find (registry search) window and Knowledge Search window.
-7. [ ] Smart .reg file viewer with preview-before-apply import; export key to .reg.
+7. [x] Smart .reg file viewer with preview-before-apply import; export key to .reg.
 8. [ ] AI enrichment (provider abstraction, OpenAI-compatible + Anthropic providers, credential storage,
        privacy preview, validation, caching, cost limits) and "Research this entry".
 9. [ ] Settings dialog (all categories), knowledge package import/export UI, diagnostics.

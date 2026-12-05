@@ -20,6 +20,16 @@ public interface IDialogService
 
     void ShowChangeHistory(ChangeHistoryViewModel history);
 
+    /// <summary>Confirmation with an optional acknowledgement check box that must be ticked before OK is enabled.</summary>
+    bool ConfirmWithAcknowledgement(string title, string message, string? acknowledgement, string okText);
+
+    string? OpenFile(string title, string filter);
+
+    string? SaveFile(string title, string filter, string fileName);
+
+    /// <summary>Shows a modeless window owned by the main window.</summary>
+    void ShowWindow(Window window);
+
     /// <summary>Shows a single modeless tool window, creating it on first use.</summary>
     void ShowToolWindow<TWindow>(Func<TWindow> create) where TWindow : Window;
 }
@@ -68,6 +78,23 @@ public sealed class DialogService(ThemeManager theme) : IDialogService
         }
         Prepare(new ChangeHistoryWindow(history), Application.Current?.MainWindow).Show();
     }
+
+    public bool ConfirmWithAcknowledgement(string title, string message, string? acknowledgement, string okText) =>
+        Prepare(new ConfirmDialog(title, message, acknowledgement, okText), Owner).ShowDialog() == true;
+
+    public string? OpenFile(string title, string filter)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Title = title, Filter = filter, CheckFileExists = true };
+        return (Owner is { } owner ? dialog.ShowDialog(owner) : dialog.ShowDialog()) == true ? dialog.FileName : null;
+    }
+
+    public string? SaveFile(string title, string filter, string fileName)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog { Title = title, Filter = filter, FileName = fileName, OverwritePrompt = true, AddExtension = true };
+        return (Owner is { } owner ? dialog.ShowDialog(owner) : dialog.ShowDialog()) == true ? dialog.FileName : null;
+    }
+
+    public void ShowWindow(Window window) => Prepare(window, Application.Current?.MainWindow).Show();
 
     public void ShowToolWindow<TWindow>(Func<TWindow> create) where TWindow : Window
     {

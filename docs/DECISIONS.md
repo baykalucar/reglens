@@ -115,3 +115,14 @@ Both are modeless tool windows (one instance each) so results stay available whi
 current key or all root keys on a background thread with streamed results, progress, Stop, and a cap of 10,000
 results; text containing a backslash also matches key paths. Knowledge Search queries the local FTS index only
 (debounced as you type) and never calls AI. Pattern entries open the deepest fixed part of their path.
+
+## D21. Registry file viewer and import
+`RegFileAnalyzer` (RegLens.Knowledge) compares each operation of a parsed .reg file with the current registry,
+simulating earlier operations of the same file, and attaches risk, knowledge status, the documented meaning of the
+new data and constraint warnings. State that cannot be read is reported as unknown, never guessed. Opening a file
+(from File > Open, Ctrl+O or the command line) never imports it. Files with any parse error cannot be imported.
+Import re-analyzes first and refuses if the registry changed since the list was shown, asks for confirmation (with an
+acknowledgement when keys are deleted or risk is High/Critical), then applies each changing operation in file order
+through the change service with a shared batch id; it stops at the first failure and reports what was applied. Each
+applied change is undoable individually from Change History. Export writes UTF-16 "Version 5.00" files and reports
+keys that could not be read.

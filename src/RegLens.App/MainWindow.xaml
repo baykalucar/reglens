@@ -20,6 +20,9 @@
         <!-- ============================================================ Menu -->
         <Menu DockPanel.Dock="Top" AutomationProperties.Name="Main menu">
             <MenuItem Header="_File">
+                <MenuItem Header="_Open Registry File..." InputGestureText="Ctrl+O" Command="{Binding OpenRegFileCommand}" />
+                <MenuItem Header="_Export Key..." Command="{Binding ExportKeyCommand}" />
+                <Separator />
                 <MenuItem Header="Restart as _Administrator..." Command="{Binding RestartAsAdminCommand}"
                           Visibility="{Binding CanRestartAsAdmin, Converter={StaticResource BoolToVisibility}}" />
                 <Separator Visibility="{Binding CanRestartAsAdmin, Converter={StaticResource BoolToVisibility}}" />
@@ -201,6 +204,7 @@
                             <MenuItem Header="_Copy Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
                             <MenuItem Header="Copy _Short Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="short" />
                             <Separator />
+                            <MenuItem Header="_Export..." Command="{Binding ExportKeyCommand}" />
                             <MenuItem Header="Add to _Favorites..." Command="{Binding AddFavoriteCommand}" />
                             <Separator />
                             <MenuItem Header="_Refresh" InputGestureText="F5" Command="{Binding RefreshCommand}" />
