@@ -1,0 +1,28 @@
+# Progress
+
+_Last updated: 2026-12-05_
+
+## Environment
+
+- Windows 11 Enterprise 10.0.26100 (x64), .NET SDK 10.0.401, git 2.40. NuGet reachable.
+- 225 ADMX templates present in `C:\Windows\PolicyDefinitions` (en-US ADML available; UI culture en-GB).
+- No Windows SDK packaging tools (makeappx/signtool) installed.
+
+## Status by phase
+
+| Phase | Status |
+|---|---|
+| Foundation (solution, projects, central package management) | Done |
+| Core domain (paths, values, formatting, .reg parse/write, risk, redaction, verification) | Done, tested |
+| Registry access (raw-type reader/writer, change service, backups, undo, search) | Done, integration-tested |
+| Persistence (SQLite, migrations, FTS5, knowledge + user data repositories, corruption recovery) | Done, tested |
+| Knowledge (patterns, aliases, resolver, packages, 5 seed packages / 109 entries) | Done, tested |
+| Phase 1 UI (native WPF explorer) | Not started |
+| Phase 3 ADMX/ADML ingestion | Not started |
+| Phase 4 AI enrichment | Not started |
+| Phase 5 editing UI | Back end done; UI not started |
+| Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Not started |
+
+## Test results
+
+- `dotnet test RegLens.sln`: 131 passed (119 unit, 12 registry integration), 0 failed.

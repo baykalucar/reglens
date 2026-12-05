@@ -1,0 +1,235 @@
+{
+  "manifest": {
+    "format": "reglens-knowledge-package",
+    "schemaVersion": 1,
+    "id": "reglens.core.services",
+    "name": "RegLens Core: Services and drivers",
+    "version": "1.0.0",
+    "publisher": "RegLens",
+    "description": "The Services registry tree and the common values of service and driver configuration.",
+    "createdUtc": "2026-12-05T00:00:00Z",
+    "entryCount": 11
+  },
+  "entries": [
+    {
+      "entryType": "key", "id": "services.root",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services" },
+      "title": "Services",
+      "shortDescription": "Configuration of every installed Windows service and device driver.",
+      "plainLanguageDescription": "Contains one subkey for each service and driver installed on the computer. The subkey describes how and when it starts, which file it runs and what it depends on.",
+      "technicalDescription": "The Services tree contains a subkey for each service and driver, named after the service. The service control manager and the I/O manager read these entries during startup. Services should be configured with the Services console, sc.exe or the service APIs rather than by editing values directly.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "affectedComponents": ["Service Control Manager", "Device drivers", "Windows startup"],
+      "scope": "Machine",
+      "riskLevel": "High",
+      "modificationImpact": "Changes can stop services or drivers from starting, which can disable features or prevent Windows from starting.",
+      "deletionImpact": "Deleting a service subkey removes the service registration; deleting the Services key would make Windows unbootable.",
+      "commonValues": ["Start", "Type", "ErrorControl", "ImagePath", "DisplayName", "Description", "ObjectName", "DependOnService", "Group"],
+      "technical": { "requiredPermissions": "Administrator rights.", "restartRequirement": "Most changes take effect when the service is restarted or at the next system restart." },
+      "sources": [
+        { "title": "HKLM\\SYSTEM\\CurrentControlSet\\Services Registry Tree", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "services.service.pattern",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true },
+      "title": "Service or driver configuration",
+      "shortDescription": "Configuration of one Windows service or device driver.",
+      "plainLanguageDescription": "Describes one service or driver: how it starts (Start), what kind it is (Type), which file it runs (ImagePath) and what happens if it fails to start (ErrorControl).",
+      "technicalDescription": "Service key created by the service control manager (CreateService) or by driver installation (INF AddService). The key name is the service name. Optional subkeys such as Parameters hold service-specific settings.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "modificationImpact": "Changes can stop the service or driver from working or alter how Windows starts.",
+      "deletionImpact": "Deletes the service registration. The service binary remains on disk but can no longer be started.",
+      "commonValues": ["Start", "Type", "ErrorControl", "ImagePath", "DisplayName", "Description", "ObjectName", "DependOnService", "Group"],
+      "commonChildKeys": ["Parameters", "Security", "Enum"],
+      "sources": [
+        { "title": "HKLM\\SYSTEM\\CurrentControlSet\\Services Registry Tree", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree", "authority": "Official" },
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.start",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "Start", "valueTypes": ["REG_DWORD"] },
+      "title": "Start",
+      "shortDescription": "When the service or driver starts.",
+      "plainLanguageDescription": "Determines whether the service or driver starts automatically with Windows, only when something requests it, or never. The Services console shows this as the Startup type.",
+      "technicalDescription": "Start type passed as dwStartType to CreateService. Values 0 and 1 are valid only for drivers. Delayed automatic start is configured separately and is not represented by this value alone.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "Enumeration",
+      "supportedValues": [
+        { "value": "0", "meaning": "Boot start (SERVICE_BOOT_START): a driver started by the system loader. Drivers only." },
+        { "value": "1", "meaning": "System start (SERVICE_SYSTEM_START): a driver started during kernel initialization. Drivers only." },
+        { "value": "2", "meaning": "Automatic (SERVICE_AUTO_START): started by the service control manager during system startup." },
+        { "value": "3", "meaning": "Manual (SERVICE_DEMAND_START): started when a process or another service requests it." },
+        { "value": "4", "meaning": "Disabled (SERVICE_DISABLED): cannot be started." }
+      ],
+      "modificationImpact": "Disabling a required service or boot driver can break features or prevent Windows from starting. Prefer the Services console or sc config.",
+      "deletionImpact": "A service without a Start value cannot be started correctly.",
+      "examples": [
+        { "title": "Disabling a service", "description": "Equivalent to choosing Startup type: Disabled in the Services console.", "setting": "Start = 4", "outcome": "The service does not start at boot and cannot be started manually until the value is changed." },
+        { "title": "Automatic start", "setting": "Start = 2", "outcome": "The service starts during system startup without user action." }
+      ],
+      "technical": { "restartRequirement": "Takes effect at the next system start; it does not stop or start a running service." },
+      "sources": [
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official", "section": "dwStartType" },
+        { "title": "INF AddService Directive", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/inf-addservice-directive", "authority": "Official", "section": "StartType" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.type",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "Type", "valueTypes": ["REG_DWORD"] },
+      "title": "Type",
+      "shortDescription": "Kind of service: kernel driver, file system driver or service process.",
+      "plainLanguageDescription": "Tells Windows whether this entry is a device driver or a regular service, and whether a service runs in its own process or shares one with other services.",
+      "technicalDescription": "Service type passed as dwServiceType to CreateService. It is a combination of flags.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "Bitmask",
+      "bitmaskFlags": [
+        { "mask": "0x00000001", "name": "SERVICE_KERNEL_DRIVER", "meaning": "Device driver." },
+        { "mask": "0x00000002", "name": "SERVICE_FILE_SYSTEM_DRIVER", "meaning": "File system driver." },
+        { "mask": "0x00000010", "name": "SERVICE_WIN32_OWN_PROCESS", "meaning": "Service that runs in its own process." },
+        { "mask": "0x00000020", "name": "SERVICE_WIN32_SHARE_PROCESS", "meaning": "Service that shares a process with other services." },
+        { "mask": "0x00000100", "name": "SERVICE_INTERACTIVE_PROCESS", "meaning": "Service can interact with the desktop (combined with own or share process)." }
+      ],
+      "supportedValues": [
+        { "value": "0x1", "meaning": "Kernel driver" },
+        { "value": "0x2", "meaning": "File system driver" },
+        { "value": "0x10", "meaning": "Service in its own process" },
+        { "value": "0x20", "meaning": "Service in a shared process" }
+      ],
+      "modificationImpact": "An incorrect type prevents the service or driver from loading.",
+      "sources": [
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official", "section": "dwServiceType" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.errorcontrol",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "ErrorControl", "valueTypes": ["REG_DWORD"] },
+      "title": "ErrorControl",
+      "shortDescription": "What Windows does if the service or driver fails to start during startup.",
+      "plainLanguageDescription": "Defines how serious a startup failure is: ignore it, log it, or fall back to the last known good configuration.",
+      "technicalDescription": "Error control level passed as dwErrorControl to CreateService.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "Enumeration",
+      "supportedValues": [
+        { "value": "0", "meaning": "Ignore (SERVICE_ERROR_IGNORE): the error is ignored and startup continues." },
+        { "value": "1", "meaning": "Normal (SERVICE_ERROR_NORMAL): the error is logged and startup continues." },
+        { "value": "2", "meaning": "Severe (SERVICE_ERROR_SEVERE): the error is logged; unless already using the last-known-good configuration, the system restarts with it." },
+        { "value": "3", "meaning": "Critical (SERVICE_ERROR_CRITICAL): the error is logged if possible; if already using the last-known-good configuration, startup fails; otherwise the system restarts with it." }
+      ],
+      "sources": [
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official", "section": "dwErrorControl" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.imagepath",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "ImagePath", "valueTypes": ["REG_EXPAND_SZ", "REG_SZ"] },
+      "title": "ImagePath",
+      "shortDescription": "Path of the service executable or driver file, with optional arguments.",
+      "plainLanguageDescription": "The program or driver file that runs for this service. For services hosted by svchost.exe it contains the svchost command line.",
+      "technicalDescription": "Fully qualified path to the service binary (lpBinaryPathName of CreateService). Paths that contain spaces must be quoted so that the correct file is started.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "interpretation": "ExecutablePath",
+      "valueFormat": "Executable path or command line. May contain environment variables (REG_EXPAND_SZ).",
+      "modificationImpact": "Changes which code runs with the service's privileges, often LocalSystem. An invalid path prevents the service from starting.",
+      "securityImplications": "Unquoted paths with spaces and writable folders in the path can allow privilege escalation.",
+      "sources": [
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official", "section": "lpBinaryPathName" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.displayname",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "DisplayName", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "DisplayName",
+      "shortDescription": "Name shown for the service in the Services console.",
+      "plainLanguageDescription": "The friendly name that user interface programs show for the service. It may be a resource reference such as @%SystemRoot%\\system32\\example.dll,-100.",
+      "technicalDescription": "Display name (lpDisplayName of CreateService).",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "Low",
+      "interpretation": "FreeFormString",
+      "sources": [
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official", "section": "lpDisplayName" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.description",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "Description", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "Description",
+      "shortDescription": "Description of the service shown in the Services console.",
+      "plainLanguageDescription": "Explains what the service does. It may be a resource reference that Windows translates into the user's language.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "Low",
+      "interpretation": "FreeFormString",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.objectname",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "ObjectName", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "ObjectName",
+      "shortDescription": "Account that the service runs as (or the driver object name).",
+      "plainLanguageDescription": "For services, the user account whose permissions the service uses, such as LocalSystem, NT AUTHORITY\\LocalService or NT AUTHORITY\\NetworkService. For drivers, the name of the driver object.",
+      "technicalDescription": "Corresponds to lpServiceStartName of CreateService.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "FreeFormString",
+      "securityImplications": "Changing the account changes the privileges the service runs with.",
+      "sources": [
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official", "section": "lpServiceStartName" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.dependonservice",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "DependOnService", "valueTypes": ["REG_MULTI_SZ"] },
+      "title": "DependOnService",
+      "shortDescription": "Services that must be running before this service starts.",
+      "plainLanguageDescription": "Lists other services this one needs. Windows starts them first; if one of them cannot start, this service does not start either.",
+      "technicalDescription": "Dependencies (lpDependencies of CreateService), one service name per string.",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "MultiString",
+      "modificationImpact": "Removing a real dependency can cause start failures; adding one can prevent the service from starting.",
+      "sources": [
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official", "section": "lpDependencies" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "services.group",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\{ServiceName}", "isPattern": true, "valueName": "Group", "valueTypes": ["REG_SZ"] },
+      "title": "Group",
+      "shortDescription": "Load ordering group the service or driver belongs to.",
+      "plainLanguageDescription": "Places the service or driver in a named group that Windows uses to decide the order in which things start.",
+      "technicalDescription": "Load ordering group (lpLoadOrderGroup of CreateService).",
+      "category": "Windows services", "owner": "Service Control Manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "FreeFormString",
+      "sources": [
+        { "title": "CreateServiceW function (winsvc.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew", "authority": "Official", "section": "lpLoadOrderGroup" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    }
+  ]
+}

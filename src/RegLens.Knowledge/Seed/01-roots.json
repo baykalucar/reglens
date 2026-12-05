@@ -1,0 +1,397 @@
+{
+  "manifest": {
+    "format": "reglens-knowledge-package",
+    "schemaVersion": 1,
+    "id": "reglens.core.roots",
+    "name": "RegLens Core: Root keys and registry structure",
+    "version": "1.0.0",
+    "publisher": "RegLens",
+    "description": "Root keys, top-level hives and structural keys of the Windows Registry.",
+    "createdUtc": "2026-12-05T00:00:00Z",
+    "entryCount": 24
+  },
+  "entries": [
+    {
+      "entryType": "key", "id": "core.hkcr",
+      "target": { "path": "HKEY_CLASSES_ROOT" },
+      "title": "HKEY_CLASSES_ROOT",
+      "shortDescription": "File name extension associations and COM class registration.",
+      "plainLanguageDescription": "Tells Windows which program opens which kind of file and how software components (COM classes) are registered. What you see here is a combined view of machine-wide and per-user settings.",
+      "technicalDescription": "Predefined key that provides a merged view of HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes (defaults for all users) and HKEY_CURRENT_USER\\Software\\Classes (settings of the current user). When the same entry exists in both, the per-user entry takes precedence. Writes to HKEY_CLASSES_ROOT go to one of the two underlying locations.",
+      "purpose": "File associations, ProgIDs, shell verbs and COM registration.",
+      "category": "Registry root keys", "owner": "Windows",
+      "affectedComponents": ["File Explorer", "Shell", "COM"],
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "Medium",
+      "modificationImpact": "Changes can alter which program opens a file type or break component registration used by applications.",
+      "deletionImpact": "Root keys cannot be deleted.",
+      "commonChildKeys": [".txt and other file name extensions", "CLSID", "ProgIDs such as txtfile", "*", "Directory", "Folder"],
+      "relatedEntries": ["HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes", "HKEY_CURRENT_USER\\Software\\Classes"],
+      "sources": [
+        { "title": "HKEY_CLASSES_ROOT Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/hkey-classes-root-key", "authority": "Official" },
+        { "title": "Predefined Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hkcu",
+      "target": { "path": "HKEY_CURRENT_USER" },
+      "title": "HKEY_CURRENT_USER",
+      "shortDescription": "Settings of the user who is currently signed in.",
+      "plainLanguageDescription": "Holds your personal settings: desktop and Control Panel preferences, environment variables, and the settings that applications store for you. Other users on the same computer have their own separate copy.",
+      "technicalDescription": "Predefined key mapped to the current user's branch under HKEY_USERS (HKEY_USERS\\<user SID>). It is loaded from the user's profile (NTUSER.DAT) at sign-in.",
+      "purpose": "Per-user configuration.",
+      "category": "Registry root keys", "owner": "Windows",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "modificationImpact": "Changes affect only the signed-in user, but can still break that user's applications or desktop.",
+      "deletionImpact": "Root keys cannot be deleted.",
+      "commonChildKeys": ["Software", "Control Panel", "Environment", "Keyboard Layout", "Network", "Printers"],
+      "relatedEntries": ["HKEY_USERS"],
+      "sources": [
+        { "title": "Predefined Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys", "authority": "Official" },
+        { "title": "Registry Hives", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm",
+      "target": { "path": "HKEY_LOCAL_MACHINE" },
+      "title": "HKEY_LOCAL_MACHINE",
+      "shortDescription": "System-wide settings that generally apply to the computer and all of its users.",
+      "plainLanguageDescription": "Contains configuration for the computer as a whole: installed software, Windows services and drivers, hardware and security settings. Changes here usually affect every user.",
+      "technicalDescription": "Predefined key containing the physical state of the computer, including data about the bus type, system memory, installed hardware and software. Its main subkeys (SAM, SECURITY, SOFTWARE, SYSTEM) are backed by hive files; HARDWARE is built at startup.",
+      "purpose": "Machine-wide configuration.",
+      "category": "Registry root keys", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "modificationImpact": "Changes can affect every user and, in some areas, whether Windows starts. Most changes require administrator rights.",
+      "deletionImpact": "Root keys cannot be deleted.",
+      "commonChildKeys": ["HARDWARE", "SAM", "SECURITY", "SOFTWARE", "SYSTEM", "BCD00000000"],
+      "sources": [
+        { "title": "Predefined Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys", "authority": "Official" },
+        { "title": "Registry Hives", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hku",
+      "target": { "path": "HKEY_USERS" },
+      "title": "HKEY_USERS",
+      "shortDescription": "User profiles currently loaded on this computer.",
+      "plainLanguageDescription": "Contains one subkey for each user profile that is currently loaded, including signed-in users and the built-in service accounts. HKEY_CURRENT_USER is simply a shortcut to one of these subkeys.",
+      "technicalDescription": "Predefined key containing the default user configuration (.DEFAULT) and the loaded profiles of users, identified by security identifier (SID). Profiles of users who are not signed in are normally not loaded and therefore not visible.",
+      "purpose": "Access to all loaded user profiles.",
+      "category": "Registry root keys", "owner": "Windows",
+      "scope": "All loaded user profiles",
+      "riskLevel": "Medium",
+      "modificationImpact": "Changes affect the user or service account that owns the profile, which may not be you.",
+      "deletionImpact": "Root keys cannot be deleted.",
+      "commonChildKeys": [".DEFAULT", "S-1-5-18", "S-1-5-19", "S-1-5-20", "S-1-5-21-…", "S-1-5-21-…_Classes"],
+      "relatedEntries": ["HKEY_CURRENT_USER"],
+      "sources": [
+        { "title": "Predefined Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hkcc",
+      "target": { "path": "HKEY_CURRENT_CONFIG" },
+      "title": "HKEY_CURRENT_CONFIG",
+      "shortDescription": "Information about the current hardware profile.",
+      "plainLanguageDescription": "Holds hardware settings that differ between hardware profiles, such as some display and printer settings. On modern systems it is small and rarely edited.",
+      "technicalDescription": "Predefined key containing information about the current hardware profile of the local computer. It contains only the differences between the current hardware configuration and the standard configuration stored under HKEY_LOCAL_MACHINE.",
+      "category": "Registry root keys", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "deletionImpact": "Root keys cannot be deleted.",
+      "sources": [
+        { "title": "Predefined Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.software",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE" },
+      "title": "SOFTWARE",
+      "shortDescription": "Software and operating system configuration for the whole computer.",
+      "plainLanguageDescription": "Contains settings that installed programs and Windows itself store for all users, organized mostly by vendor (for example Microsoft) and product.",
+      "technicalDescription": "Hive backed by the Software file in %SystemRoot%\\System32\\Config. On 64-bit Windows, 32-bit applications see a redirected view stored under SOFTWARE\\WOW6432Node.",
+      "category": "Registry structure", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "modificationImpact": "Changes can affect installed applications and Windows features for all users.",
+      "deletionImpact": "Deleting this key would remove the configuration of Windows and all installed applications. RegLens blocks deleting top-level keys without the strongest confirmation.",
+      "commonChildKeys": ["Classes", "Clients", "Microsoft", "Policies", "RegisteredApplications", "WOW6432Node"],
+      "sources": [
+        { "title": "Registry Hives", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives", "authority": "Official" },
+        { "title": "Registry Redirector", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/winprog64/registry-redirector", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.system",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM" },
+      "title": "SYSTEM",
+      "shortDescription": "Configuration that Windows needs to start: control sets, services and drivers.",
+      "plainLanguageDescription": "Contains the settings Windows reads while it starts, including which services and drivers to load and how hardware is set up. Mistakes here can prevent Windows from starting.",
+      "technicalDescription": "Hive backed by the System file in %SystemRoot%\\System32\\Config. It contains one or more control sets (ControlSet001, …); CurrentControlSet refers to the control set in use. Each control set contains the Control, Enum, Hardware Profiles and Services trees.",
+      "category": "Registry structure", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "modificationImpact": "Incorrect changes can prevent Windows from starting or cause devices and services to fail.",
+      "deletionImpact": "Deleting this key would make Windows unbootable.",
+      "commonChildKeys": ["CurrentControlSet", "ControlSet001", "Select", "Setup", "MountedDevices", "DriverDatabase"],
+      "sources": [
+        { "title": "Registry Hives", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives", "authority": "Official" },
+        { "title": "HKLM\\SYSTEM\\CurrentControlSet\\Control Registry Tree", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-control-registry-tree", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.sam",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SAM" },
+      "title": "SAM",
+      "shortDescription": "Security Accounts Manager database of local user accounts.",
+      "plainLanguageDescription": "Stores local user and group accounts and their password data. Windows protects it; even administrators normally cannot see its contents.",
+      "technicalDescription": "Hive backed by the SAM file in %SystemRoot%\\System32\\Config. Access is restricted to the SYSTEM account by default, so its subkeys normally appear empty or access-denied.",
+      "category": "Security", "owner": "Windows Security Accounts Manager",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "modificationImpact": "Do not modify. Use Computer Management or account management tools instead.",
+      "deletionImpact": "Would destroy local accounts and could make the computer impossible to sign in to.",
+      "securityImplications": "Contains credential material for local accounts.",
+      "sources": [
+        { "title": "Registry Hives", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Hive and backing file confirmed by the referenced documentation; access behavior is general Windows behavior." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.security",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SECURITY" },
+      "title": "SECURITY",
+      "shortDescription": "Local security policy and Local Security Authority data.",
+      "plainLanguageDescription": "Holds local security policy information that Windows protects from all users. It normally appears empty or access-denied.",
+      "technicalDescription": "Hive backed by the Security file in %SystemRoot%\\System32\\Config. Access is restricted to the SYSTEM account by default.",
+      "category": "Security", "owner": "Local Security Authority",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "modificationImpact": "Do not modify. Use Local Security Policy or Group Policy instead.",
+      "deletionImpact": "Would destroy local security policy and secrets.",
+      "securityImplications": "Contains protected security secrets.",
+      "sources": [
+        { "title": "Registry Hives", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Hive and backing file confirmed by the referenced documentation; access behavior is general Windows behavior." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.hardware",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\HARDWARE" },
+      "title": "HARDWARE",
+      "shortDescription": "Hardware description detected while Windows starts.",
+      "plainLanguageDescription": "Describes hardware that Windows found during startup, such as processors and firmware tables. It is rebuilt at every startup, so editing it has no lasting effect.",
+      "technicalDescription": "Volatile key that is not backed by a hive file; it is recreated during each boot from hardware detection.",
+      "category": "Registry structure", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "modificationImpact": "Changes are lost at the next restart and may confuse running drivers.",
+      "commonChildKeys": ["ACPI", "DESCRIPTION", "DEVICEMAP", "RESOURCEMAP"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.bcd",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\BCD00000000" },
+      "title": "Boot Configuration Data store",
+      "shortDescription": "The Boot Configuration Data (BCD) store mounted as a registry hive.",
+      "plainLanguageDescription": "Contains the boot menu and startup options that decide how Windows starts. It should be changed only with tools such as bcdedit or System Configuration.",
+      "technicalDescription": "The system BCD store loaded as a registry hive. Its objects and elements are stored as GUID-named subkeys with binary-encoded data.",
+      "category": "Boot configuration", "owner": "Windows Boot Manager",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "modificationImpact": "Incorrect changes can prevent Windows from starting.",
+      "deletionImpact": "Can make the computer unbootable.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.software.microsoft",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft" },
+      "title": "Microsoft",
+      "shortDescription": "Configuration information associated with Microsoft products.",
+      "plainLanguageDescription": "Contains machine-wide settings for Windows components and other Microsoft software, organized by product.",
+      "category": "Registry structure", "owner": "Microsoft",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "commonChildKeys": ["Windows", "Windows NT", "Windows Defender", "Cryptography", "Office", ".NETFramework"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.software.microsoft.windows",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows" },
+      "title": "Windows",
+      "shortDescription": "Configuration information associated with Windows.",
+      "plainLanguageDescription": "Contains machine-wide settings for many Windows features, most of them beneath the CurrentVersion subkey.",
+      "category": "Registry structure", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "commonChildKeys": ["CurrentVersion"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.software.microsoft.windows.currentversion",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion" },
+      "title": "CurrentVersion",
+      "shortDescription": "Machine-wide configuration of Windows shell and setup features.",
+      "plainLanguageDescription": "Groups many system-wide Windows settings, including startup programs (Run), installed applications (Uninstall), application paths (App Paths), Explorer and policy settings.",
+      "category": "Registry structure", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "commonChildKeys": ["App Paths", "Explorer", "Policies", "Run", "RunOnce", "Uninstall"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.software.wow6432node",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node" },
+      "title": "WOW6432Node",
+      "shortDescription": "Registry view used by 32-bit applications on 64-bit Windows.",
+      "plainLanguageDescription": "When a 32-bit program running on 64-bit Windows reads or writes HKEY_LOCAL_MACHINE\\SOFTWARE, Windows transparently redirects it here. This keeps 32-bit and 64-bit versions of the same program from overwriting each other's settings.",
+      "technicalDescription": "Storage location of the WOW64 registry redirector for HKLM\\SOFTWARE. 32-bit processes see this content as HKLM\\SOFTWARE; 64-bit processes can access it explicitly with KEY_WOW64_32KEY or through this path. In RegLens, View > 32-bit Registry View shows the same redirected content.",
+      "category": "Registry structure", "owner": "Windows (WOW64)",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "modificationImpact": "Changes affect 32-bit applications only.",
+      "relatedEntries": ["HKEY_LOCAL_MACHINE\\SOFTWARE"],
+      "sources": [
+        { "title": "Registry Redirector", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/winprog64/registry-redirector", "authority": "Official" },
+        { "title": "32-bit and 64-bit Application Data in the Registry", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/32-bit-and-64-bit-application-data-in-the-registry", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hklm.software.classes",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes" },
+      "title": "Classes (machine)",
+      "shortDescription": "Default file associations and COM registration for all users.",
+      "plainLanguageDescription": "Machine-wide part of HKEY_CLASSES_ROOT. Settings here apply to every user unless a user has their own setting under HKEY_CURRENT_USER\\Software\\Classes.",
+      "technicalDescription": "Contains default class registration information that applies to all users. Merged with HKCU\\Software\\Classes to form HKEY_CLASSES_ROOT.",
+      "category": "File associations", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "relatedEntries": ["HKEY_CLASSES_ROOT", "HKEY_CURRENT_USER\\Software\\Classes"],
+      "sources": [
+        { "title": "HKEY_CLASSES_ROOT Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/hkey-classes-root-key", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hkcu.software.classes",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Classes" },
+      "title": "Classes (current user)",
+      "shortDescription": "Per-user file associations and COM registration.",
+      "plainLanguageDescription": "Your own file association and component settings. They take precedence over the machine-wide defaults in HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes.",
+      "technicalDescription": "Contains class registration information that applies only to the interactive user. Merged with HKLM\\SOFTWARE\\Classes to form HKEY_CLASSES_ROOT; per-user entries take precedence.",
+      "category": "File associations", "owner": "Windows",
+      "scope": "Current user",
+      "riskLevel": "Medium",
+      "relatedEntries": ["HKEY_CLASSES_ROOT", "HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes"],
+      "sources": [
+        { "title": "HKEY_CLASSES_ROOT Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/hkey-classes-root-key", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hkcu.software",
+      "target": { "path": "HKEY_CURRENT_USER\\Software" },
+      "title": "Software (current user)",
+      "shortDescription": "Per-user settings of installed applications and Windows features.",
+      "plainLanguageDescription": "Applications store your personal preferences here, usually organized by vendor and product name.",
+      "category": "Registry structure", "owner": "Windows and installed applications",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "modificationImpact": "Affects only your own application settings. Deleting an application's key usually resets that application to its defaults for you.",
+      "commonChildKeys": ["Classes", "Microsoft", "Policies"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hku.default",
+      "target": { "path": "HKEY_USERS\\.DEFAULT" },
+      "title": ".DEFAULT",
+      "shortDescription": "User profile of the LocalSystem account.",
+      "plainLanguageDescription": "Despite its name, this is not a template for new users. It holds the settings used by the LocalSystem account, for example on the sign-in screen. New user profiles are created from the Default user profile folder instead.",
+      "category": "User profiles", "owner": "Windows",
+      "scope": "LocalSystem account",
+      "riskLevel": "Medium",
+      "modificationImpact": "Affects processes running as LocalSystem and the sign-in screen, not existing or new user accounts.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hku.sid.pattern",
+      "target": { "path": "HKEY_USERS\\{SID}", "isPattern": true },
+      "title": "Loaded user profile",
+      "shortDescription": "Registry hive of a loaded user or service account profile.",
+      "plainLanguageDescription": "Each subkey named with a security identifier (SID) is the personal registry of one account whose profile is currently loaded. For the signed-in user, the same content is shown under HKEY_CURRENT_USER.",
+      "technicalDescription": "Profile hives (NTUSER.DAT) are loaded under HKEY_USERS using the account SID as the key name. HKEY_CURRENT_USER maps to the subkey of the current user.",
+      "category": "User profiles", "owner": "Windows",
+      "scope": "One user profile",
+      "riskLevel": "Medium",
+      "relatedEntries": ["HKEY_CURRENT_USER"],
+      "sources": [
+        { "title": "Predefined Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hku.s-1-5-18",
+      "target": { "path": "HKEY_USERS\\S-1-5-18" },
+      "title": "LocalSystem profile",
+      "shortDescription": "Profile of the LocalSystem account (SID S-1-5-18).",
+      "plainLanguageDescription": "Settings used by Windows components and services that run as the LocalSystem account.",
+      "category": "User profiles", "owner": "Windows",
+      "scope": "LocalSystem account",
+      "riskLevel": "High",
+      "sources": [
+        { "title": "Well-known SIDs", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "SID identity confirmed by the referenced documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hku.s-1-5-19",
+      "target": { "path": "HKEY_USERS\\S-1-5-19" },
+      "title": "LocalService profile",
+      "shortDescription": "Profile of the LocalService account (SID S-1-5-19).",
+      "plainLanguageDescription": "Settings used by services that run as the low-privilege LocalService account.",
+      "category": "User profiles", "owner": "Windows",
+      "scope": "LocalService account",
+      "riskLevel": "Medium",
+      "sources": [
+        { "title": "Well-known SIDs", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "SID identity confirmed by the referenced documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hku.s-1-5-20",
+      "target": { "path": "HKEY_USERS\\S-1-5-20" },
+      "title": "NetworkService profile",
+      "shortDescription": "Profile of the NetworkService account (SID S-1-5-20).",
+      "plainLanguageDescription": "Settings used by services that run as the NetworkService account.",
+      "category": "User profiles", "owner": "Windows",
+      "scope": "NetworkService account",
+      "riskLevel": "Medium",
+      "sources": [
+        { "title": "Well-known SIDs", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/well-known-sids", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "SID identity confirmed by the referenced documentation." }
+    },
+    {
+      "entryType": "key", "id": "core.hku.classes.pattern",
+      "target": { "path": "HKEY_USERS\\{UserClasses:S-1-\\d+(-\\d+)+_Classes}", "isPattern": true },
+      "title": "Per-user classes hive",
+      "shortDescription": "File associations and COM registration of one loaded user.",
+      "plainLanguageDescription": "Holds the personal file association settings of a user (UsrClass.dat). For the signed-in user, the same content appears under HKEY_CURRENT_USER\\Software\\Classes.",
+      "category": "User profiles", "owner": "Windows",
+      "scope": "One user profile",
+      "riskLevel": "Medium",
+      "relatedEntries": ["HKEY_CURRENT_USER\\Software\\Classes"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    }
+  ]
+}

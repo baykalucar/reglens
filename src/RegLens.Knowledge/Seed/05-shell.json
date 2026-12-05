@@ -1,0 +1,498 @@
+{
+  "manifest": {
+    "format": "reglens-knowledge-package",
+    "schemaVersion": 1,
+    "id": "reglens.core.shell",
+    "name": "RegLens Core: File Explorer, file associations, COM and installed applications",
+    "version": "1.0.0",
+    "publisher": "RegLens",
+    "description": "File Explorer and taskbar preferences, desktop settings, file type associations, COM class registration and installed application entries.",
+    "createdUtc": "2026-12-05T00:00:00Z",
+    "entryCount": 32
+  },
+  "entries": [
+    {
+      "entryType": "key", "id": "shell.explorer.hkcu",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer" },
+      "title": "Explorer (current user)",
+      "shortDescription": "Your File Explorer, Start menu and taskbar preferences.",
+      "plainLanguageDescription": "Windows stores many of your shell preferences here, including folder view options, recent items and per-user file extension choices.",
+      "category": "File Explorer", "owner": "Windows Shell",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "commonChildKeys": ["Advanced", "FileExts", "RecentDocs", "StartupApproved", "User Shell Folders"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.explorer.advanced",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" },
+      "title": "Explorer\\Advanced",
+      "shortDescription": "File Explorer and taskbar options of the current user.",
+      "plainLanguageDescription": "Many options from File Explorer's Folder Options dialog and from taskbar settings are stored here, such as whether file extensions and hidden files are shown.",
+      "category": "File Explorer", "owner": "Windows Shell",
+      "affectedComponents": ["File Explorer", "Taskbar"],
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "modificationImpact": "Changes usually take effect after File Explorer refreshes or restarts, or after signing out.",
+      "commonValues": ["HideFileExt", "Hidden", "ShowSuperHidden", "TaskbarAl", "LaunchTo"],
+      "technical": { "restartRequirement": "Some changes require File Explorer to be restarted or the user to sign out and back in." },
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "shell.explorer.advanced.hidefileext",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "HideFileExt", "valueTypes": ["REG_DWORD"] },
+      "title": "HideFileExt",
+      "shortDescription": "Controls whether Windows File Explorer hides extensions for known file types.",
+      "plainLanguageDescription": "Determines whether File Explorer shows the extension (such as .pdf or .exe) at the end of file names whose type Windows recognizes. It corresponds to the option \"Hide extensions for known file types\" in Folder Options.",
+      "technicalDescription": "Read by File Explorer for the current user. Only applies to file types that have a registered association; extensions of unknown types are always shown.",
+      "purpose": "File name display preference.",
+      "category": "File Explorer", "owner": "Windows Shell",
+      "affectedComponents": ["File Explorer", "Common file dialogs"],
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "interpretation": "Boolean",
+      "supportedValues": [
+        { "value": "0", "meaning": "Show known file extensions." },
+        { "value": "1", "meaning": "Hide known file extensions." }
+      ],
+      "modificationImpact": "Changes only how file names are displayed; files are not renamed.",
+      "deletionImpact": "File Explorer falls back to its built-in default behavior.",
+      "securityImplications": "Showing extensions makes it easier to recognize disguised executable files such as invoice.pdf.exe.",
+      "examples": [
+        { "title": "Extensions shown", "setting": "Value = 0", "outcome": "Report.pdf\nPhoto.jpg\nSetup.exe" },
+        { "title": "Extensions hidden", "setting": "Value = 1", "outcome": "Report\nPhoto\nSetup" },
+        { "title": "Where to change it normally", "description": "File Explorer > View > Show > File name extensions, or Folder Options > View > Hide extensions for known file types." }
+      ],
+      "technical": { "restartRequirement": "Open File Explorer windows update after a refresh; otherwise restart File Explorer." },
+      "verification": { "status": "AIInferred", "notes": "Behavior corresponds to the Folder Options setting; not formally documented in Microsoft reference documentation. Curated with AI assistance." }
+    },
+    {
+      "entryType": "value", "id": "shell.explorer.advanced.hidden",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "Hidden", "valueTypes": ["REG_DWORD"] },
+      "title": "Hidden",
+      "shortDescription": "Controls whether File Explorer shows hidden files and folders.",
+      "plainLanguageDescription": "Determines whether files and folders marked as hidden are visible in File Explorer. It corresponds to \"Hidden files and folders\" in Folder Options.",
+      "category": "File Explorer", "owner": "Windows Shell",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "interpretation": "Enumeration",
+      "supportedValues": [
+        { "value": "1", "meaning": "Show hidden files, folders and drives." },
+        { "value": "2", "meaning": "Don't show hidden files, folders or drives." }
+      ],
+      "modificationImpact": "Changes visibility only; file attributes are not changed.",
+      "examples": [
+        { "title": "Hidden items visible", "setting": "Value = 1", "outcome": "Folders such as AppData appear (dimmed) in your profile folder." },
+        { "title": "Hidden items not shown", "setting": "Value = 2", "outcome": "AppData and other hidden items are not listed." }
+      ],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "shell.explorer.advanced.showsuperhidden",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ShowSuperHidden", "valueTypes": ["REG_DWORD"] },
+      "title": "ShowSuperHidden",
+      "shortDescription": "Controls whether File Explorer shows protected operating system files.",
+      "plainLanguageDescription": "Corresponds to the inverse of \"Hide protected operating system files (Recommended)\" in Folder Options.",
+      "category": "File Explorer", "owner": "Windows Shell",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "interpretation": "Boolean",
+      "supportedValues": [
+        { "value": "0", "meaning": "Hide protected operating system files." },
+        { "value": "1", "meaning": "Show protected operating system files." }
+      ],
+      "securityImplications": "Showing protected files makes it easier to delete or modify files Windows needs.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "shell.explorer.advanced.taskbaral",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAl", "valueTypes": ["REG_DWORD"] },
+      "title": "TaskbarAl",
+      "shortDescription": "Alignment of taskbar items on Windows 11.",
+      "plainLanguageDescription": "Determines whether the Start button and taskbar icons are centered or aligned to the left. It corresponds to Settings > Personalization > Taskbar > Taskbar behaviors > Taskbar alignment.",
+      "category": "Taskbar", "owner": "Windows Shell",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "interpretation": "Enumeration",
+      "supportedValues": [
+        { "value": "0", "meaning": "Left aligned." },
+        { "value": "1", "meaning": "Centered." }
+      ],
+      "examples": [
+        { "title": "Classic layout", "setting": "Value = 0", "outcome": "[Start][Search][Apps…]                         (left)" },
+        { "title": "Windows 11 default layout", "setting": "Value = 1", "outcome": "              [Start][Search][Apps…]          (centered)" }
+      ],
+      "compatibility": { "minWindowsBuild": 22000, "windowsVersions": "Windows 11" },
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.fileexts.pattern",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\{Ext}", "isPattern": true },
+      "title": "Per-user file extension choices",
+      "shortDescription": "File Explorer's per-user record for one file name extension.",
+      "plainLanguageDescription": "Remembers how you open this kind of file: the apps offered in Open With and, in the UserChoice subkey, the default app you selected.",
+      "category": "File associations", "owner": "Windows Shell",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "commonChildKeys": ["OpenWithList", "OpenWithProgids", "UserChoice"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.fileexts.userchoice.pattern",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\{Ext}\\UserChoice", "isPattern": true },
+      "title": "UserChoice",
+      "shortDescription": "The default app you chose for this file type.",
+      "plainLanguageDescription": "Records the default app selected in Settings or in the Open With dialog. The choice is protected by a hash, so editing the ProgId value by hand typically causes Windows to reset the association.",
+      "category": "File associations", "owner": "Windows Shell",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "commonValues": ["ProgId", "Hash"],
+      "modificationImpact": "Use Settings > Apps > Default apps to change defaults; manual edits are usually detected and reset.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.hkcr.ext.pattern",
+      "target": { "path": "HKEY_CLASSES_ROOT\\{Ext}", "isPattern": true },
+      "title": "File name extension",
+      "shortDescription": "Registration of a file name extension (file type).",
+      "plainLanguageDescription": "Tells Windows what kind of file has this extension. The default value names the program identifier (ProgID) that describes how to open it.",
+      "technicalDescription": "File name extension key. Its default value is the ProgID of the associated file type. Optional values include Content Type (MIME type) and PerceivedType; the OpenWithProgids subkey lists alternative ProgIDs.",
+      "category": "File associations", "owner": "Windows Shell",
+      "affectedComponents": ["File Explorer", "Open With dialog"],
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "Medium",
+      "modificationImpact": "Changing the default value changes which program handles this file type for users without their own choice.",
+      "commonValues": ["(Default)", "Content Type", "PerceivedType"],
+      "commonChildKeys": ["OpenWithProgids", "ShellNew"],
+      "sources": [
+        { "title": "File Types", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/shell/fa-file-types", "authority": "Official" },
+        { "title": "Programmatic Identifiers", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/shell/fa-progids", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "shell.hkcr.ext.default",
+      "target": { "path": "HKEY_CLASSES_ROOT\\{Ext}", "isPattern": true, "valueName": "", "valueTypes": ["REG_SZ"] },
+      "title": "Associated ProgID",
+      "shortDescription": "Program identifier (ProgID) that handles this file type.",
+      "plainLanguageDescription": "Names the file type definition (for example txtfile) that tells Windows which program opens files with this extension and which icon to show.",
+      "category": "File associations", "owner": "Windows Shell",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "Medium",
+      "interpretation": "FreeFormString",
+      "valueFormat": "ProgID name, typically Vendor.Application or Vendor.Application.Version.",
+      "examples": [
+        { "title": "Text files", "setting": ".txt (Default) = txtfile", "outcome": "Double-clicking a .txt file uses the open command defined under HKEY_CLASSES_ROOT\\txtfile." }
+      ],
+      "sources": [
+        { "title": "File Types", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/shell/fa-file-types", "authority": "Official" },
+        { "title": "Programmatic Identifiers", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/shell/fa-progids", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "shell.hkcr.ext.contenttype",
+      "target": { "path": "HKEY_CLASSES_ROOT\\{Ext}", "isPattern": true, "valueName": "Content Type", "valueTypes": ["REG_SZ"] },
+      "title": "Content Type",
+      "shortDescription": "MIME type associated with this file name extension.",
+      "plainLanguageDescription": "The Internet media type of files with this extension, for example text/plain or image/png. Browsers and other components use it to decide how to handle the file.",
+      "category": "File associations", "owner": "Windows Shell",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "Low",
+      "interpretation": "FreeFormString",
+      "valueFormat": "MIME type: type/subtype.",
+      "sources": [
+        { "title": "File Types", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/shell/fa-file-types", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.hkcr.ext.openwithprogids.pattern",
+      "target": { "path": "HKEY_CLASSES_ROOT\\{Ext}\\OpenWithProgids", "isPattern": true },
+      "title": "OpenWithProgids",
+      "shortDescription": "Alternative programs offered for this file type in Open With.",
+      "plainLanguageDescription": "Each value name is a ProgID of an application that can open this file type. These applications appear in the Open With menu.",
+      "category": "File associations", "owner": "Windows Shell",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "Low",
+      "sources": [
+        { "title": "File Types", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/shell/fa-file-types", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.clsid",
+      "target": { "path": "HKEY_CLASSES_ROOT\\CLSID" },
+      "title": "CLSID",
+      "shortDescription": "Registration of COM classes, one subkey per class identifier.",
+      "plainLanguageDescription": "Software components (COM classes) used by Windows and applications are registered here. Each subkey is a class identifier (a GUID) and tells Windows which file implements the component.",
+      "technicalDescription": "A CLSID is a globally unique identifier that identifies a COM class object. Each class has a subkey named with its CLSID, containing server subkeys such as InprocServer32 or LocalServer32.",
+      "category": "COM registration", "owner": "COM",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "High",
+      "modificationImpact": "Incorrect changes can break applications, shell extensions and Windows features.",
+      "securityImplications": "COM hijacking: a per-user CLSID entry can override a machine-wide registration.",
+      "sources": [
+        { "title": "CLSID Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/com/clsid-key-hklm", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.clsid.class.pattern",
+      "target": { "path": "HKEY_CLASSES_ROOT\\CLSID\\{GUID}", "isPattern": true },
+      "title": "COM class",
+      "shortDescription": "Registration of one COM class.",
+      "plainLanguageDescription": "Describes one software component: its name (default value) and the file or program that implements it (InprocServer32 or LocalServer32 subkey).",
+      "category": "COM registration", "owner": "COM",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "High",
+      "commonChildKeys": ["InprocServer32", "LocalServer32", "ProgID", "TypeLib"],
+      "sources": [
+        { "title": "CLSID Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/com/clsid-key-hklm", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.clsid.inproc.pattern",
+      "target": { "path": "HKEY_CLASSES_ROOT\\CLSID\\{GUID}\\InprocServer32", "isPattern": true },
+      "title": "InprocServer32",
+      "shortDescription": "DLL that implements the COM class inside the calling process.",
+      "plainLanguageDescription": "Names the DLL file that is loaded into a program when it uses this component, and how the component handles threads.",
+      "technicalDescription": "Registers a 32-bit (or 64-bit) in-process server. The default value is the full path of the DLL; ThreadingModel specifies the threading model.",
+      "category": "COM registration", "owner": "COM",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "High",
+      "commonValues": ["(Default)", "ThreadingModel"],
+      "sources": [
+        { "title": "InprocServer32", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/com/inprocserver32", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "shell.clsid.inproc.default",
+      "target": { "path": "HKEY_CLASSES_ROOT\\CLSID\\{GUID}\\InprocServer32", "isPattern": true, "valueName": "", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "In-process server path",
+      "shortDescription": "Full path of the DLL implementing the COM class.",
+      "plainLanguageDescription": "The DLL that is loaded into a program when it creates this component.",
+      "category": "COM registration", "owner": "COM",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "High",
+      "interpretation": "FilePath",
+      "securityImplications": "Pointing this value to another DLL makes every program that uses the component load that DLL.",
+      "sources": [
+        { "title": "InprocServer32", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/com/inprocserver32", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "shell.clsid.inproc.threadingmodel",
+      "target": { "path": "HKEY_CLASSES_ROOT\\CLSID\\{GUID}\\InprocServer32", "isPattern": true, "valueName": "ThreadingModel", "valueTypes": ["REG_SZ"] },
+      "title": "ThreadingModel",
+      "shortDescription": "Threading model supported by the in-process COM class.",
+      "plainLanguageDescription": "Tells COM how the component can be used from multiple threads. It must match how the component was written.",
+      "category": "COM registration", "owner": "COM",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "High",
+      "interpretation": "Enumeration",
+      "supportedValues": [
+        { "value": "Apartment", "meaning": "Single-threaded apartment." },
+        { "value": "Both", "meaning": "Single-threaded or multithreaded apartment." },
+        { "value": "Free", "meaning": "Multithreaded apartment." },
+        { "value": "Neutral", "meaning": "Neutral apartment." }
+      ],
+      "absentBehavior": "When ThreadingModel is not present, the class is loaded into the main single-threaded apartment.",
+      "modificationImpact": "A wrong threading model can cause crashes or deadlocks in applications using the component.",
+      "sources": [
+        { "title": "InprocServer32", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/com/inprocserver32", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "shell.clsid.localserver.pattern",
+      "target": { "path": "HKEY_CLASSES_ROOT\\CLSID\\{GUID}\\LocalServer32", "isPattern": true },
+      "title": "LocalServer32",
+      "shortDescription": "Executable that implements the COM class in a separate process.",
+      "plainLanguageDescription": "Names the program that Windows starts when this component is used out of process. The default value is the program's path, optionally with command-line arguments.",
+      "category": "COM registration", "owner": "COM",
+      "scope": "Machine and current user (merged view)",
+      "riskLevel": "High",
+      "sources": [
+        { "title": "CLSID Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/com/clsid-key-hklm", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "apps.uninstall",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall" },
+      "title": "Uninstall",
+      "shortDescription": "Installed applications listed in Settings > Apps and Programs and Features.",
+      "plainLanguageDescription": "Each subkey describes one installed application: its name, version, publisher and the command used to remove it. Windows uses this information to list installed apps.",
+      "technicalDescription": "Windows Installer and other setup programs write application information to subkeys of this key; Add/Remove Programs (Programs and Features) reads it. 32-bit applications on 64-bit Windows register under SOFTWARE\\WOW6432Node; per-user installations use the same path under HKEY_CURRENT_USER.",
+      "category": "Installed applications", "owner": "Windows Installer and setup programs",
+      "affectedComponents": ["Settings > Apps", "Programs and Features"],
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "modificationImpact": "Removing a subkey hides the application from the installed apps list but leaves its files and settings in place, which can make clean removal harder.",
+      "sources": [
+        { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "apps.uninstall.app.pattern",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true },
+      "title": "Installed application",
+      "shortDescription": "Registration of one installed application.",
+      "plainLanguageDescription": "Describes one entry in the installed apps list. The key name is either a product code GUID (Windows Installer) or a name chosen by the setup program.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "commonValues": ["DisplayName", "DisplayVersion", "Publisher", "InstallLocation", "InstallDate", "UninstallString", "ModifyPath", "HelpLink", "URLInfoAbout"],
+      "deletionImpact": "The application disappears from the installed apps list but remains installed.",
+      "sources": [
+        { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.displayname",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "DisplayName", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "DisplayName",
+      "shortDescription": "Application name shown in the installed apps list.",
+      "plainLanguageDescription": "The name you see for this application in Settings > Apps and in Programs and Features.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Low", "interpretation": "FreeFormString",
+      "deletionImpact": "Entries without a display name are normally not shown in the installed apps list.",
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.displayversion",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "DisplayVersion", "valueTypes": ["REG_SZ"] },
+      "title": "DisplayVersion",
+      "shortDescription": "Version shown for the application in the installed apps list.",
+      "plainLanguageDescription": "The version number displayed to users. It is informational; changing it does not change the installed software.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Low", "interpretation": "FreeFormString",
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.publisher",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "Publisher", "valueTypes": ["REG_SZ"] },
+      "title": "Publisher",
+      "shortDescription": "Publisher shown for the application in the installed apps list.",
+      "plainLanguageDescription": "The company or person that published the application, as reported by its setup program. It is not a verified signature.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Low", "interpretation": "FreeFormString",
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.uninstallstring",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "UninstallString", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "UninstallString",
+      "shortDescription": "Command line that removes the application.",
+      "plainLanguageDescription": "The command Windows runs when you choose Uninstall for this application.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Medium", "interpretation": "ExecutablePath",
+      "modificationImpact": "An incorrect command can make the application impossible to uninstall through Settings, or run a different program when Uninstall is chosen.",
+      "examples": [ { "title": "Windows Installer product", "setting": "UninstallString = MsiExec.exe /X{product code GUID}", "outcome": "Choosing Uninstall starts Windows Installer to remove the product." } ],
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.modifypath",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "ModifyPath", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "ModifyPath",
+      "shortDescription": "Command line that changes or repairs the installation.",
+      "plainLanguageDescription": "The command run when you choose Modify for this application.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Medium", "interpretation": "ExecutablePath",
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.installlocation",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "InstallLocation", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "InstallLocation",
+      "shortDescription": "Folder where the application is installed.",
+      "plainLanguageDescription": "The installation folder reported by the setup program. Not every application sets it.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Low", "interpretation": "FilePath",
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.installdate",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "InstallDate", "valueTypes": ["REG_SZ"] },
+      "title": "InstallDate",
+      "shortDescription": "Date the application was installed, as recorded by its setup program.",
+      "plainLanguageDescription": "The installation date shown in the installed apps list.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Low", "interpretation": "FreeFormString",
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.helplink",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "HelpLink", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "HelpLink",
+      "shortDescription": "Support link for the application.",
+      "plainLanguageDescription": "A web address for technical support, as provided by the setup program.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Low", "interpretation": "Url",
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "apps.uninstall.urlinfoabout",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ApplicationId}", "isPattern": true, "valueName": "URLInfoAbout", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "URLInfoAbout",
+      "shortDescription": "Web address with information about the application.",
+      "plainLanguageDescription": "Publisher's information page for the application, as provided by the setup program.",
+      "category": "Installed applications", "owner": "The application's setup program",
+      "scope": "Machine", "riskLevel": "Low", "interpretation": "Url",
+      "sources": [ { "title": "Uninstall Registry Key", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key", "authority": "Official" } ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "desktop.controlpanel",
+      "target": { "path": "HKEY_CURRENT_USER\\Control Panel" },
+      "title": "Control Panel",
+      "shortDescription": "Your Control Panel and Settings preferences.",
+      "plainLanguageDescription": "Stores personal preferences such as desktop appearance, mouse, keyboard, accessibility and regional settings.",
+      "category": "Desktop preferences", "owner": "Windows",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "commonChildKeys": ["Accessibility", "Colors", "Desktop", "International", "Keyboard", "Mouse"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "desktop.desktop",
+      "target": { "path": "HKEY_CURRENT_USER\\Control Panel\\Desktop" },
+      "title": "Desktop",
+      "shortDescription": "Desktop appearance and behavior preferences of the current user.",
+      "plainLanguageDescription": "Holds desktop settings such as the wallpaper, screen saver and some visual effects and timing options.",
+      "category": "Desktop preferences", "owner": "Windows",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "commonValues": ["WallPaper", "WallpaperStyle", "TileWallpaper", "ScreenSaveActive", "MenuShowDelay"],
+      "technical": { "restartRequirement": "Many values are applied only at the next sign-in or when the setting is changed through Settings." },
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "desktop.wallpaper",
+      "target": { "path": "HKEY_CURRENT_USER\\Control Panel\\Desktop", "valueName": "WallPaper", "valueTypes": ["REG_SZ"] },
+      "title": "WallPaper",
+      "shortDescription": "Path of the desktop background image.",
+      "plainLanguageDescription": "The image file used as your desktop background. Changing only this value does not refresh the desktop immediately; Settings > Personalization > Background applies the change at once.",
+      "category": "Desktop preferences", "owner": "Windows",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "interpretation": "FilePath",
+      "examples": [ { "title": "Custom background", "setting": "WallPaper = C:\\Users\\<user>\\Pictures\\Mountains.jpg", "outcome": "After the desktop refreshes (for example at the next sign-in) the picture becomes the background." } ],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    }
+  ]
+}

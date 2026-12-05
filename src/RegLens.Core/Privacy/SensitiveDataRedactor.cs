@@ -1,0 +1,92 @@
+using System.Text.RegularExpressions;
+
+namespace RegLens.Core.Privacy;
+
+public sealed record RedactionResult(string Text, IReadOnlyList<string> Redactions)
+{
+    public bool WasRedacted => Redactions.Count > 0;
+}
+
+/// <summary>
+/// Minimizes potentially identifying information in registry paths, value names and text before it
+/// leaves the machine or is written to logs.
+/// </summary>
+public sealed partial class SensitiveDataRedactor
+{
+    private readonly string? _userName;
+    private readonly string? _machineName;
+
+    public SensitiveDataRedactor(string? userName = null, string? machineName = null)
+    {
+        _userName = Valid(userName ?? SafeGet(() => Environment.UserName));
+        _machineName = Valid(machineName ?? SafeGet(() => Environment.MachineName));
+    }
+
+    private static string? Valid(string? s) => string.IsNullOrWhiteSpace(s) || s.Length < 3 ? null : s;
+
+    private static string? SafeGet(Func<string> f)
+    {
+        try { return f(); } catch { return null; }
+    }
+
+    public RedactionResult Redact(string? input)
+    {
+        if (string.IsNullOrEmpty(input)) return new RedactionResult(input ?? string.Empty, []);
+        var applied = new List<string>();
+        var text = input;
+
+        text = Replace(text, DomainSidRegex(), m => m.Groups[1].Value + "<SID>", "Security identifier", applied);
+        text = Replace(text, ProfilePathRegex(), m => IsSharedProfile(m.Groups[2].Value) ? m.Value : m.Groups[1].Value + "<user>", "User profile path", applied);
+        text = Replace(text, EmailRegex(), _ => "<email>", "Email address", applied);
+        text = Replace(text, EnumInstanceRegex(), m => m.Groups[1].Value + "<device-instance>", "Device instance identifier", applied);
+        text = Replace(text, TokenRegex(), _ => "<token>", "Long token-like string", applied);
+
+        if (_userName is not null && text.Contains(_userName, StringComparison.OrdinalIgnoreCase))
+        {
+            text = Regex.Replace(text, Regex.Escape(_userName), "<user>", RegexOptions.IgnoreCase);
+            applied.Add("User name");
+        }
+        if (_machineName is not null && text.Contains(_machineName, StringComparison.OrdinalIgnoreCase))
+        {
+            text = Regex.Replace(text, Regex.Escape(_machineName), "<computer>", RegexOptions.IgnoreCase);
+            applied.Add("Computer name");
+        }
+
+        return new RedactionResult(text, applied.Distinct().ToList());
+    }
+
+    private static bool IsSharedProfile(string name) =>
+        name.Equals("Public", StringComparison.OrdinalIgnoreCase) || name.Equals("Default", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("All Users", StringComparison.OrdinalIgnoreCase) || name.StartsWith('%') || name.StartsWith('<');
+
+    private static string Replace(string text, Regex regex, MatchEvaluator evaluator, string label, List<string> applied)
+    {
+        var changed = false;
+        var result = regex.Replace(text, m =>
+        {
+            var replacement = evaluator(m);
+            if (!string.Equals(replacement, m.Value, StringComparison.Ordinal)) changed = true;
+            return replacement;
+        });
+        if (changed) applied.Add(label);
+        return result;
+    }
+
+    // Domain and local account SIDs (S-1-5-21-...) identify specific accounts; well-known SIDs are kept.
+    [GeneratedRegex(@"(S-1-5-21-)\d+-\d+-\d+(-\d+)?", RegexOptions.IgnoreCase)]
+    private static partial Regex DomainSidRegex();
+
+    [GeneratedRegex(@"([A-Za-z]:\\Users\\)([^\\""%\s]+)", RegexOptions.IgnoreCase)]
+    private static partial Regex ProfilePathRegex();
+
+    [GeneratedRegex(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")]
+    private static partial Regex EmailRegex();
+
+    // Device instance segments beneath Enum\<bus>\<device>\ commonly contain serial numbers.
+    [GeneratedRegex(@"(\\Enum\\[^\\]+\\[^\\]+\\)([^\\]+)", RegexOptions.IgnoreCase)]
+    private static partial Regex EnumInstanceRegex();
+
+    // Long base64/hex runs that are not GUIDs.
+    [GeneratedRegex(@"(?<![{\-0-9A-Za-z])[A-Za-z0-9+/=_\-]{40,}(?![}\-0-9A-Za-z])")]
+    private static partial Regex TokenRegex();
+}

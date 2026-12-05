@@ -1,0 +1,272 @@
+{
+  "manifest": {
+    "format": "reglens-knowledge-package",
+    "schemaVersion": 1,
+    "id": "reglens.core.startup",
+    "name": "RegLens Core: Application startup and sign-in",
+    "version": "1.0.0",
+    "publisher": "RegLens",
+    "description": "Run and RunOnce keys, startup approval state, sign-in shell configuration and Image File Execution Options.",
+    "createdUtc": "2026-12-05T00:00:00Z",
+    "entryCount": 15
+  },
+  "entries": [
+    {
+      "entryType": "key", "id": "startup.hklm.run",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run" },
+      "title": "Run (all users)",
+      "shortDescription": "Programs that start automatically each time any user signs in.",
+      "plainLanguageDescription": "This key contains entries that Windows uses to automatically launch applications when users sign in. Each value is one program: the value name is a label and the data is the command line to run. Entries here apply to every user of the computer.",
+      "technicalDescription": "Run keys cause programs to run each time a user logs on. The data of each value is a command line. This is one of several startup mechanisms: others include the per-user Run key, the Startup folders, scheduled tasks and Windows services, which are configured elsewhere and are not affected by this key.",
+      "purpose": "Start helper applications automatically at sign-in.",
+      "category": "Application startup", "owner": "Windows Shell",
+      "affectedComponents": ["Sign-in", "File Explorer", "Task Manager Startup apps"],
+      "scope": "Machine (all users)",
+      "riskLevel": "Medium",
+      "modificationImpact": "Removing an entry can prevent the associated application from being launched through this registry location. It does not uninstall the application.",
+      "deletionImpact": "Deleting the whole key stops all programs registered here from starting at sign-in and may break software that expects the key to exist.",
+      "securityImplications": "A common persistence location for unwanted software and malware. Review unfamiliar entries, but do not remove entries merely because they are unfamiliar.",
+      "examples": [
+        { "title": "Synchronization helper", "description": "A synchronization utility or background helper application may register an entry here so that it starts automatically after sign-in.", "setting": "\"SyncHelper\" = \"C:\\Program Files\\Contoso\\SyncHelper.exe\" /background", "outcome": "The helper starts in the background whenever any user signs in." },
+        { "title": "Removing an entry", "description": "Deleting the value only stops the automatic start.", "setting": "Value \"SyncHelper\" deleted", "outcome": "The program remains installed and can still be started manually." }
+      ],
+      "commonValues": ["Any number of values; each value name is chosen by the application."],
+      "relatedEntries": ["HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce"],
+      "technical": { "requiredPermissions": "Administrator rights to modify." },
+      "sources": [
+        { "title": "Run and RunOnce Registry Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "startup.hkcu.run",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" },
+      "title": "Run (current user)",
+      "shortDescription": "Programs that start automatically when you sign in.",
+      "plainLanguageDescription": "Lists programs that Windows starts every time you (only you) sign in. Each value is one program: the value name is a label and the data is the command line.",
+      "technicalDescription": "Per-user Run key; programs listed here run each time the current user logs on. Unlike the HKEY_LOCAL_MACHINE Run key, entries here affect only this user and can be changed without administrator rights. Startup folders, scheduled tasks and services are separate mechanisms.",
+      "purpose": "Start per-user applications automatically at sign-in.",
+      "category": "Application startup", "owner": "Windows Shell",
+      "affectedComponents": ["Sign-in", "Task Manager Startup apps"],
+      "scope": "Current user",
+      "riskLevel": "Medium",
+      "modificationImpact": "Removing an entry can prevent the associated application from being launched through this registry location. It does not uninstall the application.",
+      "securityImplications": "Writable without administrator rights, which makes it a common persistence location for unwanted software.",
+      "examples": [
+        { "title": "Chat or cloud storage client", "description": "Applications that offer a \"Start when I sign in\" option commonly add a value here when the option is turned on and remove it when it is turned off.", "setting": "\"ContosoChat\" = \"C:\\Users\\<user>\\AppData\\Local\\Contoso\\Chat.exe\" --minimized", "outcome": "The chat client starts minimized after you sign in." }
+      ],
+      "relatedEntries": ["HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run"],
+      "sources": [
+        { "title": "Run and RunOnce Registry Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "startup.hklm.runonce",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce" },
+      "title": "RunOnce (all users)",
+      "shortDescription": "Programs that run one time at the next sign-in, then are removed.",
+      "plainLanguageDescription": "Installers use this key to finish work after a restart. Each entry runs once at the next sign-in and is then removed automatically.",
+      "technicalDescription": "By default, a RunOnce value is deleted before its command line runs. Prefixing the value name with an exclamation point (!) defers deletion until after the command runs. RunOnce keys are ignored in Safe Mode unless the value name is prefixed with an asterisk (*).",
+      "category": "Application startup", "owner": "Windows Shell",
+      "scope": "Machine (all users)",
+      "riskLevel": "Medium",
+      "modificationImpact": "Removing a pending entry cancels that one-time action, which may leave an installation or update incomplete.",
+      "examples": [
+        { "title": "Completing an installation", "description": "A setup program that must replace files in use can register a RunOnce entry that completes the installation after the next restart.", "setting": "\"ContosoSetupFinish\" = \"C:\\ProgramData\\Contoso\\finish.exe\"", "outcome": "The command runs once at the next sign-in and the value disappears." }
+      ],
+      "sources": [
+        { "title": "Run and RunOnce Registry Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "startup.hkcu.runonce",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce" },
+      "title": "RunOnce (current user)",
+      "shortDescription": "Programs that run one time at your next sign-in, then are removed.",
+      "plainLanguageDescription": "Each entry runs once the next time you sign in and is then removed automatically.",
+      "technicalDescription": "Per-user RunOnce key. Values are deleted before their command lines run unless the name starts with '!'; values prefixed with '*' also run in Safe Mode.",
+      "category": "Application startup", "owner": "Windows Shell",
+      "scope": "Current user",
+      "riskLevel": "Medium",
+      "modificationImpact": "Removing a pending entry cancels that one-time action.",
+      "sources": [
+        { "title": "Run and RunOnce Registry Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "startup.run.value.hklm",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", "isPattern": true, "valueName": "{EntryName:.+}", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "Startup entry",
+      "shortDescription": "Command line that Windows runs when a user signs in.",
+      "plainLanguageDescription": "The name is a label chosen by the application. The data is the program (and its arguments) that starts automatically at sign-in for every user.",
+      "technicalDescription": "A Run key value whose data is a command line. The documentation limits the command line to 260 characters.",
+      "category": "Application startup", "owner": "The application named in the command line",
+      "scope": "Machine (all users)",
+      "riskLevel": "Medium",
+      "interpretation": "ExecutablePath",
+      "valueFormat": "Command line: an executable path (quoted when it contains spaces) optionally followed by arguments.",
+      "constraints": "Command line no longer than 260 characters.",
+      "modificationImpact": "Changing the data changes which program starts at sign-in.",
+      "deletionImpact": "The program no longer starts automatically through this entry. It is not uninstalled.",
+      "securityImplications": "Verify that the referenced executable is expected and located in a trusted folder.",
+      "sources": [
+        { "title": "Run and RunOnce Registry Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "startup.run.value.hkcu",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", "isPattern": true, "valueName": "{EntryName:.+}", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "Startup entry",
+      "shortDescription": "Command line that Windows runs when you sign in.",
+      "plainLanguageDescription": "The name is a label chosen by the application. The data is the program (and its arguments) that starts automatically when you sign in.",
+      "technicalDescription": "A Run key value whose data is a command line. The documentation limits the command line to 260 characters.",
+      "category": "Application startup", "owner": "The application named in the command line",
+      "scope": "Current user",
+      "riskLevel": "Medium",
+      "interpretation": "ExecutablePath",
+      "valueFormat": "Command line: an executable path (quoted when it contains spaces) optionally followed by arguments.",
+      "constraints": "Command line no longer than 260 characters.",
+      "modificationImpact": "Changing the data changes which program starts at sign-in.",
+      "deletionImpact": "The program no longer starts automatically through this entry. It is not uninstalled.",
+      "sources": [
+        { "title": "Run and RunOnce Registry Keys", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "startup.startupapproved.run",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run" },
+      "title": "StartupApproved\\Run",
+      "shortDescription": "Records which startup entries are enabled or disabled in Task Manager and Settings.",
+      "plainLanguageDescription": "When you disable a startup app in Task Manager or in Settings > Apps > Startup, Windows keeps the original Run entry and records the disabled state here instead. Value names match the names of Run entries.",
+      "technicalDescription": "Values are REG_BINARY. The binary layout is not publicly documented; edit startup state through Task Manager or Settings rather than by changing these bytes.",
+      "category": "Application startup", "owner": "Windows Shell",
+      "scope": "Current user",
+      "riskLevel": "Low",
+      "modificationImpact": "Changing values can enable or disable startup apps in ways that Task Manager shows differently from what actually happens.",
+      "relatedEntries": ["HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "startup.winlogon",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon" },
+      "title": "Winlogon",
+      "shortDescription": "Configuration of the Windows sign-in process.",
+      "plainLanguageDescription": "Controls what happens when a user signs in, including which program becomes the desktop shell. Incorrect changes can make it impossible to sign in.",
+      "category": "Sign-in", "owner": "Winlogon",
+      "affectedComponents": ["Sign-in", "Desktop shell"],
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "modificationImpact": "Errors can prevent users from signing in or leave them with no desktop.",
+      "securityImplications": "Values such as Shell and Userinit are frequently abused for persistence.",
+      "commonValues": ["Shell", "Userinit", "AutoAdminLogon", "DefaultUserName"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "startup.winlogon.shell",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon", "valueName": "Shell", "valueTypes": ["REG_SZ"] },
+      "title": "Shell",
+      "shortDescription": "Program started as the user's desktop shell after sign-in.",
+      "plainLanguageDescription": "Names the program that provides the desktop, taskbar and Start menu after sign-in. On a standard installation it is explorer.exe.",
+      "category": "Sign-in", "owner": "Winlogon",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "interpretation": "ExecutablePath",
+      "modificationImpact": "Replacing the value changes or removes the desktop for all users; an invalid program leaves users with a blank screen after sign-in.",
+      "securityImplications": "Unexpected programs in this value are a strong indicator of unwanted persistence.",
+      "examples": [
+        { "title": "Standard configuration", "setting": "Shell = explorer.exe", "outcome": "File Explorer provides the desktop, taskbar and Start menu." },
+        { "title": "Kiosk-style configuration", "description": "Dedicated devices can launch a single application instead of the normal desktop.", "setting": "Shell = C:\\Kiosk\\KioskApp.exe", "outcome": "Users see only the kiosk application after signing in." }
+      ],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "startup.winlogon.userinit",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon", "valueName": "Userinit", "valueTypes": ["REG_SZ"] },
+      "title": "Userinit",
+      "shortDescription": "Programs that Winlogon runs when a user signs in.",
+      "plainLanguageDescription": "Normally points to userinit.exe, which sets up the user's environment and then starts the shell. The path is usually followed by a comma.",
+      "category": "Sign-in", "owner": "Winlogon",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "interpretation": "ExecutablePath",
+      "valueFormat": "Comma-separated list of executable paths.",
+      "modificationImpact": "An incorrect value can prevent every user from signing in.",
+      "securityImplications": "Additional entries in this list run at every sign-in and are a known persistence technique.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "startup.ifeo",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options" },
+      "title": "Image File Execution Options",
+      "shortDescription": "Per-executable options that change how programs are launched.",
+      "plainLanguageDescription": "Contains a subkey per program file name (for example notepad.exe) with options used mainly by developers and diagnostic tools, such as attaching a debugger when the program starts.",
+      "category": "Application startup", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "securityImplications": "The Debugger value can redirect the launch of any program to another executable; it is abused by malware and accessibility-feature backdoors.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "startup.ifeo.exe.pattern",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\{Executable}", "isPattern": true },
+      "title": "Execution options for one program",
+      "shortDescription": "Launch options for the program file with this name.",
+      "plainLanguageDescription": "Options here apply to every program file with this name, regardless of its folder.",
+      "category": "Application startup", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "startup.ifeo.debugger",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\{Executable}", "isPattern": true, "valueName": "Debugger", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "Debugger",
+      "shortDescription": "Program launched instead of the target program, with the target's command line.",
+      "plainLanguageDescription": "When this value exists, starting the program actually starts the program named here, which receives the original command line. Developers use it to attach a debugger automatically.",
+      "category": "Application startup", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "ExecutablePath",
+      "modificationImpact": "The target program may stop starting normally.",
+      "deletionImpact": "The program starts normally again.",
+      "securityImplications": "An unexpected Debugger value, especially for accessibility tools such as sethc.exe or utilman.exe, is a well-known attack technique.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "startup.apppaths",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths" },
+      "title": "App Paths",
+      "shortDescription": "Registers application executables so they can be started by name.",
+      "plainLanguageDescription": "Lets you start a program by typing its file name (for example in the Run dialog) even though its folder is not in PATH. Each subkey is named after an executable file.",
+      "technicalDescription": "Application registration used by ShellExecuteEx. Each subkey is named for the executable file name (for example App.exe). Its default value holds the fully qualified path of the application; the optional Path value supplies directories added to PATH when the application is launched through ShellExecuteEx.",
+      "category": "Application registration", "owner": "Windows Shell",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "modificationImpact": "Changes which file runs when a program is started by name from the shell.",
+      "sources": [
+        { "title": "Application Registration", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/shell/app-registration", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "startup.apppaths.default",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\{Executable}", "isPattern": true, "valueName": "", "valueTypes": ["REG_SZ", "REG_EXPAND_SZ"] },
+      "title": "Application path",
+      "shortDescription": "Fully qualified path of the registered application.",
+      "plainLanguageDescription": "The program file that Windows starts when this application is launched by name.",
+      "category": "Application registration", "owner": "Windows Shell",
+      "scope": "Machine",
+      "riskLevel": "Medium",
+      "interpretation": "ExecutablePath",
+      "sources": [
+        { "title": "Application Registration", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/shell/app-registration", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "manifest": {
+    "format": "reglens-knowledge-package",
+    "schemaVersion": 1,
+    "id": "reglens.core.system",
+    "name": "RegLens Core: System configuration, security and network",
+    "version": "1.0.0",
+    "publisher": "RegLens",
+    "description": "Control sets, Session Manager, environment variables, LSA, device enumeration, TCP/IP, user profiles, Windows version information and policy locations.",
+    "createdUtc": "2026-12-05T00:00:00Z",
+    "entryCount": 27
+  },
+  "entries": [
+    {
+      "entryType": "key", "id": "system.control",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control" },
+      "title": "Control",
+      "shortDescription": "System-wide parameters that control how Windows starts and operates.",
+      "plainLanguageDescription": "Contains low-level configuration read while Windows starts, such as Session Manager settings, device classes and security authority settings.",
+      "technicalDescription": "The Control tree contains information for controlling system startup and some aspects of device configuration.",
+      "category": "Windows system configuration", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "modificationImpact": "Incorrect changes can prevent Windows from starting.",
+      "commonChildKeys": ["Class", "Lsa", "SafeBoot", "Session Manager", "Terminal Server", "Power"],
+      "sources": [
+        { "title": "HKLM\\SYSTEM\\CurrentControlSet\\Control Registry Tree", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-control-registry-tree", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.currentcontrolset",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet" },
+      "title": "CurrentControlSet",
+      "shortDescription": "The control set Windows is currently using.",
+      "plainLanguageDescription": "Windows keeps one or more numbered copies of its startup configuration (ControlSet001, …). CurrentControlSet is a link to the copy in use, so changes here are changes to that copy.",
+      "category": "Windows system configuration", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "commonChildKeys": ["Control", "Enum", "Hardware Profiles", "Services"],
+      "relatedEntries": ["HKEY_LOCAL_MACHINE\\SYSTEM\\Select"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.controlset.pattern",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet:ControlSet\\d{3}}", "isPattern": true },
+      "title": "Stored control set",
+      "shortDescription": "A stored copy of the system startup configuration.",
+      "plainLanguageDescription": "One numbered copy of the startup configuration. The Select key records which copy is current; CurrentControlSet points to it.",
+      "category": "Windows system configuration", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "relatedEntries": ["HKEY_LOCAL_MACHINE\\SYSTEM\\Select", "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.select",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\Select" },
+      "title": "Select",
+      "shortDescription": "Records which stored control set is current, default and last known good.",
+      "plainLanguageDescription": "Numbers in this key tell Windows which ControlSet00n copy to use. Editing them can make Windows start with an outdated or broken configuration.",
+      "category": "Windows system configuration", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "commonValues": ["Current", "Default", "Failed", "LastKnownGood"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.sessionmanager",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager" },
+      "title": "Session Manager",
+      "shortDescription": "Settings used by the Session Manager while Windows starts.",
+      "plainLanguageDescription": "Contains early startup settings such as system environment variables, pending file operations and memory management options.",
+      "category": "Windows system configuration", "owner": "Session Manager (smss.exe)",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "modificationImpact": "Incorrect changes can prevent Windows from starting.",
+      "commonChildKeys": ["Environment", "Memory Management", "kernel", "Power"],
+      "commonValues": ["BootExecute", "PendingFileRenameOperations"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "system.pendingfilerename",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager", "valueName": "PendingFileRenameOperations", "valueTypes": ["REG_MULTI_SZ"] },
+      "title": "PendingFileRenameOperations",
+      "shortDescription": "File moves and deletions scheduled to happen at the next restart.",
+      "plainLanguageDescription": "When a program needs to replace or delete a file that is in use, Windows records the operation here and performs it during the next restart. Installers and updates use this.",
+      "technicalDescription": "Written by MoveFileEx with MOVEFILE_DELAY_UNTIL_REBOOT. Each operation is stored as a pair of strings: source and destination for a rename, or source and an empty destination for a deletion.",
+      "category": "Windows system configuration", "owner": "Session Manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "MultiString",
+      "valueFormat": "Pairs of strings: source path, destination path (empty destination = delete).",
+      "modificationImpact": "Removing entries can leave an installation or update incomplete.",
+      "examples": [
+        { "title": "Update pending", "description": "Many installers ask for a restart because operations are pending here.", "setting": "\\??\\C:\\Program Files\\Contoso\\app.dll.new → \\??\\C:\\Program Files\\Contoso\\app.dll", "outcome": "At the next restart the new file replaces the old one before applications can lock it." }
+      ],
+      "technical": { "restartRequirement": "Operations are performed at the next restart." },
+      "sources": [
+        { "title": "MoveFileExW function (winbase.h)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw", "authority": "Official", "section": "MOVEFILE_DELAY_UNTIL_REBOOT" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.environment.machine",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment" },
+      "title": "System environment variables",
+      "shortDescription": "Environment variables that apply to all users and system processes.",
+      "plainLanguageDescription": "Holds the system environment variables shown in System Properties > Environment Variables, such as Path, TEMP and windir. Each value is one variable.",
+      "technicalDescription": "To add or modify system environment variables programmatically, they are written to this key and a WM_SETTINGCHANGE message with lParam set to \"Environment\" is broadcast so that applications pick up the change.",
+      "category": "Environment variables", "owner": "Windows",
+      "affectedComponents": ["All processes started after the change"],
+      "scope": "Machine",
+      "riskLevel": "High",
+      "modificationImpact": "Already running programs keep their old environment. Breaking Path can prevent programs and scripts from finding their files.",
+      "technical": { "restartRequirement": "New processes see the change after the setting-change broadcast; running processes do not." },
+      "sources": [
+        { "title": "Environment Variables", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.environment.user",
+      "target": { "path": "HKEY_CURRENT_USER\\Environment" },
+      "title": "User environment variables",
+      "shortDescription": "Environment variables of the current user.",
+      "plainLanguageDescription": "Holds your personal environment variables (the upper list in System Properties > Environment Variables). They are combined with the system variables for programs you start.",
+      "technicalDescription": "User environment variables are stored in this key. Applications are notified of changes through a WM_SETTINGCHANGE broadcast with lParam \"Environment\".",
+      "category": "Environment variables", "owner": "Windows",
+      "scope": "Current user",
+      "riskLevel": "Medium",
+      "modificationImpact": "Affects programs you start after the change.",
+      "sources": [
+        { "title": "Environment Variables", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "value", "id": "system.environment.path.machine",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment", "valueName": "Path", "valueTypes": ["REG_EXPAND_SZ", "REG_SZ"] },
+      "title": "Path (system)",
+      "shortDescription": "Folders searched for programs, shared by all users.",
+      "plainLanguageDescription": "A semicolon-separated list of folders. When you run a program by name, Windows looks for it in these folders. The user Path is appended to this list.",
+      "category": "Environment variables", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "EnvironmentPath",
+      "valueFormat": "Semicolon-separated list of folders; may contain %VARIABLE% references.",
+      "modificationImpact": "Removing folders can break programs and scripts; adding user-writable folders can be a security risk.",
+      "securityImplications": "Folders that standard users can write to should not appear before system folders.",
+      "examples": [
+        { "title": "Adding a tools folder", "setting": "Path = %SystemRoot%\\system32;%SystemRoot%;C:\\Tools", "outcome": "Programs in C:\\Tools can be started from any command prompt by name." }
+      ],
+      "verification": { "status": "AIInferred", "notes": "Storage location verified by the Environment Variables documentation; the description of Path semantics was curated with AI assistance." }
+    },
+    {
+      "entryType": "value", "id": "system.environment.path.user",
+      "target": { "path": "HKEY_CURRENT_USER\\Environment", "valueName": "Path", "valueTypes": ["REG_EXPAND_SZ", "REG_SZ"] },
+      "title": "Path (user)",
+      "shortDescription": "Additional folders searched for programs for the current user.",
+      "plainLanguageDescription": "Your personal list of folders to search for programs. It is added after the system Path.",
+      "category": "Environment variables", "owner": "Windows",
+      "scope": "Current user",
+      "riskLevel": "Medium",
+      "interpretation": "EnvironmentPath",
+      "valueFormat": "Semicolon-separated list of folders; may contain %VARIABLE% references.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.lsa",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Lsa" },
+      "title": "Lsa",
+      "shortDescription": "Configuration of the Local Security Authority (authentication and credential protection).",
+      "plainLanguageDescription": "Contains settings for how Windows authenticates users and protects credentials. Many are security baseline settings managed by Group Policy.",
+      "category": "Security configuration", "owner": "Local Security Authority (lsass.exe)",
+      "affectedComponents": ["Sign-in", "Authentication packages", "Credential protection"],
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "modificationImpact": "Incorrect changes can weaken security or prevent users from signing in.",
+      "commonValues": ["RunAsPPL", "LmCompatibilityLevel", "Authentication Packages", "Security Packages"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "system.lsa.runasppl",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Lsa", "valueName": "RunAsPPL", "valueTypes": ["REG_DWORD"] },
+      "title": "RunAsPPL",
+      "shortDescription": "Runs the LSA process as a protected process (LSA protection).",
+      "plainLanguageDescription": "When enabled, Windows protects the process that holds sign-in credentials so that other programs cannot read its memory or inject code into it.",
+      "technicalDescription": "Enables added LSA protection. Value 2 (enabled without a UEFI variable lock) is available on Windows 11 version 22H2 and later.",
+      "category": "Security configuration", "owner": "Local Security Authority",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "interpretation": "Enumeration",
+      "supportedValues": [
+        { "value": "1", "meaning": "LSA protection enabled with a UEFI variable lock (on systems with Secure Boot)." },
+        { "value": "2", "meaning": "LSA protection enabled without a UEFI variable lock (Windows 11 version 22H2 and later)." }
+      ],
+      "modificationImpact": "Third-party authentication plug-ins and drivers that are not signed for protected processes may stop loading.",
+      "technical": { "restartRequirement": "Requires a restart.", "groupPolicy": "Can also be configured by the 'Configure LSASS to run as a protected process' policy." },
+      "sources": [
+        { "title": "Configure added LSA protection", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.safeboot",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\SafeBoot" },
+      "title": "SafeBoot",
+      "shortDescription": "Drivers and services allowed to load in Safe Mode.",
+      "plainLanguageDescription": "Lists what Windows loads when started in Safe Mode (Minimal) and Safe Mode with Networking (Network). Damage here can make Safe Mode unusable.",
+      "category": "Boot configuration", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "Critical",
+      "commonChildKeys": ["Minimal", "Network"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.enum",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Enum" },
+      "title": "Enum",
+      "shortDescription": "Plug and Play information about devices that are or have been present.",
+      "plainLanguageDescription": "Windows records every device it detects here, organized by the bus or enumerator that found it (for example PCI, USB, HID). It is managed by Plug and Play; use Device Manager instead of editing it.",
+      "technicalDescription": "The Enum tree contains information about devices on the system. The Plug and Play manager creates a subkey for each enumerator and device instance. Drivers and applications should not access or modify these keys directly.",
+      "category": "Devices", "owner": "Plug and Play manager",
+      "affectedComponents": ["Device Manager", "Device drivers"],
+      "scope": "Machine",
+      "riskLevel": "High",
+      "modificationImpact": "Changes can cause devices to stop working or be reinstalled. Many subkeys are protected even from administrators.",
+      "sources": [
+        { "title": "HKLM\\SYSTEM\\CurrentControlSet\\Enum Registry Tree", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-enum-registry-tree", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.enum.device.pattern",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Enum\\{Enumerator}\\{DeviceId}", "isPattern": true },
+      "title": "Device",
+      "shortDescription": "A device type found by an enumerator (bus driver).",
+      "plainLanguageDescription": "Groups all instances of one kind of device, for example a particular USB device model. Each instance is a subkey.",
+      "category": "Devices", "owner": "Plug and Play manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "sources": [
+        { "title": "HKLM\\SYSTEM\\CurrentControlSet\\Enum Registry Tree", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-enum-registry-tree", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.enum.instance.pattern",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Enum\\{Enumerator}\\{DeviceId}\\{InstanceId}", "isPattern": true },
+      "title": "Device instance",
+      "shortDescription": "One specific device instance detected by Plug and Play.",
+      "plainLanguageDescription": "Information about one physical or virtual device, such as its hardware IDs, installed driver and friendly name. The key name may contain a serial number.",
+      "category": "Devices", "owner": "Plug and Play manager",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "commonValues": ["DeviceDesc", "HardwareID", "CompatibleIDs", "Driver", "Service", "FriendlyName", "Mfg"],
+      "commonChildKeys": ["Device Parameters", "Properties"],
+      "securityImplications": "Instance identifiers can include device serial numbers; RegLens redacts them before any external submission.",
+      "sources": [
+        { "title": "HKLM\\SYSTEM\\CurrentControlSet\\Enum Registry Tree", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-enum-registry-tree", "authority": "Official" }
+      ],
+      "verification": { "status": "Verified", "notes": "Summarized from the referenced Microsoft documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.tcpip.parameters",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters" },
+      "title": "TCP/IP Parameters",
+      "shortDescription": "Global configuration of the IPv4 TCP/IP stack.",
+      "plainLanguageDescription": "Holds computer-wide network settings such as the host name, primary DNS suffix and per-adapter configuration (under Interfaces).",
+      "category": "Network configuration", "owner": "TCP/IP (Tcpip driver)",
+      "affectedComponents": ["Networking", "DNS resolution"],
+      "scope": "Machine",
+      "riskLevel": "High",
+      "modificationImpact": "Incorrect changes can disconnect the computer from the network.",
+      "commonChildKeys": ["Interfaces", "PersistentRoutes"],
+      "commonValues": ["Hostname", "Domain", "NV Hostname", "SearchList"],
+      "technical": { "restartRequirement": "Many changes require a restart or reconnecting the adapter." },
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.tcpip.interface.pattern",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SYSTEM\\{ControlSet}\\Services\\Tcpip\\Parameters\\Interfaces\\{GUID}", "isPattern": true },
+      "title": "Network interface (IPv4)",
+      "shortDescription": "IPv4 configuration of one network adapter.",
+      "plainLanguageDescription": "Stores the IP address settings of one network adapter, for example whether DHCP is used, static addresses, gateways and DNS servers.",
+      "category": "Network configuration", "owner": "TCP/IP (Tcpip driver)",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "commonValues": ["EnableDHCP", "IPAddress", "SubnetMask", "DefaultGateway", "NameServer", "DhcpIPAddress"],
+      "modificationImpact": "Configure adapters through Settings or ncpa.cpl; manual edits can disconnect the adapter.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.profilelist",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList" },
+      "title": "ProfileList",
+      "shortDescription": "User profiles known to this computer and their folder locations.",
+      "plainLanguageDescription": "Contains one subkey per user account that has a profile on this computer, recording where the profile folder is. Damage here can cause users to get a temporary profile.",
+      "category": "User profiles", "owner": "User Profile Service",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "commonValues": ["Default", "ProfilesDirectory", "ProgramData", "Public"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.profilelist.sid.pattern",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\{SID}", "isPattern": true },
+      "title": "User profile registration",
+      "shortDescription": "Profile information for one account, identified by its SID.",
+      "plainLanguageDescription": "Records where the profile folder of one account is located and its state.",
+      "category": "User profiles", "owner": "User Profile Service",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "commonValues": ["ProfileImagePath", "Flags", "State", "Sid"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "system.profilelist.profileimagepath",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\{SID}", "isPattern": true, "valueName": "ProfileImagePath", "valueTypes": ["REG_EXPAND_SZ", "REG_SZ"] },
+      "title": "ProfileImagePath",
+      "shortDescription": "Folder of the user profile.",
+      "plainLanguageDescription": "The folder that contains this account's profile, for example C:\\Users\\name.",
+      "category": "User profiles", "owner": "User Profile Service",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "FilePath",
+      "modificationImpact": "Pointing to a wrong folder causes Windows to load a different or temporary profile at sign-in.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.ntcurrentversion",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion" },
+      "title": "Windows NT\\CurrentVersion",
+      "shortDescription": "Information about the installed Windows version and core sign-in settings.",
+      "plainLanguageDescription": "Records the Windows edition, version and build that are installed, together with subkeys for sign-in, fonts, profiles and other core settings.",
+      "category": "Windows system configuration", "owner": "Windows",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "commonValues": ["ProductName", "EditionID", "DisplayVersion", "CurrentBuild", "UBR", "InstallDate", "RegisteredOwner"],
+      "commonChildKeys": ["Winlogon", "ProfileList", "Fonts", "Image File Execution Options"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "system.ntcurrentversion.currentbuild",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", "valueName": "CurrentBuild", "valueTypes": ["REG_SZ"] },
+      "title": "CurrentBuild",
+      "shortDescription": "Build number of the installed Windows release.",
+      "plainLanguageDescription": "The Windows build number, for example 22631. Windows 11 builds start at 22000.",
+      "category": "Windows system configuration", "owner": "Windows Setup",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "Number",
+      "modificationImpact": "Changing it does not change the installed Windows version, but can mislead installers and updates.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "system.ntcurrentversion.displayversion",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", "valueName": "DisplayVersion", "valueTypes": ["REG_SZ"] },
+      "title": "DisplayVersion",
+      "shortDescription": "Marketing version of the installed Windows release, such as 23H2.",
+      "plainLanguageDescription": "The version name shown in Settings > System > About.",
+      "category": "Windows system configuration", "owner": "Windows Setup",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "FreeFormString",
+      "modificationImpact": "Changing it does not change the installed Windows version.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "value", "id": "system.ntcurrentversion.productname",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", "valueName": "ProductName", "valueTypes": ["REG_SZ"] },
+      "title": "ProductName",
+      "shortDescription": "Product name of the installed Windows edition.",
+      "plainLanguageDescription": "Name of the Windows edition, for example \"Windows 10 Pro\". On Windows 11 this value may still say \"Windows 10\" for compatibility; use the build number to tell them apart.",
+      "category": "Windows system configuration", "owner": "Windows Setup",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "interpretation": "FreeFormString",
+      "modificationImpact": "Changing it does not change the installed edition.",
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.policies.hklm",
+      "target": { "path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies" },
+      "title": "Policies (machine)",
+      "shortDescription": "Machine policy settings, normally written by Group Policy or device management.",
+      "plainLanguageDescription": "Settings here are usually written by an administrator through Group Policy or a management service. Manual changes may be overwritten at the next policy refresh. RegLens explains individual policy values using the Administrative Templates on this computer.",
+      "category": "Windows policies", "owner": "Group Policy",
+      "scope": "Machine",
+      "riskLevel": "High",
+      "modificationImpact": "On managed computers, manual changes are typically reverted by the next policy refresh.",
+      "relatedEntries": ["HKEY_CURRENT_USER\\Software\\Policies"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    },
+    {
+      "entryType": "key", "id": "system.policies.hkcu",
+      "target": { "path": "HKEY_CURRENT_USER\\Software\\Policies" },
+      "title": "Policies (current user)",
+      "shortDescription": "User policy settings, normally written by Group Policy or device management.",
+      "plainLanguageDescription": "Per-user policy settings applied by an administrator. Manual changes may be overwritten at the next policy refresh.",
+      "category": "Windows policies", "owner": "Group Policy",
+      "scope": "Current user",
+      "riskLevel": "Medium",
+      "relatedEntries": ["HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies"],
+      "verification": { "status": "AIInferred", "notes": "Curated with AI assistance; not yet verified against authoritative documentation." }
+    }
+  ]
+}
