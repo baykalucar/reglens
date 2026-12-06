@@ -60,16 +60,45 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
         if (string.IsNullOrWhiteSpace(key) && !uri!.IsLoopback)
             throw new AiProviderException(AiFailureKind.NotConfigured, "No API key is stored for this provider. Enter one in Tools > AI Provider Settings.");
 
+        using var http = handler is null ? new HttpClient() : new HttpClient(handler, disposeHandler: false);
+        http.Timeout = options.Timeout;
+
+        // Models without structured outputs reject json_schema with a 400 that names response_format. The same
+        // request is then repeated with JSON mode and the schema in the instructions, and finally without a format;
+        // every answer is still validated by ResearchResponseParser.
+        for (var mode = OutputMode.JsonSchema; ; mode++)
+        {
+            try
+            {
+                var completion = await SendAsync(http, uri!, key, BuildBody(prompt, mode), cancellationToken).ConfigureAwait(false);
+                return mode == OutputMode.None ? completion with { Text = StripCodeFence(completion.Text) } : completion;
+            }
+            catch (AiProviderException ex) when (ex.Kind == AiFailureKind.InvalidRequest && mode < OutputMode.None && ex.Message.Contains("response_format", StringComparison.OrdinalIgnoreCase))
+            {
+            }
+        }
+    }
+
+    private enum OutputMode { JsonSchema, JsonObject, None }
+
+    private JsonObject BuildBody(AiPrompt prompt, OutputMode mode)
+    {
+        var system = mode == OutputMode.JsonSchema
+            ? prompt.System
+            : prompt.System + "\n\nReply with only the JSON object, without code fences or other text. It must match this JSON schema exactly:\n" + prompt.Schema.GetRawText();
         var body = new JsonObject
         {
             ["model"] = options.Model,
             ["max_tokens"] = prompt.MaxOutputTokens,
             ["messages"] = new JsonArray
             {
-                new JsonObject { ["role"] = "system", ["content"] = prompt.System },
+                new JsonObject { ["role"] = "system", ["content"] = system },
                 new JsonObject { ["role"] = "user", ["content"] = prompt.User },
             },
-            ["response_format"] = new JsonObject
+        };
+        if (mode == OutputMode.JsonSchema)
+        {
+            body["response_format"] = new JsonObject
             {
                 ["type"] = "json_schema",
                 ["json_schema"] = new JsonObject
@@ -78,11 +107,27 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
                     ["strict"] = true,
                     ["schema"] = JsonNode.Parse(prompt.Schema.GetRawText()),
                 },
-            },
-        };
+            };
+        }
+        else if (mode == OutputMode.JsonObject)
+        {
+            body["response_format"] = new JsonObject { ["type"] = "json_object" };
+        }
+        return body;
+    }
 
-        using var http = handler is null ? new HttpClient() : new HttpClient(handler, disposeHandler: false);
-        http.Timeout = options.Timeout;
+    /// <summary>Removes a surrounding Markdown code fence that models sometimes add when no format is enforced.</summary>
+    internal static string StripCodeFence(string text)
+    {
+        var trimmed = text.Trim();
+        if (!trimmed.StartsWith("```", StringComparison.Ordinal) || !trimmed.EndsWith("```", StringComparison.Ordinal) || trimmed.Length < 6) return text;
+        var firstLine = trimmed.IndexOf('\n');
+        if (firstLine < 0) return text;
+        return trimmed[(firstLine + 1)..^3].Trim();
+    }
+
+    private async Task<AiCompletion> SendAsync(HttpClient http, Uri uri, string? key, JsonObject body, CancellationToken cancellationToken)
+    {
         using var request = new HttpRequestMessage(HttpMethod.Post, uri) { Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json") };
         if (!string.IsNullOrWhiteSpace(key))
         {

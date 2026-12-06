@@ -291,8 +291,65 @@ public class ResearchTests
         }
     }
 
-    private static OpenAICompatibleProvider OpenAI(StubHandler handler, string endpoint = "https://api.example.test/v1/chat/completions") =>
+    private sealed class SequenceHandler(params (HttpStatusCode Status, string Body)[] responses) : HttpMessageHandler
+    {
+        public List<string> RequestBodies { get; } = [];
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RequestBodies.Add(await request.Content!.ReadAsStringAsync(cancellationToken));
+            var (status, body) = responses[Math.Min(RequestBodies.Count, responses.Length) - 1];
+            return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        }
+    }
+
+    private static OpenAICompatibleProvider OpenAI(HttpMessageHandler handler, string endpoint = "https://api.example.test/v1/chat/completions") =>
         new(new AiProviderOptions("test-model", endpoint, TimeSpan.FromSeconds(5), () => "secret-key"), handler);
+
+    private const string FormatRejected = "{\"error\":{\"message\":\"Invalid parameter: 'response_format' of type 'json_schema' is not supported with this model.\"}}";
+    private const string JsonObjectRejected = "{\"error\":{\"message\":\"Invalid parameter: 'response_format' of type 'json_object' is not supported with this model.\"}}";
+
+    [Fact]
+    public async Task Rejected_json_schema_falls_back_to_json_mode_with_the_schema_in_the_instructions()
+    {
+        var handler = new SequenceHandler((HttpStatusCode.BadRequest, FormatRejected),
+            (HttpStatusCode.OK, "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":\"{\\\"a\\\":1}\"}}]}"));
+        var completion = await OpenAI(handler).CompleteAsync(TestPrompt, CancellationToken.None);
+        Assert.Equal("{\"a\":1}", completion.Text);
+        Assert.Equal(2, handler.RequestBodies.Count);
+        var retry = JsonNode.Parse(handler.RequestBodies[1])!;
+        Assert.Equal("json_object", (string?)retry["response_format"]!["type"]);
+        Assert.Contains("schemaVersion", (string?)retry["messages"]![0]!["content"]);
+    }
+
+    [Fact]
+    public async Task Rejected_json_mode_falls_back_to_no_format_and_strips_a_code_fence()
+    {
+        var handler = new SequenceHandler((HttpStatusCode.BadRequest, FormatRejected), (HttpStatusCode.BadRequest, JsonObjectRejected),
+            (HttpStatusCode.OK, "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":\"```json\\n{\\\"a\\\":1}\\n```\"}}]}"));
+        var completion = await OpenAI(handler).CompleteAsync(TestPrompt, CancellationToken.None);
+        Assert.Equal("{\"a\":1}", completion.Text);
+        Assert.Equal(3, handler.RequestBodies.Count);
+        Assert.Null(JsonNode.Parse(handler.RequestBodies[2])!["response_format"]);
+    }
+
+    [Fact]
+    public async Task Other_bad_requests_are_not_retried()
+    {
+        var handler = new SequenceHandler((HttpStatusCode.BadRequest, "{\"error\":{\"message\":\"Unknown model.\"}}"));
+        var ex = await Assert.ThrowsAsync<AiProviderException>(() => OpenAI(handler).CompleteAsync(TestPrompt, CancellationToken.None));
+        Assert.Equal(AiFailureKind.InvalidRequest, ex.Kind);
+        Assert.Single(handler.RequestBodies);
+    }
+
+    [Fact]
+    public async Task Format_rejected_in_every_mode_reports_the_last_error()
+    {
+        var handler = new SequenceHandler((HttpStatusCode.BadRequest, FormatRejected));
+        var ex = await Assert.ThrowsAsync<AiProviderException>(() => OpenAI(handler).CompleteAsync(TestPrompt, CancellationToken.None));
+        Assert.Equal(AiFailureKind.InvalidRequest, ex.Kind);
+        Assert.Equal(3, handler.RequestBodies.Count);
+    }
 
     private static readonly AiPrompt TestPrompt = new("system", "user", ResearchResponseSchema.Name, ResearchResponseSchema.Schema, 1000);
 

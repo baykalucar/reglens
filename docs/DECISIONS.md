@@ -188,3 +188,10 @@ path (`*.openai.azure.com`, `*.cognitiveservices.azure.com`, `*.services.ai.azur
 deployment-style Azure URLs with `api-version` keep working. Azure hosts authenticate with the `api-key` header.
 A bare Azure resource address answers a POST with an empty 200 response, which previously surfaced only as
 "The provider's response could not be read".
+
+## D27. Structured-output fallback for OpenAI-compatible models
+Strict `json_schema` output is requested first. Models without structured outputs (for example older Azure
+gpt-4o deployments) answer with a 400 that names `response_format`; only that error triggers one retry with
+`json_object` mode and the schema appended to the system instructions, and then one without a format (a surrounding
+Markdown code fence is removed). Each attempt sends the same approved request; the schema text contains no
+registry data. All answers still pass `ResearchResponseParser`, so the weaker modes cannot store unvalidated output.

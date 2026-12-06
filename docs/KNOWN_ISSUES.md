@@ -54,6 +54,8 @@
 
 ## Resolved
 
+- OpenAI-compatible models without structured outputs rejected research with "'response_format' of type
+  'json_schema' is not supported with this model": RegLens now falls back to JSON mode, then to no format.
 - AI research against an Azure OpenAI resource address (`https://<name>.openai.azure.com`) failed with "The
   provider's response could not be read": base addresses are now completed to the Chat Completions address, and
   an empty or non-Chat-Completions answer names the endpoint as the likely cause.
