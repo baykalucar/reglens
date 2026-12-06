@@ -653,10 +653,6 @@ No local knowledge describes this entry; its meaning is unknown.</value></data>
   <data name="IsNotAKnownLanguageName_9395Format" xml:space="preserve"><value>'{0}' is not a known language name (for example en-US). Leave it empty to follow Windows.</value></data>
   <data name="OfEntriesCanBeImportedFormat" xml:space="preserve"><value>{0} of {1} entries can be imported.</value></data>
   <data name="ImportedEntriesFromFormat" xml:space="preserve"><value>Imported {0} entries from {1}.</value></data>
-  <data name="RiskLow" xml:space="preserve"><value>Low</value></data>
-  <data name="RiskMedium" xml:space="preserve"><value>Medium</value></data>
-  <data name="RiskHigh" xml:space="preserve"><value>High</value></data>
-  <data name="RiskCritical" xml:space="preserve"><value>Critical</value></data>
   <data name="RiskLevelUnknown" xml:space="preserve"><value>Unknown</value></data>
   <data name="SortedAscending" xml:space="preserve"><value>Sorted ascending</value></data>
   <data name="SortedDescending" xml:space="preserve"><value>Sorted descending</value></data>

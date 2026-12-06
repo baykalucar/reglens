@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Knowledge.Resources;
 using System.Text.RegularExpressions;
 using RegLens.Core.Knowledge;
 using RegLens.Core.Registry;
@@ -14,20 +16,20 @@ public static partial class KnowledgeRecordValidator
         var errors = new List<string>();
 
         if (string.IsNullOrWhiteSpace(record.Id) || record.Id.Length > 160 || !IdRegex().IsMatch(record.Id))
-            errors.Add("The record identifier is missing or contains invalid characters.");
+            errors.Add(Strings.TheRecordIdentifierIsMissingOr_6d8f);
 
         var target = record.Target;
         if (target.IsPattern)
         {
-            if (!KnowledgePattern.TryCompile(target.Path, out _, out var error)) errors.Add("Invalid pattern: " + error);
+            if (!KnowledgePattern.TryCompile(target.Path, out _, out var error)) errors.Add(Strings.InvalidPattern + error);
             foreach (var ex in target.Exceptions)
             {
-                if (!KnowledgePattern.TryCompile(ex, out _, out var exError)) errors.Add("Invalid exception pattern: " + exError);
+                if (!KnowledgePattern.TryCompile(ex, out _, out var exError)) errors.Add(Strings.InvalidExceptionPattern + exError);
             }
         }
         else if (!RegistryPath.TryParse(target.Path, out var path, out var pathError))
         {
-            errors.Add("Invalid registry path: " + pathError);
+            errors.Add(Strings.InvalidRegistryPath + pathError);
         }
         else
         {
@@ -37,44 +39,44 @@ public static partial class KnowledgeRecordValidator
         switch (record)
         {
             case RegistryValueKnowledge when target.ValueName is null:
-                errors.Add("A value record must name a value (use an empty string for the default value).");
+                errors.Add(Strings.AValueRecordMustNameA_e971);
                 break;
             case RegistryKeyKnowledge when target.ValueName is not null:
-                errors.Add("A key record must not name a value.");
+                errors.Add(Strings.AKeyRecordMustNotName_c6a4);
                 break;
         }
 
         foreach (var type in target.ValueTypes)
         {
-            if (!RegValueTypeInfo.TryParseName(type, out _)) errors.Add($"Unknown registry value type '{type}'.");
+            if (!RegValueTypeInfo.TryParseName(type, out _)) errors.Add(string.Format(CultureInfo.CurrentCulture, Strings.UnknownRegistryValueTypeFormat, type));
         }
 
         if (string.IsNullOrWhiteSpace(record.ShortDescription) && string.IsNullOrWhiteSpace(record.PlainLanguageDescription) &&
             string.IsNullOrWhiteSpace(record.TechnicalDescription))
-            errors.Add("At least one description is required.");
+            errors.Add(Strings.AtLeastOneDescriptionIsRequired);
 
         foreach (var (name, text) in Texts(record))
         {
-            if (text is { Length: > MaxTextLength }) errors.Add($"{name} exceeds {MaxTextLength} characters.");
+            if (text is { Length: > MaxTextLength }) errors.Add(string.Format(CultureInfo.CurrentCulture, Strings.ExceedsCharactersFormat, name, MaxTextLength));
         }
 
         foreach (var source in record.Sources)
         {
-            if (string.IsNullOrWhiteSpace(source.Title)) errors.Add("Every source needs a title.");
-            if (source.Url is not null && !IsSafeUrl(source.Url)) errors.Add($"Source URL '{Truncate(source.Url)}' is not an absolute http or https URL.");
+            if (string.IsNullOrWhiteSpace(source.Title)) errors.Add(Strings.EverySourceNeedsATitle);
+            if (source.Url is not null && !IsSafeUrl(source.Url)) errors.Add(string.Format(CultureInfo.CurrentCulture, Strings.SourceURLIsNotAnAbsolute_d40eFormat, Truncate(source.Url)));
         }
 
-        if (!Enum.IsDefined(record.RiskLevel)) errors.Add("Invalid risk level.");
-        if (!Enum.IsDefined(record.Verification.Status)) errors.Add("Invalid verification status.");
-        if (!Enum.IsDefined(record.Origin)) errors.Add("Invalid origin.");
+        if (!Enum.IsDefined(record.RiskLevel)) errors.Add(Strings.InvalidRiskLevel);
+        if (!Enum.IsDefined(record.Verification.Status)) errors.Add(Strings.InvalidVerificationStatus);
+        if (!Enum.IsDefined(record.Origin)) errors.Add(Strings.InvalidOrigin);
 
         if (record is RegistryValueKnowledge v)
         {
-            if (!Enum.IsDefined(v.Interpretation)) errors.Add("Invalid value interpretation.");
-            if (v.MinValue is { } min && v.MaxValue is { } max && min > max) errors.Add("The minimum value exceeds the maximum value.");
+            if (!Enum.IsDefined(v.Interpretation)) errors.Add(Strings.InvalidValueInterpretation);
+            if (v.MinValue is { } min && v.MaxValue is { } max && min > max) errors.Add(Strings.TheMinimumValueExceedsTheMaximum_95ca);
             foreach (var sv in v.SupportedValues)
             {
-                if (string.IsNullOrWhiteSpace(sv.Value) || string.IsNullOrWhiteSpace(sv.Meaning)) errors.Add("Supported values need both a value and a meaning.");
+                if (string.IsNullOrWhiteSpace(sv.Value) || string.IsNullOrWhiteSpace(sv.Meaning)) errors.Add(Strings.SupportedValuesNeedBothAValue_7ddf);
             }
         }
 
@@ -89,17 +91,17 @@ public static partial class KnowledgeRecordValidator
     private static IEnumerable<(string, string?)> Texts(KnowledgeRecord r)
     {
         yield return ("Title", r.Title);
-        yield return ("Short description", r.ShortDescription);
-        yield return ("Plain-language description", r.PlainLanguageDescription);
-        yield return ("Technical description", r.TechnicalDescription);
+        yield return (Strings.ShortDescription, r.ShortDescription);
+        yield return (Strings.PlainLanguageDescription, r.PlainLanguageDescription);
+        yield return (Strings.TechnicalDescription, r.TechnicalDescription);
         yield return ("Purpose", r.Purpose);
-        yield return ("Modification impact", r.ModificationImpact);
-        yield return ("Deletion impact", r.DeletionImpact);
-        yield return ("Security implications", r.SecurityImplications);
+        yield return (Strings.ModificationImpact, r.ModificationImpact);
+        yield return (Strings.DeletionImpact, r.DeletionImpact);
+        yield return (Strings.SecurityImplications, r.SecurityImplications);
         foreach (var e in r.Examples)
         {
             yield return ("Example", e.Description);
-            yield return ("Example outcome", e.Outcome);
+            yield return (Strings.ExampleOutcome, e.Outcome);
         }
     }
 

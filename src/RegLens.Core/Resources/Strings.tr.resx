@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TheKnowledgeRecordIsEmpty" xml:space="preserve"><value>Bilgi kaydı boş.</value></data>
+  <data name="AIGeneratedKnowledgeIsRecordedAs_6173" xml:space="preserve"><value>YZ tarafından üretilen bilgi, bağımsız olarak doğrulanana kadar YZ Çıkarımı olarak kaydedilir.</value></data>
+  <data name="NoAuthoritativeSourceIsReferencedDowngraded_a9a2" xml:space="preserve"><value>Yetkili bir kaynağa başvurulmuyor; Topluluk Onaylı düzeyine düşürüldü.</value></data>
+  <data name="NoAuthoritativeSourceIsReferencedVerification_3fcd" xml:space="preserve"><value>Yetkili bir kaynağa başvurulmuyor; doğrulama teyit edilemedi.</value></data>
+  <data name="NoCommunityReviewSourceIsReferenced" xml:space="preserve"><value>Topluluk incelemesi kaynağına başvurulmuyor.</value></data>
+  <data name="Verified" xml:space="preserve"><value>Doğrulanmış</value></data>
+  <data name="CommunityValidated" xml:space="preserve"><value>Topluluk Onaylı</value></data>
+  <data name="AIInferred" xml:space="preserve"><value>YZ Çıkarımı</value></data>
+  <data name="Conflicting" xml:space="preserve"><value>Çelişkili</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Bilinmiyor</value></data>
+  <data name="SecurityIdentifier" xml:space="preserve"><value>Güvenlik tanımlayıcısı</value></data>
+  <data name="UserProfilePath" xml:space="preserve"><value>Kullanıcı profili yolu</value></data>
+  <data name="EmailAddress" xml:space="preserve"><value>E-posta adresi</value></data>
+  <data name="DeviceInstanceIdentifier" xml:space="preserve"><value>Aygıt örneği tanımlayıcısı</value></data>
+  <data name="LongTokenLikeString" xml:space="preserve"><value>Uzun, belirteç benzeri dize</value></data>
+  <data name="UserName" xml:space="preserve"><value>Kullanıcı adı</value></data>
+  <data name="ComputerName" xml:space="preserve"><value>Bilgisayar adı</value></data>
+  <data name="TheFileIsLargerThanMBFormat" xml:space="preserve"><value>Dosya {0} MB'tan büyük.</value></data>
+  <data name="TheFileIsEmpty" xml:space="preserve"><value>Dosya boş.</value></data>
+  <data name="TheFileDoesNotStartWith_d8f3" xml:space="preserve"><value>Dosya tanınan bir kayıt dosyası üst bilgisiyle başlamıyor.</value></data>
+  <data name="AKeyHeaderIsMissingIts_5b53" xml:space="preserve"><value>Bir anahtar başlığında kapanış köşeli ayracı eksik.</value></data>
+  <data name="KeyPathsInRegistryFilesMust_762c" xml:space="preserve"><value>Kayıt dosyalarındaki anahtar yolları tam bir kök anahtar adıyla başlamalıdır.</value></data>
+  <data name="AValueAppearsBeforeAnyValid_5bb3" xml:space="preserve"><value>Geçerli bir anahtar başlığından önce bir değer var.</value></data>
+  <data name="AValueAppearsBeneathAKey_a74e" xml:space="preserve"><value>Silinmekte olan bir anahtarın altında bir değer var.</value></data>
+  <data name="TheValueNameIsNotA_3e64" xml:space="preserve"><value>Değer adı düzgün sonlandırılmış, tırnak içinde bir dize değil.</value></data>
+  <data name="UnrecognizedLineExpectedAKeyHeader_6b9f" xml:space="preserve"><value>Tanınmayan satır. Bir anahtar başlığı, değer ataması veya açıklama bekleniyordu.</value></data>
+  <data name="ExpectedAfterTheValueName" xml:space="preserve"><value>Değer adından sonra '=' bekleniyordu.</value></data>
+  <data name="TheStringDataIsNotA_9fef" xml:space="preserve"><value>Dize verisi düzgün sonlandırılmış, tırnak içinde bir dize değil.</value></data>
+  <data name="DWORDDataMustBeOneTo_0c1f" xml:space="preserve"><value>DWORD verisi bir ile sekiz arasında onaltılık rakamdan oluşmalıdır.</value></data>
+  <data name="TheHexTypeSpecifierIsMalformed_6c2d" xml:space="preserve"><value>Onaltılık tür belirticisi hatalı. n onaltılık olmak üzere hex(n): bekleniyordu.</value></data>
+  <data name="ExpectedAfterTheHexType" xml:space="preserve"><value>Onaltılık türden sonra ':' bekleniyordu.</value></data>
+  <data name="InvalidByteInHexDataFormat" xml:space="preserve"><value>Onaltılık veride geçersiz bayt '{0}'.</value></data>
+  <data name="UnsupportedDataFormatExpectedAQuoted_5e61" xml:space="preserve"><value>Desteklenmeyen veri biçimi. Tırnak içinde bir dize, dword:, hex: veya hex(n): bekleniyordu.</value></data>
+  <data name="CreateKeyFormat" xml:space="preserve"><value>{0} anahtarını oluştur</value></data>
+  <data name="DeleteKeyAndAllOfIts_a8b1Format" xml:space="preserve"><value>{0} anahtarını ve tüm alt anahtarlarını sil</value></data>
+  <data name="RenameKeyToFormat" xml:space="preserve"><value>{0} anahtarını '{1}' olarak yeniden adlandır</value></data>
+  <data name="SetValueInFormat" xml:space="preserve"><value>{1} içindeki '{0}' değerini ayarla</value></data>
+  <data name="DeleteValueFromFormat" xml:space="preserve"><value>{1} içindeki '{0}' değerini sil</value></data>
+  <data name="RenameValueInToFormat" xml:space="preserve"><value>{1} içindeki '{0}' değerini '{2}' olarak yeniden adlandır</value></data>
+  <data name="AHiveRootCannotBeRenamed" xml:space="preserve"><value>Bir kovan kökü yeniden adlandırılamaz.</value></data>
+  <data name="TheRegistryPathIsEmpty" xml:space="preserve"><value>Kayıt defteri yolu boş.</value></data>
+  <data name="IsNotARecognizedRegistryRoot_a407Format" xml:space="preserve"><value>'{0}' tanınan bir kayıt defteri kök anahtarı değil.</value></data>
+  <data name="TheKeyNameExceedsCharactersFormat" xml:space="preserve"><value>'{0}...' anahtar adı {1} karakteri aşıyor.</value></data>
+  <data name="EnterANumber" xml:space="preserve"><value>Bir sayı girin.</value></data>
+  <data name="EnterHexadecimalDigits09A_74b5" xml:space="preserve"><value>Onaltılık rakamlar girin (0-9, A-F).</value></data>
+  <data name="EnterDecimalDigits09" xml:space="preserve"><value>Ondalık rakamlar girin (0-9).</value></data>
+  <data name="ADWORDValueCannotExceedFFFFFFFF" xml:space="preserve"><value>DWORD değeri FFFFFFFF'yi aşamaz.</value></data>
+  <data name="ADWORDValueCannotExceed4294967295" xml:space="preserve"><value>DWORD değeri 4294967295'i aşamaz.</value></data>
+  <data name="EnterPairsOfHexadecimalDigitsFor_dab7" xml:space="preserve"><value>Onaltılık rakam çiftleri girin; örneğin 01 a0 ff.</value></data>
+  <data name="EditString" xml:space="preserve"><value>Dizeyi Düzenle</value></data>
+  <data name="EditExpandableString" xml:space="preserve"><value>Genişletilebilir Dizeyi Düzenle</value></data>
+  <data name="EditMultiString" xml:space="preserve"><value>Çok Dizeli Değeri Düzenle</value></data>
+  <data name="EditDWORD32BitValue" xml:space="preserve"><value>DWORD (32 bit) Değerini Düzenle</value></data>
+  <data name="EditQWORD64BitValue" xml:space="preserve"><value>QWORD (64 bit) Değerini Düzenle</value></data>
+  <data name="EditBinaryValue" xml:space="preserve"><value>İkili Değeri Düzenle</value></data>
+  <data name="EditValueFormat" xml:space="preserve"><value>{0} Değerini Düzenle</value></data>
+  <data name="ZeroLengthBinaryValue" xml:space="preserve"><value>(sıfır uzunlukta ikili değer)</value></data>
+  <data name="ValueNotSet" xml:space="preserve"><value>(değer ayarlanmadı)</value></data>
+  <data name="InvalidDWORD32BitValue" xml:space="preserve"><value>(geçersiz DWORD (32 bit) değeri)</value></data>
+  <data name="InvalidQWORD64BitValue" xml:space="preserve"><value>(geçersiz QWORD (64 bit) değeri)</value></data>
+  <data name="NoDefinedValueType" xml:space="preserve"><value>Tanımlı değer türü yok.</value></data>
+  <data name="ANullTerminatedString" xml:space="preserve"><value>Null ile sonlandırılmış bir dize.</value></data>
+  <data name="ANullTerminatedStringThatContains_2858" xml:space="preserve"><value>%SystemRoot% gibi, genişletilmemiş ortam değişkeni başvuruları içeren, null ile sonlandırılmış bir dize.</value></data>
+  <data name="BinaryDataInAnyForm" xml:space="preserve"><value>Herhangi bir biçimde ikili veri.</value></data>
+  <data name="A32BitNumber" xml:space="preserve"><value>32 bitlik bir sayı.</value></data>
+  <data name="A32BitNumberInBig_3b61" xml:space="preserve"><value>Big-endian biçiminde 32 bitlik bir sayı.</value></data>
+  <data name="ANullTerminatedUnicodeStringThat_d297" xml:space="preserve"><value>Sembolik bağlantının hedef yolunu içeren, null ile sonlandırılmış bir Unicode dize.</value></data>
+  <data name="ASequenceOfNullTerminatedStrings_4fd9" xml:space="preserve"><value>Boş bir dizeyle sonlandırılan, null ile sonlandırılmış dizeler dizisi.</value></data>
+  <data name="ADeviceDriverResourceList" xml:space="preserve"><value>Bir aygıt sürücüsü kaynak listesi.</value></data>
+  <data name="AHardwareResourceDescriptor" xml:space="preserve"><value>Bir donanım kaynağı tanımlayıcısı.</value></data>
+  <data name="AHardwareResourceRequirementsList" xml:space="preserve"><value>Bir donanım kaynağı gereksinimleri listesi.</value></data>
+  <data name="A64BitNumber" xml:space="preserve"><value>64 bitlik bir sayı.</value></data>
+  <data name="AnApplicationDefinedValueTypeThat_7547" xml:space="preserve"><value>Windows'un yorumlamadığı, uygulama tanımlı bir değer türü.</value></data>
+  <data name="PathContainingEnvironmentVariableReferences" xml:space="preserve"><value>Ortam değişkeni başvuruları içeren yol</value></data>
+  <data name="ExecutablePathOrCommandLine" xml:space="preserve"><value>Yürütülebilir dosya yolu veya komut satırı</value></data>
+  <data name="FileSystemPath" xml:space="preserve"><value>Dosya sistemi yolu</value></data>
+  <data name="EmptyString" xml:space="preserve"><value>Boş dize</value></data>
+  <data name="FreeFormText" xml:space="preserve"><value>Serbest metin</value></data>
+  <data name="TheKnowledgeBaseRatesThisEntry_5d88Format" xml:space="preserve"><value>Bilgi tabanı bu girdinin riskini {0} olarak değerlendiriyor.</value></data>
+  <data name="TheOperationAffectsATopLevel_6e0a" xml:space="preserve"><value>İşlem, doğrudan bir kök anahtarın altındaki üst düzey bir anahtarı etkiliyor.</value></data>
+  <data name="DeletingOrRenamingAKeyAffects_3e50" xml:space="preserve"><value>Bir anahtarı silmek veya yeniden adlandırmak, tüm değerlerini ve alt anahtarlarını etkiler.</value></data>
+  <data name="NoRiskRuleMatchesThisLocation" xml:space="preserve"><value>Bu konumla eşleşen risk kuralı yok.</value></data>
+  <data name="DefaultValueName" xml:space="preserve"><value>(Varsayılan)</value></data>
+  <data name="RiskLow" xml:space="preserve"><value>Düşük</value></data>
+  <data name="RiskMedium" xml:space="preserve"><value>Orta</value></data>
+  <data name="RiskHigh" xml:space="preserve"><value>Yüksek</value></data>
+  <data name="RiskCritical" xml:space="preserve"><value>Kritik</value></data>
+  <data name="View32Bit" xml:space="preserve"><value>32 bit</value></data>
+  <data name="View64Bit" xml:space="preserve"><value>64 bit</value></data>
+</root>

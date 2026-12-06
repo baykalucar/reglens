@@ -1,3 +1,4 @@
+using RegLens.Knowledge.Resources;
 using System.Globalization;
 using RegLens.Core.Knowledge;
 using RegLens.Core.Registry;
@@ -79,20 +80,20 @@ public static class ValueInterpretationHelper
 
     public static string DisplayName(this ValueInterpretation interpretation) => interpretation switch
     {
-        ValueInterpretation.Boolean => "Boolean (on/off)",
-        ValueInterpretation.Enumeration => "Enumeration",
-        ValueInterpretation.IntegerRange => "Integer range",
-        ValueInterpretation.Bitmask => "Bitmask",
-        ValueInterpretation.FreeFormString => "Free-form text",
-        ValueInterpretation.FilePath => "File path",
-        ValueInterpretation.ExecutablePath => "Executable path or command line",
-        ValueInterpretation.EnvironmentPath => "Path with environment variables",
+        ValueInterpretation.Boolean => Strings.BooleanOnOff,
+        ValueInterpretation.Enumeration => Strings.Enumeration,
+        ValueInterpretation.IntegerRange => Strings.IntegerRange,
+        ValueInterpretation.Bitmask => Strings.Bitmask,
+        ValueInterpretation.FreeFormString => Strings.FreeFormText,
+        ValueInterpretation.FilePath => Strings.FilePath,
+        ValueInterpretation.ExecutablePath => Strings.ExecutablePathOrCommandLine,
+        ValueInterpretation.EnvironmentPath => Strings.PathWithEnvironmentVariables,
         ValueInterpretation.Url => "URL",
         ValueInterpretation.Guid => "GUID",
-        ValueInterpretation.MultiString => "List of strings",
-        ValueInterpretation.BinaryStructure => "Binary structure",
+        ValueInterpretation.MultiString => Strings.ListOfStrings,
+        ValueInterpretation.BinaryStructure => Strings.BinaryStructure,
         ValueInterpretation.ApplicationSpecific => "Application-specific",
-        ValueInterpretation.Number => "Number",
-        _ => "Unknown",
+        ValueInterpretation.Number => Strings.Number,
+        _ => Strings.Unknown,
     };
 }

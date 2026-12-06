@@ -1,3 +1,5 @@
+using System.Globalization;
+using Messages = RegLens.AI.Resources.Strings;
 using System.Text.Json;
 using RegLens.Core.Ai;
 using RegLens.Core.Knowledge;
@@ -111,27 +113,27 @@ public static class ResearchResponseParser
         }
         catch (JsonException ex)
         {
-            throw Invalid("The answer is not valid JSON: " + ex.Message);
+            throw Invalid(Messages.TheAnswerIsNotValidJSON + ex.Message);
         }
 
         using (document)
         {
             var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Object) throw Invalid("The answer is not a JSON object.");
+            if (root.ValueKind != JsonValueKind.Object) throw Invalid(Messages.TheAnswerIsNotAJSON_0885);
 
             var allowed = ResearchResponseSchema.Schema.GetProperty("required").EnumerateArray().Select(e => e.GetString()!).ToHashSet(StringComparer.Ordinal);
             foreach (var property in root.EnumerateObject())
             {
-                if (!allowed.Contains(property.Name)) throw Invalid($"Unexpected field '{property.Name}'.");
+                if (!allowed.Contains(property.Name)) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.UnexpectedFieldFormat, property.Name));
             }
             foreach (var name in allowed)
             {
-                if (!root.TryGetProperty(name, out _)) throw Invalid($"Missing field '{name}'.");
+                if (!root.TryGetProperty(name, out _)) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.MissingFieldFormat, name));
             }
 
             if (root.GetProperty("schemaVersion") is not { ValueKind: JsonValueKind.Number } version || !version.TryGetInt32(out var v) || v != ResearchResponseSchema.Version)
-                throw Invalid("Unsupported schema version.");
-            if (root.GetProperty("recognized").ValueKind is not (JsonValueKind.True or JsonValueKind.False)) throw Invalid("'recognized' must be true or false.");
+                throw Invalid(Messages.UnsupportedSchemaVersion);
+            if (root.GetProperty("recognized").ValueKind is not (JsonValueKind.True or JsonValueKind.False)) throw Invalid(Messages.RecognizedMustBeTrueOrFalse);
 
             var notes = new List<string>();
             var uncertainty = Text(root, "uncertainty");
@@ -166,24 +168,24 @@ public static class ResearchResponseParser
             record.AffectedComponents = Strings(root, "affectedComponents");
 
             var risk = root.GetProperty("riskLevel").GetString();
-            record.RiskLevel = Enum.TryParse<RiskLevel>(risk, out var level) && ResearchResponseSchema.RiskLevels.Contains(risk) ? level : throw Invalid("Invalid risk level.");
+            record.RiskLevel = Enum.TryParse<RiskLevel>(risk, out var level) && ResearchResponseSchema.RiskLevels.Contains(risk) ? level : throw Invalid(Messages.InvalidRiskLevel);
 
             foreach (var example in Items(root, "examples"))
             {
                 var title = Text(example, "title");
-                if (title is null) throw Invalid("An example has no title.");
+                if (title is null) throw Invalid(Messages.AnExampleHasNoTitle);
                 record.Examples.Add(new KnowledgeExample { Title = title, Description = Text(example, "description") });
             }
 
             foreach (var source in Items(root, "sources"))
             {
-                var title = Text(source, "title") ?? throw Invalid("A source has no title.");
+                var title = Text(source, "title") ?? throw Invalid(Messages.ASourceHasNoTitle);
                 var url = Text(source, "url");
                 // URLs are kept only when they were part of the documentation given to the model; anything else
                 // could be fabricated and cannot be checked offline.
                 if (url is not null && !plan.KnownSourceUrls.Contains(url))
                 {
-                    notes.Add($"Removed an unverifiable link cited for \"{title}\".");
+                    notes.Add(string.Format(CultureInfo.CurrentCulture, Messages.RemovedAnUnverifiableLinkCitedForFormat, title));
                     url = null;
                 }
                 record.Sources.Add(new KnowledgeSource
@@ -199,7 +201,7 @@ public static class ResearchResponseParser
             if (record is RegistryValueKnowledge value)
             {
                 var interpretation = Text(root, "interpretation");
-                if (interpretation is not null && !ResearchResponseSchema.Interpretations.Contains(interpretation)) throw Invalid("Invalid interpretation.");
+                if (interpretation is not null && !ResearchResponseSchema.Interpretations.Contains(interpretation)) throw Invalid(Messages.InvalidInterpretation);
                 value.Interpretation = interpretation is null ? ValueInterpretation.Unknown : Enum.Parse<ValueInterpretation>(interpretation);
                 value.DefaultValue = Text(root, "defaultValue");
                 value.AbsentBehavior = Text(root, "absentBehavior");
@@ -207,13 +209,13 @@ public static class ResearchResponseParser
                 {
                     var data = Text(item, "value");
                     var meaning = Text(item, "meaning");
-                    if (data is null || meaning is null) throw Invalid("A supported value is incomplete.");
+                    if (data is null || meaning is null) throw Invalid(Messages.ASupportedValueIsIncomplete);
                     value.SupportedValues.Add(new SupportedValueDefinition { Value = data, Meaning = meaning });
                 }
             }
             else if (Items(root, "supportedValues").Any() || Text(root, "defaultValue") is not null)
             {
-                notes.Add("Value-specific details returned for a key were ignored.");
+                notes.Add(Messages.ValueSpecificDetailsReturnedForA_e3c4);
             }
 
             record.Verification = new KnowledgeVerification
@@ -226,35 +228,35 @@ public static class ResearchResponseParser
             VerificationRules.Apply(record);
 
             if (record.ShortDescription is null && record.PlainLanguageDescription is null && record.TechnicalDescription is null)
-                throw Invalid("The answer contains no description.");
+                throw Invalid(Messages.TheAnswerContainsNoDescription);
 
             return new ResearchParseResult { Recognized = true, Record = record, Notes = notes, Uncertainty = uncertainty };
         }
     }
 
-    private static AiProviderException Invalid(string message) => new(AiFailureKind.InvalidResponse, "The AI answer was rejected. " + message);
+    private static AiProviderException Invalid(string message) => new(AiFailureKind.InvalidResponse, Messages.TheAIAnswerWasRejected2 + message);
 
     private static string? Text(JsonElement parent, string name)
     {
         if (!parent.TryGetProperty(name, out var element) || element.ValueKind == JsonValueKind.Null) return null;
-        if (element.ValueKind != JsonValueKind.String) throw Invalid($"'{name}' must be text.");
+        if (element.ValueKind != JsonValueKind.String) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.MustBeTextFormat, name));
         var text = element.GetString()!.Trim();
-        if (text.Length > MaxText) throw Invalid($"'{name}' is too long.");
-        if (text.Any(c => char.IsControl(c) && c is not ('\n' or '\r' or '\t'))) throw Invalid($"'{name}' contains control characters.");
+        if (text.Length > MaxText) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.IsTooLongFormat, name));
+        if (text.Any(c => char.IsControl(c) && c is not ('\n' or '\r' or '\t'))) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.ContainsControlCharactersFormat, name));
         return text.Length == 0 ? null : text;
     }
 
     private static List<string> Strings(JsonElement parent, string name)
     {
         var element = parent.GetProperty(name);
-        if (element.ValueKind != JsonValueKind.Array) throw Invalid($"'{name}' must be a list.");
-        if (element.GetArrayLength() > MaxListItems) throw Invalid($"'{name}' has too many items.");
+        if (element.ValueKind != JsonValueKind.Array) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.MustBeAListFormat, name));
+        if (element.GetArrayLength() > MaxListItems) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.HasTooManyItemsFormat, name));
         var list = new List<string>();
         foreach (var item in element.EnumerateArray())
         {
-            if (item.ValueKind != JsonValueKind.String) throw Invalid($"'{name}' must contain text.");
+            if (item.ValueKind != JsonValueKind.String) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.MustContainTextFormat, name));
             var text = item.GetString()!.Trim();
-            if (text.Length > 300) throw Invalid($"An item of '{name}' is too long.");
+            if (text.Length > 300) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.AnItemOfIsTooLongFormat, name));
             if (text.Length > 0) list.Add(text);
         }
         return list;
@@ -263,11 +265,11 @@ public static class ResearchResponseParser
     private static IEnumerable<JsonElement> Items(JsonElement parent, string name)
     {
         var element = parent.GetProperty(name);
-        if (element.ValueKind != JsonValueKind.Array) throw Invalid($"'{name}' must be a list.");
-        if (element.GetArrayLength() > MaxListItems) throw Invalid($"'{name}' has too many items.");
+        if (element.ValueKind != JsonValueKind.Array) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.MustBeAListFormat, name));
+        if (element.GetArrayLength() > MaxListItems) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.HasTooManyItemsFormat, name));
         foreach (var item in element.EnumerateArray())
         {
-            if (item.ValueKind != JsonValueKind.Object) throw Invalid($"'{name}' must contain objects.");
+            if (item.ValueKind != JsonValueKind.Object) throw Invalid(string.Format(CultureInfo.CurrentCulture, Messages.MustContainObjectsFormat, name));
             yield return item;
         }
     }

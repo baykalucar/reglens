@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NoAPIKeyIsStoredFor_4a6c" xml:space="preserve"><value>Anthropic için saklanan API anahtarı yok. Araçlar &gt; YZ Sağlayıcı Ayarları'ndan bir anahtar girin.</value></data>
+  <data name="TheRequestTimedOut" xml:space="preserve"><value>İstek zaman aşımına uğradı.</value></data>
+  <data name="TheAPIKeyWasRejected" xml:space="preserve"><value>API anahtarı reddedildi.</value></data>
+  <data name="TheModelOrEndpointWasNot_acceFormat" xml:space="preserve"><value>'{0}' modeli veya uç nokta bulunamadı.</value></data>
+  <data name="TheProviderSRateOrSpending_0723" xml:space="preserve"><value>Sağlayıcının istek hızı veya harcama sınırına ulaşıldı. Daha sonra yeniden deneyin.</value></data>
+  <data name="TheProviderRejectedTheRequest" xml:space="preserve"><value>Sağlayıcı isteği reddetti: </value></data>
+  <data name="TheProviderReportedAServerError_accb" xml:space="preserve"><value>Sağlayıcı bir sunucu hatası bildirdi. Daha sonra yeniden deneyin.</value></data>
+  <data name="TheProviderCouldNotBeReached" xml:space="preserve"><value>Sağlayıcıya ulaşılamadı: </value></data>
+  <data name="TheProviderReturnedAnError" xml:space="preserve"><value>Sağlayıcı bir hata döndürdü: </value></data>
+  <data name="TheProviderDeclinedToAnswerThis_b9b9" xml:space="preserve"><value>Sağlayıcı bu isteği yanıtlamayı reddetti.</value></data>
+  <data name="TheAnswerExceededTheOutputToken_3d7f" xml:space="preserve"><value>Yanıt çıktı belirteci sınırını aştı. Sınırı Araçlar &gt; YZ Sağlayıcı Ayarları'ndan artırın.</value></data>
+  <data name="AIRequestsAreLimitedTo0_030b" xml:space="preserve"><value>YZ istekleri Araçlar &gt; YZ Sağlayıcı Ayarları'nda günde 0 ile sınırlı.</value></data>
+  <data name="TheDailyLimitOfAIRequests_486eFormat" xml:space="preserve"><value>Günlük {0} YZ isteği sınırına ulaşıldı. Sınır yarın sıfırlanır; Araçlar &gt; YZ Sağlayıcı Ayarları'ndan değiştirebilirsiniz.</value></data>
+  <data name="TheMonthlyBudgetOfTokensHas_3b7bFormat" xml:space="preserve"><value>Aylık {0:N0} belirteçlik bütçe kullanıldı. Bütçe gelecek ay sıfırlanır; Araçlar &gt; YZ Sağlayıcı Ayarları'ndan değiştirebilirsiniz.</value></data>
+  <data name="TheAIAnswerWasRejected" xml:space="preserve"><value>YZ yanıtı reddedildi: </value></data>
+  <data name="ANonAIRecordAlreadyUses_44b2" xml:space="preserve"><value>YZ dışı bir kayıt bu tanımlayıcıyı zaten kullanıyor; yanıt kaydedilmedi.</value></data>
+  <data name="TheEntrySPathContainsIdentifying_18d3" xml:space="preserve"><value>Girdinin yolu tanımlayıcı bilgi içerdiğinden yanıt gösteriliyor ancak kaydedilmiyor.</value></data>
+  <data name="TheEndpointMustBeAnHTTPS_6e11" xml:space="preserve"><value>Uç nokta bir HTTPS adresi olmalıdır (HTTP yalnızca bu bilgisayar için kullanılabilir).</value></data>
+  <data name="NoAPIKeyIsStoredFor_64df" xml:space="preserve"><value>Bu sağlayıcı için saklanan API anahtarı yok. Araçlar &gt; YZ Sağlayıcı Ayarları'ndan bir anahtar girin.</value></data>
+  <data name="TheProviderReportedAServerError" xml:space="preserve"><value>Sağlayıcı bir sunucu hatası bildirdi.</value></data>
+  <data name="TheProviderRejectedTheRequestFormat" xml:space="preserve"><value>Sağlayıcı isteği reddetti ({0}).</value></data>
+  <data name="TheProviderSContentFilterBlocked_13c9" xml:space="preserve"><value>Sağlayıcının içerik filtresi yanıtı engelledi.</value></data>
+  <data name="TheProviderReturnedAnEmptyResponse_1b09" xml:space="preserve"><value>Sağlayıcı boş bir yanıt döndürdü. Uç noktanın Chat Completions adresi olduğunu denetleyin (örneğin …/v1/chat/completions).</value></data>
+  <data name="TheProviderSResponseIsNot_9c16" xml:space="preserve"><value>Sağlayıcının yanıtı bir Chat Completions yanıtı değil. Uç noktanın Chat Completions adresi olduğunu denetleyin (örneğin …/v1/chat/completions).</value></data>
+  <data name="TheAnswerIsNotValidJSON" xml:space="preserve"><value>Yanıt geçerli bir JSON değil: </value></data>
+  <data name="TheAnswerIsNotAJSON_0885" xml:space="preserve"><value>Yanıt bir JSON nesnesi değil.</value></data>
+  <data name="UnexpectedFieldFormat" xml:space="preserve"><value>Beklenmeyen alan '{0}'.</value></data>
+  <data name="MissingFieldFormat" xml:space="preserve"><value>Eksik alan '{0}'.</value></data>
+  <data name="UnsupportedSchemaVersion" xml:space="preserve"><value>Desteklenmeyen şema sürümü.</value></data>
+  <data name="RecognizedMustBeTrueOrFalse" xml:space="preserve"><value>'recognized' true veya false olmalıdır.</value></data>
+  <data name="InvalidRiskLevel" xml:space="preserve"><value>Geçersiz risk düzeyi.</value></data>
+  <data name="AnExampleHasNoTitle" xml:space="preserve"><value>Bir örneğin başlığı yok.</value></data>
+  <data name="ASourceHasNoTitle" xml:space="preserve"><value>Bir kaynağın başlığı yok.</value></data>
+  <data name="RemovedAnUnverifiableLinkCitedForFormat" xml:space="preserve"><value>"{0}" için gösterilen doğrulanamayan bir bağlantı kaldırıldı.</value></data>
+  <data name="InvalidInterpretation" xml:space="preserve"><value>Geçersiz yorumlama.</value></data>
+  <data name="ASupportedValueIsIncomplete" xml:space="preserve"><value>Desteklenen bir değer eksik.</value></data>
+  <data name="ValueSpecificDetailsReturnedForA_e3c4" xml:space="preserve"><value>Bir anahtar için döndürülen değere özgü ayrıntılar yok sayıldı.</value></data>
+  <data name="TheAnswerContainsNoDescription" xml:space="preserve"><value>Yanıt açıklama içermiyor.</value></data>
+  <data name="TheAIAnswerWasRejected2" xml:space="preserve"><value>YZ yanıtı reddedildi. </value></data>
+  <data name="MustBeTextFormat" xml:space="preserve"><value>'{0}' metin olmalıdır.</value></data>
+  <data name="IsTooLongFormat" xml:space="preserve"><value>'{0}' çok uzun.</value></data>
+  <data name="ContainsControlCharactersFormat" xml:space="preserve"><value>'{0}' denetim karakterleri içeriyor.</value></data>
+  <data name="MustBeAListFormat" xml:space="preserve"><value>'{0}' bir liste olmalıdır.</value></data>
+  <data name="HasTooManyItemsFormat" xml:space="preserve"><value>'{0}' çok fazla öğe içeriyor.</value></data>
+  <data name="MustContainTextFormat" xml:space="preserve"><value>'{0}' metin içermelidir.</value></data>
+  <data name="AnItemOfIsTooLongFormat" xml:space="preserve"><value>'{0}' öğelerinden biri çok uzun.</value></data>
+  <data name="MustContainObjectsFormat" xml:space="preserve"><value>'{0}' nesneler içermelidir.</value></data>
+</root>

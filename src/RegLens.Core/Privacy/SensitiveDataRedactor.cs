@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 using System.Text.RegularExpressions;
 
 namespace RegLens.Core.Privacy;
@@ -35,21 +36,21 @@ public sealed partial class SensitiveDataRedactor
         var applied = new List<string>();
         var text = input;
 
-        text = Replace(text, DomainSidRegex(), m => m.Groups[1].Value + "<SID>", "Security identifier", applied);
-        text = Replace(text, ProfilePathRegex(), m => IsSharedProfile(m.Groups[2].Value) ? m.Value : m.Groups[1].Value + "<user>", "User profile path", applied);
-        text = Replace(text, EmailRegex(), _ => "<email>", "Email address", applied);
-        text = Replace(text, EnumInstanceRegex(), m => m.Groups[1].Value + "<device-instance>", "Device instance identifier", applied);
-        text = Replace(text, TokenRegex(), m => IsWordPath(m.Value) ? m.Value : "<token>", "Long token-like string", applied);
+        text = Replace(text, DomainSidRegex(), m => m.Groups[1].Value + "<SID>", Strings.SecurityIdentifier, applied);
+        text = Replace(text, ProfilePathRegex(), m => IsSharedProfile(m.Groups[2].Value) ? m.Value : m.Groups[1].Value + "<user>", Strings.UserProfilePath, applied);
+        text = Replace(text, EmailRegex(), _ => "<email>", Strings.EmailAddress, applied);
+        text = Replace(text, EnumInstanceRegex(), m => m.Groups[1].Value + "<device-instance>", Strings.DeviceInstanceIdentifier, applied);
+        text = Replace(text, TokenRegex(), m => IsWordPath(m.Value) ? m.Value : "<token>", Strings.LongTokenLikeString, applied);
 
         if (_userName is not null && text.Contains(_userName, StringComparison.OrdinalIgnoreCase))
         {
             text = Regex.Replace(text, Regex.Escape(_userName), "<user>", RegexOptions.IgnoreCase);
-            applied.Add("User name");
+            applied.Add(Strings.UserName);
         }
         if (_machineName is not null && text.Contains(_machineName, StringComparison.OrdinalIgnoreCase))
         {
             text = Regex.Replace(text, Regex.Escape(_machineName), "<computer>", RegexOptions.IgnoreCase);
-            applied.Add("Computer name");
+            applied.Add(Strings.ComputerName);
         }
 
         return new RedactionResult(text, applied.Distinct().ToList());

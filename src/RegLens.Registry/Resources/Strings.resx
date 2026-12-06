@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TheBackupFileCouldNotBe_7772" xml:space="preserve"><value>The backup file could not be verified.</value></data>
+  <data name="TheBackupCouldNotBeCreatedFormat" xml:space="preserve"><value>The backup could not be created: {0}</value></data>
+  <data name="TheBackupFileIsEmpty" xml:space="preserve"><value>The backup file is empty.</value></data>
+  <data name="AccessToThisKeyIsCurrently_1582" xml:space="preserve"><value>Access to this key is currently denied. The operation will probably fail unless RegLens runs with sufficient permissions.</value></data>
+  <data name="RootKeysCannotBeCreated" xml:space="preserve"><value>Root keys cannot be created.</value></data>
+  <data name="AKeyWithThisNameAlready_631c" xml:space="preserve"><value>A key with this name already exists.</value></data>
+  <data name="MissingParentKeysWillAlsoBe_b7a1" xml:space="preserve"><value>Missing parent keys will also be created.</value></data>
+  <data name="KeyDoesNotExist" xml:space="preserve"><value>Key does not exist.</value></data>
+  <data name="KeyExistsEmptyFormat" xml:space="preserve"><value>Key {0} exists (empty).</value></data>
+  <data name="RootKeysCannotBeDeleted" xml:space="preserve"><value>Root keys cannot be deleted.</value></data>
+  <data name="TheKeyDoesNotExist" xml:space="preserve"><value>The key does not exist.</value></data>
+  <data name="ACompleteBackupOfThisKey_a136" xml:space="preserve"><value>A complete backup of this key cannot be created, so it will not be deleted. </value></data>
+  <data name="KeyExistsWithSubkeySAnd_4bc5Format" xml:space="preserve"><value>Key exists with {0} subkey(s) and {1} value(s) in total.</value></data>
+  <data name="KeyAndAllOfItsSubkeys_8ca7" xml:space="preserve"><value>Key and all of its subkeys are deleted.</value></data>
+  <data name="RootKeysCannotBeRenamed" xml:space="preserve"><value>Root keys cannot be renamed.</value></data>
+  <data name="TheNewNameIsEmpty" xml:space="preserve"><value>The new name is empty.</value></data>
+  <data name="AKeyNamedAlreadyExistsFormat" xml:space="preserve"><value>A key named '{0}' already exists.</value></data>
+  <data name="ApplicationsThatReferenceTheOldKey_1b67" xml:space="preserve"><value>Applications that reference the old key name will no longer find it.</value></data>
+  <data name="NoValueDataWasSupplied" xml:space="preserve"><value>No value data was supplied.</value></data>
+  <data name="TheKeyDoesNotExistAnd_bac2" xml:space="preserve"><value>The key does not exist and will be created.</value></data>
+  <data name="TheDataTypeChangesFromToFormat" xml:space="preserve"><value>The data type changes from {0} to {1}.</value></data>
+  <data name="TheNewDataIsIdenticalTo_a473" xml:space="preserve"><value>The new data is identical to the current data.</value></data>
+  <data name="ValueDoesNotExist" xml:space="preserve"><value>Value does not exist.</value></data>
+  <data name="TheValueDoesNotExist" xml:space="preserve"><value>The value does not exist.</value></data>
+  <data name="ValueIsDeleted" xml:space="preserve"><value>Value is deleted.</value></data>
+  <data name="TheDefaultValueCannotBeRenamed" xml:space="preserve"><value>The default value cannot be renamed.</value></data>
+  <data name="AValueNamedAlreadyExistsFormat" xml:space="preserve"><value>A value named '{0}' already exists.</value></data>
+  <data name="ApplicationsThatReadTheOldValue_18f3" xml:space="preserve"><value>Applications that read the old value name will no longer find it.</value></data>
+  <data name="TheOperationIsNotSupported" xml:space="preserve"><value>The operation is not supported.</value></data>
+  <data name="DWORDDataMustBeExactly4_936c" xml:space="preserve"><value>DWORD data must be exactly 4 bytes.</value></data>
+  <data name="QWORDDataMustBeExactly8_1542" xml:space="preserve"><value>QWORD data must be exactly 8 bytes.</value></data>
+  <data name="ValueDataLargerThan1MB_66fc" xml:space="preserve"><value>Value data larger than 1 MB is not supported.</value></data>
+  <data name="RegistryEditingIsDisabledEnableEditing_f2e8" xml:space="preserve"><value>Registry editing is disabled. Enable editing before modifying the registry.</value></data>
+  <data name="ACompleteBackupCouldNotBe_b799" xml:space="preserve"><value>A complete backup could not be created; the change was not applied.</value></data>
+  <data name="TheRegistryEntryWasChangedBy_3782" xml:space="preserve"><value>The registry entry was changed by another process after the change was previewed. Review the current state and try again.</value></data>
+  <data name="TheValueNoLongerExists" xml:space="preserve"><value>The value no longer exists.</value></data>
+  <data name="TheChangeWasAppliedButThe_b9c8" xml:space="preserve"><value>The change was applied but the resulting state could not be verified.</value></data>
+  <data name="RegistryEditingIsDisabledEnableEditing_7e23" xml:space="preserve"><value>Registry editing is disabled. Enable editing before undoing changes.</value></data>
+  <data name="OnlyAppliedChangesCanBeUndone" xml:space="preserve"><value>Only applied changes can be undone.</value></data>
+  <data name="TheBackupForThisChangeIs_b77c" xml:space="preserve"><value>The backup for this change is no longer available.</value></data>
+  <data name="TheValueWasChangedAfterThis_aab9" xml:space="preserve"><value>The value was changed after this change was applied.</value></data>
+  <data name="AValueWithTheSameName_f85e" xml:space="preserve"><value>A value with the same name has been created since the deletion.</value></data>
+  <data name="TheRenamedValueWasChangedOr_443e" xml:space="preserve"><value>The renamed value was changed or removed.</value></data>
+  <data name="AValueWithTheOriginalName_54cb" xml:space="preserve"><value>A value with the original name exists again.</value></data>
+  <data name="TheKeyNoLongerExists" xml:space="preserve"><value>The key no longer exists.</value></data>
+  <data name="ValuesOrSubkeysHaveBeenAdded_29bc" xml:space="preserve"><value>Values or subkeys have been added to the key since it was created.</value></data>
+  <data name="AKeyWithTheSameName_1648" xml:space="preserve"><value>A key with the same name has been created since the deletion.</value></data>
+  <data name="ThisBackupWasMadeWithoutPermissions_fe34" xml:space="preserve"><value>This backup was made without permissions; the restored keys inherit the permissions of their parent.</value></data>
+  <data name="TheRenamedKeyNoLongerExists" xml:space="preserve"><value>The renamed key no longer exists.</value></data>
+  <data name="AKeyWithTheOriginalName_f428" xml:space="preserve"><value>A key with the original name exists again.</value></data>
+  <data name="UndoWasNotPerformedToAvoid_a542" xml:space="preserve"><value> Undo was not performed to avoid overwriting later changes.</value></data>
+  <data name="TheKeyDoesNotExistFormat" xml:space="preserve"><value>The key {0} does not exist.</value></data>
+  <data name="AccessToIsDeniedFormat" xml:space="preserve"><value>Access to {0} is denied.</value></data>
+  <data name="DoesNotExistFormat" xml:space="preserve"><value>{0} does not exist.</value></data>
+  <data name="NoLongerExistsFormat" xml:space="preserve"><value>{0} no longer exists.</value></data>
+  <data name="TheOperationOnFailedFormat" xml:space="preserve"><value>The operation on {0} failed: {1}</value></data>
+  <data name="FailedForFormat" xml:space="preserve"><value>{0} failed for {1}: {2}</value></data>
+  <data name="ReadingAValue" xml:space="preserve"><value>Reading a value</value></data>
+  <data name="TheValueInKeptChangingWhile_2461Format" xml:space="preserve"><value>The value '{0}' in {1} kept changing while it was read.</value></data>
+  <data name="ThePermissionsOfCouldNotBe_fcc9Format" xml:space="preserve"><value>The permissions of {0} could not be read.</value></data>
+  <data name="TheSubtreeIsTooLargeTo_1eb4" xml:space="preserve"><value>The subtree is too large to back up completely.</value></data>
+  <data name="TheKeyCouldNotBeCreatedFormat" xml:space="preserve"><value>The key {0} could not be created.</value></data>
+  <data name="RenamingTheKey" xml:space="preserve"><value>Renaming the key</value></data>
+  <data name="TheKeyCouldNotBeOpenedFormat" xml:space="preserve"><value>The key {0} could not be opened.</value></data>
+  <data name="WritingTheValue" xml:space="preserve"><value>Writing the value</value></data>
+  <data name="TheSavedPermissionsOfAreInvalid_8e3fFormat" xml:space="preserve"><value>The saved permissions of {0} are invalid and were not applied.</value></data>
+  <data name="ThePermissionsOfCouldNotBe_47acFormat" xml:space="preserve"><value>The permissions of {0} could not be restored: {1}</value></data>
+  <data name="TheOwnerOfCouldNotBe_3958Format" xml:space="preserve"><value>The owner of {0} could not be restored to {1}; it is {2}. Restoring a different owner requires administrator rights.</value></data>
+</root>
+

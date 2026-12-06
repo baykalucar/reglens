@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Registry.Resources;
 using System.Security.AccessControl;
 using Microsoft.Win32;
 using RegLens.Core.Abstractions;
@@ -134,7 +136,7 @@ public sealed class WindowsRegistryReader : IRegistryReader
         var result = NativeMethods.RegQueryValueEx(key.Handle, name, IntPtr.Zero, out var type, null, ref size);
         if (result == NativeMethods.ERROR_FILE_NOT_FOUND) return null;
         if (result != NativeMethods.ERROR_SUCCESS && result != NativeMethods.ERROR_MORE_DATA)
-            throw RegistryHandles.FromWin32(result, path, "Reading a value");
+            throw RegistryHandles.FromWin32(result, path, Strings.ReadingAValue);
 
         for (var attempt = 0; attempt < 5; attempt++)
         {
@@ -149,11 +151,11 @@ public sealed class WindowsRegistryReader : IRegistryReader
                     return new RegistryValueData(name, type, buffer);
                 }
                 if (result == NativeMethods.ERROR_FILE_NOT_FOUND) return null;
-                if (result != NativeMethods.ERROR_MORE_DATA) throw RegistryHandles.FromWin32(result, path, "Reading a value");
+                if (result != NativeMethods.ERROR_MORE_DATA) throw RegistryHandles.FromWin32(result, path, Strings.ReadingAValue);
                 size = actual > size ? actual : size * 2 + 16; // The value grew between calls.
             }
         }
-        throw new RegistryOperationException(RegistryErrorKind.ConcurrentModification, $"The value '{name}' in {path.FullPath} kept changing while it was read.");
+        throw new RegistryOperationException(RegistryErrorKind.ConcurrentModification, string.Format(CultureInfo.CurrentCulture, Strings.TheValueInKeptChangingWhile_2461Format, name, path.FullPath));
     }
 
     public RegistryKeySnapshot Snapshot(RegistryPath path, RegistryViewKind view, bool recursive, int maxKeys = 50_000, CancellationToken cancellationToken = default,
@@ -201,7 +203,7 @@ public sealed class WindowsRegistryReader : IRegistryReader
                 catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException or IOException)
                 {
                     snapshot.IsComplete = false;
-                    snapshot.Problems.Add($"The permissions of {path.FullPath} could not be read.");
+                    snapshot.Problems.Add(string.Format(CultureInfo.CurrentCulture, Strings.ThePermissionsOfCouldNotBe_fcc9Format, path.FullPath));
                 }
             }
             try
@@ -237,7 +239,7 @@ public sealed class WindowsRegistryReader : IRegistryReader
                 if (--budget < 0)
                 {
                     snapshot.IsComplete = false;
-                    snapshot.Problems.Add("The subtree is too large to back up completely.");
+                    snapshot.Problems.Add(Strings.TheSubtreeIsTooLargeTo_1eb4);
                     return snapshot;
                 }
                 var child = SnapshotCore(path.Append(sub), view, true, includeSecurity, ref budget, ct);

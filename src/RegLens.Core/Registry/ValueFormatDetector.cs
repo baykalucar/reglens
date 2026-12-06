@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 using System.Text.RegularExpressions;
 
 namespace RegLens.Core.Registry;
@@ -41,11 +42,11 @@ public static partial class ValueFormatDetector
     {
         ObservedFormat.Guid => "GUID",
         ObservedFormat.Url => "URL",
-        ObservedFormat.EnvironmentPath => "Path containing environment variable references",
-        ObservedFormat.ExecutableCommand => "Executable path or command line",
-        ObservedFormat.FilePath => "File system path",
-        ObservedFormat.Empty => "Empty string",
-        _ => "Free-form text",
+        ObservedFormat.EnvironmentPath => Strings.PathContainingEnvironmentVariableReferences,
+        ObservedFormat.ExecutableCommand => Strings.ExecutablePathOrCommandLine,
+        ObservedFormat.FilePath => Strings.FileSystemPath,
+        ObservedFormat.Empty => Strings.EmptyString,
+        _ => Strings.FreeFormText,
     };
 
     [GeneratedRegex(@"^\{?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\}?$")]

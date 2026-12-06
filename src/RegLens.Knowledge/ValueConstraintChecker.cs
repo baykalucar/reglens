@@ -1,3 +1,4 @@
+using RegLens.Knowledge.Resources;
 using System.Globalization;
 using RegLens.Core.Knowledge;
 using RegLens.Core.Registry;
@@ -14,12 +15,12 @@ public static class ValueConstraintChecker
     {
         if (knowledge?.Record is not RegistryValueKnowledge record || knowledge.EffectiveStatus != VerificationStatus.Verified) return [];
         var warnings = new List<string>();
-        var source = record.Title is { Length: > 0 } t ? $"verified knowledge (\"{t}\")" : "verified knowledge";
+        var source = record.Title is { Length: > 0 } t ? string.Format(CultureInfo.CurrentCulture, Strings.VerifiedKnowledgeFormat, t) : Strings.VerifiedKnowledge;
 
         if (record.Target.ValueTypes.Count > 0
             && !record.Target.ValueTypes.Contains(value.TypeName, StringComparer.OrdinalIgnoreCase))
         {
-            warnings.Add($"According to {source}, this value is of type {string.Join(" or ", record.Target.ValueTypes)}, not {value.TypeName}.");
+            warnings.Add(string.Format(CultureInfo.CurrentCulture, Strings.DocumentedTypeDiffersFormat, source, string.Join(Strings.OrSeparator, record.Target.ValueTypes), value.TypeName));
         }
 
         if (record.Interpretation is ValueInterpretation.Enumeration or ValueInterpretation.Boolean
@@ -27,21 +28,21 @@ public static class ValueConstraintChecker
             && ValueInterpretationHelper.FindMatch(record, value) is null)
         {
             var documented = string.Join(", ", record.SupportedValues.Select(s => s.Value).Take(12));
-            warnings.Add($"The data is not one of the documented values ({documented}) in {source}. The effect of other data is unknown.");
+            warnings.Add(string.Format(CultureInfo.CurrentCulture, Strings.TheDataIsNotOneOf_25a6Format, documented, source));
         }
 
         if (ValueInterpretationHelper.IsWithinRange(record, value) == false)
         {
             var min = record.MinValue?.ToString(CultureInfo.CurrentCulture) ?? "-";
             var max = record.MaxValue?.ToString(CultureInfo.CurrentCulture) ?? "-";
-            warnings.Add($"The data is outside the documented range ({min} to {max}) in {source}.");
+            warnings.Add(string.Format(CultureInfo.CurrentCulture, Strings.TheDataIsOutsideTheDocumented_e97bFormat, min, max, source));
         }
 
         if (record.Interpretation == ValueInterpretation.Bitmask
             && record.BitmaskFlags.Count > 0
             && ValueInterpretationHelper.UndocumentedBits(record, value) is { } bits and not 0)
         {
-            warnings.Add(string.Create(CultureInfo.InvariantCulture, $"The data sets bits that are not documented (0x{bits:x}) in {source}."));
+            warnings.Add(string.Format(CultureInfo.CurrentCulture, Strings.TheDataSetsBitsThatAre_1495Format, bits, source));
         }
 
         return warnings;

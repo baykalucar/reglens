@@ -1,3 +1,4 @@
+using RegLens.AI.Resources;
 using System.Collections.Concurrent;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
@@ -59,11 +60,11 @@ public sealed class KnowledgeEnrichmentService(
     public string? CheckLimits(AiUsageLimits limits)
     {
         var usage = GetUsage();
-        if (limits.MaxRequestsPerDay <= 0) return "AI requests are limited to 0 per day in Tools > AI Provider Settings.";
+        if (limits.MaxRequestsPerDay <= 0) return Strings.AIRequestsAreLimitedTo0_030b;
         if (usage.RequestsToday >= limits.MaxRequestsPerDay)
-            return string.Create(CultureInfo.CurrentCulture, $"The daily limit of {limits.MaxRequestsPerDay} AI requests has been reached. It resets tomorrow; you can change it in Tools > AI Provider Settings.");
+            return string.Format(CultureInfo.CurrentCulture, Strings.TheDailyLimitOfAIRequests_486eFormat, limits.MaxRequestsPerDay);
         if (limits.MonthlyTokenBudget is { } budget && usage.TokensThisMonth >= budget)
-            return string.Create(CultureInfo.CurrentCulture, $"The monthly budget of {budget:N0} tokens has been used. It resets next month; you can change it in Tools > AI Provider Settings.");
+            return string.Format(CultureInfo.CurrentCulture, Strings.TheMonthlyBudgetOfTokensHas_3b7bFormat, budget);
         return null;
     }
 
@@ -141,7 +142,7 @@ public sealed class KnowledgeEnrichmentService(
         var record = parsed.Record;
         var errors = validate(record);
         if (errors.Count > 0)
-            throw new AiProviderException(AiFailureKind.InvalidResponse, "The AI answer was rejected: " + string.Join(" ", errors));
+            throw new AiProviderException(AiFailureKind.InvalidResponse, Strings.TheAIAnswerWasRejected + string.Join(" ", errors));
 
         var notes = parsed.Notes.ToList();
         var stored = false;
@@ -149,7 +150,7 @@ public sealed class KnowledgeEnrichmentService(
         {
             if (knowledge.GetById(record.Id) is { Origin: not KnowledgeOrigin.AI })
             {
-                notes.Add("A non-AI record already uses this identifier; the answer was not saved.");
+                notes.Add(Strings.ANonAIRecordAlreadyUses_44b2);
             }
             else
             {
@@ -159,7 +160,7 @@ public sealed class KnowledgeEnrichmentService(
         }
         else
         {
-            notes.Add("The entry's path contains identifying information, so the answer is shown but not saved.");
+            notes.Add(Strings.TheEntrySPathContainsIdentifying_18d3);
         }
 
         logger.LogInformation("AI research for {RecordId} completed ({Input} input, {Output} output tokens, stored: {Stored})",

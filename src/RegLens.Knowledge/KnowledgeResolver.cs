@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Knowledge.Resources;
 using System.Collections.Concurrent;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -61,7 +63,7 @@ public sealed class KnowledgeResolver : IKnowledgeResolver
         {
             // A knowledge failure must never prevent registry browsing.
             _logger.LogWarning(ex, "Knowledge resolution failed");
-            return new KnowledgeResolutionResult { Identity = identity, Warnings = ["Knowledge could not be loaded: " + ex.Message] };
+            return new KnowledgeResolutionResult { Identity = identity, Warnings = [Strings.KnowledgeCouldNotBeLoaded + ex.Message] };
         }
 
         if (_cache.Count > MaxCacheEntries) _cache.Clear();
@@ -85,13 +87,13 @@ public sealed class KnowledgeResolver : IKnowledgeResolver
         var primary = ranked[0];
 
         if (primary.Compatibility == CompatibilityStatus.Incompatible)
-            warnings.Add("This knowledge is documented for a different Windows version than the one running on this computer.");
+            warnings.Add(Strings.ThisKnowledgeIsDocumentedForA_1e47);
         if (primary.Record.Verification.Status == VerificationStatus.AIInferred)
-            warnings.Add("This explanation is AI inferred: it is not backed by an authoritative source and has not been independently verified. Treat it as a hypothesis.");
+            warnings.Add(Strings.ThisExplanationIsAIInferredIt_c579);
         if (identity.Kind == KnowledgeEntryKind.Value && identity.ValueType is { } actual && primary.Record.Target.ValueTypes.Count > 0 &&
             !primary.Record.Target.ValueTypes.Any(t => string.Equals(t, RegValueTypeInfo.Name(actual), StringComparison.OrdinalIgnoreCase)))
         {
-            warnings.Add($"The value is stored as {RegValueTypeInfo.Name(actual)}, but the documented type is {string.Join(" or ", primary.Record.Target.ValueTypes)}.");
+            warnings.Add(string.Format(CultureInfo.CurrentCulture, Strings.StoredTypeDiffersFormat, RegValueTypeInfo.Name(actual), string.Join(Strings.OrSeparator, primary.Record.Target.ValueTypes)));
         }
 
         var conflicting = primary.Record.Verification.Status == VerificationStatus.Conflicting;
@@ -143,7 +145,7 @@ public sealed class KnowledgeResolver : IKnowledgeResolver
                 }
                 seen.Add(record.Id);
                 var specificity = pattern.Specificity + (KnowledgePattern.IsValueNamePattern(record.Target.ValueName) ? 0 : 25) - aliasIndex;
-                var note = "Derived from the recognized registry pattern " + pattern.Source + "." + (alias.Note is null ? string.Empty : " " + alias.Note);
+                var note = Strings.DerivedFromTheRecognizedRegistryPattern + pattern.Source + "." + (alias.Note is null ? string.Empty : " " + alias.Note);
                 candidates.Add(new ResolvedKnowledge(record, KnowledgeMatchType.Pattern, specificity, record.Compatibility.Evaluate(build), note));
             }
             aliasIndex++;
@@ -217,7 +219,7 @@ public sealed class KnowledgeResolver : IKnowledgeResolver
 
         var first = Signature(verified[0]);
         return verified.Skip(1).Any(r => Signature(r) != first)
-            ? "Verified sources define different supported values for this entry. Review the alternatives on the Sources tab."
+            ? Strings.VerifiedSourcesDefineDifferentSupportedValues_a1fa
             : null;
     }
 

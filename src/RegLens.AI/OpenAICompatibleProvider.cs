@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.AI.Resources;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
@@ -54,11 +56,11 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
     public async Task<AiCompletion> CompleteAsync(AiPrompt prompt, CancellationToken cancellationToken)
     {
         if (!IsAllowedEndpoint(options.Endpoint, out var uri))
-            throw new AiProviderException(AiFailureKind.NotConfigured, "The endpoint must be an HTTPS address (HTTP is allowed only for this computer).");
+            throw new AiProviderException(AiFailureKind.NotConfigured, Strings.TheEndpointMustBeAnHTTPS_6e11);
         uri = ResolveChatCompletionsUri(uri!);
         var key = options.ApiKey();
         if (string.IsNullOrWhiteSpace(key) && !uri!.IsLoopback)
-            throw new AiProviderException(AiFailureKind.NotConfigured, "No API key is stored for this provider. Enter one in Tools > AI Provider Settings.");
+            throw new AiProviderException(AiFailureKind.NotConfigured, Strings.NoAPIKeyIsStoredFor_64df);
 
         using var http = handler is null ? new HttpClient() : new HttpClient(handler, disposeHandler: false);
         http.Timeout = options.Timeout;
@@ -159,11 +161,11 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
         }
         catch (TaskCanceledException ex)
         {
-            throw new AiProviderException(AiFailureKind.Timeout, "The request timed out.", ex);
+            throw new AiProviderException(AiFailureKind.Timeout, Strings.TheRequestTimedOut, ex);
         }
         catch (HttpRequestException ex)
         {
-            throw new AiProviderException(AiFailureKind.Network, "The provider could not be reached: " + ex.Message, ex);
+            throw new AiProviderException(AiFailureKind.Network, Strings.TheProviderCouldNotBeReached + ex.Message, ex);
         }
 
         using (response)
@@ -173,11 +175,11 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
                 var detail = ErrorMessage(text);
                 throw response.StatusCode switch
                 {
-                    HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => new AiProviderException(AiFailureKind.Authentication, "The API key was rejected." + detail),
-                    HttpStatusCode.TooManyRequests => new AiProviderException(AiFailureKind.RateLimited, "The provider's rate or spending limit was reached. Try again later." + detail),
-                    HttpStatusCode.NotFound => new AiProviderException(AiFailureKind.InvalidRequest, $"The model '{options.Model}' or endpoint was not found." + detail),
-                    >= HttpStatusCode.InternalServerError => new AiProviderException(AiFailureKind.ServerError, "The provider reported a server error." + detail),
-                    _ => new AiProviderException(AiFailureKind.InvalidRequest, $"The provider rejected the request ({(int)response.StatusCode})." + detail),
+                    HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => new AiProviderException(AiFailureKind.Authentication, Strings.TheAPIKeyWasRejected + detail),
+                    HttpStatusCode.TooManyRequests => new AiProviderException(AiFailureKind.RateLimited, Strings.TheProviderSRateOrSpending_0723 + detail),
+                    HttpStatusCode.NotFound => new AiProviderException(AiFailureKind.InvalidRequest, string.Format(CultureInfo.CurrentCulture, Strings.TheModelOrEndpointWasNot_acceFormat, options.Model) + detail),
+                    >= HttpStatusCode.InternalServerError => new AiProviderException(AiFailureKind.ServerError, Strings.TheProviderReportedAServerError + detail),
+                    _ => new AiProviderException(AiFailureKind.InvalidRequest, string.Format(CultureInfo.CurrentCulture, Strings.TheProviderRejectedTheRequestFormat, (int)response.StatusCode) + detail),
                 };
             }
             return ParseCompletion(text, options.Model);
@@ -194,9 +196,9 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
             var message = choice.GetProperty("message");
             var finish = choice.TryGetProperty("finish_reason", out var f) && f.ValueKind == JsonValueKind.String ? f.GetString() : null;
             if (message.TryGetProperty("refusal", out var refusal) && refusal.ValueKind == JsonValueKind.String)
-                throw new AiProviderException(AiFailureKind.Refused, "The provider declined to answer this request.");
-            if (finish == "content_filter") throw new AiProviderException(AiFailureKind.Refused, "The provider's content filter blocked the answer.");
-            if (finish == "length") throw new AiProviderException(AiFailureKind.Truncated, "The answer exceeded the output token limit. Increase it in Tools > AI Provider Settings.");
+                throw new AiProviderException(AiFailureKind.Refused, Strings.TheProviderDeclinedToAnswerThis_b9b9);
+            if (finish == "content_filter") throw new AiProviderException(AiFailureKind.Refused, Strings.TheProviderSContentFilterBlocked_13c9);
+            if (finish == "length") throw new AiProviderException(AiFailureKind.Truncated, Strings.TheAnswerExceededTheOutputToken_3d7f);
             var content = message.TryGetProperty("content", out var c) && c.ValueKind == JsonValueKind.String ? c.GetString()! : string.Empty;
             long input = 0, output = 0;
             if (root.TryGetProperty("usage", out var usage) && usage.ValueKind == JsonValueKind.Object)
@@ -211,8 +213,8 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
         {
             throw new AiProviderException(AiFailureKind.InvalidResponse,
                 string.IsNullOrWhiteSpace(text)
-                    ? "The provider returned an empty response. Check that the endpoint is the Chat Completions address (for example …/v1/chat/completions)."
-                    : "The provider's response is not a Chat Completions answer. Check that the endpoint is the Chat Completions address (for example …/v1/chat/completions).", ex);
+                    ? Strings.TheProviderReturnedAnEmptyResponse_1b09
+                    : Strings.TheProviderSResponseIsNot_9c16, ex);
         }
     }
 

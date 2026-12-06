@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 using System.Globalization;
 using System.Text;
 
@@ -50,7 +51,7 @@ public static class RegistryValueEditing
         if (hex && t.StartsWith("0x", StringComparison.OrdinalIgnoreCase)) t = t[2..];
         if (t.Length == 0)
         {
-            error = "Enter a number.";
+            error = Strings.EnterANumber;
             return false;
         }
         var ok = hex
@@ -58,12 +59,12 @@ public static class RegistryValueEditing
             : ulong.TryParse(t, NumberStyles.None, CultureInfo.InvariantCulture, out value);
         if (!ok)
         {
-            error = hex ? "Enter hexadecimal digits (0-9, A-F)." : "Enter decimal digits (0-9).";
+            error = hex ? Strings.EnterHexadecimalDigits09A_74b5 : Strings.EnterDecimalDigits09;
             return false;
         }
         if (!qword && value > uint.MaxValue)
         {
-            error = hex ? "A DWORD value cannot exceed FFFFFFFF." : "A DWORD value cannot exceed 4294967295.";
+            error = hex ? Strings.ADWORDValueCannotExceedFFFFFFFF : Strings.ADWORDValueCannotExceed4294967295;
             return false;
         }
         error = null;
@@ -92,7 +93,7 @@ public static class RegistryValueEditing
             default:
                 if (!RegistryValueFormatter.TryParseHex(text, out var bytes))
                 {
-                    error = "Enter pairs of hexadecimal digits, for example 01 a0 ff.";
+                    error = Strings.EnterPairsOfHexadecimalDigitsFor_dab7;
                     return false;
                 }
                 value = new RegistryValueData(name, rawType, bytes);
@@ -127,17 +128,17 @@ public static class RegistryValueEditing
 
     public static string EditorTitle(uint rawType) => rawType switch
     {
-        (uint)RegValueType.String => "Edit String",
-        (uint)RegValueType.ExpandString => "Edit Expandable String",
-        (uint)RegValueType.MultiString => "Edit Multi-String",
-        (uint)RegValueType.DWord => "Edit DWORD (32-bit) Value",
-        (uint)RegValueType.QWord => "Edit QWORD (64-bit) Value",
-        (uint)RegValueType.Binary => "Edit Binary Value",
-        _ => $"Edit {RegValueTypeInfo.Name(rawType)} Value",
+        (uint)RegValueType.String => Strings.EditString,
+        (uint)RegValueType.ExpandString => Strings.EditExpandableString,
+        (uint)RegValueType.MultiString => Strings.EditMultiString,
+        (uint)RegValueType.DWord => Strings.EditDWORD32BitValue,
+        (uint)RegValueType.QWord => Strings.EditQWORD64BitValue,
+        (uint)RegValueType.Binary => Strings.EditBinaryValue,
+        _ => string.Format(CultureInfo.CurrentCulture, Strings.EditValueFormat, RegValueTypeInfo.Name(rawType)),
     };
 
     /// <summary>Formats bytes as a readable offset / hex / text table for the binary editor preview.</summary>
-    public static string Preview(byte[] data) => data.Length == 0 ? "(zero-length binary value)" : RegistryValueFormatter.HexDump(data);
+    public static string Preview(byte[] data) => data.Length == 0 ? Strings.ZeroLengthBinaryValue : RegistryValueFormatter.HexDump(data);
 
     internal static string Ascii(byte[] data) => new(data.Select(b => b is >= 0x20 and < 0x7f ? (char)b : '.').ToArray());
 

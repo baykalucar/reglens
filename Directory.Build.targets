@@ -1,0 +1,20 @@
+<Project>
+  <!-- Localized strings: a project with Resources\Strings.resx (English, neutral) gets a typed Strings class in the
+       namespace <RootNamespace>.Resources, and Strings.<culture>.resx files become satellite assemblies.
+       The class is generated next to the .resx before compilation, and before WPF markup compilation, whose temporary
+       project compiles the C# sources and cannot see generated files under obj. Strings.Designer.cs is committed so
+       that a clean clone builds; projects set StringsClassPublic to true to expose the class to XAML. -->
+  <Target Name="GenerateStringsClass" BeforeTargets="MarkupCompilePass1;CoreCompile"
+          Condition="Exists('$(MSBuildProjectDirectory)\Resources\Strings.resx')"
+          Inputs="Resources\Strings.resx" Outputs="Resources\Strings.Designer.cs">
+    <GenerateResource Sources="Resources\Strings.resx" OutputResources="$(IntermediateOutputPath)Strings.class.resources"
+                      StronglyTypedLanguage="CSharp" StronglyTypedNamespace="$(RootNamespace).Resources" StronglyTypedClassName="Strings"
+                      StronglyTypedManifestPrefix="$(RootNamespace).Resources" StronglyTypedFileName="Resources\Strings.Designer.cs"
+                      PublicClass="$([MSBuild]::ValueOrDefault('$(StringsClassPublic)', 'false'))" ExecuteAsTool="false" />
+    <!-- A class generated for the first time is not in the Compile items yet. -->
+    <ItemGroup>
+      <Compile Remove="Resources\Strings.Designer.cs" />
+      <Compile Include="Resources\Strings.Designer.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

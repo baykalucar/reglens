@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Core.Resources;
 using RegLens.Core.Knowledge;
 
 namespace RegLens.Core.Registry;
@@ -30,12 +32,12 @@ public sealed record RegistryOperation(
 
     public string Describe() => Kind switch
     {
-        RegistryOperationKind.CreateKey => $"Create key {KeyPath.FullPath}",
-        RegistryOperationKind.DeleteKey => $"Delete key {KeyPath.FullPath} and all of its subkeys",
-        RegistryOperationKind.RenameKey => $"Rename key {KeyPath.FullPath} to '{NewName}'",
-        RegistryOperationKind.SetValue => $"Set value '{RegistryValueFormatter.DisplayName(ValueName ?? string.Empty)}' in {KeyPath.FullPath}",
-        RegistryOperationKind.DeleteValue => $"Delete value '{RegistryValueFormatter.DisplayName(ValueName ?? string.Empty)}' from {KeyPath.FullPath}",
-        RegistryOperationKind.RenameValue => $"Rename value '{RegistryValueFormatter.DisplayName(ValueName ?? string.Empty)}' in {KeyPath.FullPath} to '{NewName}'",
+        RegistryOperationKind.CreateKey => string.Format(CultureInfo.CurrentCulture, Strings.CreateKeyFormat, KeyPath.FullPath),
+        RegistryOperationKind.DeleteKey => string.Format(CultureInfo.CurrentCulture, Strings.DeleteKeyAndAllOfIts_a8b1Format, KeyPath.FullPath),
+        RegistryOperationKind.RenameKey => string.Format(CultureInfo.CurrentCulture, Strings.RenameKeyToFormat, KeyPath.FullPath, NewName),
+        RegistryOperationKind.SetValue => string.Format(CultureInfo.CurrentCulture, Strings.SetValueInFormat, RegistryValueFormatter.DisplayName(ValueName ?? string.Empty), KeyPath.FullPath),
+        RegistryOperationKind.DeleteValue => string.Format(CultureInfo.CurrentCulture, Strings.DeleteValueFromFormat, RegistryValueFormatter.DisplayName(ValueName ?? string.Empty), KeyPath.FullPath),
+        RegistryOperationKind.RenameValue => string.Format(CultureInfo.CurrentCulture, Strings.RenameValueInToFormat, RegistryValueFormatter.DisplayName(ValueName ?? string.Empty), KeyPath.FullPath, NewName),
         _ => Kind.ToString(),
     };
 }

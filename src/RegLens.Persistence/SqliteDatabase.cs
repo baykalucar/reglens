@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Persistence.Resources;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -55,7 +57,7 @@ public abstract class SqliteDatabase
             {
                 if (File.Exists(FilePath + suffix)) File.Delete(FilePath + suffix);
             }
-            RecoveryNotice = $"The database {Path.GetFileName(FilePath)} was unreadable and has been recreated. The damaged file was kept as {Path.GetFileName(aside)}.";
+            RecoveryNotice = string.Format(CultureInfo.CurrentCulture, Strings.TheDatabaseWasUnreadableAndHas_c143Format, Path.GetFileName(FilePath), Path.GetFileName(aside));
             Migrate();
         }
     }
@@ -73,7 +75,7 @@ public abstract class SqliteDatabase
 
         var version = GetUserVersion(connection);
         if (version > Migrations.Count)
-            throw new InvalidOperationException($"{Path.GetFileName(FilePath)} was created by a newer version of RegLens (schema {version}).");
+            throw new InvalidOperationException(string.Format(CultureInfo.CurrentCulture, Strings.WasCreatedByANewerVersion_69a3Format, Path.GetFileName(FilePath), version));
 
         for (var i = version; i < Migrations.Count; i++)
         {

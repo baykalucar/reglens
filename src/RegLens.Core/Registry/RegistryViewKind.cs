@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 namespace RegLens.Core.Registry;
 
 /// <summary>
@@ -16,9 +17,9 @@ public static class RegistryViewKindExtensions
 {
     public static string DisplayName(this RegistryViewKind view) => view switch
     {
-        RegistryViewKind.Registry32 => "32-bit",
-        RegistryViewKind.Registry64 => "64-bit",
-        _ => Environment.Is64BitOperatingSystem ? "64-bit" : "32-bit",
+        RegistryViewKind.Registry32 => Strings.View32Bit,
+        RegistryViewKind.Registry64 => Strings.View64Bit,
+        _ => Environment.Is64BitOperatingSystem ? Strings.View64Bit : Strings.View32Bit,
     };
 
     /// <summary>Resolves <see cref="RegistryViewKind.Default"/> to the concrete native view.</summary>

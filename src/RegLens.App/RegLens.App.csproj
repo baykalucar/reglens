@@ -8,9 +8,9 @@
     <AssemblyName>RegLens</AssemblyName>
     <RootNamespace>RegLens.App</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <!-- English strings are in the main assembly; other languages are satellite assemblies (tr). -->
-    <NeutralLanguage>en</NeutralLanguage>
     <SatelliteResourceLanguages>en;tr</SatelliteResourceLanguages>
+    <!-- XAML binds to the Strings class through {l:Loc}; see Directory.Build.targets. -->
+    <StringsClassPublic>true</StringsClassPublic>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\RegLens.Core\RegLens.Core.csproj" />
@@ -30,14 +30,4 @@
     <Resource Include="Assets\RegLens.ico" />
     <!-- User interface strings: Resources\Strings.resx (English) and Strings.tr.resx (Turkish). -->
   </ItemGroup>
-  <!-- Generates the typed Strings class next to the .resx before markup compilation: the markup compiler's temporary
-       project compiles the C# sources, so a new key must exist in Strings.Designer.cs before it runs. The file is
-       committed so that a clean clone builds. -->
-  <Target Name="GenerateStringsClass" BeforeTargets="MarkupCompilePass1;CoreCompile"
-          Inputs="Resources\Strings.resx" Outputs="Resources\Strings.Designer.cs">
-    <GenerateResource Sources="Resources\Strings.resx" OutputResources="$(IntermediateOutputPath)Strings.class.resources"
-                      StronglyTypedLanguage="CSharp" StronglyTypedNamespace="RegLens.App.Resources" StronglyTypedClassName="Strings"
-                      StronglyTypedManifestPrefix="RegLens.App.Resources" StronglyTypedFileName="Resources\Strings.Designer.cs"
-                      PublicClass="true" ExecuteAsTool="false" />
-  </Target>
 </Project>

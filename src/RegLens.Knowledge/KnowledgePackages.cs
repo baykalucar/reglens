@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Knowledge.Resources;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -79,7 +81,7 @@ public sealed class KnowledgePackageService(IKnowledgeRepository repository, IKn
     public KnowledgePackageImportPreview LoadFile(string path)
     {
         var info = new FileInfo(path);
-        if (info.Length > MaxPackageBytes) throw new InvalidDataException("The knowledge package is too large.");
+        if (info.Length > MaxPackageBytes) throw new InvalidDataException(Strings.TheKnowledgePackageIsTooLarge);
         return Load(File.ReadAllText(path), trusted: false);
     }
 
@@ -96,33 +98,33 @@ public sealed class KnowledgePackageService(IKnowledgeRepository repository, IKn
         }
         catch (JsonException ex)
         {
-            throw new InvalidDataException("The file is not a valid knowledge package: " + ex.Message, ex);
+            throw new InvalidDataException(Strings.TheFileIsNotAValid_1fde + ex.Message, ex);
         }
-        if (package is null) throw new InvalidDataException("The knowledge package is empty.");
+        if (package is null) throw new InvalidDataException(Strings.TheKnowledgePackageIsEmpty);
 
         var m = package.Manifest;
         if (!string.Equals(m.Format, KnowledgePackageManifest.FormatName, StringComparison.Ordinal))
-            throw new InvalidDataException("The file is not a RegLens knowledge package.");
+            throw new InvalidDataException(Strings.TheFileIsNotARegLens_35ec);
         if (m.SchemaVersion < 1 || m.SchemaVersion > KnowledgeSchema.Version)
-            throw new InvalidDataException($"Knowledge schema version {m.SchemaVersion} is not supported (supported: 1-{KnowledgeSchema.Version}).");
+            throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, Strings.KnowledgeSchemaVersionIsNotSupported_01baFormat, m.SchemaVersion, KnowledgeSchema.Version));
         if (string.IsNullOrWhiteSpace(m.Id) || string.IsNullOrWhiteSpace(m.Name))
-            throw new InvalidDataException("The package manifest must specify an identifier and a name.");
+            throw new InvalidDataException(Strings.ThePackageManifestMustSpecifyAn_b89b);
 
         var notices = new List<string>();
         if (m.Integrity is null || string.IsNullOrWhiteSpace(m.Integrity.EntriesHash))
         {
-            if (!trusted) throw new InvalidDataException("The package does not contain integrity information.");
+            if (!trusted) throw new InvalidDataException(Strings.ThePackageDoesNotContainIntegrity_e49a);
         }
         else
         {
             if (!string.Equals(m.Integrity.Algorithm, "SHA-256", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException($"Unsupported integrity algorithm '{m.Integrity.Algorithm}'.");
+                throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, Strings.UnsupportedIntegrityAlgorithmFormat, m.Integrity.Algorithm));
             var actual = ComputeEntriesHash(package.Entries);
             if (!string.Equals(actual, m.Integrity.EntriesHash, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("The package content does not match its integrity hash. It may be damaged or modified.");
+                throw new InvalidDataException(Strings.ThePackageContentDoesNotMatch_f7a1);
         }
         if (m.EntryCount != package.Entries.Count)
-            notices.Add($"The manifest lists {m.EntryCount} entries but the package contains {package.Entries.Count}.");
+            notices.Add(string.Format(CultureInfo.CurrentCulture, Strings.TheManifestListsEntriesButThe_85c7Format, m.EntryCount, package.Entries.Count));
 
         var accepted = new List<KnowledgeRecord>();
         var rejected = new List<RejectedEntry>();
@@ -137,13 +139,13 @@ public sealed class KnowledgePackageService(IKnowledgeRepository repository, IKn
             }
             if (!ids.Add(record.Id))
             {
-                rejected.Add(new RejectedEntry(record.Id, "Duplicate identifier."));
+                rejected.Add(new RejectedEntry(record.Id, Strings.DuplicateIdentifier));
                 continue;
             }
             var before = record.Verification.Status;
             VerificationRules.Apply(record);
             if (record.Verification.Status != before)
-                notices.Add($"{record.Id}: verification status changed from {before.DisplayName()} to {record.Verification.Status.DisplayName()} based on its sources.");
+                notices.Add(string.Format(CultureInfo.CurrentCulture, Strings.VerificationStatusChangedFromToBased_4a8eFormat, record.Id, before.DisplayName(), record.Verification.Status.DisplayName()));
             record.Provenance = ProvenanceFor(m.Id);
             accepted.Add(record);
         }

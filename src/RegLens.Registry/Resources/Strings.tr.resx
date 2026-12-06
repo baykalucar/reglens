@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TheBackupFileCouldNotBe_7772" xml:space="preserve"><value>Yedek dosyası doğrulanamadı.</value></data>
+  <data name="TheBackupCouldNotBeCreatedFormat" xml:space="preserve"><value>Yedek oluşturulamadı: {0}</value></data>
+  <data name="TheBackupFileIsEmpty" xml:space="preserve"><value>Yedek dosyası boş.</value></data>
+  <data name="AccessToThisKeyIsCurrently_1582" xml:space="preserve"><value>Bu anahtara erişim şu anda engelli. RegLens yeterli izinlerle çalışmadıkça işlem büyük olasılıkla başarısız olur.</value></data>
+  <data name="RootKeysCannotBeCreated" xml:space="preserve"><value>Kök anahtarlar oluşturulamaz.</value></data>
+  <data name="AKeyWithThisNameAlready_631c" xml:space="preserve"><value>Bu adda bir anahtar zaten var.</value></data>
+  <data name="MissingParentKeysWillAlsoBe_b7a1" xml:space="preserve"><value>Eksik üst anahtarlar da oluşturulur.</value></data>
+  <data name="KeyDoesNotExist" xml:space="preserve"><value>Anahtar yok.</value></data>
+  <data name="KeyExistsEmptyFormat" xml:space="preserve"><value>{0} anahtarı var (boş).</value></data>
+  <data name="RootKeysCannotBeDeleted" xml:space="preserve"><value>Kök anahtarlar silinemez.</value></data>
+  <data name="TheKeyDoesNotExist" xml:space="preserve"><value>Anahtar yok.</value></data>
+  <data name="ACompleteBackupOfThisKey_a136" xml:space="preserve"><value>Bu anahtarın tam yedeği oluşturulamıyor; bu yüzden silinmeyecek. </value></data>
+  <data name="KeyExistsWithSubkeySAnd_4bc5Format" xml:space="preserve"><value>Anahtar, toplam {0} alt anahtar ve {1} değerle birlikte var.</value></data>
+  <data name="KeyAndAllOfItsSubkeys_8ca7" xml:space="preserve"><value>Anahtar ve tüm alt anahtarları silinir.</value></data>
+  <data name="RootKeysCannotBeRenamed" xml:space="preserve"><value>Kök anahtarlar yeniden adlandırılamaz.</value></data>
+  <data name="TheNewNameIsEmpty" xml:space="preserve"><value>Yeni ad boş.</value></data>
+  <data name="AKeyNamedAlreadyExistsFormat" xml:space="preserve"><value>'{0}' adlı bir anahtar zaten var.</value></data>
+  <data name="ApplicationsThatReferenceTheOldKey_1b67" xml:space="preserve"><value>Eski anahtar adına başvuran uygulamalar onu artık bulamaz.</value></data>
+  <data name="NoValueDataWasSupplied" xml:space="preserve"><value>Değer verisi sağlanmadı.</value></data>
+  <data name="TheKeyDoesNotExistAnd_bac2" xml:space="preserve"><value>Anahtar yok ve oluşturulacak.</value></data>
+  <data name="TheDataTypeChangesFromToFormat" xml:space="preserve"><value>Veri türü {0} yerine {1} oluyor.</value></data>
+  <data name="TheNewDataIsIdenticalTo_a473" xml:space="preserve"><value>Yeni veri geçerli veriyle aynı.</value></data>
+  <data name="ValueDoesNotExist" xml:space="preserve"><value>Değer yok.</value></data>
+  <data name="TheValueDoesNotExist" xml:space="preserve"><value>Değer yok.</value></data>
+  <data name="ValueIsDeleted" xml:space="preserve"><value>Değer silinir.</value></data>
+  <data name="TheDefaultValueCannotBeRenamed" xml:space="preserve"><value>Varsayılan değer yeniden adlandırılamaz.</value></data>
+  <data name="AValueNamedAlreadyExistsFormat" xml:space="preserve"><value>'{0}' adlı bir değer zaten var.</value></data>
+  <data name="ApplicationsThatReadTheOldValue_18f3" xml:space="preserve"><value>Eski değer adını okuyan uygulamalar onu artık bulamaz.</value></data>
+  <data name="TheOperationIsNotSupported" xml:space="preserve"><value>İşlem desteklenmiyor.</value></data>
+  <data name="DWORDDataMustBeExactly4_936c" xml:space="preserve"><value>DWORD verisi tam olarak 4 bayt olmalıdır.</value></data>
+  <data name="QWORDDataMustBeExactly8_1542" xml:space="preserve"><value>QWORD verisi tam olarak 8 bayt olmalıdır.</value></data>
+  <data name="ValueDataLargerThan1MB_66fc" xml:space="preserve"><value>1 MB'tan büyük değer verisi desteklenmiyor.</value></data>
+  <data name="RegistryEditingIsDisabledEnableEditing_f2e8" xml:space="preserve"><value>Kayıt defteri düzenleme devre dışı. Kayıt defterini değiştirmeden önce düzenlemeyi etkinleştirin.</value></data>
+  <data name="ACompleteBackupCouldNotBe_b799" xml:space="preserve"><value>Tam bir yedek oluşturulamadı; değişiklik uygulanmadı.</value></data>
+  <data name="TheRegistryEntryWasChangedBy_3782" xml:space="preserve"><value>Kayıt defteri girdisi, değişiklik önizlendikten sonra başka bir işlem tarafından değiştirildi. Geçerli durumu inceleyip yeniden deneyin.</value></data>
+  <data name="TheValueNoLongerExists" xml:space="preserve"><value>Değer artık yok.</value></data>
+  <data name="TheChangeWasAppliedButThe_b9c8" xml:space="preserve"><value>Değişiklik uygulandı ancak sonuçtaki durum doğrulanamadı.</value></data>
+  <data name="RegistryEditingIsDisabledEnableEditing_7e23" xml:space="preserve"><value>Kayıt defteri düzenleme devre dışı. Değişiklikleri geri almadan önce düzenlemeyi etkinleştirin.</value></data>
+  <data name="OnlyAppliedChangesCanBeUndone" xml:space="preserve"><value>Yalnızca uygulanmış değişiklikler geri alınabilir.</value></data>
+  <data name="TheBackupForThisChangeIs_b77c" xml:space="preserve"><value>Bu değişikliğin yedeği artık kullanılamıyor.</value></data>
+  <data name="TheValueWasChangedAfterThis_aab9" xml:space="preserve"><value>Değer, bu değişiklik uygulandıktan sonra değiştirildi.</value></data>
+  <data name="AValueWithTheSameName_f85e" xml:space="preserve"><value>Silme işleminden sonra aynı adda bir değer oluşturuldu.</value></data>
+  <data name="TheRenamedValueWasChangedOr_443e" xml:space="preserve"><value>Yeniden adlandırılan değer değiştirildi veya kaldırıldı.</value></data>
+  <data name="AValueWithTheOriginalName_54cb" xml:space="preserve"><value>Özgün adda bir değer yeniden var.</value></data>
+  <data name="TheKeyNoLongerExists" xml:space="preserve"><value>Anahtar artık yok.</value></data>
+  <data name="ValuesOrSubkeysHaveBeenAdded_29bc" xml:space="preserve"><value>Anahtar oluşturulduktan sonra ona değerler veya alt anahtarlar eklendi.</value></data>
+  <data name="AKeyWithTheSameName_1648" xml:space="preserve"><value>Silme işleminden sonra aynı adda bir anahtar oluşturuldu.</value></data>
+  <data name="ThisBackupWasMadeWithoutPermissions_fe34" xml:space="preserve"><value>Bu yedek izinler olmadan alındı; geri yüklenen anahtarlar üst anahtarlarının izinlerini devralır.</value></data>
+  <data name="TheRenamedKeyNoLongerExists" xml:space="preserve"><value>Yeniden adlandırılan anahtar artık yok.</value></data>
+  <data name="AKeyWithTheOriginalName_f428" xml:space="preserve"><value>Özgün adda bir anahtar yeniden var.</value></data>
+  <data name="UndoWasNotPerformedToAvoid_a542" xml:space="preserve"><value> Sonraki değişikliklerin üzerine yazmamak için geri alma yapılmadı.</value></data>
+  <data name="TheKeyDoesNotExistFormat" xml:space="preserve"><value>{0} anahtarı yok.</value></data>
+  <data name="AccessToIsDeniedFormat" xml:space="preserve"><value>{0} konumuna erişim engellendi.</value></data>
+  <data name="DoesNotExistFormat" xml:space="preserve"><value>{0} yok.</value></data>
+  <data name="NoLongerExistsFormat" xml:space="preserve"><value>{0} artık yok.</value></data>
+  <data name="TheOperationOnFailedFormat" xml:space="preserve"><value>{0} üzerindeki işlem başarısız oldu: {1}</value></data>
+  <data name="FailedForFormat" xml:space="preserve"><value>{1} için {0} başarısız oldu: {2}</value></data>
+  <data name="ReadingAValue" xml:space="preserve"><value>Değer okuma</value></data>
+  <data name="TheValueInKeptChangingWhile_2461Format" xml:space="preserve"><value>{1} içindeki '{0}' değeri okunurken değişmeye devam etti.</value></data>
+  <data name="ThePermissionsOfCouldNotBe_fcc9Format" xml:space="preserve"><value>{0} izinleri okunamadı.</value></data>
+  <data name="TheSubtreeIsTooLargeTo_1eb4" xml:space="preserve"><value>Alt ağaç, tamamen yedeklenemeyecek kadar büyük.</value></data>
+  <data name="TheKeyCouldNotBeCreatedFormat" xml:space="preserve"><value>{0} anahtarı oluşturulamadı.</value></data>
+  <data name="RenamingTheKey" xml:space="preserve"><value>Anahtarı yeniden adlandırma</value></data>
+  <data name="TheKeyCouldNotBeOpenedFormat" xml:space="preserve"><value>{0} anahtarı açılamadı.</value></data>
+  <data name="WritingTheValue" xml:space="preserve"><value>Değeri yazma</value></data>
+  <data name="TheSavedPermissionsOfAreInvalid_8e3fFormat" xml:space="preserve"><value>{0} için kaydedilen izinler geçersiz ve uygulanmadı.</value></data>
+  <data name="ThePermissionsOfCouldNotBe_47acFormat" xml:space="preserve"><value>{0} izinleri geri yüklenemedi: {1}</value></data>
+  <data name="TheOwnerOfCouldNotBe_3958Format" xml:space="preserve"><value>{0} sahibi {1} olarak geri yüklenemedi; sahibi {2}. Farklı bir sahibi geri yüklemek yönetici hakları gerektirir.</value></data>
+</root>

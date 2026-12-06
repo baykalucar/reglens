@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Registry.Resources;
 using System.Text.Json;
 using RegLens.Core.RegFiles;
 using RegLens.Core.Registry;
@@ -32,7 +34,7 @@ public sealed class RegistryBackupStore
 
             // Read back to make sure the backup is usable before any modification happens.
             var roundTrip = Load(file);
-            if (roundTrip.Id != backup.Id) throw new IOException("The backup file could not be verified.");
+            if (roundTrip.Id != backup.Id) throw new IOException(Strings.TheBackupFileCouldNotBe_7772);
 
             if (backup.KeyBefore is { Exists: true } snapshot)
             {
@@ -42,7 +44,7 @@ public sealed class RegistryBackupStore
         }
         catch (Exception ex) when (ex is not RegistryOperationException)
         {
-            throw new RegistryOperationException(RegistryErrorKind.BackupFailed, $"The backup could not be created: {ex.Message}", inner: ex);
+            throw new RegistryOperationException(RegistryErrorKind.BackupFailed, string.Format(CultureInfo.CurrentCulture, Strings.TheBackupCouldNotBeCreatedFormat, ex.Message), inner: ex);
         }
     }
 
@@ -50,7 +52,7 @@ public sealed class RegistryBackupStore
     {
         var json = File.ReadAllText(file);
         return JsonSerializer.Deserialize<RegistryBackup>(json, JsonOptions)
-               ?? throw new InvalidDataException("The backup file is empty.");
+               ?? throw new InvalidDataException(Strings.TheBackupFileIsEmpty);
     }
 
     /// <summary>Deletes backup files older than the retention period. Returns the number of files removed.</summary>

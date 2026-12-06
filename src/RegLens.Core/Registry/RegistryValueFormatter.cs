@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 using System.Globalization;
 using System.Text;
 
@@ -6,8 +7,8 @@ namespace RegLens.Core.Registry;
 /// <summary>Formats registry data the way Registry Editor presents it.</summary>
 public static class RegistryValueFormatter
 {
-    public const string DefaultValueName = "(Default)";
-    public const string ValueNotSet = "(value not set)";
+    public static string DefaultValueName => Strings.DefaultValueName;
+    public static string ValueNotSet => Strings.ValueNotSet;
 
     public static string DisplayName(string valueName) => valueName.Length == 0 ? DefaultValueName : valueName;
 
@@ -27,15 +28,15 @@ public static class RegistryValueFormatter
                 return value.GetString() ?? string.Empty;
             case (uint)RegValueType.DWord:
             case (uint)RegValueType.DWordBigEndian:
-                return value.GetDWord() is { } d ? FormatDWord(d) : "(invalid DWORD (32-bit) value)";
+                return value.GetDWord() is { } d ? FormatDWord(d) : Strings.InvalidDWORD32BitValue;
             case (uint)RegValueType.QWord:
-                return value.GetQWord() is { } q ? FormatQWord(q) : "(invalid QWORD (64-bit) value)";
+                return value.GetQWord() is { } q ? FormatQWord(q) : Strings.InvalidQWORD64BitValue;
             case (uint)RegValueType.MultiString:
                 return string.Join(" ", value.GetMultiString() ?? []);
             case (uint)RegValueType.Binary:
-                return value.Data.Length == 0 ? "(zero-length binary value)" : FormatHex(value.Data);
+                return value.Data.Length == 0 ? Strings.ZeroLengthBinaryValue : FormatHex(value.Data);
             default:
-                return value.Data.Length == 0 ? "(zero-length binary value)" : FormatHex(value.Data);
+                return value.Data.Length == 0 ? Strings.ZeroLengthBinaryValue : FormatHex(value.Data);
         }
     }
 

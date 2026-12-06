@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Knowledge.Resources;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using RegLens.Core.Abstractions;
@@ -20,7 +22,7 @@ public sealed class SeedKnowledge(IKnowledgeRepository repository, IKnowledgePac
     public static string ReadEmbeddedJson(string resourceName)
     {
         using var stream = typeof(SeedKnowledge).Assembly.GetManifestResourceStream(resourceName)
-                           ?? throw new InvalidOperationException($"The built-in knowledge package {resourceName} is missing.");
+                           ?? throw new InvalidOperationException(string.Format(CultureInfo.CurrentCulture, Strings.TheBuiltInKnowledgePackageIs_2d48Format, resourceName));
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
     }

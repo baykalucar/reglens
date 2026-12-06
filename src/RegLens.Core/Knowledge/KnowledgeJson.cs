@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -32,7 +33,7 @@ public static class KnowledgeJson
     public static string Serialize(KnowledgeRecord record) => JsonSerializer.Serialize(record, Options);
 
     public static KnowledgeRecord Deserialize(string json) =>
-        JsonSerializer.Deserialize<KnowledgeRecord>(json, Options) ?? throw new JsonException("The knowledge record is empty.");
+        JsonSerializer.Deserialize<KnowledgeRecord>(json, Options) ?? throw new JsonException(Strings.TheKnowledgeRecordIsEmpty);
 
     /// <summary>Deep copy via serialization.</summary>
     public static T Clone<T>(T record) where T : KnowledgeRecord => (T)Deserialize(Serialize(record));

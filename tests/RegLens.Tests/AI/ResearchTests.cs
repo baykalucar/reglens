@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using RegLens.AI;
 using RegLens.Core.Ai;
 using RegLens.Core.Knowledge;
+using RegLens.Core.Localization;
 using RegLens.Core.Privacy;
 using RegLens.Core.Registry;
 using RegLens.Knowledge;
@@ -109,6 +110,31 @@ public class ResearchTests
 
         var ai = Records.Value("ai.x", Advanced, "HideFileExt", VerificationStatus.AIInferred, origin: KnowledgeOrigin.AI);
         Assert.DoesNotContain("<documentation>", Plan(HideFileExt, ai).PreviewText);
+    }
+
+    [Fact]
+    public void Prompt_stays_English_when_the_user_interface_is_Turkish()
+    {
+        var local = Records.Value("local.hide", Advanced, "HideFileExt");
+        var empty = new RegistryValueData("HideFileExt", (uint)RegValueType.Binary, []);
+        var english = NeutralLanguage.Use(() => local.Verification.Status.DisplayName());
+        var previous = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+            var turkish = local.Verification.Status.DisplayName();
+            Assert.NotEqual(english, turkish); // the Turkish satellite resources are in use
+
+            var prompt = Plan(HideFileExt, local, empty, include: true).Prompt.User;
+
+            Assert.Contains("(" + english + ";", prompt, StringComparison.Ordinal);
+            Assert.DoesNotContain(turkish, prompt, StringComparison.Ordinal);
+            Assert.Contains("(zero-length binary value)", prompt, StringComparison.Ordinal);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = previous;
+        }
     }
 
     [Fact]

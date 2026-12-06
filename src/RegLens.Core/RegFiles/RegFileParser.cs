@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 using System.Globalization;
 using System.Text;
 using RegLens.Core.Registry;
@@ -17,7 +18,7 @@ public static class RegFileParser
     public static RegFileDocument ParseFile(string path)
     {
         var info = new FileInfo(path);
-        if (info.Length > MaxFileSize) throw new InvalidDataException($"The file is larger than {MaxFileSize / (1024 * 1024)} MB.");
+        if (info.Length > MaxFileSize) throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, Strings.TheFileIsLargerThanMBFormat, MaxFileSize / (1024 * 1024)));
         return ParseBytes(File.ReadAllBytes(path));
     }
 
@@ -67,7 +68,7 @@ public static class RegFileParser
         while (lineIndex < lines.Length && lines[lineIndex].Trim().Length == 0) lineIndex++;
         if (lineIndex >= lines.Length)
         {
-            errors.Add(new RegFileError(0, "The file is empty.", string.Empty));
+            errors.Add(new RegFileError(0, Strings.TheFileIsEmpty, string.Empty));
             return new RegFileDocument { EncodingName = encodingName, Errors = errors };
         }
 
@@ -77,7 +78,7 @@ public static class RegFileParser
         else if (header.Equals(Regedit4Header, StringComparison.Ordinal)) format = RegFileFormat.Regedit4;
         else
         {
-            errors.Add(new RegFileError(lineIndex + 1, "The file does not start with a recognized registry file header.", header));
+            errors.Add(new RegFileError(lineIndex + 1, Strings.TheFileDoesNotStartWith_d8f3, header));
             return new RegFileDocument { EncodingName = encodingName, Errors = errors };
         }
         lineIndex++;
@@ -98,7 +99,7 @@ public static class RegFileParser
             {
                 if (!trimmed.EndsWith(']'))
                 {
-                    errors.Add(new RegFileError(startLine, "A key header is missing its closing bracket.", line));
+                    errors.Add(new RegFileError(startLine, Strings.AKeyHeaderIsMissingIts_5b53, line));
                     currentKey = null;
                     continue;
                 }
@@ -107,7 +108,7 @@ public static class RegFileParser
                 if (delete) inner = inner[1..];
                 if (!RegistryPath.TryParse(inner, out var keyPath, out var error) || !inner.TrimStart().StartsWith("HKEY_", StringComparison.OrdinalIgnoreCase))
                 {
-                    errors.Add(new RegFileError(startLine, error ?? "Key paths in registry files must start with a full root key name.", line));
+                    errors.Add(new RegFileError(startLine, error ?? Strings.KeyPathsInRegistryFilesMust_762c, line));
                     currentKey = null;
                     continue;
                 }
@@ -128,12 +129,12 @@ public static class RegFileParser
 
             if (currentKey is null)
             {
-                errors.Add(new RegFileError(startLine, "A value appears before any valid key header.", line));
+                errors.Add(new RegFileError(startLine, Strings.AValueAppearsBeforeAnyValid_5bb3, line));
                 continue;
             }
             if (currentKeyIsDeleted)
             {
-                errors.Add(new RegFileError(startLine, "A value appears beneath a key that is being deleted.", line));
+                errors.Add(new RegFileError(startLine, Strings.AValueAppearsBeneathAKey_a74e, line));
                 continue;
             }
 
@@ -194,20 +195,20 @@ public static class RegFileParser
         {
             if (!TryReadQuoted(line, 0, out name, out position))
             {
-                error = "The value name is not a properly terminated quoted string.";
+                error = Strings.TheValueNameIsNotA_3e64;
                 return false;
             }
         }
         else
         {
-            error = "Unrecognized line. Expected a key header, a value assignment or a comment.";
+            error = Strings.UnrecognizedLineExpectedAKeyHeader_6b9f;
             return false;
         }
 
         while (position < line.Length && char.IsWhiteSpace(line[position])) position++;
         if (position >= line.Length || line[position] != '=')
         {
-            error = "Expected '=' after the value name.";
+            error = Strings.ExpectedAfterTheValueName;
             return false;
         }
         position++;
@@ -223,7 +224,7 @@ public static class RegFileParser
         {
             if (!TryReadQuoted(data, 0, out var str, out var end) || data[end..].Trim().Length != 0)
             {
-                error = "The string data is not a properly terminated quoted string.";
+                error = Strings.TheStringDataIsNotA_9fef;
                 return false;
             }
             value = RegistryValueData.FromString(name, str);
@@ -235,7 +236,7 @@ public static class RegFileParser
             var hex = data[6..].Trim();
             if (hex.Length is 0 or > 8 || !uint.TryParse(hex, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var d))
             {
-                error = "DWORD data must be one to eight hexadecimal digits.";
+                error = Strings.DWORDDataMustBeOneTo_0c1f;
                 return false;
             }
             value = RegistryValueData.FromDWord(name, d);
@@ -251,14 +252,14 @@ public static class RegFileParser
                 var close = rest.IndexOf(')');
                 if (close < 0 || !uint.TryParse(rest[1..close], NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out type))
                 {
-                    error = "The hex type specifier is malformed. Expected hex(n): with n in hexadecimal.";
+                    error = Strings.TheHexTypeSpecifierIsMalformed_6c2d;
                     return false;
                 }
                 rest = rest[(close + 1)..];
             }
             if (!rest.StartsWith(':'))
             {
-                error = "Expected ':' after the hex type.";
+                error = Strings.ExpectedAfterTheHexType;
                 return false;
             }
             var bytesText = rest[1..].Trim();
@@ -272,7 +273,7 @@ public static class RegFileParser
                 {
                     if (parts[i].Length is 0 or > 2 || !byte.TryParse(parts[i], NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out bytes[i]))
                     {
-                        error = $"Invalid byte '{parts[i]}' in hex data.";
+                        error = string.Format(CultureInfo.CurrentCulture, Strings.InvalidByteInHexDataFormat, parts[i]);
                         return false;
                     }
                 }
@@ -289,7 +290,7 @@ public static class RegFileParser
             return true;
         }
 
-        error = "Unsupported data format. Expected a quoted string, dword:, hex: or hex(n):.";
+        error = Strings.UnsupportedDataFormatExpectedAQuoted_5e61;
         return false;
     }
 

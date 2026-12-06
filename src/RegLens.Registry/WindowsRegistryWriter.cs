@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Registry.Resources;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using Microsoft.Win32;
@@ -14,12 +16,12 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
 {
     public void CreateKey(RegistryPath path, RegistryViewKind view)
     {
-        if (path.IsHiveRoot) throw new RegistryOperationException(RegistryErrorKind.InvalidPath, "Root keys cannot be created.");
+        if (path.IsHiveRoot) throw new RegistryOperationException(RegistryErrorKind.InvalidPath, Strings.RootKeysCannotBeCreated);
         try
         {
             using var baseKey = RegistryHandles.OpenBase(path.Hive, view);
             using var created = baseKey.CreateSubKey(path.SubKey, writable: true)
-                ?? throw new RegistryOperationException(RegistryErrorKind.Other, $"The key {path.FullPath} could not be created.");
+                ?? throw new RegistryOperationException(RegistryErrorKind.Other, string.Format(CultureInfo.CurrentCulture, Strings.TheKeyCouldNotBeCreatedFormat, path.FullPath));
         }
         catch (Exception ex) when (ex is not RegistryOperationException)
         {
@@ -29,7 +31,7 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
 
     public void DeleteKeyTree(RegistryPath path, RegistryViewKind view)
     {
-        if (path.IsHiveRoot) throw new RegistryOperationException(RegistryErrorKind.InvalidPath, "Root keys cannot be deleted.");
+        if (path.IsHiveRoot) throw new RegistryOperationException(RegistryErrorKind.InvalidPath, Strings.RootKeysCannotBeDeleted);
         try
         {
             using var parent = RegistryHandles.OpenExisting(path.Parent!, view, writable: true);
@@ -43,11 +45,11 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
 
     public void RenameKey(RegistryPath path, string newName, RegistryViewKind view)
     {
-        if (path.IsHiveRoot) throw new RegistryOperationException(RegistryErrorKind.InvalidPath, "Root keys cannot be renamed.");
+        if (path.IsHiveRoot) throw new RegistryOperationException(RegistryErrorKind.InvalidPath, Strings.RootKeysCannotBeRenamed);
         RegistryPath.ValidateSegment(newName);
         using var parent = RegistryHandles.OpenExisting(path.Parent!, view, writable: true);
         var result = NativeMethods.RegRenameKey(parent.Handle, path.Name, newName);
-        if (result != NativeMethods.ERROR_SUCCESS) throw RegistryHandles.FromWin32(result, path, "Renaming the key");
+        if (result != NativeMethods.ERROR_SUCCESS) throw RegistryHandles.FromWin32(result, path, Strings.RenamingTheKey);
     }
 
     public unsafe void SetValue(RegistryPath path, RegistryValueData value, RegistryViewKind view)
@@ -59,7 +61,7 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
             key = path.IsHiveRoot
                 ? RegistryHandles.OpenExisting(path, view, writable: true)
                 : baseKey.CreateSubKey(path.SubKey, writable: true)
-                  ?? throw new RegistryOperationException(RegistryErrorKind.Other, $"The key {path.FullPath} could not be opened.");
+                  ?? throw new RegistryOperationException(RegistryErrorKind.Other, string.Format(CultureInfo.CurrentCulture, Strings.TheKeyCouldNotBeOpenedFormat, path.FullPath));
         }
         catch (Exception ex) when (ex is not RegistryOperationException)
         {
@@ -71,7 +73,7 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
             fixed (byte* p = value.Data)
             {
                 var result = NativeMethods.RegSetValueEx(key.Handle, value.Name, 0, value.RawType, value.Data.Length == 0 ? null : p, (uint)value.Data.Length);
-                if (result != NativeMethods.ERROR_SUCCESS) throw RegistryHandles.FromWin32(result, path, "Writing the value");
+                if (result != NativeMethods.ERROR_SUCCESS) throw RegistryHandles.FromWin32(result, path, Strings.WritingTheValue);
             }
         }
     }
@@ -122,7 +124,7 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
         }
         catch (ArgumentException)
         {
-            notes.Add($"The saved permissions of {path.FullPath} are invalid and were not applied.");
+            notes.Add(string.Format(CultureInfo.CurrentCulture, Strings.TheSavedPermissionsOfAreInvalid_8e3fFormat, path.FullPath));
             return;
         }
 
@@ -136,7 +138,7 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException or IOException or RegistryOperationException)
         {
-            notes.Add($"The permissions of {path.FullPath} could not be restored: {ex.Message}");
+            notes.Add(string.Format(CultureInfo.CurrentCulture, Strings.ThePermissionsOfCouldNotBe_47acFormat, path.FullPath, ex.Message));
             return;
         }
 
@@ -157,8 +159,7 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException or IOException or RegistryOperationException)
         {
-            notes.Add($"The owner of {path.FullPath} could not be restored to {AccountName(savedOwner)}; it is {AccountName(currentOwner)}. " +
-                      "Restoring a different owner requires administrator rights.");
+            notes.Add(string.Format(CultureInfo.CurrentCulture, Strings.TheOwnerOfCouldNotBe_3958Format, path.FullPath, AccountName(savedOwner), AccountName(currentOwner)));
         }
     }
 
@@ -166,7 +167,7 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
     {
         using var baseKey = RegistryHandles.OpenBase(path.Hive, view);
         var key = path.IsHiveRoot ? null : baseKey.OpenSubKey(path.SubKey, RegistryKeyPermissionCheck.ReadWriteSubTree, rights); // .NET checks the mode before SetAccessControl; only the given rights are requested
-        return key ?? throw new RegistryOperationException(RegistryErrorKind.NotFound, $"The key {path.FullPath} does not exist.", NativeMethods.ERROR_FILE_NOT_FOUND);
+        return key ?? throw new RegistryOperationException(RegistryErrorKind.NotFound, string.Format(CultureInfo.CurrentCulture, Strings.TheKeyDoesNotExistFormat, path.FullPath), NativeMethods.ERROR_FILE_NOT_FOUND);
     }
 
     private static string AccountName(SecurityIdentifier? sid)

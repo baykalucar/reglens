@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Knowledge.Resources;
 using System.Text.RegularExpressions;
 using RegLens.Core.Registry;
 
@@ -61,14 +63,14 @@ public sealed class KnowledgePattern
         error = null;
         if (string.IsNullOrWhiteSpace(pattern))
         {
-            error = "The pattern is empty.";
+            error = Strings.ThePatternIsEmpty;
             return false;
         }
 
         var parts = SplitSegments(pattern.Trim());
         if (parts.Count == 0 || !RegistryHiveInfo.TryParse(parts[0], out var hive))
         {
-            error = "A pattern must start with a root key name.";
+            error = Strings.APatternMustStartWithA_317a;
             return false;
         }
 
@@ -89,7 +91,7 @@ public sealed class KnowledgePattern
                     }
                     catch (ArgumentException ex)
                     {
-                        error = $"Invalid regular expression in '{part}': {ex.Message}";
+                        error = string.Format(CultureInfo.CurrentCulture, Strings.InvalidRegularExpressionInFormat, part, ex.Message);
                         return false;
                     }
                 }
@@ -103,7 +105,7 @@ public sealed class KnowledgePattern
                 }
                 else if (inner.Length == 0 || inner.Any(ch => !char.IsLetterOrDigit(ch) && ch != '_'))
                 {
-                    error = $"Invalid parameter name in '{part}'.";
+                    error = string.Format(CultureInfo.CurrentCulture, Strings.InvalidParameterNameInFormat, part);
                     return false;
                 }
                 else
@@ -113,7 +115,7 @@ public sealed class KnowledgePattern
             }
             else if (part.Contains('{') || part.Contains('}'))
             {
-                error = $"Parameters must occupy a whole segment: '{part}'.";
+                error = string.Format(CultureInfo.CurrentCulture, Strings.ParametersMustOccupyAWholeSegmentFormat, part);
                 return false;
             }
             else

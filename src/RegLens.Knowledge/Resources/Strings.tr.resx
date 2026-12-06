@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TheKnowledgePackageIsTooLarge" xml:space="preserve"><value>Bilgi paketi çok büyük.</value></data>
+  <data name="TheFileIsNotAValid_1fde" xml:space="preserve"><value>Dosya geçerli bir bilgi paketi değil: </value></data>
+  <data name="TheKnowledgePackageIsEmpty" xml:space="preserve"><value>Bilgi paketi boş.</value></data>
+  <data name="TheFileIsNotARegLens_35ec" xml:space="preserve"><value>Dosya bir RegLens bilgi paketi değil.</value></data>
+  <data name="KnowledgeSchemaVersionIsNotSupported_01baFormat" xml:space="preserve"><value>Bilgi şeması sürümü {0} desteklenmiyor (desteklenen: 1-{1}).</value></data>
+  <data name="ThePackageManifestMustSpecifyAn_b89b" xml:space="preserve"><value>Paket bildirimi bir tanımlayıcı ve ad belirtmelidir.</value></data>
+  <data name="ThePackageDoesNotContainIntegrity_e49a" xml:space="preserve"><value>Paket bütünlük bilgisi içermiyor.</value></data>
+  <data name="UnsupportedIntegrityAlgorithmFormat" xml:space="preserve"><value>Desteklenmeyen bütünlük algoritması '{0}'.</value></data>
+  <data name="ThePackageContentDoesNotMatch_f7a1" xml:space="preserve"><value>Paket içeriği bütünlük karmasıyla eşleşmiyor. Hasar görmüş veya değiştirilmiş olabilir.</value></data>
+  <data name="TheManifestListsEntriesButThe_85c7Format" xml:space="preserve"><value>Bildirim {0} girdi listeliyor, ancak paket {1} girdi içeriyor.</value></data>
+  <data name="DuplicateIdentifier" xml:space="preserve"><value>Yinelenen tanımlayıcı.</value></data>
+  <data name="VerificationStatusChangedFromToBased_4a8eFormat" xml:space="preserve"><value>{0}: doğrulama durumu, kaynaklarına göre {1} yerine {2} oldu.</value></data>
+  <data name="MatchedThroughWOW64RedirectionWOW6432NodeHolds_73a7" xml:space="preserve"><value>WOW64 yeniden yönlendirmesi üzerinden eşleşti: WOW6432Node, karşılık gelen SOFTWARE anahtarının 32 bit görünümünü tutar.</value></data>
+  <data name="MatchedThroughCurrentControlSetIsAStored_1e9cFormat" xml:space="preserve"><value>CurrentControlSet üzerinden eşleşti: {0} saklanan bir denetim kümesidir; CurrentControlSet kullanımdaki kümeyi gösterir.</value></data>
+  <data name="MatchedThroughThePerUserClasses_ba00" xml:space="preserve"><value>Kullanıcıya özel sınıflar kovanı üzerinden eşleşti (o kullanıcının HKEY_CURRENT_USER\Software\Classes anahtarı).</value></data>
+  <data name="MatchedThroughHKEYCURRENTUSERThisIsThe_8357" xml:space="preserve"><value>HKEY_CURRENT_USER üzerinden eşleşti: bu, HKEY_USERS altında yüklenen bir kullanıcının profil kovanıdır.</value></data>
+  <data name="MatchedThroughHKEYCLASSESROOTWhichMergesHKLM_89ec" xml:space="preserve"><value>HKLM\SOFTWARE\Classes ile HKCU\Software\Classes anahtarlarını birleştiren HKEY_CLASSES_ROOT üzerinden eşleşti.</value></data>
+  <data name="ThePatternIsEmpty" xml:space="preserve"><value>Desen boş.</value></data>
+  <data name="APatternMustStartWithA_317a" xml:space="preserve"><value>Desen bir kök anahtar adıyla başlamalıdır.</value></data>
+  <data name="InvalidRegularExpressionInFormat" xml:space="preserve"><value>'{0}' içinde geçersiz normal ifade: {1}</value></data>
+  <data name="InvalidParameterNameInFormat" xml:space="preserve"><value>'{0}' içinde geçersiz parametre adı.</value></data>
+  <data name="ParametersMustOccupyAWholeSegmentFormat" xml:space="preserve"><value>Parametreler bütün bir bölümü kaplamalıdır: '{0}'.</value></data>
+  <data name="TheRecordIdentifierIsMissingOr_6d8f" xml:space="preserve"><value>Kayıt tanımlayıcısı eksik veya geçersiz karakterler içeriyor.</value></data>
+  <data name="InvalidPattern" xml:space="preserve"><value>Geçersiz desen: </value></data>
+  <data name="InvalidExceptionPattern" xml:space="preserve"><value>Geçersiz istisna deseni: </value></data>
+  <data name="InvalidRegistryPath" xml:space="preserve"><value>Geçersiz kayıt defteri yolu: </value></data>
+  <data name="AValueRecordMustNameA_e971" xml:space="preserve"><value>Bir değer kaydı bir değer adı belirtmelidir (varsayılan değer için boş dize kullanın).</value></data>
+  <data name="AKeyRecordMustNotName_c6a4" xml:space="preserve"><value>Bir anahtar kaydı değer adı belirtmemelidir.</value></data>
+  <data name="UnknownRegistryValueTypeFormat" xml:space="preserve"><value>Bilinmeyen kayıt defteri değer türü '{0}'.</value></data>
+  <data name="AtLeastOneDescriptionIsRequired" xml:space="preserve"><value>En az bir açıklama gereklidir.</value></data>
+  <data name="ExceedsCharactersFormat" xml:space="preserve"><value>{0} {1} karakteri aşıyor.</value></data>
+  <data name="EverySourceNeedsATitle" xml:space="preserve"><value>Her kaynağın bir başlığı olmalıdır.</value></data>
+  <data name="SourceURLIsNotAnAbsolute_d40eFormat" xml:space="preserve"><value>Kaynak URL'si '{0}' mutlak bir http veya https URL'si değil.</value></data>
+  <data name="InvalidRiskLevel" xml:space="preserve"><value>Geçersiz risk düzeyi.</value></data>
+  <data name="InvalidVerificationStatus" xml:space="preserve"><value>Geçersiz doğrulama durumu.</value></data>
+  <data name="InvalidOrigin" xml:space="preserve"><value>Geçersiz köken.</value></data>
+  <data name="InvalidValueInterpretation" xml:space="preserve"><value>Geçersiz değer yorumlaması.</value></data>
+  <data name="TheMinimumValueExceedsTheMaximum_95ca" xml:space="preserve"><value>En küçük değer en büyük değeri aşıyor.</value></data>
+  <data name="SupportedValuesNeedBothAValue_7ddf" xml:space="preserve"><value>Desteklenen değerlerin hem değeri hem anlamı olmalıdır.</value></data>
+  <data name="ShortDescription" xml:space="preserve"><value>Kısa açıklama</value></data>
+  <data name="PlainLanguageDescription" xml:space="preserve"><value>Sade dilde açıklama</value></data>
+  <data name="TechnicalDescription" xml:space="preserve"><value>Teknik açıklama</value></data>
+  <data name="ModificationImpact" xml:space="preserve"><value>Değiştirme etkisi</value></data>
+  <data name="DeletionImpact" xml:space="preserve"><value>Silme etkisi</value></data>
+  <data name="SecurityImplications" xml:space="preserve"><value>Güvenlik etkileri</value></data>
+  <data name="ExampleOutcome" xml:space="preserve"><value>Örnek sonucu</value></data>
+  <data name="KnowledgeCouldNotBeLoaded" xml:space="preserve"><value>Bilgi yüklenemedi: </value></data>
+  <data name="ThisKnowledgeIsDocumentedForA_1e47" xml:space="preserve"><value>Bu bilgi, bu bilgisayarda çalışandan farklı bir Windows sürümü için belgelenmiş.</value></data>
+  <data name="ThisExplanationIsAIInferredIt_c579" xml:space="preserve"><value>Bu açıklama bir YZ çıkarımıdır: yetkili bir kaynağa dayanmıyor ve bağımsız olarak doğrulanmadı. Bir varsayım olarak değerlendirin.</value></data>
+  <data name="DerivedFromTheRecognizedRegistryPattern" xml:space="preserve"><value>Tanınan kayıt defteri deseninden türetildi: </value></data>
+  <data name="VerifiedSourcesDefineDifferentSupportedValues_a1fa" xml:space="preserve"><value>Doğrulanmış kaynaklar bu girdi için farklı desteklenen değerler tanımlıyor. Seçenekleri Kaynaklar sekmesinde inceleyin.</value></data>
+  <data name="KeyExists" xml:space="preserve"><value>Anahtar var</value></data>
+  <data name="KeyDoesNotExist" xml:space="preserve"><value>Anahtar yok</value></data>
+  <data name="CannotBeReadAccessDenied" xml:space="preserve"><value>Okunamıyor (erişim engellendi)</value></data>
+  <data name="NoChange" xml:space="preserve"><value>Değişiklik yok</value></data>
+  <data name="KeyIsCreated" xml:space="preserve"><value>Anahtar oluşturulur</value></data>
+  <data name="KeyAndAllOfItsSubkeys_57f8" xml:space="preserve"><value>Anahtar ve tüm alt anahtarları silinir</value></data>
+  <data name="NotPresent" xml:space="preserve"><value>Yok</value></data>
+  <data name="ValueIsDeleted" xml:space="preserve"><value>Değer silinir</value></data>
+  <data name="TheBuiltInKnowledgePackageIs_2d48Format" xml:space="preserve"><value>Yerleşik bilgi paketi {0} eksik.</value></data>
+  <data name="VerifiedKnowledgeFormat" xml:space="preserve"><value>doğrulanmış bilgi ("{0}")</value></data>
+  <data name="VerifiedKnowledge" xml:space="preserve"><value>doğrulanmış bilgi</value></data>
+  <data name="TheDataIsNotOneOf_25a6Format" xml:space="preserve"><value>Veri, {1} içindeki belgelenmiş değerlerden ({0}) biri değil. Diğer verilerin etkisi bilinmiyor.</value></data>
+  <data name="TheDataIsOutsideTheDocumented_e97bFormat" xml:space="preserve"><value>Veri, {2} içindeki belgelenmiş aralığın ({0} - {1}) dışında.</value></data>
+  <data name="TheDataSetsBitsThatAre_1495Format" xml:space="preserve"><value>Veri, {1} içinde belgelenmemiş bitleri (0x{0:x}) ayarlıyor.</value></data>
+  <data name="BooleanOnOff" xml:space="preserve"><value>Boole (açık/kapalı)</value></data>
+  <data name="Enumeration" xml:space="preserve"><value>Numaralandırma</value></data>
+  <data name="IntegerRange" xml:space="preserve"><value>Tamsayı aralığı</value></data>
+  <data name="Bitmask" xml:space="preserve"><value>Bit maskesi</value></data>
+  <data name="FreeFormText" xml:space="preserve"><value>Serbest metin</value></data>
+  <data name="FilePath" xml:space="preserve"><value>Dosya yolu</value></data>
+  <data name="ExecutablePathOrCommandLine" xml:space="preserve"><value>Yürütülebilir dosya yolu veya komut satırı</value></data>
+  <data name="PathWithEnvironmentVariables" xml:space="preserve"><value>Ortam değişkenleri içeren yol</value></data>
+  <data name="ListOfStrings" xml:space="preserve"><value>Dize listesi</value></data>
+  <data name="BinaryStructure" xml:space="preserve"><value>İkili yapı</value></data>
+  <data name="Number" xml:space="preserve"><value>Sayı</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Bilinmiyor</value></data>
+  <data name="StoredTypeDiffersFormat" xml:space="preserve"><value>Değer {0} olarak saklanıyor, ancak belgelenmiş tür {1}.</value></data>
+  <data name="OrSeparator" xml:space="preserve"><value> veya </value></data>
+  <data name="DocumentedTypeDiffersFormat" xml:space="preserve"><value>{0} kaynağına göre bu değerin türü {1}; {2} değil.</value></data>
+</root>

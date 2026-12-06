@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Knowledge.Resources;
 using System.Text.RegularExpressions;
 using RegLens.Core.Registry;
 
@@ -43,14 +45,14 @@ public static partial class KnowledgePathAliases
             Eq(segs[0], "SOFTWARE") && Eq(segs[1], "WOW6432Node"))
         {
             yield return new PathAlias(Build(RegistryHive.LocalMachine, ["SOFTWARE", .. segs.Skip(2)]),
-                "Matched through WOW64 redirection: WOW6432Node holds the 32-bit view of the corresponding SOFTWARE key.");
+                Strings.MatchedThroughWOW64RedirectionWOW6432NodeHolds_73a7);
         }
 
         // HKLM\SYSTEM\ControlSet00n\X -> HKLM\SYSTEM\CurrentControlSet\X
         if (path.Hive == RegistryHive.LocalMachine && segs.Count >= 2 && Eq(segs[0], "SYSTEM") && ControlSetRegex().IsMatch(segs[1]))
         {
             yield return new PathAlias(Build(RegistryHive.LocalMachine, ["SYSTEM", "CurrentControlSet", .. segs.Skip(2)]),
-                $"Matched through CurrentControlSet: {segs[1]} is a stored control set; CurrentControlSet refers to the one in use.");
+                string.Format(CultureInfo.CurrentCulture, Strings.MatchedThroughCurrentControlSetIsAStored_1e9cFormat, segs[1]));
         }
 
         if (path.Hive == RegistryHive.Users && segs.Count >= 1)
@@ -59,13 +61,13 @@ public static partial class KnowledgePathAliases
             if (segs[0].EndsWith("_Classes", StringComparison.OrdinalIgnoreCase))
             {
                 yield return new PathAlias(Build(RegistryHive.CurrentUser, ["Software", "Classes", .. segs.Skip(1)]),
-                    "Matched through the per-user classes hive (HKEY_CURRENT_USER\\Software\\Classes of that user).");
+                    Strings.MatchedThroughThePerUserClasses_ba00);
             }
             // HKU\<SID>\X -> HKCU\X
             else if (segs.Count >= 1 && (SidRegex().IsMatch(segs[0]) || Eq(segs[0], ".DEFAULT")))
             {
                 yield return new PathAlias(Build(RegistryHive.CurrentUser, segs.Skip(1)),
-                    "Matched through HKEY_CURRENT_USER: this is the profile hive of a user loaded under HKEY_USERS.");
+                    Strings.MatchedThroughHKEYCURRENTUSERThisIsThe_8357);
             }
         }
 
@@ -73,7 +75,7 @@ public static partial class KnowledgePathAliases
         if ((path.Hive is RegistryHive.CurrentUser or RegistryHive.LocalMachine) && segs.Count >= 2 && Eq(segs[0], "Software") && Eq(segs[1], "Classes"))
         {
             yield return new PathAlias(Build(RegistryHive.ClassesRoot, segs.Skip(2)),
-                "Matched through HKEY_CLASSES_ROOT, which merges HKLM\\SOFTWARE\\Classes and HKCU\\Software\\Classes.");
+                Strings.MatchedThroughHKEYCLASSESROOTWhichMergesHKLM_89ec);
         }
     }
 

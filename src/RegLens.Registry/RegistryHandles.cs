@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Registry.Resources;
 using System.ComponentModel;
 using System.Security;
 using Microsoft.Win32;
@@ -50,20 +52,20 @@ internal static class RegistryHandles
     }
 
     public static RegistryKey OpenExisting(RegistryPath path, RegistryViewKind view, bool writable) =>
-        Open(path, view, writable) ?? throw new RegistryOperationException(RegistryErrorKind.NotFound, $"The key {path.FullPath} does not exist.", NativeMethods.ERROR_FILE_NOT_FOUND);
+        Open(path, view, writable) ?? throw new RegistryOperationException(RegistryErrorKind.NotFound, string.Format(CultureInfo.CurrentCulture, Strings.TheKeyDoesNotExistFormat, path.FullPath), NativeMethods.ERROR_FILE_NOT_FOUND);
 
     public static RegistryOperationException Map(Exception ex, RegistryPath path) => ex switch
     {
         RegistryOperationException roe => roe,
         SecurityException or UnauthorizedAccessException =>
-            new RegistryOperationException(RegistryErrorKind.AccessDenied, $"Access to {path.FullPath} is denied.", NativeMethods.ERROR_ACCESS_DENIED, ex),
+            new RegistryOperationException(RegistryErrorKind.AccessDenied, string.Format(CultureInfo.CurrentCulture, Strings.AccessToIsDeniedFormat, path.FullPath), NativeMethods.ERROR_ACCESS_DENIED, ex),
         ArgumentException when ex.Message.Contains("does not exist", StringComparison.OrdinalIgnoreCase) =>
-            new RegistryOperationException(RegistryErrorKind.NotFound, $"{path.FullPath} does not exist.", NativeMethods.ERROR_FILE_NOT_FOUND, ex),
+            new RegistryOperationException(RegistryErrorKind.NotFound, string.Format(CultureInfo.CurrentCulture, Strings.DoesNotExistFormat, path.FullPath), NativeMethods.ERROR_FILE_NOT_FOUND, ex),
         IOException io when (io.HResult & 0xFFFF) == NativeMethods.ERROR_FILE_NOT_FOUND =>
-            new RegistryOperationException(RegistryErrorKind.NotFound, $"{path.FullPath} no longer exists.", NativeMethods.ERROR_FILE_NOT_FOUND, ex),
+            new RegistryOperationException(RegistryErrorKind.NotFound, string.Format(CultureInfo.CurrentCulture, Strings.NoLongerExistsFormat, path.FullPath), NativeMethods.ERROR_FILE_NOT_FOUND, ex),
         IOException io when (io.HResult & 0xFFFF) == NativeMethods.ERROR_ACCESS_DENIED =>
-            new RegistryOperationException(RegistryErrorKind.AccessDenied, $"Access to {path.FullPath} is denied.", NativeMethods.ERROR_ACCESS_DENIED, ex),
-        _ => new RegistryOperationException(RegistryErrorKind.Other, $"The operation on {path.FullPath} failed: {ex.Message}", ex.HResult, ex),
+            new RegistryOperationException(RegistryErrorKind.AccessDenied, string.Format(CultureInfo.CurrentCulture, Strings.AccessToIsDeniedFormat, path.FullPath), NativeMethods.ERROR_ACCESS_DENIED, ex),
+        _ => new RegistryOperationException(RegistryErrorKind.Other, string.Format(CultureInfo.CurrentCulture, Strings.TheOperationOnFailedFormat, path.FullPath, ex.Message), ex.HResult, ex),
     };
 
     public static RegistryOperationException FromWin32(int error, RegistryPath path, string operation)
@@ -75,6 +77,6 @@ internal static class RegistryHandles
             NativeMethods.ERROR_ALREADY_EXISTS => RegistryErrorKind.AlreadyExists,
             _ => RegistryErrorKind.Other,
         };
-        return new RegistryOperationException(kind, $"{operation} failed for {path.FullPath}: {new Win32Exception(error).Message}", error);
+        return new RegistryOperationException(kind, string.Format(CultureInfo.CurrentCulture, Strings.FailedForFormat, operation, path.FullPath, new Win32Exception(error).Message), error);
     }
 }

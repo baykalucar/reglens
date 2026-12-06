@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 namespace RegLens.Core.Registry;
 
 /// <summary>Registry value types as defined in winnt.h.</summary>
@@ -58,19 +59,19 @@ public static class RegValueTypeInfo
     /// <summary>Documented description of a registry value type.</summary>
     public static string Describe(uint rawType) => rawType switch
     {
-        0 => "No defined value type.",
-        1 => "A null-terminated string.",
-        2 => "A null-terminated string that contains unexpanded references to environment variables, such as %SystemRoot%.",
-        3 => "Binary data in any form.",
-        4 => "A 32-bit number.",
-        5 => "A 32-bit number in big-endian format.",
-        6 => "A null-terminated Unicode string that contains the target path of a symbolic link.",
-        7 => "A sequence of null-terminated strings, terminated by an empty string.",
-        8 => "A device-driver resource list.",
-        9 => "A hardware resource descriptor.",
-        10 => "A hardware resource requirements list.",
-        11 => "A 64-bit number.",
-        _ => "An application-defined value type that Windows does not interpret.",
+        0 => Strings.NoDefinedValueType,
+        1 => Strings.ANullTerminatedString,
+        2 => Strings.ANullTerminatedStringThatContains_2858,
+        3 => Strings.BinaryDataInAnyForm,
+        4 => Strings.A32BitNumber,
+        5 => Strings.A32BitNumberInBig_3b61,
+        6 => Strings.ANullTerminatedUnicodeStringThat_d297,
+        7 => Strings.ASequenceOfNullTerminatedStrings_4fd9,
+        8 => Strings.ADeviceDriverResourceList,
+        9 => Strings.AHardwareResourceDescriptor,
+        10 => Strings.AHardwareResourceRequirementsList,
+        11 => Strings.A64BitNumber,
+        _ => Strings.AnApplicationDefinedValueTypeThat_7547,
     };
 
     public static bool IsStringType(uint rawType) => rawType is 1 or 2 or 6;

@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.AI.Resources;
 using System.Text;
 using System.Text.Json;
 using Anthropic;
@@ -24,7 +26,7 @@ public sealed class AnthropicProvider(AiProviderOptions options) : IAiProvider
     public async Task<AiCompletion> CompleteAsync(AiPrompt prompt, CancellationToken cancellationToken)
     {
         var key = options.ApiKey();
-        if (string.IsNullOrWhiteSpace(key)) throw new AiProviderException(AiFailureKind.NotConfigured, "No API key is stored for Anthropic. Enter one in Tools > AI Provider Settings.");
+        if (string.IsNullOrWhiteSpace(key)) throw new AiProviderException(AiFailureKind.NotConfigured, Strings.NoAPIKeyIsStoredFor_4a6c);
 
         var client = string.IsNullOrWhiteSpace(options.Endpoint)
             ? new AnthropicClient { ApiKey = key, Timeout = options.Timeout, MaxRetries = 2 }
@@ -53,40 +55,40 @@ public sealed class AnthropicProvider(AiProviderOptions options) : IAiProvider
         }
         catch (OperationCanceledException ex)
         {
-            throw new AiProviderException(AiFailureKind.Timeout, "The request timed out.", ex);
+            throw new AiProviderException(AiFailureKind.Timeout, Strings.TheRequestTimedOut, ex);
         }
         catch (AnthropicUnauthorizedException ex)
         {
-            throw new AiProviderException(AiFailureKind.Authentication, "The API key was rejected.", ex);
+            throw new AiProviderException(AiFailureKind.Authentication, Strings.TheAPIKeyWasRejected, ex);
         }
         catch (AnthropicNotFoundException ex)
         {
-            throw new AiProviderException(AiFailureKind.InvalidRequest, $"The model '{options.Model}' or endpoint was not found.", ex);
+            throw new AiProviderException(AiFailureKind.InvalidRequest, string.Format(CultureInfo.CurrentCulture, Strings.TheModelOrEndpointWasNot_acceFormat, options.Model), ex);
         }
         catch (AnthropicRateLimitException ex)
         {
-            throw new AiProviderException(AiFailureKind.RateLimited, "The provider's rate or spending limit was reached. Try again later.", ex);
+            throw new AiProviderException(AiFailureKind.RateLimited, Strings.TheProviderSRateOrSpending_0723, ex);
         }
         catch (AnthropicBadRequestException ex)
         {
-            throw new AiProviderException(AiFailureKind.InvalidRequest, "The provider rejected the request: " + ex.Message, ex);
+            throw new AiProviderException(AiFailureKind.InvalidRequest, Strings.TheProviderRejectedTheRequest + ex.Message, ex);
         }
         catch (Anthropic5xxException ex)
         {
-            throw new AiProviderException(AiFailureKind.ServerError, "The provider reported a server error. Try again later.", ex);
+            throw new AiProviderException(AiFailureKind.ServerError, Strings.TheProviderReportedAServerError_accb, ex);
         }
         catch (AnthropicIOException ex)
         {
-            throw new AiProviderException(AiFailureKind.Network, "The provider could not be reached: " + ex.Message, ex);
+            throw new AiProviderException(AiFailureKind.Network, Strings.TheProviderCouldNotBeReached + ex.Message, ex);
         }
         catch (AnthropicServiceException ex)
         {
-            throw new AiProviderException(AiFailureKind.ServerError, "The provider returned an error: " + ex.Message, ex);
+            throw new AiProviderException(AiFailureKind.ServerError, Strings.TheProviderReturnedAnError + ex.Message, ex);
         }
 
         var stop = response.StopReason?.Raw();
-        if (stop == "refusal") throw new AiProviderException(AiFailureKind.Refused, "The provider declined to answer this request.");
-        if (stop == "max_tokens") throw new AiProviderException(AiFailureKind.Truncated, "The answer exceeded the output token limit. Increase it in Tools > AI Provider Settings.");
+        if (stop == "refusal") throw new AiProviderException(AiFailureKind.Refused, Strings.TheProviderDeclinedToAnswerThis_b9b9);
+        if (stop == "max_tokens") throw new AiProviderException(AiFailureKind.Truncated, Strings.TheAnswerExceededTheOutputToken_3d7f);
 
         var text = new StringBuilder();
         foreach (var block in response.Content)

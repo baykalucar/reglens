@@ -1,3 +1,4 @@
+using RegLens.Knowledge.Resources;
 using RegLens.Core.Abstractions;
 using RegLens.Core.Knowledge;
 using RegLens.Core.RegFiles;
@@ -131,8 +132,8 @@ public sealed class RegFileAnalyzer(IRegistryReader reader, IKnowledgeResolver r
                     {
                         Operation = op,
                         Effect = exists switch { true => RegFileEffect.KeyAlreadyExists, false => RegFileEffect.CreateKey, _ => RegFileEffect.Unknown },
-                        ExistingText = exists switch { true => "Key exists", false => "Key does not exist", _ => "Cannot be read (access denied)" },
-                        ProposedText = exists == true ? "No change" : "Key is created",
+                        ExistingText = exists switch { true => Strings.KeyExists, false => Strings.KeyDoesNotExist, _ => Strings.CannotBeReadAccessDenied },
+                        ProposedText = exists == true ? Strings.NoChange : Strings.KeyIsCreated,
                         Risk = Assess(path, RegistryOperationKind.CreateKey, knowledge),
                         Knowledge = knowledge,
                     });
@@ -147,8 +148,8 @@ public sealed class RegFileAnalyzer(IRegistryReader reader, IKnowledgeResolver r
                     {
                         Operation = op,
                         Effect = exists switch { true => RegFileEffect.DeleteKey, false => RegFileEffect.KeyAlreadyAbsent, _ => RegFileEffect.Unknown },
-                        ExistingText = exists switch { true => "Key exists", false => "Key does not exist", _ => "Cannot be read (access denied)" },
-                        ProposedText = exists == false ? "No change" : "Key and all of its subkeys are deleted",
+                        ExistingText = exists switch { true => Strings.KeyExists, false => Strings.KeyDoesNotExist, _ => Strings.CannotBeReadAccessDenied },
+                        ProposedText = exists == false ? Strings.NoChange : Strings.KeyAndAllOfItsSubkeys_57f8,
                         Risk = Assess(path, RegistryOperationKind.DeleteKey, knowledge),
                         Knowledge = knowledge,
                     });
@@ -168,7 +169,7 @@ public sealed class RegFileAnalyzer(IRegistryReader reader, IKnowledgeResolver r
                     {
                         Operation = op,
                         Effect = effect,
-                        ExistingText = !state.Known ? "Cannot be read (access denied)" : state.Value is null ? "Not present" : Summarize(state.Value),
+                        ExistingText = !state.Known ? Strings.CannotBeReadAccessDenied : state.Value is null ? Strings.NotPresent : Summarize(state.Value),
                         ExistingValue = state.Value,
                         ProposedText = Summarize(value),
                         Risk = Assess(path, RegistryOperationKind.SetValue, knowledge),
@@ -189,9 +190,9 @@ public sealed class RegFileAnalyzer(IRegistryReader reader, IKnowledgeResolver r
                     {
                         Operation = op,
                         Effect = !state.Known ? RegFileEffect.Unknown : state.Value is null ? RegFileEffect.ValueAlreadyAbsent : RegFileEffect.DeleteValue,
-                        ExistingText = !state.Known ? "Cannot be read (access denied)" : state.Value is null ? "Not present" : Summarize(state.Value),
+                        ExistingText = !state.Known ? Strings.CannotBeReadAccessDenied : state.Value is null ? Strings.NotPresent : Summarize(state.Value),
                         ExistingValue = state.Value,
-                        ProposedText = state.Known && state.Value is null ? "No change" : "Value is deleted",
+                        ProposedText = state.Known && state.Value is null ? Strings.NoChange : Strings.ValueIsDeleted,
                         Risk = Assess(path, RegistryOperationKind.DeleteValue, knowledge),
                         Knowledge = knowledge,
                     });

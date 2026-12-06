@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Core.Resources;
 using System.Text;
 
 namespace RegLens.Core.Registry;
@@ -56,7 +58,7 @@ public sealed class RegistryPath : IEquatable<RegistryPath>
 
     public RegistryPath WithLastSegment(string newName)
     {
-        if (IsHiveRoot) throw new InvalidOperationException("A hive root cannot be renamed.");
+        if (IsHiveRoot) throw new InvalidOperationException(Strings.AHiveRootCannotBeRenamed);
         ValidateSegment(newName);
         var copy = (string[])_segments.Clone();
         copy[^1] = newName;
@@ -97,7 +99,7 @@ public sealed class RegistryPath : IEquatable<RegistryPath>
         error = null;
         if (string.IsNullOrWhiteSpace(input))
         {
-            error = "The registry path is empty.";
+            error = Strings.TheRegistryPathIsEmpty;
             return false;
         }
 
@@ -115,7 +117,7 @@ public sealed class RegistryPath : IEquatable<RegistryPath>
         var rawSegments = text.Split('\\', StringSplitOptions.RemoveEmptyEntries);
         if (rawSegments.Length == 0)
         {
-            error = "The registry path is empty.";
+            error = Strings.TheRegistryPathIsEmpty;
             return false;
         }
 
@@ -129,7 +131,7 @@ public sealed class RegistryPath : IEquatable<RegistryPath>
             }
             else
             {
-                error = $"'{rawSegments[0]}' is not a recognized registry root key.";
+                error = string.Format(CultureInfo.CurrentCulture, Strings.IsNotARecognizedRegistryRoot_a407Format, rawSegments[0]);
                 return false;
             }
         }
@@ -139,7 +141,7 @@ public sealed class RegistryPath : IEquatable<RegistryPath>
         {
             if (segment.Length > MaxKeyNameLength)
             {
-                error = $"The key name '{segment[..32]}...' exceeds {MaxKeyNameLength} characters.";
+                error = string.Format(CultureInfo.CurrentCulture, Strings.TheKeyNameExceedsCharactersFormat, segment[..32], MaxKeyNameLength);
                 return false;
             }
         }

@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using RegLens.Core.Ai;
 using RegLens.Core.Knowledge;
+using RegLens.Core.Localization;
 using RegLens.Core.Privacy;
 using RegLens.Core.Registry;
 
@@ -106,13 +107,17 @@ public sealed class ResearchRequestBuilder(SensitiveDataRedactor redactor)
         text.AppendLine("Windows: " + context.WindowsVersion);
 
         var urls = new HashSet<string>(StringComparer.Ordinal);
-        AppendDocumentation(text, "Local documentation for this entry", context.LocalKnowledge, urls, redactions);
-        AppendDocumentation(text, "Local documentation for a parent key", context.ParentKnowledge, urls, redactions);
+        // The prompt is English whatever the user interface language: shared display texts come from the neutral resources.
+        NeutralLanguage.Use(() =>
+        {
+            AppendDocumentation(text, "Local documentation for this entry", context.LocalKnowledge, urls, redactions);
+            AppendDocumentation(text, "Local documentation for a parent key", context.ParentKnowledge, urls, redactions);
+        });
 
         var includeValue = context.IncludeCurrentValue && context.CurrentValue is not null && identity.Kind == KnowledgeEntryKind.Value;
         if (includeValue)
         {
-            var data = redactor.Redact(RegistryValueFormatter.FormatForList(context.CurrentValue!, 300));
+            var data = redactor.Redact(NeutralLanguage.Use(() => RegistryValueFormatter.FormatForList(context.CurrentValue!, 300)));
             redactions.AddRange(data.Redactions);
             text.AppendLine();
             text.AppendLine("Current value data on this computer (registry data, approved by the user for this request):");

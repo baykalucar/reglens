@@ -11,5 +11,7 @@
     <Version>1.0.0</Version>
     <InvariantGlobalization>false</InvariantGlobalization>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <!-- English strings are in the main assemblies; translations (Strings.tr.resx) become satellite assemblies. -->
+    <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
 </Project>

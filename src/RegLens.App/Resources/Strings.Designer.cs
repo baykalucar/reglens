@@ -4402,24 +4402,6 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Critical.
-        /// </summary>
-        public static string RiskCritical {
-            get {
-                return ResourceManager.GetString("RiskCritical", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to High.
-        /// </summary>
-        public static string RiskHigh {
-            get {
-                return ResourceManager.GetString("RiskHigh", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to {0} risk.
         /// </summary>
         public static string RiskLevelFormat {
@@ -4453,24 +4435,6 @@ namespace RegLens.App.Resources {
         public static string RiskLineFormat {
             get {
                 return ResourceManager.GetString("RiskLineFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Low.
-        /// </summary>
-        public static string RiskLow {
-            get {
-                return ResourceManager.GetString("RiskLow", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Medium.
-        /// </summary>
-        public static string RiskMedium {
-            get {
-                return ResourceManager.GetString("RiskMedium", resourceCulture);
             }
         }
         

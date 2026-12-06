@@ -1,3 +1,4 @@
+using RegLens.Documentation.Resources;
 using System.Globalization;
 using System.Security.Cryptography;
 using Microsoft.Extensions.Logging;
@@ -151,7 +152,7 @@ public sealed class AdmxIngestionService(IKnowledgeRepository repository, Func<K
             if (!parsed.TryGetValue(admx, out var entry))
             {
                 failed++;
-                var message = $"{Path.GetFileName(admx)} could not be parsed.";
+                var message = string.Format(CultureInfo.CurrentCulture, Strings.CouldNotBeParsedFormat, Path.GetFileName(admx));
                 errors.Add(message);
                 repository.SaveIngestionRecord(new IngestionRecord(Key(admx), hash, lastWrite, DateTimeOffset.UtcNow, 0, "Error", message));
                 continue;
@@ -170,7 +171,7 @@ public sealed class AdmxIngestionService(IKnowledgeRepository repository, Func<K
                 repository.UpsertMany(valid, ChangeSource);
                 written += valid.Count;
                 ingested++;
-                var note = adml is null ? "No ADML file was found; names and descriptions are unavailable." : null;
+                var note = adml is null ? Strings.NoADMLFileWasFoundNames_1f2d : null;
                 repository.SaveIngestionRecord(new IngestionRecord(Key(admx), hash, lastWrite, DateTimeOffset.UtcNow, valid.Count, "OK", note));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)

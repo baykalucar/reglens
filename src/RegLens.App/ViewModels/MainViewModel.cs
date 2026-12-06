@@ -258,7 +258,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     public RegistryViewKind View => _view;
 
-    public string ViewText => Environment.Is64BitOperatingSystem ? string.Format(CultureInfo.CurrentCulture, Strings.RegistryViewStatusFormat, _view.DisplayName()) : "32-bit";
+    public string ViewText => Environment.Is64BitOperatingSystem ? string.Format(CultureInfo.CurrentCulture, Strings.RegistryViewStatusFormat, _view.DisplayName()) : RegistryViewKind.Registry32.DisplayName();
 
     public bool Is64BitView => _view.Normalize() == RegistryViewKind.Registry64;
 

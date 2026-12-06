@@ -1,3 +1,4 @@
+using RegLens.Core.Resources;
 namespace RegLens.Core.Knowledge;
 
 /// <summary>
@@ -20,7 +21,7 @@ public static class VerificationRules
         {
             return claimed == VerificationStatus.AIInferred
                 ? new Outcome(VerificationStatus.AIInferred, null)
-                : new Outcome(VerificationStatus.AIInferred, "AI-generated knowledge is recorded as AI Inferred until independently verified.");
+                : new Outcome(VerificationStatus.AIInferred, Strings.AIGeneratedKnowledgeIsRecordedAs_6173);
         }
 
         var hasAuthoritative = record.Sources.Any(s => s.Authority is SourceAuthority.Official or SourceAuthority.Vendor &&
@@ -32,13 +33,13 @@ public static class VerificationRules
             case VerificationStatus.Verified when hasAuthoritative:
                 return new Outcome(VerificationStatus.Verified, null);
             case VerificationStatus.Verified when hasCommunity:
-                return new Outcome(VerificationStatus.CommunityValidated, "No authoritative source is referenced; downgraded to Community Validated.");
+                return new Outcome(VerificationStatus.CommunityValidated, Strings.NoAuthoritativeSourceIsReferencedDowngraded_a9a2);
             case VerificationStatus.Verified:
-                return new Outcome(VerificationStatus.Unknown, "No authoritative source is referenced; verification could not be confirmed.");
+                return new Outcome(VerificationStatus.Unknown, Strings.NoAuthoritativeSourceIsReferencedVerification_3fcd);
             case VerificationStatus.CommunityValidated when hasCommunity || hasAuthoritative:
                 return new Outcome(VerificationStatus.CommunityValidated, null);
             case VerificationStatus.CommunityValidated:
-                return new Outcome(VerificationStatus.Unknown, "No community review source is referenced.");
+                return new Outcome(VerificationStatus.Unknown, Strings.NoCommunityReviewSourceIsReferenced);
             default:
                 return new Outcome(claimed, null);
         }
@@ -62,10 +63,10 @@ public static class VerificationRules
 
     public static string DisplayName(this VerificationStatus status) => status switch
     {
-        VerificationStatus.Verified => "Verified",
-        VerificationStatus.CommunityValidated => "Community Validated",
-        VerificationStatus.AIInferred => "AI Inferred",
-        VerificationStatus.Conflicting => "Conflicting",
-        _ => "Unknown",
+        VerificationStatus.Verified => Strings.Verified,
+        VerificationStatus.CommunityValidated => Strings.CommunityValidated,
+        VerificationStatus.AIInferred => Strings.AIInferred,
+        VerificationStatus.Conflicting => Strings.Conflicting,
+        _ => Strings.Unknown,
     };
 }

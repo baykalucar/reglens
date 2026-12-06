@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.Core.Resources;
 using RegLens.Core.Knowledge;
 using RegLens.Core.Registry;
 
@@ -77,7 +79,7 @@ public static class RiskClassifier
         if (knowledgeRisk > level)
         {
             level = knowledgeRisk;
-            reasons.Add($"The knowledge base rates this entry as {knowledgeRisk} risk.");
+            reasons.Add(string.Format(CultureInfo.CurrentCulture, Strings.TheKnowledgeBaseRatesThisEntry_5d88Format, knowledgeRisk.DisplayName()));
         }
 
         if (operation is RegistryOperationKind.DeleteKey or RegistryOperationKind.RenameKey)
@@ -85,21 +87,21 @@ public static class RiskClassifier
             if (path.Depth <= 1)
             {
                 level = RiskLevel.Critical;
-                reasons.Add("The operation affects a top-level key directly beneath a root key.");
+                reasons.Add(Strings.TheOperationAffectsATopLevel_6e0a);
             }
             else if (level is RiskLevel.Low or RiskLevel.Unknown)
             {
                 level = level == RiskLevel.Unknown ? RiskLevel.Medium : Raise(level);
-                reasons.Add("Deleting or renaming a key affects all of its values and subkeys.");
+                reasons.Add(Strings.DeletingOrRenamingAKeyAffects_3e50);
             }
             else
             {
                 level = Raise(level);
-                reasons.Add("Deleting or renaming a key affects all of its values and subkeys.");
+                reasons.Add(Strings.DeletingOrRenamingAKeyAffects_3e50);
             }
         }
 
-        if (level == RiskLevel.Unknown) reasons.Add("No risk rule matches this location.");
+        if (level == RiskLevel.Unknown) reasons.Add(Strings.NoRiskRuleMatchesThisLocation);
         return new RiskAssessment(level, reasons);
     }
 

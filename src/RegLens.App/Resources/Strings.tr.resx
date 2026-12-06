@@ -653,10 +653,6 @@ Bu girdiyi açıklayan yerel bilgi yok; anlamı bilinmiyor.</value></data>
   <data name="IsNotAKnownLanguageName_9395Format" xml:space="preserve"><value>'{0}' bilinen bir dil adı değil (örneğin en-US). Windows'u izlemek için boş bırakın.</value></data>
   <data name="OfEntriesCanBeImportedFormat" xml:space="preserve"><value>{1} girdiden {0} tanesi içeri aktarılabilir.</value></data>
   <data name="ImportedEntriesFromFormat" xml:space="preserve"><value>{1} paketinden {0} girdi içeri aktarıldı.</value></data>
-  <data name="RiskLow" xml:space="preserve"><value>Düşük</value></data>
-  <data name="RiskMedium" xml:space="preserve"><value>Orta</value></data>
-  <data name="RiskHigh" xml:space="preserve"><value>Yüksek</value></data>
-  <data name="RiskCritical" xml:space="preserve"><value>Kritik</value></data>
   <data name="RiskLevelUnknown" xml:space="preserve"><value>Bilinmiyor</value></data>
   <data name="SortedAscending" xml:space="preserve"><value>Artan sıralı</value></data>
   <data name="SortedDescending" xml:space="preserve"><value>Azalan sıralı</value></data>

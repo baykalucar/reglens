@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TheKnowledgeRecordIsEmpty" xml:space="preserve"><value>The knowledge record is empty.</value></data>
+  <data name="AIGeneratedKnowledgeIsRecordedAs_6173" xml:space="preserve"><value>AI-generated knowledge is recorded as AI Inferred until independently verified.</value></data>
+  <data name="NoAuthoritativeSourceIsReferencedDowngraded_a9a2" xml:space="preserve"><value>No authoritative source is referenced; downgraded to Community Validated.</value></data>
+  <data name="NoAuthoritativeSourceIsReferencedVerification_3fcd" xml:space="preserve"><value>No authoritative source is referenced; verification could not be confirmed.</value></data>
+  <data name="NoCommunityReviewSourceIsReferenced" xml:space="preserve"><value>No community review source is referenced.</value></data>
+  <data name="Verified" xml:space="preserve"><value>Verified</value></data>
+  <data name="CommunityValidated" xml:space="preserve"><value>Community Validated</value></data>
+  <data name="AIInferred" xml:space="preserve"><value>AI Inferred</value></data>
+  <data name="Conflicting" xml:space="preserve"><value>Conflicting</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="SecurityIdentifier" xml:space="preserve"><value>Security identifier</value></data>
+  <data name="UserProfilePath" xml:space="preserve"><value>User profile path</value></data>
+  <data name="EmailAddress" xml:space="preserve"><value>Email address</value></data>
+  <data name="DeviceInstanceIdentifier" xml:space="preserve"><value>Device instance identifier</value></data>
+  <data name="LongTokenLikeString" xml:space="preserve"><value>Long token-like string</value></data>
+  <data name="UserName" xml:space="preserve"><value>User name</value></data>
+  <data name="ComputerName" xml:space="preserve"><value>Computer name</value></data>
+  <data name="TheFileIsLargerThanMBFormat" xml:space="preserve"><value>The file is larger than {0} MB.</value></data>
+  <data name="TheFileIsEmpty" xml:space="preserve"><value>The file is empty.</value></data>
+  <data name="TheFileDoesNotStartWith_d8f3" xml:space="preserve"><value>The file does not start with a recognized registry file header.</value></data>
+  <data name="AKeyHeaderIsMissingIts_5b53" xml:space="preserve"><value>A key header is missing its closing bracket.</value></data>
+  <data name="KeyPathsInRegistryFilesMust_762c" xml:space="preserve"><value>Key paths in registry files must start with a full root key name.</value></data>
+  <data name="AValueAppearsBeforeAnyValid_5bb3" xml:space="preserve"><value>A value appears before any valid key header.</value></data>
+  <data name="AValueAppearsBeneathAKey_a74e" xml:space="preserve"><value>A value appears beneath a key that is being deleted.</value></data>
+  <data name="TheValueNameIsNotA_3e64" xml:space="preserve"><value>The value name is not a properly terminated quoted string.</value></data>
+  <data name="UnrecognizedLineExpectedAKeyHeader_6b9f" xml:space="preserve"><value>Unrecognized line. Expected a key header, a value assignment or a comment.</value></data>
+  <data name="ExpectedAfterTheValueName" xml:space="preserve"><value>Expected '=' after the value name.</value></data>
+  <data name="TheStringDataIsNotA_9fef" xml:space="preserve"><value>The string data is not a properly terminated quoted string.</value></data>
+  <data name="DWORDDataMustBeOneTo_0c1f" xml:space="preserve"><value>DWORD data must be one to eight hexadecimal digits.</value></data>
+  <data name="TheHexTypeSpecifierIsMalformed_6c2d" xml:space="preserve"><value>The hex type specifier is malformed. Expected hex(n): with n in hexadecimal.</value></data>
+  <data name="ExpectedAfterTheHexType" xml:space="preserve"><value>Expected ':' after the hex type.</value></data>
+  <data name="InvalidByteInHexDataFormat" xml:space="preserve"><value>Invalid byte '{0}' in hex data.</value></data>
+  <data name="UnsupportedDataFormatExpectedAQuoted_5e61" xml:space="preserve"><value>Unsupported data format. Expected a quoted string, dword:, hex: or hex(n):.</value></data>
+  <data name="CreateKeyFormat" xml:space="preserve"><value>Create key {0}</value></data>
+  <data name="DeleteKeyAndAllOfIts_a8b1Format" xml:space="preserve"><value>Delete key {0} and all of its subkeys</value></data>
+  <data name="RenameKeyToFormat" xml:space="preserve"><value>Rename key {0} to '{1}'</value></data>
+  <data name="SetValueInFormat" xml:space="preserve"><value>Set value '{0}' in {1}</value></data>
+  <data name="DeleteValueFromFormat" xml:space="preserve"><value>Delete value '{0}' from {1}</value></data>
+  <data name="RenameValueInToFormat" xml:space="preserve"><value>Rename value '{0}' in {1} to '{2}'</value></data>
+  <data name="AHiveRootCannotBeRenamed" xml:space="preserve"><value>A hive root cannot be renamed.</value></data>
+  <data name="TheRegistryPathIsEmpty" xml:space="preserve"><value>The registry path is empty.</value></data>
+  <data name="IsNotARecognizedRegistryRoot_a407Format" xml:space="preserve"><value>'{0}' is not a recognized registry root key.</value></data>
+  <data name="TheKeyNameExceedsCharactersFormat" xml:space="preserve"><value>The key name '{0}...' exceeds {1} characters.</value></data>
+  <data name="EnterANumber" xml:space="preserve"><value>Enter a number.</value></data>
+  <data name="EnterHexadecimalDigits09A_74b5" xml:space="preserve"><value>Enter hexadecimal digits (0-9, A-F).</value></data>
+  <data name="EnterDecimalDigits09" xml:space="preserve"><value>Enter decimal digits (0-9).</value></data>
+  <data name="ADWORDValueCannotExceedFFFFFFFF" xml:space="preserve"><value>A DWORD value cannot exceed FFFFFFFF.</value></data>
+  <data name="ADWORDValueCannotExceed4294967295" xml:space="preserve"><value>A DWORD value cannot exceed 4294967295.</value></data>
+  <data name="EnterPairsOfHexadecimalDigitsFor_dab7" xml:space="preserve"><value>Enter pairs of hexadecimal digits, for example 01 a0 ff.</value></data>
+  <data name="EditString" xml:space="preserve"><value>Edit String</value></data>
+  <data name="EditExpandableString" xml:space="preserve"><value>Edit Expandable String</value></data>
+  <data name="EditMultiString" xml:space="preserve"><value>Edit Multi-String</value></data>
+  <data name="EditDWORD32BitValue" xml:space="preserve"><value>Edit DWORD (32-bit) Value</value></data>
+  <data name="EditQWORD64BitValue" xml:space="preserve"><value>Edit QWORD (64-bit) Value</value></data>
+  <data name="EditBinaryValue" xml:space="preserve"><value>Edit Binary Value</value></data>
+  <data name="EditValueFormat" xml:space="preserve"><value>Edit {0} Value</value></data>
+  <data name="ZeroLengthBinaryValue" xml:space="preserve"><value>(zero-length binary value)</value></data>
+  <data name="ValueNotSet" xml:space="preserve"><value>(value not set)</value></data>
+  <data name="InvalidDWORD32BitValue" xml:space="preserve"><value>(invalid DWORD (32-bit) value)</value></data>
+  <data name="InvalidQWORD64BitValue" xml:space="preserve"><value>(invalid QWORD (64-bit) value)</value></data>
+  <data name="NoDefinedValueType" xml:space="preserve"><value>No defined value type.</value></data>
+  <data name="ANullTerminatedString" xml:space="preserve"><value>A null-terminated string.</value></data>
+  <data name="ANullTerminatedStringThatContains_2858" xml:space="preserve"><value>A null-terminated string that contains unexpanded references to environment variables, such as %SystemRoot%.</value></data>
+  <data name="BinaryDataInAnyForm" xml:space="preserve"><value>Binary data in any form.</value></data>
+  <data name="A32BitNumber" xml:space="preserve"><value>A 32-bit number.</value></data>
+  <data name="A32BitNumberInBig_3b61" xml:space="preserve"><value>A 32-bit number in big-endian format.</value></data>
+  <data name="ANullTerminatedUnicodeStringThat_d297" xml:space="preserve"><value>A null-terminated Unicode string that contains the target path of a symbolic link.</value></data>
+  <data name="ASequenceOfNullTerminatedStrings_4fd9" xml:space="preserve"><value>A sequence of null-terminated strings, terminated by an empty string.</value></data>
+  <data name="ADeviceDriverResourceList" xml:space="preserve"><value>A device-driver resource list.</value></data>
+  <data name="AHardwareResourceDescriptor" xml:space="preserve"><value>A hardware resource descriptor.</value></data>
+  <data name="AHardwareResourceRequirementsList" xml:space="preserve"><value>A hardware resource requirements list.</value></data>
+  <data name="A64BitNumber" xml:space="preserve"><value>A 64-bit number.</value></data>
+  <data name="AnApplicationDefinedValueTypeThat_7547" xml:space="preserve"><value>An application-defined value type that Windows does not interpret.</value></data>
+  <data name="PathContainingEnvironmentVariableReferences" xml:space="preserve"><value>Path containing environment variable references</value></data>
+  <data name="ExecutablePathOrCommandLine" xml:space="preserve"><value>Executable path or command line</value></data>
+  <data name="FileSystemPath" xml:space="preserve"><value>File system path</value></data>
+  <data name="EmptyString" xml:space="preserve"><value>Empty string</value></data>
+  <data name="FreeFormText" xml:space="preserve"><value>Free-form text</value></data>
+  <data name="TheKnowledgeBaseRatesThisEntry_5d88Format" xml:space="preserve"><value>The knowledge base rates this entry as {0} risk.</value></data>
+  <data name="TheOperationAffectsATopLevel_6e0a" xml:space="preserve"><value>The operation affects a top-level key directly beneath a root key.</value></data>
+  <data name="DeletingOrRenamingAKeyAffects_3e50" xml:space="preserve"><value>Deleting or renaming a key affects all of its values and subkeys.</value></data>
+  <data name="NoRiskRuleMatchesThisLocation" xml:space="preserve"><value>No risk rule matches this location.</value></data>
+  <data name="DefaultValueName" xml:space="preserve"><value>(Default)</value></data>
+  <data name="RiskLow" xml:space="preserve"><value>Low</value></data>
+  <data name="RiskMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="RiskHigh" xml:space="preserve"><value>High</value></data>
+  <data name="RiskCritical" xml:space="preserve"><value>Critical</value></data>
+  <data name="View32Bit" xml:space="preserve"><value>32-bit</value></data>
+  <data name="View64Bit" xml:space="preserve"><value>64-bit</value></data>
+</root>
+

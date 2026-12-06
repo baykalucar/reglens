@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="TheKnowledgePackageIsTooLarge" xml:space="preserve"><value>The knowledge package is too large.</value></data>
+  <data name="TheFileIsNotAValid_1fde" xml:space="preserve"><value>The file is not a valid knowledge package: </value></data>
+  <data name="TheKnowledgePackageIsEmpty" xml:space="preserve"><value>The knowledge package is empty.</value></data>
+  <data name="TheFileIsNotARegLens_35ec" xml:space="preserve"><value>The file is not a RegLens knowledge package.</value></data>
+  <data name="KnowledgeSchemaVersionIsNotSupported_01baFormat" xml:space="preserve"><value>Knowledge schema version {0} is not supported (supported: 1-{1}).</value></data>
+  <data name="ThePackageManifestMustSpecifyAn_b89b" xml:space="preserve"><value>The package manifest must specify an identifier and a name.</value></data>
+  <data name="ThePackageDoesNotContainIntegrity_e49a" xml:space="preserve"><value>The package does not contain integrity information.</value></data>
+  <data name="UnsupportedIntegrityAlgorithmFormat" xml:space="preserve"><value>Unsupported integrity algorithm '{0}'.</value></data>
+  <data name="ThePackageContentDoesNotMatch_f7a1" xml:space="preserve"><value>The package content does not match its integrity hash. It may be damaged or modified.</value></data>
+  <data name="TheManifestListsEntriesButThe_85c7Format" xml:space="preserve"><value>The manifest lists {0} entries but the package contains {1}.</value></data>
+  <data name="DuplicateIdentifier" xml:space="preserve"><value>Duplicate identifier.</value></data>
+  <data name="VerificationStatusChangedFromToBased_4a8eFormat" xml:space="preserve"><value>{0}: verification status changed from {1} to {2} based on its sources.</value></data>
+  <data name="MatchedThroughWOW64RedirectionWOW6432NodeHolds_73a7" xml:space="preserve"><value>Matched through WOW64 redirection: WOW6432Node holds the 32-bit view of the corresponding SOFTWARE key.</value></data>
+  <data name="MatchedThroughCurrentControlSetIsAStored_1e9cFormat" xml:space="preserve"><value>Matched through CurrentControlSet: {0} is a stored control set; CurrentControlSet refers to the one in use.</value></data>
+  <data name="MatchedThroughThePerUserClasses_ba00" xml:space="preserve"><value>Matched through the per-user classes hive (HKEY_CURRENT_USER\Software\Classes of that user).</value></data>
+  <data name="MatchedThroughHKEYCURRENTUSERThisIsThe_8357" xml:space="preserve"><value>Matched through HKEY_CURRENT_USER: this is the profile hive of a user loaded under HKEY_USERS.</value></data>
+  <data name="MatchedThroughHKEYCLASSESROOTWhichMergesHKLM_89ec" xml:space="preserve"><value>Matched through HKEY_CLASSES_ROOT, which merges HKLM\SOFTWARE\Classes and HKCU\Software\Classes.</value></data>
+  <data name="ThePatternIsEmpty" xml:space="preserve"><value>The pattern is empty.</value></data>
+  <data name="APatternMustStartWithA_317a" xml:space="preserve"><value>A pattern must start with a root key name.</value></data>
+  <data name="InvalidRegularExpressionInFormat" xml:space="preserve"><value>Invalid regular expression in '{0}': {1}</value></data>
+  <data name="InvalidParameterNameInFormat" xml:space="preserve"><value>Invalid parameter name in '{0}'.</value></data>
+  <data name="ParametersMustOccupyAWholeSegmentFormat" xml:space="preserve"><value>Parameters must occupy a whole segment: '{0}'.</value></data>
+  <data name="TheRecordIdentifierIsMissingOr_6d8f" xml:space="preserve"><value>The record identifier is missing or contains invalid characters.</value></data>
+  <data name="InvalidPattern" xml:space="preserve"><value>Invalid pattern: </value></data>
+  <data name="InvalidExceptionPattern" xml:space="preserve"><value>Invalid exception pattern: </value></data>
+  <data name="InvalidRegistryPath" xml:space="preserve"><value>Invalid registry path: </value></data>
+  <data name="AValueRecordMustNameA_e971" xml:space="preserve"><value>A value record must name a value (use an empty string for the default value).</value></data>
+  <data name="AKeyRecordMustNotName_c6a4" xml:space="preserve"><value>A key record must not name a value.</value></data>
+  <data name="UnknownRegistryValueTypeFormat" xml:space="preserve"><value>Unknown registry value type '{0}'.</value></data>
+  <data name="AtLeastOneDescriptionIsRequired" xml:space="preserve"><value>At least one description is required.</value></data>
+  <data name="ExceedsCharactersFormat" xml:space="preserve"><value>{0} exceeds {1} characters.</value></data>
+  <data name="EverySourceNeedsATitle" xml:space="preserve"><value>Every source needs a title.</value></data>
+  <data name="SourceURLIsNotAnAbsolute_d40eFormat" xml:space="preserve"><value>Source URL '{0}' is not an absolute http or https URL.</value></data>
+  <data name="InvalidRiskLevel" xml:space="preserve"><value>Invalid risk level.</value></data>
+  <data name="InvalidVerificationStatus" xml:space="preserve"><value>Invalid verification status.</value></data>
+  <data name="InvalidOrigin" xml:space="preserve"><value>Invalid origin.</value></data>
+  <data name="InvalidValueInterpretation" xml:space="preserve"><value>Invalid value interpretation.</value></data>
+  <data name="TheMinimumValueExceedsTheMaximum_95ca" xml:space="preserve"><value>The minimum value exceeds the maximum value.</value></data>
+  <data name="SupportedValuesNeedBothAValue_7ddf" xml:space="preserve"><value>Supported values need both a value and a meaning.</value></data>
+  <data name="ShortDescription" xml:space="preserve"><value>Short description</value></data>
+  <data name="PlainLanguageDescription" xml:space="preserve"><value>Plain-language description</value></data>
+  <data name="TechnicalDescription" xml:space="preserve"><value>Technical description</value></data>
+  <data name="ModificationImpact" xml:space="preserve"><value>Modification impact</value></data>
+  <data name="DeletionImpact" xml:space="preserve"><value>Deletion impact</value></data>
+  <data name="SecurityImplications" xml:space="preserve"><value>Security implications</value></data>
+  <data name="ExampleOutcome" xml:space="preserve"><value>Example outcome</value></data>
+  <data name="KnowledgeCouldNotBeLoaded" xml:space="preserve"><value>Knowledge could not be loaded: </value></data>
+  <data name="ThisKnowledgeIsDocumentedForA_1e47" xml:space="preserve"><value>This knowledge is documented for a different Windows version than the one running on this computer.</value></data>
+  <data name="ThisExplanationIsAIInferredIt_c579" xml:space="preserve"><value>This explanation is AI inferred: it is not backed by an authoritative source and has not been independently verified. Treat it as a hypothesis.</value></data>
+  <data name="DerivedFromTheRecognizedRegistryPattern" xml:space="preserve"><value>Derived from the recognized registry pattern </value></data>
+  <data name="VerifiedSourcesDefineDifferentSupportedValues_a1fa" xml:space="preserve"><value>Verified sources define different supported values for this entry. Review the alternatives on the Sources tab.</value></data>
+  <data name="KeyExists" xml:space="preserve"><value>Key exists</value></data>
+  <data name="KeyDoesNotExist" xml:space="preserve"><value>Key does not exist</value></data>
+  <data name="CannotBeReadAccessDenied" xml:space="preserve"><value>Cannot be read (access denied)</value></data>
+  <data name="NoChange" xml:space="preserve"><value>No change</value></data>
+  <data name="KeyIsCreated" xml:space="preserve"><value>Key is created</value></data>
+  <data name="KeyAndAllOfItsSubkeys_57f8" xml:space="preserve"><value>Key and all of its subkeys are deleted</value></data>
+  <data name="NotPresent" xml:space="preserve"><value>Not present</value></data>
+  <data name="ValueIsDeleted" xml:space="preserve"><value>Value is deleted</value></data>
+  <data name="TheBuiltInKnowledgePackageIs_2d48Format" xml:space="preserve"><value>The built-in knowledge package {0} is missing.</value></data>
+  <data name="VerifiedKnowledgeFormat" xml:space="preserve"><value>verified knowledge ("{0}")</value></data>
+  <data name="VerifiedKnowledge" xml:space="preserve"><value>verified knowledge</value></data>
+  <data name="TheDataIsNotOneOf_25a6Format" xml:space="preserve"><value>The data is not one of the documented values ({0}) in {1}. The effect of other data is unknown.</value></data>
+  <data name="TheDataIsOutsideTheDocumented_e97bFormat" xml:space="preserve"><value>The data is outside the documented range ({0} to {1}) in {2}.</value></data>
+  <data name="TheDataSetsBitsThatAre_1495Format" xml:space="preserve"><value>The data sets bits that are not documented (0x{0:x}) in {1}.</value></data>
+  <data name="BooleanOnOff" xml:space="preserve"><value>Boolean (on/off)</value></data>
+  <data name="Enumeration" xml:space="preserve"><value>Enumeration</value></data>
+  <data name="IntegerRange" xml:space="preserve"><value>Integer range</value></data>
+  <data name="Bitmask" xml:space="preserve"><value>Bitmask</value></data>
+  <data name="FreeFormText" xml:space="preserve"><value>Free-form text</value></data>
+  <data name="FilePath" xml:space="preserve"><value>File path</value></data>
+  <data name="ExecutablePathOrCommandLine" xml:space="preserve"><value>Executable path or command line</value></data>
+  <data name="PathWithEnvironmentVariables" xml:space="preserve"><value>Path with environment variables</value></data>
+  <data name="ListOfStrings" xml:space="preserve"><value>List of strings</value></data>
+  <data name="BinaryStructure" xml:space="preserve"><value>Binary structure</value></data>
+  <data name="Number" xml:space="preserve"><value>Number</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="StoredTypeDiffersFormat" xml:space="preserve"><value>The value is stored as {0}, but the documented type is {1}.</value></data>
+  <data name="OrSeparator" xml:space="preserve"><value> or </value></data>
+  <data name="DocumentedTypeDiffersFormat" xml:space="preserve"><value>According to {0}, this value is of type {1}, not {2}.</value></data>
+</root>
+

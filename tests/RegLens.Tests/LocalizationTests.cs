@@ -4,13 +4,14 @@ using System.Xml.Linq;
 namespace RegLens.Tests;
 
 /// <summary>
-/// Checks the user interface string resources of RegLens.App from source, so the test project does not need to
+/// Checks the string resources of every project from source, so the test project does not need to
 /// reference the WPF application: every key used in XAML exists, every translation has exactly the English keys
 /// with the same format placeholders and access keys, and no view contains literal user interface text.
 /// </summary>
 public sealed partial class LocalizationTests
 {
-    private static readonly string AppDirectory = Path.Combine(FindRepositoryRoot(), "src", "RegLens.App");
+    private static readonly string SourceDirectory = Path.Combine(FindRepositoryRoot(), "src");
+    private static readonly string AppDirectory = Path.Combine(SourceDirectory, "RegLens.App");
     private static readonly string ResourceDirectory = Path.Combine(AppDirectory, "Resources");
 
     [Fact]
@@ -37,17 +38,20 @@ public sealed partial class LocalizationTests
     }
 
     [Fact]
-    public void There_is_at_least_one_translation()
+    public void Every_project_with_strings_has_a_Turkish_translation()
     {
-        Assert.NotEmpty(TranslationFiles());
+        var projects = ResourceDirectories().ToList();
+        Assert.Contains(ResourceDirectory, projects);
+        Assert.True(projects.Count >= 7, "Expected string resources in the app and the six libraries.");
+        Assert.All(projects, dir => Assert.True(File.Exists(Path.Combine(dir, "Strings.tr.resx")), dir));
     }
 
     [Theory]
     [MemberData(nameof(Translations))]
-    public void Translation_has_exactly_the_English_keys(string fileName)
+    public void Translation_has_exactly_the_English_keys(string project, string fileName)
     {
-        var english = ReadResx(Path.Combine(ResourceDirectory, "Strings.resx"));
-        var translated = ReadResx(Path.Combine(ResourceDirectory, fileName));
+        var english = ReadResx(Path.Combine(SourceDirectory, project, "Resources", "Strings.resx"));
+        var translated = ReadResx(Path.Combine(SourceDirectory, project, "Resources", fileName));
         Assert.Empty(english.Keys.Except(translated.Keys));
         Assert.Empty(translated.Keys.Except(english.Keys));
         Assert.Empty(translated.Where(kv => kv.Value.Trim().Length == 0 && english[kv.Key].Trim().Length > 0).Select(kv => kv.Key));
@@ -55,10 +59,10 @@ public sealed partial class LocalizationTests
 
     [Theory]
     [MemberData(nameof(Translations))]
-    public void Translation_keeps_placeholders_access_keys_and_surrounding_whitespace(string fileName)
+    public void Translation_keeps_placeholders_access_keys_and_surrounding_whitespace(string project, string fileName)
     {
-        var english = ReadResx(Path.Combine(ResourceDirectory, "Strings.resx"));
-        var translated = ReadResx(Path.Combine(ResourceDirectory, fileName));
+        var english = ReadResx(Path.Combine(SourceDirectory, project, "Resources", "Strings.resx"));
+        var translated = ReadResx(Path.Combine(SourceDirectory, project, "Resources", fileName));
         var problems = new List<string>();
         foreach (var (key, text) in translated)
         {
@@ -71,15 +75,22 @@ public sealed partial class LocalizationTests
         Assert.Empty(problems);
     }
 
-    public static TheoryData<string> Translations()
+    public static TheoryData<string, string> Translations()
     {
-        var data = new TheoryData<string>();
-        foreach (var file in TranslationFiles()) data.Add(file);
+        var data = new TheoryData<string, string>();
+        foreach (var dir in ResourceDirectories())
+        {
+            foreach (var file in Directory.GetFiles(dir, "Strings.*.resx").Order(StringComparer.Ordinal))
+                data.Add(Path.GetFileName(Path.GetDirectoryName(dir)!), Path.GetFileName(file));
+        }
         return data;
     }
 
-    private static IReadOnlyList<string> TranslationFiles() =>
-        Directory.GetFiles(ResourceDirectory, "Strings.*.resx").Select(Path.GetFileName).OfType<string>().Order(StringComparer.Ordinal).ToList();
+    private static IEnumerable<string> ResourceDirectories() =>
+        Directory.GetDirectories(SourceDirectory)
+            .Select(project => Path.Combine(project, "Resources"))
+            .Where(dir => File.Exists(Path.Combine(dir, "Strings.resx")))
+            .Order(StringComparer.Ordinal);
 
     private static IEnumerable<string> XamlFiles() =>
         Directory.EnumerateFiles(AppDirectory, "*.xaml", SearchOption.AllDirectories)

@@ -1,3 +1,4 @@
+using RegLens.Documentation.Resources;
 using System.Globalization;
 using System.Xml;
 using System.Xml.Linq;
@@ -43,11 +44,11 @@ public static class AdmxParser
         }
         catch (XmlException ex)
         {
-            throw new AdmxParseException($"{Path.GetFileName(path)} is not valid XML: {ex.Message}", ex);
+            throw new AdmxParseException(string.Format(CultureInfo.CurrentCulture, Strings.IsNotValidXMLFormat, Path.GetFileName(path), ex.Message), ex);
         }
 
-        var root = doc.Root ?? throw new AdmxParseException($"{Path.GetFileName(path)} is empty.");
-        if (root.Name.LocalName != "policyDefinitions") throw new AdmxParseException($"{Path.GetFileName(path)} is not an ADMX file.");
+        var root = doc.Root ?? throw new AdmxParseException(string.Format(CultureInfo.CurrentCulture, Strings.IsEmptyFormat, Path.GetFileName(path)));
+        if (root.Name.LocalName != "policyDefinitions") throw new AdmxParseException(string.Format(CultureInfo.CurrentCulture, Strings.IsNotAnADMXFileFormat, Path.GetFileName(path)));
 
         var namespaces = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         string targetPrefix = string.Empty, targetNamespace = string.Empty;
@@ -67,7 +68,7 @@ public static class AdmxParser
                 }
             }
         }
-        if (targetNamespace.Length == 0) throw new AdmxParseException($"{Path.GetFileName(path)} has no target namespace.");
+        if (targetNamespace.Length == 0) throw new AdmxParseException(string.Format(CultureInfo.CurrentCulture, Strings.HasNoTargetNamespaceFormat, Path.GetFileName(path)));
 
         var categories = Child(root, "categories")?.Elements().Where(e => e.Name.LocalName == "category")
             .Select(e => new AdmxCategory(Attr(e, "name") ?? string.Empty, Attr(e, "displayName") ?? string.Empty, Attr(Child(e, "parentCategory"), "ref")))
@@ -136,7 +137,7 @@ public static class AdmxParser
         }
         catch (XmlException ex)
         {
-            throw new AdmxParseException($"{Path.GetFileName(path)} is not valid XML: {ex.Message}", ex);
+            throw new AdmxParseException(string.Format(CultureInfo.CurrentCulture, Strings.IsNotValidXMLFormat, Path.GetFileName(path), ex.Message), ex);
         }
         var resources = Child(doc.Root, "resources");
         var strings = new Dictionary<string, string>(StringComparer.Ordinal);
