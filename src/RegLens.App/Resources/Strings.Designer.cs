@@ -3786,6 +3786,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Read-only.
+        /// </summary>
+        public static string ReadOnly {
+            get {
+                return ResourceManager.GetString("ReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Read-only Mode.
         /// </summary>
         public static string ReadOnlyMode {
@@ -3944,6 +3953,15 @@ namespace RegLens.App.Resources {
         public static string RegistryView2 {
             get {
                 return ResourceManager.GetString("RegistryView2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} view.
+        /// </summary>
+        public static string RegistryViewStatusFormat {
+            get {
+                return ResourceManager.GetString("RegistryViewStatusFormat", resourceCulture);
             }
         }
         

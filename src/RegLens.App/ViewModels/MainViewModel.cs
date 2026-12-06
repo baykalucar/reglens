@@ -28,7 +28,8 @@ public enum ValueSortColumn
 /// <summary>Main window state: tree, value list, Inspector, navigation history and status.</summary>
 public sealed partial class MainViewModel : ObservableObject
 {
-    public const string ComputerLabel = "Computer";
+    /// <summary>The address bar root, localized like Registry Editor's; paths with any first segment before the hive are accepted.</summary>
+    public static string ComputerLabel => Strings.Computer;
 
     private readonly RegistryBrowser _browser;
     private readonly IKnowledgeResolver _resolver;
@@ -251,13 +252,13 @@ public sealed partial class MainViewModel : ObservableObject
         private set => Set(ref _knowledgeStatusText, value);
     }
 
-    public string AccessModeText => _accessMode.IsEditingEnabled ? Strings.EditingEnabled : "Read-only";
+    public string AccessModeText => _accessMode.IsEditingEnabled ? Strings.EditingEnabled : Strings.ReadOnly;
 
     public string ElevationText => Elevation.IsElevated ? Strings.Administrator : Strings.StandardUser;
 
     public RegistryViewKind View => _view;
 
-    public string ViewText => Environment.Is64BitOperatingSystem ? $"{_view.DisplayName()} view" : "32-bit";
+    public string ViewText => Environment.Is64BitOperatingSystem ? string.Format(CultureInfo.CurrentCulture, Strings.RegistryViewStatusFormat, _view.DisplayName()) : "32-bit";
 
     public bool Is64BitView => _view.Normalize() == RegistryViewKind.Registry64;
 

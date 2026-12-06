@@ -728,4 +728,6 @@ Warning: </value></data>
   <data name="N12Pt" xml:space="preserve"><value>12 pt</value></data>
   <data name="KeyPattern" xml:space="preserve"><value>Key pattern</value></data>
   <data name="ValuePattern" xml:space="preserve"><value>Value pattern</value></data>
+  <data name="ReadOnly" xml:space="preserve"><value>Read-only</value></data>
+  <data name="RegistryViewStatusFormat" xml:space="preserve"><value>{0} view</value></data>
 </root>

@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AI" xml:space="preserve"><value>_YZ</value></data>
+  <data name="AIIsUsedOnlyWhenYou_d619" xml:space="preserve"><value>Yapay zekâ yalnızca Bu Girdiyi Araştır'ı seçtiğinizde kullanılır. Her istek, gönderilecek içeriği önce gösterir; kişisel tanımlayıcılar kaldırılır ve geçerli değer verisi yalnızca siz eklerseniz gönderilir. Yanıtlar YZ Çıkarımı olarak saklanır ve hiçbir zaman doğrulanmış bilginin yerine geçmez.</value></data>
+  <data name="AIKnowledge" xml:space="preserve"><value>YZ bilgisi</value></data>
+  <data name="AIProviderSettings" xml:space="preserve"><value>YZ Sağlayıcı Ayarları</value></data>
+  <data name="AIProviderSettingsEllipsis" xml:space="preserve"><value>YZ _Sağlayıcı Ayarları...</value></data>
+  <data name="APIKey" xml:space="preserve"><value>API anahtarı</value></data>
+  <data name="APIKeyColon" xml:space="preserve"><value>API _anahtarı:</value></data>
+  <data name="AboutRegLens" xml:space="preserve"><value>RegLens _Hakkında</value></data>
+  <data name="AccessDenied" xml:space="preserve"><value>Erişim engellendi</value></data>
+  <data name="AddEllipsis" xml:space="preserve"><value>_Ekle...</value></data>
+  <data name="AddToFavorites" xml:space="preserve"><value>Sık Kullanılanlara Ekle</value></data>
+  <data name="AddToFavoritesEllipsis" xml:space="preserve"><value>Sık _Kullanılanlara Ekle...</value></data>
+  <data name="Address" xml:space="preserve"><value>Adres</value></data>
+  <data name="AddressBar" xml:space="preserve"><value>_Adres Çubuğu</value></data>
+  <data name="AddressSuggestions" xml:space="preserve"><value>Adres önerileri</value></data>
+  <data name="AdministrativeTemplateADMXFolders" xml:space="preserve"><value>Yönetim şablonu (ADMX) klasörleri</value></data>
+  <data name="AdministrativeTemplateFolders" xml:space="preserve"><value>Yönetim şablonu klasörleri</value></data>
+  <data name="Advanced" xml:space="preserve"><value>_Gelişmiş</value></data>
+  <data name="After" xml:space="preserve"><value>Sonra</value></data>
+  <data name="AfterColon" xml:space="preserve"><value>Sonra:</value></data>
+  <data name="AllRootKeys" xml:space="preserve"><value>_Tüm kök anahtarlar</value></data>
+  <data name="AllowAIResearchRequestsAreSent_8fe3" xml:space="preserve"><value>YZ araştırmasına _izin ver (istekler yalnızca Gönder'i seçtiğinizde gönderilir)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Apply" xml:space="preserve"><value>_Uygula</value></data>
+  <data name="AskTheConfiguredAIProviderAbout_85b2" xml:space="preserve"><value>Bu girdiyi yapılandırılmış YZ sağlayıcısına sorar. Gönderilecek içeriği önce gösterir.</value></data>
+  <data name="Back" xml:space="preserve"><value>Geri</value></data>
+  <data name="BackAltLeft" xml:space="preserve"><value>Geri (Alt+Sol)</value></data>
+  <data name="BackgroundTaskProgress" xml:space="preserve"><value>Arka plan görevinin ilerlemesi</value></data>
+  <data name="BackupColon" xml:space="preserve"><value>Yedek:</value></data>
+  <data name="Backups" xml:space="preserve"><value>Yedekler</value></data>
+  <data name="Base" xml:space="preserve"><value>Taban</value></data>
+  <data name="Before" xml:space="preserve"><value>Önce</value></data>
+  <data name="BeforeAnythingLeavesThisComputerSecurity_d553" xml:space="preserve"><value>Bu bilgisayardan herhangi bir şey çıkmadan önce güvenlik tanımlayıcıları, kullanıcı ve bilgisayar adları, profil yolları, e-posta adresleri, aygıt örneği tanımlayıcıları ve uzun belirteçler yer tutucularla değiştirilir. Gizleme her zaman açıktır.</value></data>
+  <data name="BinaryValue" xml:space="preserve"><value>İ_kili Değer</value></data>
+  <data name="BrowsingLocalKnowledgeAndSearchNever_f225" xml:space="preserve"><value>Gezinme, yerel bilgi ve arama hiçbir zaman yapay zekâ kullanmaz. Her araştırma isteği, gönderilmeden önce tam olarak neyin gönderileceğini gösterir.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="CancelBackgroundTask" xml:space="preserve"><value>Arka Plan Görevini _İptal Et</value></data>
+  <data name="CancelBackgroundTask2" xml:space="preserve"><value>Arka plan görevini iptal et</value></data>
+  <data name="ChangeHistory" xml:space="preserve"><value>Değişiklik _Geçmişi</value></data>
+  <data name="ChangeHistory2" xml:space="preserve"><value>Değişiklik Geçmişi</value></data>
+  <data name="Changes" xml:space="preserve"><value>Değişiklikler</value></data>
+  <data name="ClearBrowsingHistory" xml:space="preserve"><value>Gezinme Geçmişini _Temizle</value></data>
+  <data name="Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Columns" xml:space="preserve"><value>_Sütunlar</value></data>
+  <data name="CommonSubkeys" xml:space="preserve"><value>Yaygın alt anahtarlar</value></data>
+  <data name="CommonValues" xml:space="preserve"><value>Yaygın değerler</value></data>
+  <data name="CompactDatabases" xml:space="preserve"><value>_Veritabanlarını Sıkıştır</value></data>
+  <data name="CopyDiagnostics" xml:space="preserve"><value>Tanılama Bilgilerini _Kopyala</value></data>
+  <data name="CopyInspectorSummary" xml:space="preserve"><value>_Denetçi Özetini Kopyala</value></data>
+  <data name="CopyKeyName" xml:space="preserve"><value>Anahtar Adını _Kopyala</value></data>
+  <data name="CopyShortKeyName" xml:space="preserve"><value>_Kısa Anahtar Adını Kopyala</value></data>
+  <data name="CopyValueData" xml:space="preserve"><value>Değer _Verisini Kopyala</value></data>
+  <data name="CopyValueName" xml:space="preserve"><value>Değer _Adını Kopyala</value></data>
+  <data name="Current" xml:space="preserve"><value>Geçerli</value></data>
+  <data name="CurrentColon" xml:space="preserve"><value>Geçerli:</value></data>
+  <data name="CurrentData" xml:space="preserve"><value>Geçerli veri</value></data>
+  <data name="CurrentState" xml:space="preserve"><value>Geçerli durum</value></data>
+  <data name="DWORD32BitValue" xml:space="preserve"><value>_DWORD (32 bit) Değeri</value></data>
+  <data name="Dark" xml:space="preserve"><value>_Koyu</value></data>
+  <data name="Data" xml:space="preserve"><value>Veri</value></data>
+  <data name="Data2" xml:space="preserve"><value>_Veri</value></data>
+  <data name="Decimal" xml:space="preserve"><value>_Ondalık</value></data>
+  <data name="DefaultRegistryView" xml:space="preserve"><value>Varsayılan kayıt defteri görünümü</value></data>
+  <data name="DefaultRegistryViewColon" xml:space="preserve"><value>Varsayılan kayıt defteri _görünümü:</value></data>
+  <data name="Delete" xml:space="preserve"><value>_Sil</value></data>
+  <data name="DeleteAIResearchedKnowledgeEllipsis" xml:space="preserve"><value>YZ ile Araştırılan Bilgiyi _Sil...</value></data>
+  <data name="Description" xml:space="preserve"><value>_Açıklama</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Tanılama</value></data>
+  <data name="DocumentedFlags" xml:space="preserve"><value>Belgelenmiş bayraklar</value></data>
+  <data name="DocumentedValues" xml:space="preserve"><value>Belgelenmiş değerler</value></data>
+  <data name="Edit" xml:space="preserve"><value>_Düzen</value></data>
+  <data name="Effect" xml:space="preserve"><value>Etki</value></data>
+  <data name="EffectOfChangingIt" xml:space="preserve"><value>Değiştirmenin etkisi</value></data>
+  <data name="EffectOfDeletingIt" xml:space="preserve"><value>Silmenin etkisi</value></data>
+  <data name="EmptyForNoBudget" xml:space="preserve"><value>Bütçe yoksa boş bırakın</value></data>
+  <data name="EmptyLinesAreRemovedAMulti_65aa" xml:space="preserve"><value>Boş satırlar kaldırılır: çok dizeli bir değer boş dize içeremez.</value></data>
+  <data name="EnableEditing" xml:space="preserve"><value>Düzenlemeyi _Etkinleştir</value></data>
+  <data name="Endpoint" xml:space="preserve"><value>Uç nokta</value></data>
+  <data name="EndpointColon" xml:space="preserve"><value>_Uç nokta:</value></data>
+  <data name="Entries" xml:space="preserve"><value>Girdiler</value></data>
+  <data name="Entry" xml:space="preserve"><value>Girdi</value></data>
+  <data name="EveryChangeIsPreviewedBackedUp_424a" xml:space="preserve"><value>Her değişiklik önizlenir, yedeklenir, doğrulanır ve Değişiklik Geçmişi'ne kaydedilir. Yüksek riskli değişiklikler ve anahtar silme işlemleri her zaman açık onay gerektirir; bu kapatılamaz.</value></data>
+  <data name="Examples" xml:space="preserve"><value>Ö_rnekler</value></data>
+  <data name="Exit" xml:space="preserve"><value>Çı_kış</value></data>
+  <data name="ExpandableStringValue" xml:space="preserve"><value>_Genişletilebilir Dize Değeri</value></data>
+  <data name="ExportAllKnowledgeEllipsis" xml:space="preserve"><value>Tüm _Bilgiyi Dışarı Aktar...</value></data>
+  <data name="ExportEllipsis" xml:space="preserve"><value>_Dışarı Aktar...</value></data>
+  <data name="ExportKeyEllipsis" xml:space="preserve"><value>Anahtarı _Dışarı Aktar...</value></data>
+  <data name="ExportResearchedKnowledgeEllipsis" xml:space="preserve"><value>_Araştırılan Bilgiyi Dışarı Aktar...</value></data>
+  <data name="Favorites" xml:space="preserve"><value>_Sık Kullanılanlar</value></data>
+  <data name="Favorites2" xml:space="preserve"><value>Sık Kullanılanlar</value></data>
+  <data name="FavoritesAreShownInTheFavorites_8b1d" xml:space="preserve"><value>Sık kullanılanlar, klasörlere göre gruplanarak Sık Kullanılanlar menüsünde gösterilir.</value></data>
+  <data name="File" xml:space="preserve"><value>_Dosya</value></data>
+  <data name="FileErrors" xml:space="preserve"><value>Dosya hataları</value></data>
+  <data name="Find" xml:space="preserve"><value>Bul</value></data>
+  <data name="Find2" xml:space="preserve"><value>_Bul</value></data>
+  <data name="FindEllipsis" xml:space="preserve"><value>_Bul...</value></data>
+  <data name="FindWhat" xml:space="preserve"><value>Aranan</value></data>
+  <data name="FindWhatColon" xml:space="preserve"><value>_Aranan:</value></data>
+  <data name="FixedInstructions" xml:space="preserve"><value>Sabit yönergeler</value></data>
+  <data name="FixedInstructionsSentWithEveryRequest" xml:space="preserve"><value>Her istekle gönderilen sabit yönergeler</value></data>
+  <data name="Folder" xml:space="preserve"><value>Klasör</value></data>
+  <data name="ForExampleEnUSEmptyFollows_b999" xml:space="preserve"><value>Örneğin en-US. Boş bırakılırsa Windows görüntüleme dili kullanılır.</value></data>
+  <data name="Forward" xml:space="preserve"><value>İleri</value></data>
+  <data name="ForwardAltRight" xml:space="preserve"><value>İleri (Alt+Sağ)</value></data>
+  <data name="General" xml:space="preserve"><value>_Genel</value></data>
+  <data name="GoTo" xml:space="preserve"><value>_Git</value></data>
+  <data name="GoToEntry" xml:space="preserve"><value>Girdiye _Git</value></data>
+  <data name="GoToKey" xml:space="preserve"><value>Anahtara _Git</value></data>
+  <data name="GoToThisKey" xml:space="preserve"><value>Bu anahtara git</value></data>
+  <data name="Help" xml:space="preserve"><value>_Yardım</value></data>
+  <data name="Hexadecimal" xml:space="preserve"><value>_Onaltılık</value></data>
+  <data name="History" xml:space="preserve"><value>Geçmiş</value></data>
+  <data name="ImportAndExportHappenImmediatelyPackages_6f23" xml:space="preserve"><value>İçeri ve dışarı aktarma hemen gerçekleşir. Paketler hiçbir zaman kayıt defterinizdeki verileri içermez ve içeri aktarma kayıt defterini hiçbir zaman değiştirmez.</value></data>
+  <data name="ImportEllipsis" xml:space="preserve"><value>_İçeri Aktar...</value></data>
+  <data name="ImportPackageEllipsis" xml:space="preserve"><value>Paketi _İçeri Aktar...</value></data>
+  <data name="Imported" xml:space="preserve"><value>İçeri aktarılan</value></data>
+  <data name="InFile" xml:space="preserve"><value>Dosyada</value></data>
+  <data name="IncludeTheCurrentValueDataIn_f760" xml:space="preserve"><value>Geçerli değer verisini bu isteğe ekle</value></data>
+  <data name="Inspector" xml:space="preserve"><value>_Denetçi</value></data>
+  <data name="Inspector2" xml:space="preserve"><value>Denetçi</value></data>
+  <data name="InstalledKnowledgePackages" xml:space="preserve"><value>Yüklü bilgi paketleri</value></data>
+  <data name="KeepBackupsForDays" xml:space="preserve"><value>Yedekleri saklama süresi (gün)</value></data>
+  <data name="KeepBackupsForDaysColon" xml:space="preserve"><value>Yedekleri _sakla (gün):</value></data>
+  <data name="KeepLogsForDays" xml:space="preserve"><value>Günlükleri saklama süresi (gün)</value></data>
+  <data name="KeepLogsForDaysColon" xml:space="preserve"><value>_Günlükleri sakla (gün):</value></data>
+  <data name="Key" xml:space="preserve"><value>_Anahtar</value></data>
+  <data name="Key2" xml:space="preserve"><value>Anahtar</value></data>
+  <data name="Keys" xml:space="preserve"><value>_Anahtarlar</value></data>
+  <data name="Kind" xml:space="preserve"><value>Tür</value></data>
+  <data name="Knowledge" xml:space="preserve"><value>_Bilgi</value></data>
+  <data name="Knowledge2" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="KnowledgePackages" xml:space="preserve"><value>Bilgi paketleri</value></data>
+  <data name="KnowledgeRecord" xml:space="preserve"><value>Bilgi kaydı</value></data>
+  <data name="KnowledgeResults" xml:space="preserve"><value>Bilgi sonuçları</value></data>
+  <data name="Light" xml:space="preserve"><value>_Açık</value></data>
+  <data name="Line" xml:space="preserve"><value>Satır</value></data>
+  <data name="LogLevel" xml:space="preserve"><value>Günlük düzeyi</value></data>
+  <data name="LogLevelAndLogRetentionTake_86af" xml:space="preserve"><value>Günlük düzeyi ve günlük saklama süresi bir sonraki başlatmada geçerli olur.</value></data>
+  <data name="LogLevelColon" xml:space="preserve"><value>Günlük _düzeyi:</value></data>
+  <data name="Logs" xml:space="preserve"><value>Günlükler</value></data>
+  <data name="LogsRecordOperationsAndErrorsThey_8a51" xml:space="preserve"><value>Günlükler işlemleri ve hataları kaydeder. Hiçbir zaman kayıt defteri değer verisi, kimlik bilgisi veya API anahtarı içermez.</value></data>
+  <data name="LookAt" xml:space="preserve"><value>Bakılacak yer</value></data>
+  <data name="MainMenu" xml:space="preserve"><value>Ana menü</value></data>
+  <data name="Match" xml:space="preserve"><value>Eşleşme</value></data>
+  <data name="MatchCase" xml:space="preserve"><value>Büyük/küçük _harf eşleştir</value></data>
+  <data name="MatchWholeStringOnly" xml:space="preserve"><value>Yalnızca _tam dizeyi eşleştir</value></data>
+  <data name="MaximumRequestsPerDay" xml:space="preserve"><value>Günlük en fazla istek</value></data>
+  <data name="Meaning" xml:space="preserve"><value>Anlam</value></data>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="ModelColon" xml:space="preserve"><value>_Model:</value></data>
+  <data name="ModifyBinaryDataEllipsis" xml:space="preserve"><value>_İkili Veriyi Değiştir...</value></data>
+  <data name="ModifyEllipsis" xml:space="preserve"><value>_Değiştir...</value></data>
+  <data name="MonthlyTokenBudget" xml:space="preserve"><value>Aylık belirteç bütçesi</value></data>
+  <data name="MonthlyTokenBudgetColon" xml:space="preserve"><value>Aylık belirteç _bütçesi:</value></data>
+  <data name="MoveToFolderEllipsis" xml:space="preserve"><value>_Klasöre Taşı...</value></data>
+  <data name="MultiStringValue" xml:space="preserve"><value>Ç_ok Dizeli Değer</value></data>
+  <data name="N32BitWOW64" xml:space="preserve"><value>_32 bit (WOW64)</value></data>
+  <data name="N64Bit" xml:space="preserve"><value>_64 bit</value></data>
+  <data name="Name" xml:space="preserve"><value>Ad</value></data>
+  <data name="New" xml:space="preserve"><value>_Yeni</value></data>
+  <data name="NoExamplesAreRecordedForThis_8ba0" xml:space="preserve"><value>Bu girdi için kayıtlı örnek yok. RegLens yalnızca bilgi kaynaklarından gelen örnekleri gösterir.</value></data>
+  <data name="NotRecommendedRegLensOtherwiseStartsRead_d117" xml:space="preserve"><value>Önerilmez. RegLens aksi hâlde salt okunur başlar; Düzen &gt; Düzenlemeyi Etkinleştir, düzenlemeyi oturum boyunca açar.</value></data>
+  <data name="OK" xml:space="preserve"><value>Tamam</value></data>
+  <data name="OfferToIncludeTheCurrentValue_7517" xml:space="preserve"><value>Araştırma isteğine geçerli değer verisini eklemeyi öner (her seferinde sorulur)</value></data>
+  <data name="OlderBackupsAreRemovedAtStartup_f880" xml:space="preserve"><value>Daha eski yedekler başlangıçta kaldırılır. Yedeği kaldırılan değişiklikler artık geri alınamaz.</value></data>
+  <data name="Open" xml:space="preserve"><value>_Aç</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>_Yedek Klasörünü Aç</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Veri _Klasörünü Aç</value></data>
+  <data name="OpenInYourWebBrowser" xml:space="preserve"><value>Web tarayıcınızda açın</value></data>
+  <data name="OpenRegistryFileEllipsis" xml:space="preserve"><value>Kayıt Dosyası _Aç...</value></data>
+  <data name="OpenTheLastViewedKeyAt_0865" xml:space="preserve"><value>Başlangıçta son görüntülenen anahtarı aç</value></data>
+  <data name="Operation" xml:space="preserve"><value>İşlem</value></data>
+  <data name="Operations" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="Options" xml:space="preserve"><value>Seçenekler</value></data>
+  <data name="OrganizeFavorites" xml:space="preserve"><value>Sık Kullanılanları Düzenle</value></data>
+  <data name="OtherMatchingKnowledgeLowerPrecedence" xml:space="preserve"><value>Eşleşen diğer bilgiler (daha düşük öncelikli)</value></data>
+  <data name="OutputTokenLimitColon" xml:space="preserve"><value>Çıktı _belirteci sınırı:</value></data>
+  <data name="OutputTokenLimitPerRequest" xml:space="preserve"><value>İstek başına çıktı belirteci sınırı</value></data>
+  <data name="Overview" xml:space="preserve"><value>_Genel Bakış</value></data>
+  <data name="Placeholder" xml:space="preserve"><value>Yer tutucu</value></data>
+  <data name="Privacy" xml:space="preserve"><value>_Gizlilik</value></data>
+  <data name="Provider" xml:space="preserve"><value>Sağlayıcı</value></data>
+  <data name="ProviderColon" xml:space="preserve"><value>_Sağlayıcı:</value></data>
+  <data name="Publisher" xml:space="preserve"><value>Yayımcı</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Amaç</value></data>
+  <data name="QWORD64BitValue" xml:space="preserve"><value>_QWORD (64 bit) Değeri</value></data>
+  <data name="RebuildAdministrativeTemplateKnowledgeEllipsis" xml:space="preserve"><value>Yönetim Şablonu Bilgisini _Yeniden Oluştur...</value></data>
+  <data name="Redaction" xml:space="preserve"><value>Gizleme</value></data>
+  <data name="Refresh" xml:space="preserve"><value>_Yenile</value></data>
+  <data name="Refresh2" xml:space="preserve"><value>Yenile</value></data>
+  <data name="RefreshF5" xml:space="preserve"><value>Yenile (F5)</value></data>
+  <data name="RegLens" xml:space="preserve"><value>RegLens</value></data>
+  <data name="RegLensHasNoInformationAboutThis_f6ca" xml:space="preserve"><value>RegLens'in bu girdi hakkında bilgisi yok. Anlamı bilinmiyor; adından veya verisinden hiçbir şey varsayılmaz.</value></data>
+  <data name="RegLensHasNoTelemetryAndSends_2559" xml:space="preserve"><value>RegLens telemetri içermez ve siz bir YZ araştırma isteği göndermedikçe ağ üzerinden hiçbir şey göndermez.</value></data>
+  <data name="RegLensIsInReadOnlyMode_4e1f" xml:space="preserve"><value>RegLens salt okunur modda. Bu değeri değiştirmek için Düzen &gt; Düzenlemeyi Etkinleştir'i seçin.</value></data>
+  <data name="RegistryKeys" xml:space="preserve"><value>Kayıt defteri anahtarları</value></data>
+  <data name="RegistryView" xml:space="preserve"><value>Kayıt Defteri _Görünümü</value></data>
+  <data name="RelatedEntries" xml:space="preserve"><value>İlgili girdiler</value></data>
+  <data name="RememberRecentlyViewedKeys" xml:space="preserve"><value>Son görüntülenen anahtarları hatırla</value></data>
+  <data name="Remove" xml:space="preserve"><value>_Kaldır</value></data>
+  <data name="RemoveKey" xml:space="preserve"><value>Anahtarı _Kaldır</value></data>
+  <data name="Rename" xml:space="preserve"><value>_Yeniden Adlandır</value></data>
+  <data name="Rename2" xml:space="preserve"><value>Yeniden _Adlandır</value></data>
+  <data name="RenameEllipsis" xml:space="preserve"><value>_Yeniden Adlandır...</value></data>
+  <data name="RequestThatWillBeSent" xml:space="preserve"><value>Gönderilecek istek</value></data>
+  <data name="RequestsPerDayColon" xml:space="preserve"><value>Günlük _istek:</value></data>
+  <data name="ResearchEntry" xml:space="preserve"><value>Girdiyi Araştır</value></data>
+  <data name="ResearchThisEntry" xml:space="preserve"><value>Bu girdiyi araştır</value></data>
+  <data name="ResearchThisEntryEllipsis" xml:space="preserve"><value>Bu _Girdiyi Araştır...</value></data>
+  <data name="ResearchThisEntryEllipsis2" xml:space="preserve"><value>Bu girdiyi araştır...</value></data>
+  <data name="RestartAsAdministratorEllipsis" xml:space="preserve"><value>_Yönetici Olarak Yeniden Başlat...</value></data>
+  <data name="Result" xml:space="preserve"><value>Sonuç</value></data>
+  <data name="ResultColon" xml:space="preserve"><value>Sonuç:</value></data>
+  <data name="ReviewRegistryChange" xml:space="preserve"><value>Kayıt Defteri Değişikliğini İncele</value></data>
+  <data name="Risk" xml:space="preserve"><value>_Risk</value></data>
+  <data name="Risk2" xml:space="preserve"><value>Risk</value></data>
+  <data name="RiskColon" xml:space="preserve"><value>Risk:</value></data>
+  <data name="RiskReasons" xml:space="preserve"><value>Risk nedenleri</value></data>
+  <data name="Search" xml:space="preserve"><value>_Ara</value></data>
+  <data name="SearchFor" xml:space="preserve"><value>Aranacak</value></data>
+  <data name="SearchForColon" xml:space="preserve"><value>_Aranacak:</value></data>
+  <data name="SearchIn" xml:space="preserve"><value>Aranacak yer</value></data>
+  <data name="SearchKnowledge" xml:space="preserve"><value>Bilgide Ara</value></data>
+  <data name="SearchKnowledgeEllipsis" xml:space="preserve"><value>_Bilgide Ara...</value></data>
+  <data name="SearchResults" xml:space="preserve"><value>Arama sonuçları</value></data>
+  <data name="SearchStatus" xml:space="preserve"><value>Arama durumu</value></data>
+  <data name="SearchesDescriptionsCategoriesExamplesComponentsPaths_366f" xml:space="preserve"><value>Yerel bilgi tabanındaki açıklamalarda, kategorilerde, örneklerde, bileşenlerde, yollarda ve değer anlamlarında arar. Hiçbir veri bu bilgisayardan çıkmaz.</value></data>
+  <data name="Security" xml:space="preserve"><value>_Güvenlik</value></data>
+  <data name="SecurityImplications" xml:space="preserve"><value>Güvenlik etkileri</value></data>
+  <data name="SelectedEntryDescription" xml:space="preserve"><value>Seçili girdinin açıklaması</value></data>
+  <data name="SelectedOperationDetails" xml:space="preserve"><value>Seçili işlemin ayrıntıları</value></data>
+  <data name="Send" xml:space="preserve"><value>_Gönder</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="SettingsEllipsis" xml:space="preserve"><value>_Ayarlar...</value></data>
+  <data name="Source" xml:space="preserve"><value>Kaynak</value></data>
+  <data name="Sources" xml:space="preserve"><value>_Kaynaklar</value></data>
+  <data name="Sources2" xml:space="preserve"><value>Kaynaklar</value></data>
+  <data name="StartWithEditingEnabled" xml:space="preserve"><value>Düzenleme etkin olarak başlat</value></data>
+  <data name="Startup" xml:space="preserve"><value>Başlangıç</value></data>
+  <data name="StateAfterTheChange" xml:space="preserve"><value>Değişiklikten sonraki durum</value></data>
+  <data name="Status" xml:space="preserve"><value>Durum</value></data>
+  <data name="StatusBar" xml:space="preserve"><value>_Durum Çubuğu</value></data>
+  <data name="StatusBar2" xml:space="preserve"><value>Durum çubuğu</value></data>
+  <data name="Stop" xml:space="preserve"><value>_Durdur</value></data>
+  <data name="Stop2" xml:space="preserve"><value>D_urdur</value></data>
+  <data name="StringValue" xml:space="preserve"><value>_Dize Değeri</value></data>
+  <data name="Summary" xml:space="preserve"><value>Özet</value></data>
+  <data name="Technical" xml:space="preserve"><value>_Teknik</value></data>
+  <data name="TechnicalDescription" xml:space="preserve"><value>Teknik açıklama</value></data>
+  <data name="TemplateLanguage" xml:space="preserve"><value>Şablon dili</value></data>
+  <data name="TemplateLanguageColon" xml:space="preserve"><value>Şablon _dili:</value></data>
+  <data name="TestConnection" xml:space="preserve"><value>_Bağlantıyı Sına</value></data>
+  <data name="TextSize" xml:space="preserve"><value>Metin boyutu</value></data>
+  <data name="TextSizeAppliesToRegLensOnly_257d" xml:space="preserve"><value>Metin boyutu yalnızca RegLens için geçerlidir ve Windows ekran ölçeklendirmesine eklenir. Bölmeler ve değer listesi sütunları Görünüm menüsünden gösterilir veya gizlenir.</value></data>
+  <data name="TextSizeColon" xml:space="preserve"><value>Metin _boyutu:</value></data>
+  <data name="TheDataDoesNotMatchThe_9406" xml:space="preserve"><value>Veri, türünün biçimiyle eşleşmiyor; bu yüzden bayt olarak gösteriliyor. Kaydetme türü korur.</value></data>
+  <data name="Theme" xml:space="preserve"><value>_Tema</value></data>
+  <data name="Theme2" xml:space="preserve"><value>Tema</value></data>
+  <data name="ThemeColon" xml:space="preserve"><value>_Tema:</value></data>
+  <data name="ThereIsNoKnowledgeForThis_9514" xml:space="preserve"><value>Bu girdi için bilgi yok; bu yüzden kaynak da yok.</value></data>
+  <data name="ThisChangeCannotBeApplied" xml:space="preserve"><value>Bu değişiklik uygulanamaz. </value></data>
+  <data name="ThisRecordCitesNoSources" xml:space="preserve"><value>Bu kayıt hiçbir kaynak göstermiyor.</value></data>
+  <data name="Time" xml:space="preserve"><value>Zaman</value></data>
+  <data name="TimeoutInSeconds" xml:space="preserve"><value>Saniye cinsinden zaman aşımı</value></data>
+  <data name="TimeoutSecondsColon" xml:space="preserve"><value>_Zaman aşımı (saniye):</value></data>
+  <data name="Title" xml:space="preserve"><value>Başlık</value></data>
+  <data name="Tools" xml:space="preserve"><value>_Araçlar</value></data>
+  <data name="Type" xml:space="preserve"><value>Tür</value></data>
+  <data name="TypeOrPasteARegistryPath_a404" xml:space="preserve"><value>Bir kayıt defteri yolu yazın veya yapıştırın ve Enter'a basın (Ctrl+L)</value></data>
+  <data name="UndoChangeEllipsis" xml:space="preserve"><value>Değişikliği _Geri Al...</value></data>
+  <data name="UndoLastChangeEllipsis" xml:space="preserve"><value>Son Değişikliği _Geri Al...</value></data>
+  <data name="Up" xml:space="preserve"><value>Yukarı</value></data>
+  <data name="UpToParentKeyAltUp" xml:space="preserve"><value>Üst anahtara çık (Alt+Yukarı)</value></data>
+  <data name="UpdateAdministrativeTemplateKnowledge" xml:space="preserve"><value>Yönetim Şablonu Bilgisini _Güncelleştir</value></data>
+  <data name="UpdateTemplateKnowledgeInTheBackground_8a56" xml:space="preserve"><value>Başlangıçta şablon bilgisini arka planda güncelleştir (yalnızca değişen dosyalar okunur)</value></data>
+  <data name="UseSystemSetting" xml:space="preserve"><value>_Sistem Ayarını Kullan</value></data>
+  <data name="Value" xml:space="preserve"><value>Değer</value></data>
+  <data name="ValueData" xml:space="preserve"><value>Değer verisi</value></data>
+  <data name="ValueName" xml:space="preserve"><value>Değer adı</value></data>
+  <data name="ValueNameColon" xml:space="preserve"><value>Değer _adı:</value></data>
+  <data name="Values" xml:space="preserve"><value>Değerler</value></data>
+  <data name="Values2" xml:space="preserve"><value>_Değerler</value></data>
+  <data name="Verification" xml:space="preserve"><value>Doğrulama</value></data>
+  <data name="Version" xml:space="preserve"><value>Sürüm</value></data>
+  <data name="View" xml:space="preserve"><value>_Görünüm</value></data>
+  <data name="View2" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="ViewingARegistryFileDoesNot_21a3" xml:space="preserve"><value>Bir kayıt dosyasını görüntülemek kayıt defterini değiştirmez. İçeri Aktar'ı seçmediğiniz sürece hiçbir şey içeri aktarılmaz.</value></data>
+  <data name="Warnings" xml:space="preserve"><value>Uyarılar</value></data>
+  <data name="LanguageChangesAfterRestart" xml:space="preserve"><value>Yeni dil, RegLens bir sonraki başlatıldığında kullanılır.</value></data>
+  <data name="UseWindowsLanguage" xml:space="preserve"><value>Windows dilini kullan</value></data>
+  <data name="LanguageColon" xml:space="preserve"><value>_Dil:</value></data>
+  <data name="Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="VerificationFormat" xml:space="preserve"><value>Doğrulama: {0}</value></data>
+  <data name="SectionFormat" xml:space="preserve"><value> · Bölüm: {0}</value></data>
+  <data name="CurrentMarker" xml:space="preserve"><value>   (geçerli)</value></data>
+  <data name="MatchFormat" xml:space="preserve"><value>, {0} eşleşme</value></data>
+  <data name="Collapse" xml:space="preserve"><value>Daralt</value></data>
+  <data name="Expand" xml:space="preserve"><value>Genişlet</value></data>
+  <data name="RegLensCouldNotPrepareItsData_0e0cFormat" xml:space="preserve"><value>RegLens veri klasörünü hazırlayamadı.
+
+{0}</value></data>
+  <data name="RegLensCouldNotOpenItsDatabasesFormat" xml:space="preserve"><value>RegLens veritabanlarını açamadı.
+
+{0}</value></data>
+  <data name="DatabaseRecovered" xml:space="preserve"><value>Veritabanı kurtarıldı</value></data>
+  <data name="TheBundledKnowledgeBaseCouldNot_354aFormat" xml:space="preserve"><value>Birlikte gelen bilgi tabanı yüklenemedi. Gezinme yine çalışır, ancak açıklamalar eksik olabilir.
+
+{0}</value></data>
+  <data name="AnUnexpectedErrorOccurredDetailsWere_8360Format" xml:space="preserve"><value>Beklenmeyen bir hata oluştu. Ayrıntılar günlüğe yazıldı.
+
+{0}</value></data>
+  <data name="AddToFavorites2" xml:space="preserve"><value>Sık Kullanılanlara _Ekle...</value></data>
+  <data name="RemoveFavorite" xml:space="preserve"><value>Sık Kullanılanı _Kaldır</value></data>
+  <data name="OrganizeFavorites2" xml:space="preserve"><value>Sık Kullanılanları _Düzenle...</value></data>
+  <data name="RecentLocations" xml:space="preserve"><value>Son _Konumlar</value></data>
+  <data name="ClearRecentLocations" xml:space="preserve"><value>Son Konumları _Temizle</value></data>
+  <data name="RegLensUnderstandYourRegistryAWindows_7fccFormat" xml:space="preserve"><value>RegLens {0}
+Kayıt defterinizi anlayın.
+
+Çevrimdışı bilgi tabanına sahip bir Windows Kayıt Defteri gezgini. RegLens salt okunur modda başlar ve siz açıkça istemedikçe hiçbir yere veri göndermez.
+
+Veri klasörü: {1}</value></data>
+  <data name="AboutRegLens2" xml:space="preserve"><value>RegLens Hakkında</value></data>
+  <data name="TheAPIKeyCouldNotBe_0006" xml:space="preserve"><value>API anahtarı Windows Kimlik Bilgileri Yöneticisi'nden okunamadı: </value></data>
+  <data name="AIResearchIsTurnedOff" xml:space="preserve"><value>YZ araştırması kapalı.</value></data>
+  <data name="TheProviderIsNotSupportedFormat" xml:space="preserve"><value>'{0}' sağlayıcısı desteklenmiyor.</value></data>
+  <data name="NoModelIsConfigured" xml:space="preserve"><value>Hiçbir model yapılandırılmamış.</value></data>
+  <data name="TheEndpointMustBeAnHTTPS_6e11" xml:space="preserve"><value>Uç nokta bir HTTPS adresi olmalıdır (HTTP yalnızca bu bilgisayar için kullanılabilir).</value></data>
+  <data name="NoAPIKeyIsStored" xml:space="preserve"><value>Saklanan API anahtarı yok.</value></data>
+  <data name="TheKeyNoLongerExists" xml:space="preserve"><value>Anahtar artık yok.</value></data>
+  <data name="AccessIsDeniedViewingThisKey_217f" xml:space="preserve"><value>Erişim engellendi. Bu anahtarı görüntülemek ek izinler gerektirir.</value></data>
+  <data name="LeaveEmptyForTheStandardAnthropic_73f5" xml:space="preserve"><value>Standart Anthropic uç noktası için boş bırakın.</value></data>
+  <data name="ChatCompletionsAddressForExampleHttps_b51a" xml:space="preserve"><value>Chat Completions adresi; örneğin https://api.openai.com/v1/chat/completions veya yerel bir sunucu. Azure OpenAI kaynak adresi (https://&lt;ad&gt;.openai.azure.com) v1 API'sini kullanır; model olarak dağıtım adını girin.</value></data>
+  <data name="AKeyIsStoredInWindows_5c3b" xml:space="preserve"><value>Windows Kimlik Bilgileri Yöneticisi'nde bir anahtar saklanıyor. Değiştirmek için yeni bir anahtar yazın.</value></data>
+  <data name="NoKeyIsStoredTheKey_d579" xml:space="preserve"><value>Saklanan anahtar yok. Anahtar Windows Kimlik Bilgileri Yöneticisi'nde tutulur.</value></data>
+  <data name="UsedTodayRequestsUsedThisMonth_a6efFormat" xml:space="preserve"><value>Bugün kullanılan: {0} istek. Bu ay kullanılan: {1:N0} belirteç.</value></data>
+  <data name="EnterAnHTTPSEndpointAddressHTTP_114e" xml:space="preserve"><value>Bir HTTPS uç nokta adresi girin (HTTP yalnızca bu bilgisayar için kullanılabilir).</value></data>
+  <data name="EnterAModelName" xml:space="preserve"><value>Bir model adı girin.</value></data>
+  <data name="TheEndpointMustBeAnHTTPS_cdd0" xml:space="preserve"><value>Uç nokta bir HTTPS adresi olmalı veya boş bırakılmalıdır.</value></data>
+  <data name="TimeoutMustBeBetween10And_4186" xml:space="preserve"><value>Zaman aşımı 10 ile 600 saniye arasında olmalıdır.</value></data>
+  <data name="OutputTokenLimitMustBeBetween_e9c9" xml:space="preserve"><value>Çıktı belirteci sınırı 1000 ile 64000 arasında olmalıdır.</value></data>
+  <data name="RequestsPerDayMustBeBetween_7288" xml:space="preserve"><value>Günlük istek sayısı 0 ile 10000 arasında olmalıdır.</value></data>
+  <data name="MonthlyTokenBudgetMustBeA_e257" xml:space="preserve"><value>Aylık belirteç bütçesi pozitif bir sayı olmalı veya bütçe yoksa boş bırakılmalıdır.</value></data>
+  <data name="TheKeyCouldNotBeStored_d4dc" xml:space="preserve"><value>Anahtar Windows Kimlik Bilgileri Yöneticisi'nde saklanamadı: </value></data>
+  <data name="TheStoredKeyWasRemovedFrom_4b0a" xml:space="preserve"><value>Saklanan anahtar Windows Kimlik Bilgileri Yöneticisi'nden kaldırıldı.</value></data>
+  <data name="TheKeyCouldNotBeRemoved" xml:space="preserve"><value>Anahtar kaldırılamadı: </value></data>
+  <data name="TestingTheConnection" xml:space="preserve"><value>Bağlantı sınanıyor…</value></data>
+  <data name="ConnectionSucceededFormat" xml:space="preserve"><value>Bağlantı başarılı ({0}).</value></data>
+  <data name="TheProviderAnsweredButNotIn_08d6" xml:space="preserve"><value>Sağlayıcı yanıt verdi, ancak istenen biçimde değil. Araştırma yanıtları reddedilebilir.</value></data>
+  <data name="ConnectionFailed" xml:space="preserve"><value>Bağlantı başarısız: </value></data>
+  <data name="TheProviderAnsweredButNotWith_0f3d" xml:space="preserve"><value>Sağlayıcı yanıt verdi, ancak JSON ile değil. Bu model yapılandırılmış çıktıyı desteklemiyor olabilir.</value></data>
+  <data name="ConnectionFailedTheRequestTimedOut" xml:space="preserve"><value>Bağlantı başarısız: istek zaman aşımına uğradı.</value></data>
+  <data name="CreateKey" xml:space="preserve"><value>Anahtar oluştur</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Anahtar sil</value></data>
+  <data name="RenameKey" xml:space="preserve"><value>Anahtarı yeniden adlandır</value></data>
+  <data name="SetValue" xml:space="preserve"><value>Değer ata</value></data>
+  <data name="DeleteValue" xml:space="preserve"><value>Değer sil</value></data>
+  <data name="RenameValue" xml:space="preserve"><value>Değeri yeniden adlandır</value></data>
+  <data name="NoChangesHaveBeenMadeWith_4446" xml:space="preserve"><value>RegLens ile hiçbir değişiklik yapılmadı.</value></data>
+  <data name="RecordedChangesBackupsAreKeptInFormat" xml:space="preserve"><value>{0} kayıtlı değişiklik. Yedekler {1} konumunda tutulur.</value></data>
+  <data name="RegLensIsInReadOnlyMode_08ae" xml:space="preserve"><value>RegLens salt okunur modda. Bir değişikliği geri almadan önce Düzen &gt; Düzenlemeyi Etkinleştir'i seçin.</value></data>
+  <data name="UndoChange" xml:space="preserve"><value>Değişikliği Geri Al</value></data>
+  <data name="UndoThisChangeTheStateBefore_63feFormat" xml:space="preserve"><value>Bu değişiklik geri alınsın mı?
+
+{0}
+
+Değişiklikten önceki durum geri yüklenir:
+{1}
+
+Girdi bu değişiklikten sonra yeniden değiştirildiyse geri alma reddedilir.</value></data>
+  <data name="TheChangeWasUndone" xml:space="preserve"><value>Değişiklik geri alındı. </value></data>
+  <data name="IUnderstandThatTheKeyAnd_9d08" xml:space="preserve"><value>Anahtarın ve tüm alt anahtarlarıyla değerlerinin silineceğini anlıyorum.</value></data>
+  <data name="IUnderstandThatThisChangeCan_fd26" xml:space="preserve"><value>Bu değişikliğin Windows'un veya uygulamaların çalışmasını etkileyebileceğini anlıyorum.</value></data>
+  <data name="TheCurrentStateOfTheValue_6ddd" xml:space="preserve"><value>Değerin var olup olmadığı dahil geçerli durumu değişiklikten önce kaydedilir.</value></data>
+  <data name="TheCurrentStateOfTheKey_caee" xml:space="preserve"><value>Anahtarın geçerli durumu değişiklikten önce kaydedilir.</value></data>
+  <data name="TheKeyAndItsCompleteSubtree_4c6f" xml:space="preserve"><value>Anahtar ve tüm alt ağacı (tüm alt anahtarlar ve değerler) değişiklikten önce kaydedilir.</value></data>
+  <data name="TheChangeCanBeUndoneFrom_0150" xml:space="preserve"><value>Değişiklik Düzen &gt; Değişiklik Geçmişi'nden geri alınabilir. Girdi sonradan yeniden değiştirilirse geri alma reddedilir; böylece sonraki değişikliklerin üzerine hiçbir zaman yazılmaz. Silinen anahtarların yedekleri sahiplerini ve izinlerini içerir (denetim ayarları hariç); farklı bir sahibi geri yüklemek yönetici hakları gerektirir. Eski veriyi önceden okumuş programlara bildirim yapılmaz.</value></data>
+  <data name="ViewBinaryData" xml:space="preserve"><value>İkili Veriyi Görüntüle</value></data>
+  <data name="EditBinaryData" xml:space="preserve"><value>İkili Veriyi Düzenle</value></data>
+  <data name="ValueDataHexadecimalBytes" xml:space="preserve"><value>_Değer verisi (onaltılık baytlar):</value></data>
+  <data name="ValueDataOneStringPerLine" xml:space="preserve"><value>_Değer verisi (her satırda bir dize):</value></data>
+  <data name="ValueData2" xml:space="preserve"><value>_Değer verisi:</value></data>
+  <data name="EnterAValueName" xml:space="preserve"><value>Bir değer adı girin.</value></data>
+  <data name="ValueNamesCannotBeLongerThan_5af2" xml:space="preserve"><value>Değer adları 16.383 karakterden uzun olamaz.</value></data>
+  <data name="AValueNamedAlreadyExistsIn_80cfFormat" xml:space="preserve"><value>Bu anahtarda '{0}' adlı bir değer zaten var.</value></data>
+  <data name="EnterPairsOfHexadecimalDigitsFor_dab7" xml:space="preserve"><value>Onaltılık rakam çiftleri girin; örneğin 01 a0 ff.</value></data>
+  <data name="EnterTextToFindTextContaining_927f" xml:space="preserve"><value>Aranacak metni girin. Ters eğik çizgi içeren metin anahtar yollarıyla da eşleşir.</value></data>
+  <data name="CurrentKey" xml:space="preserve"><value>Geçerli anahtar: </value></data>
+  <data name="CurrentKeyNoneSelectedAllRoot_8657" xml:space="preserve"><value>Geçerli anahtar (seçili değil: tüm kök anahtarlarda aranır)</value></data>
+  <data name="SearchingKeysMatchesFormat" xml:space="preserve"><value>Aranıyor… {0:N0} anahtar, {1:N0} eşleşme. {2}</value></data>
+  <data name="AllRootKeys2" xml:space="preserve"><value>tüm kök anahtarlar</value></data>
+  <data name="StoppedAtMatchesNarrowTheSearch_872dFormat" xml:space="preserve"><value>{0:N0} eşleşmede durduruldu. Aramayı daraltın veya daha derindeki bir anahtardan arayın.</value></data>
+  <data name="KeysCouldNotBeReadAccess_ba7fFormat" xml:space="preserve"><value> {0:N0} anahtar okunamadı (erişim engellendi).</value></data>
+  <data name="NotDocumented" xml:space="preserve"><value>Belgelenmemiş</value></data>
+  <data name="LocalRegistry" xml:space="preserve"><value>Yerel kayıt defteri</value></data>
+  <data name="SelectAKeyToSeeWhat_dc62" xml:space="preserve"><value>Ne olduğunu, bilginin nereden geldiğini ve ne kadar güvenilir olduğunu görmek için bir anahtar seçin.</value></data>
+  <data name="FullPath" xml:space="preserve"><value>Tam yol</value></data>
+  <data name="ShortPath" xml:space="preserve"><value>Kısa yol</value></data>
+  <data name="RegistryView2" xml:space="preserve"><value>Kayıt defteri görünümü</value></data>
+  <data name="DeniedForTheCurrentUser" xml:space="preserve"><value>Geçerli kullanıcı için engellendi</value></data>
+  <data name="LastModified" xml:space="preserve"><value>Son değiştirilme</value></data>
+  <data name="RegistryKey" xml:space="preserve"><value>Kayıt defteri anahtarı</value></data>
+  <data name="DefaultTheKeySUnnamedValue" xml:space="preserve"><value>(Varsayılan) — anahtarın adsız değeri</value></data>
+  <data name="NotSet" xml:space="preserve"><value>Ayarlanmamış</value></data>
+  <data name="DataSize" xml:space="preserve"><value>Veri boyutu</value></data>
+  <data name="ObservedFormat" xml:space="preserve"><value>Gözlenen biçim</value></data>
+  <data name="NotPresent" xml:space="preserve"><value>Yok</value></data>
+  <data name="UndocumentedBits" xml:space="preserve"><value>Belgelenmemiş bitler</value></data>
+  <data name="N0xAreSetButNotDescribed_9c28Format" xml:space="preserve"><value>0x{0:x} ayarlı, ancak bilgi kaydında açıklanmıyor</value></data>
+  <data name="TheCurrentDataIsNotOne_6c93" xml:space="preserve"><value>Geçerli veri belgelenmiş değerlerden biri değil.</value></data>
+  <data name="WhenAbsent" xml:space="preserve"><value>Yokken</value></data>
+  <data name="UnknownAnAbsentValueIsNot_dabb" xml:space="preserve"><value>Bilinmiyor — olmayan bir değerin sıfıra eşit olduğu varsayılmaz</value></data>
+  <data name="DocumentedRange" xml:space="preserve"><value>Belgelenmiş aralık</value></data>
+  <data name="RangeCheck" xml:space="preserve"><value>Aralık denetimi</value></data>
+  <data name="TheCurrentDataIsOutsideThe_b224" xml:space="preserve"><value>Geçerli veri belgelenmiş aralığın dışında.</value></data>
+  <data name="RegistryValueFormat" xml:space="preserve"><value>Kayıt defteri değeri · {0}</value></data>
+  <data name="KnowledgeSourcesDisagreeAboutThisEntry_ea4b" xml:space="preserve"><value>Bilgi kaynakları bu girdi hakkında uyuşmuyor. Ona güvenmeden önce Kaynaklar sekmesini inceleyin.</value></data>
+  <data name="ExactMatchForThisEntry" xml:space="preserve"><value>Bu girdi için tam eşleşme</value></data>
+  <data name="MatchedThroughAnEquivalentPath" xml:space="preserve"><value>Eşdeğer bir yol üzerinden eşleşti</value></data>
+  <data name="PatternMatchFormat" xml:space="preserve"><value>Desen eşleşmesi: {0}</value></data>
+  <data name="NoKnowledgeExistsForThisEntry_dcfd" xml:space="preserve"><value>Yerel bilgi tabanında bu girdi için bilgi yok.</value></data>
+  <data name="ContextFromParentKeyThisDescribes_3e93Format" xml:space="preserve"><value>{0} üst anahtarından bağlam — bu, bu girdiyi değil üst anahtarı açıklar</value></data>
+  <data name="AppliesTo" xml:space="preserve"><value>Geçerli olduğu yer </value></data>
+  <data name="LastVerified" xml:space="preserve"><value>Son doğrulama</value></data>
+  <data name="KnowledgeID" xml:space="preserve"><value>Bilgi kimliği</value></data>
+  <data name="NoKnowledge" xml:space="preserve"><value>Bilgi yok</value></data>
+  <data name="RiskUnknown" xml:space="preserve"><value>Risk bilinmiyor</value></data>
+  <data name="AffectedComponents" xml:space="preserve"><value>Etkilenen bileşenler</value></data>
+  <data name="RequiredPermissions" xml:space="preserve"><value>Gerekli izinler</value></data>
+  <data name="TakesEffect" xml:space="preserve"><value>Geçerlilik zamanı</value></data>
+  <data name="GroupPolicy" xml:space="preserve"><value>Grup İlkesi</value></data>
+  <data name="MDMCSP" xml:space="preserve"><value>MDM / CSP</value></data>
+  <data name="WindowsVersions" xml:space="preserve"><value>Windows sürümleri</value></data>
+  <data name="ApplicationVersions" xml:space="preserve"><value>Uygulama sürümleri</value></data>
+  <data name="OfficialMicrosoftDocumentation" xml:space="preserve"><value>Resmî Microsoft belgeleri</value></data>
+  <data name="VendorDocumentation" xml:space="preserve"><value>Üretici belgeleri</value></data>
+  <data name="CommunitySource" xml:space="preserve"><value>Topluluk kaynağı</value></data>
+  <data name="UserProvided" xml:space="preserve"><value>Kullanıcı tarafından sağlanan</value></data>
+  <data name="AIGenerated" xml:space="preserve"><value>YZ tarafından üretilen</value></data>
+  <data name="UnknownAuthority" xml:space="preserve"><value>Bilinmeyen yetki</value></data>
+  <data name="CuratedRegLensKnowledge" xml:space="preserve"><value>Seçilmiş RegLens bilgisi</value></data>
+  <data name="AdministrativeTemplateADMXADML" xml:space="preserve"><value>Yönetim şablonu (ADMX/ADML)</value></data>
+  <data name="AIEnrichment" xml:space="preserve"><value>YZ zenginleştirmesi</value></data>
+  <data name="ImportedKnowledgePackage" xml:space="preserve"><value>İçeri aktarılan bilgi paketi</value></data>
+  <data name="AdministrativeTemplate" xml:space="preserve"><value>Yönetim şablonu</value></data>
+  <data name="AIResearch" xml:space="preserve"><value>YZ araştırması</value></data>
+  <data name="DescribeASettingInWordsFor_7d7c" xml:space="preserve"><value>Bir ayarı sözcüklerle tanımlayın; örneğin "dosya uzantısı görünürlüğü" veya "uzak masaüstü".</value></data>
+  <data name="NoDescription" xml:space="preserve"><value>Açıklama yok.</value></data>
+  <data name="ThisEntryDescribesAFamilyOf_f940" xml:space="preserve"><value>
+Bu girdi, bir desenle eşleşen anahtar veya değer ailesini açıklar.</value></data>
+  <data name="EnterWordsToSearchTheLocal_0234" xml:space="preserve"><value>Yerel bilgi tabanında aramak için sözcükler girin.</value></data>
+  <data name="NoLocalKnowledgeMatchesUnknownEntries_dc91" xml:space="preserve"><value>Eşleşen yerel bilgi yok. Bilinmeyen girdiler bilinmeyen olarak kalır; başka sözcükler deneyin.</value></data>
+  <data name="First200Shown" xml:space="preserve"><value> (ilk 200 gösteriliyor).</value></data>
+  <data name="EditingEnabled" xml:space="preserve"><value>Düzenleme etkin</value></data>
+  <data name="StandardUser" xml:space="preserve"><value>Standart kullanıcı</value></data>
+  <data name="IsNotAValidRegistryPathFormat" xml:space="preserve"><value>'{0}' geçerli bir kayıt defteri yolu değil.
+
+{1}</value></data>
+  <data name="GoToKey2" xml:space="preserve"><value>Anahtara Git</value></data>
+  <data name="KeyNotFoundShowingTheClosest_91a1Format" xml:space="preserve"><value>Anahtar bulunamadı: {0}. Var olan en yakın üst anahtar gösteriliyor.</value></data>
+  <data name="TheKeyNoLongerExistsFormat" xml:space="preserve"><value>{0} anahtarı artık yok.</value></data>
+  <data name="N5RootKeys" xml:space="preserve"><value>5 kök anahtar</value></data>
+  <data name="SubkeysValuesFormat" xml:space="preserve"><value>{0} alt anahtar, {1} değer</value></data>
+  <data name="TheKeyCouldNotBeRead" xml:space="preserve"><value>Anahtar okunamadı: </value></data>
+  <data name="KnowledgeFormat" xml:space="preserve"><value>Bilgi: {0}; {1}</value></data>
+  <data name="CopiedToTheClipboard" xml:space="preserve"><value>Panoya kopyalandı.</value></data>
+  <data name="TheClipboardIsInUseBy_eeea" xml:space="preserve"><value>Pano başka bir uygulama tarafından kullanılıyor. Yeniden deneyin.</value></data>
+  <data name="FavoriteName" xml:space="preserve"><value>_Sık kullanılan adı:</value></data>
+  <data name="AFavoriteNamedAlreadyExistsFormat" xml:space="preserve"><value>'{0}' adlı bir sık kullanılan zaten var.</value></data>
+  <data name="AddedToFavoritesFormat" xml:space="preserve"><value>'{0}' Sık Kullanılanlara eklendi.</value></data>
+  <data name="RemoveFromFavoritesFormat" xml:space="preserve"><value>'{0}' Sık Kullanılanlardan kaldırılsın mı?</value></data>
+  <data name="RemoveFavorite2" xml:space="preserve"><value>Sık Kullanılanı Kaldır</value></data>
+  <data name="CheckingAdministrativeTemplates" xml:space="preserve"><value>Yönetim şablonları denetleniyor…</value></data>
+  <data name="IndexingAdministrativeTemplatesFormat" xml:space="preserve"><value>Yönetim şablonları dizinleniyor: {0}</value></data>
+  <data name="AdministrativeTemplateIndexingWasCancelled" xml:space="preserve"><value>Yönetim şablonu dizinleme iptal edildi.</value></data>
+  <data name="NoAdministrativeTemplatesWereFoundIn_7382" xml:space="preserve"><value>Yapılandırılan klasörlerde yönetim şablonu bulunamadı.</value></data>
+  <data name="AdministrativeTemplatesIndexedUnchangedFailedEntriesFormat" xml:space="preserve"><value>Yönetim şablonları: {0} dizinlendi, {1} değişmedi, {2} başarısız ({3} girdi).</value></data>
+  <data name="RemoveAllKnowledgeDerivedFromAdministrative_7bed" xml:space="preserve"><value>Yönetim şablonlarından türetilen tüm bilgiler kaldırılıp şablonlar yeniden dizinlensin mi?
+
+Seçilmiş bilgi etkilenmez.</value></data>
+  <data name="RebuildTemplateKnowledge" xml:space="preserve"><value>Şablon Bilgisini Yeniden Oluştur</value></data>
+  <data name="KnowledgeUnavailable" xml:space="preserve"><value>Bilgi: kullanılamıyor</value></data>
+  <data name="RegLensIsInReadOnlyMode_38c7" xml:space="preserve"><value>RegLens salt okunur modda. Değişiklik yapmak için Düzen &gt; Düzenlemeyi Etkinleştir'i seçin.</value></data>
+  <data name="EditingDisabledRegLensIsReadOnly" xml:space="preserve"><value>Düzenleme devre dışı. RegLens salt okunur.</value></data>
+  <data name="EnableRegistryEditingIncorrectRegistryChanges_1a42" xml:space="preserve"><value>Kayıt defteri düzenleme etkinleştirilsin mi?
+
+Hatalı kayıt defteri değişiklikleri Windows'un veya uygulamaların çalışmasını engelleyebilir. Her değişiklik uygulanmadan önce önizlenir, yedeklenir ve kaydedilir; girdi sonradan yeniden değiştirilmediği sürece Düzen &gt; Değişiklik Geçmişi'nden geri alınabilir.</value></data>
+  <data name="EnableEditing2" xml:space="preserve"><value>Düzenlemeyi Etkinleştir</value></data>
+  <data name="EditingEnabledChangesArePreviewedBefore_c952" xml:space="preserve"><value>Düzenleme etkin. Değişiklikler uygulanmadan önce önizlenir.</value></data>
+  <data name="TheDataWasNotChanged" xml:space="preserve"><value>Veri değiştirilmedi.</value></data>
+  <data name="NewValue" xml:space="preserve"><value>Yeni Değer</value></data>
+  <data name="RenameValue2" xml:space="preserve"><value>Değeri Yeniden Adlandır</value></data>
+  <data name="NewValueName" xml:space="preserve"><value>_Yeni değer adı:</value></data>
+  <data name="AValueNameCannotBeEmpty_80ab" xml:space="preserve"><value>Değer adı boş olamaz. Varsayılan değer yeniden adlandırılarak oluşturulamaz.</value></data>
+  <data name="NewKey" xml:space="preserve"><value>Yeni Anahtar</value></data>
+  <data name="KeyName" xml:space="preserve"><value>_Anahtar adı:</value></data>
+  <data name="RenameKey2" xml:space="preserve"><value>Anahtarı Yeniden Adlandır</value></data>
+  <data name="NewKeyName" xml:space="preserve"><value>_Yeni anahtar adı:</value></data>
+  <data name="ReadOnlyMode" xml:space="preserve"><value>Salt Okunur Mod</value></data>
+  <data name="ChangeCancelledNothingWasModified" xml:space="preserve"><value>Değişiklik iptal edildi. Hiçbir şey değiştirilmedi.</value></data>
+  <data name="AppliedAndVerifiedFormat" xml:space="preserve"><value>{0}: uygulandı ve doğrulandı.</value></data>
+  <data name="ThisKeyCanOnlyBeChanged_4bcd" xml:space="preserve"><value>
+
+Bu anahtar yalnızca ek izinlerle değiştirilebilir. Yöneticiyseniz Dosya &gt; Yönetici Olarak Yeniden Başlat'ı kullanın.</value></data>
+  <data name="ChangeNotApplied" xml:space="preserve"><value>Değişiklik Uygulanmadı</value></data>
+  <data name="TheChangeWasNotApplied" xml:space="preserve"><value>Değişiklik uygulanmadı.</value></data>
+  <data name="UndoTheLastChangeTheState_3a4aFormat" xml:space="preserve"><value>Son değişiklik geri alınsın mı?
+
+{0}
+
+Değişiklikten önceki durum geri yüklenir:
+{1}</value></data>
+  <data name="ThereIsNothingToUndoIn_e4c0" xml:space="preserve"><value>Bu oturumda geri alınacak bir şey yok. Önceki değişiklikler Düzen &gt; Değişiklik Geçmişi'nde listelenir.</value></data>
+  <data name="RestartRegLensAsAdministratorANew_197b" xml:space="preserve"><value>RegLens yönetici olarak yeniden başlatılsın mı?
+
+Geçerli konumda yükseltilmiş yeni bir pencere açılır ve bu pencere kapanır. Ayarlarınız aksini belirtmedikçe yeni pencere de salt okunur modda başlar.</value></data>
+  <data name="RestartAsAdministrator" xml:space="preserve"><value>Yönetici Olarak Yeniden Başlat</value></data>
+  <data name="ElevationWasCancelled" xml:space="preserve"><value>Yükseltme iptal edildi.</value></data>
+  <data name="RegistrationFilesRegRegAllFiles" xml:space="preserve"><value>Kayıt dosyaları (*.reg)|*.reg|Tüm dosyalar (*.*)|*.*</value></data>
+  <data name="OpenRegistryFile" xml:space="preserve"><value>Kayıt Dosyası Aç</value></data>
+  <data name="TheFileCouldNotBeReadFormat" xml:space="preserve"><value>Dosya okunamadı.
+
+{0}</value></data>
+  <data name="ExportRegistryKey" xml:space="preserve"><value>Kayıt Defteri Anahtarını Dışarı Aktar</value></data>
+  <data name="ExportingFormat" xml:space="preserve"><value>{0} dışarı aktarılıyor…</value></data>
+  <data name="SomeKeysCouldNotBeRead_983d" xml:space="preserve"><value>Bazı anahtarlar okunamadı ve dışarı aktarılan dosyada eksik:
+
+</value></data>
+  <data name="TheKeyCouldNotBeExportedFormat" xml:space="preserve"><value>Anahtar dışarı aktarılamadı.
+
+{0}</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>Dışarı aktarma başarısız.</value></data>
+  <data name="TheAdministrativeTemplateFoldersOrLanguage_b233" xml:space="preserve"><value>Yönetim şablonu klasörleri veya dili değişti. Şablon bilgisi şimdi güncelleştirilsin mi?</value></data>
+  <data name="AIResearchIsTurnedOffRegLens_7d3d" xml:space="preserve"><value>YZ araştırması kapalı. RegLens onsuz da tam olarak çalışır; araştırma yalnızca siz istediğinizde kullanılır.
+
+YZ Sağlayıcı Ayarları açılsın mı?</value></data>
+  <data name="AIResearchSavedAsAIInferred_438b" xml:space="preserve"><value>YZ araştırması YZ Çıkarımı bilgisi olarak kaydedildi.</value></data>
+  <data name="RenameFavorite" xml:space="preserve"><value>Sık Kullanılanı Yeniden Adlandır</value></data>
+  <data name="FolderNameLeaveEmptyForNo_8eb1" xml:space="preserve"><value>_Klasör adı (klasör yoksa boş bırakın):</value></data>
+  <data name="MoveToFolder" xml:space="preserve"><value>Klasöre Taşı</value></data>
+  <data name="AFolderNameCannotContainA_c375" xml:space="preserve"><value>Klasör adı ters eğik çizgi içeremez; klasörler iç içe olamaz.</value></data>
+  <data name="CreatesKey" xml:space="preserve"><value>Anahtar oluşturur</value></data>
+  <data name="NoChange" xml:space="preserve"><value>Değişiklik yok</value></data>
+  <data name="DeletesKey" xml:space="preserve"><value>Anahtar siler</value></data>
+  <data name="CreatesValue" xml:space="preserve"><value>Değer oluşturur</value></data>
+  <data name="ModifiesValue" xml:space="preserve"><value>Değer değiştirir</value></data>
+  <data name="DeletesValue" xml:space="preserve"><value>Değer siler</value></data>
+  <data name="UnknownCannotRead" xml:space="preserve"><value>Bilinmiyor (okunamıyor)</value></data>
+  <data name="InFile2" xml:space="preserve"><value>
+Dosyada: </value></data>
+  <data name="MeaningOfTheNewData" xml:space="preserve"><value>
+Yeni verinin anlamı: </value></data>
+  <data name="NoLocalKnowledgeDescribesThisEntry_9adb" xml:space="preserve"><value>
+
+Bu girdiyi açıklayan yerel bilgi yok; anlamı bilinmiyor.</value></data>
+  <data name="LineFormat" xml:space="preserve"><value>Satır {0}: {1}</value></data>
+  <data name="RegistryFile" xml:space="preserve"><value>Kayıt Dosyası - </value></data>
+  <data name="ComparedWithTheRegistryViewFormat" xml:space="preserve"><value>{0} kayıt defteri görünümüyle karşılaştırıldı</value></data>
+  <data name="ThisFileContainsErrorSAnd_9fdeFormat" xml:space="preserve"><value>Bu dosya {0} hata içeriyor ve içeri aktarılamaz. Hiçbir şey tahmin edilmez: dosyayı düzeltin veya başka bir dosya kullanın.</value></data>
+  <data name="SelectAnOperationToSeeWhat_ee36" xml:space="preserve"><value>Ne yaptığını görmek için bir işlem seçin.</value></data>
+  <data name="ReadOnlyModeChooseEditEnable_e702" xml:space="preserve"><value>Salt okunur mod: içeri aktarmak için ana pencerede Düzen &gt; Düzenlemeyi Etkinleştir'i seçin.</value></data>
+  <data name="ImportAppliesEachChangeShownAs_38d1" xml:space="preserve"><value>İçeri aktarma, Oluşturur, Değiştirir veya Siler olarak gösterilen her değişikliği onayınızdan sonra uygular.</value></data>
+  <data name="OperationsCreateModifyDeleteWithoutEffectFormat" xml:space="preserve"><value>{0} işlem: {1} oluşturma, {2} değiştirme, {3} silme, {4} etkisiz</value></data>
+  <data name="TheRegistryChangedSinceThisFile_cb98" xml:space="preserve"><value>Bu dosya çözümlendikten sonra kayıt defteri değişti. Liste güncelleştirildi; inceleyip yeniden içeri aktarın.</value></data>
+  <data name="ImportChangeSFromIntoThe_33d3Format" xml:space="preserve"><value>{1} dosyasındaki {0} değişiklik {2} kayıt defteri görünümüne aktarılsın mı?
+
+{3}
+
+</value></data>
+  <data name="ChangesAreAppliedInFileOrder_6868" xml:space="preserve"><value>Değişiklikler dosyadaki sırayla uygulanır. Her biri yedeklenir, doğrulanır ve Değişiklik Geçmişi'ne kaydedilir; orada tek tek geri alınabilir. Bir değişiklik başarısız olursa içeri aktarma durur; önceden uygulanan değişiklikler uygulanmış olarak kalır.</value></data>
+  <data name="IUnderstandThatKeysListedAs_4775" xml:space="preserve"><value>Anahtar siler olarak listelenen anahtarların tüm alt anahtarları ve değerleriyle birlikte silineceğini anlıyorum.</value></data>
+  <data name="IUnderstandThatTheseChangesCan_02f1" xml:space="preserve"><value>Bu değişikliklerin Windows'un veya uygulamaların çalışmasını etkileyebileceğini anlıyorum.</value></data>
+  <data name="ImportRegistryFile" xml:space="preserve"><value>Kayıt Dosyasını İçeri Aktar</value></data>
+  <data name="LineFormat2" xml:space="preserve"><value>Satır {0} ({1}): {2}</value></data>
+  <data name="TheImportStoppedAfterOfChange_7e28Format" xml:space="preserve"><value>İçeri aktarma {1} değişiklikten {0} tanesinden sonra durdu.
+
+{2}
+
+</value></data>
+  <data name="ChangesThatWereAppliedAreListed_ebd4" xml:space="preserve"><value>Uygulanan değişiklikler Düzen &gt; Değişiklik Geçmişi'nde listelenir ve orada geri alınabilir.</value></data>
+  <data name="AccessDenied2" xml:space="preserve"><value> (erişim engellendi)</value></data>
+  <data name="OpenAIProviderSettingsToConfigure_d528" xml:space="preserve"><value> Araştırmayı yapılandırmak için YZ Sağlayıcı Ayarları'nı açın.</value></data>
+  <data name="AIKnowledgeFromIsAlreadyStored_b15bFormat" xml:space="preserve"><value>Bu girdi için {0:d} tarihli YZ bilgisi zaten saklanıyor. Yeniden göndermek onun yerine geçer; doğrulanmış bilginin yerine hiçbir zaman geçilmez.</value></data>
+  <data name="NothingHasBeenSentReviewThe_5c1d" xml:space="preserve"><value>Hiçbir şey gönderilmedi. İsteği inceleyin, ardından Gönder'i seçin.</value></data>
+  <data name="StandardEndpoint" xml:space="preserve"><value>standart uç nokta</value></data>
+  <data name="TodayOfRequestsThisMonthTokensFormat" xml:space="preserve"><value>Bugün: {0}/{1} istek. Bu ay: {2:N0} belirteç</value></data>
+  <data name="OfFormat" xml:space="preserve"><value> / {0:N0}.</value></data>
+  <data name="NoMonthlyBudget" xml:space="preserve"><value> (aylık bütçe yok).</value></data>
+  <data name="NoPersonalIdentifiersWereFoundIn_9f27" xml:space="preserve"><value>İstekte kişisel tanımlayıcı bulunamadı.</value></data>
+  <data name="RemovedBeforeSending" xml:space="preserve"><value>Göndermeden önce kaldırılanlar: </value></data>
+  <data name="TheAnswerWillBeSavedFor_3877" xml:space="preserve"><value>Yanıt şu desen için kaydedilecek: </value></data>
+  <data name="TheAnswerWillBeSavedTo_e29c" xml:space="preserve"><value>Yanıt yerel bilgi tabanına YZ Çıkarımı olarak kaydedilecek.</value></data>
+  <data name="TheAnswerWillBeShownBut_c9d7" xml:space="preserve"><value>Girdi adı tanımlayıcı bilgi içerdiğinden yanıt gösterilecek ancak kaydedilmeyecek.</value></data>
+  <data name="OnlyMetadataIsSentTheCurrent_c7b8" xml:space="preserve"><value>Yalnızca meta veriler gönderilir; anahtarlar için geçerli veri hiçbir zaman eklenmez.</value></data>
+  <data name="SendingTheCurrentDataCanHelp_7f45" xml:space="preserve"><value>Geçerli veriyi göndermek onu açıklamaya yardımcı olabilir, ancak kişisel veya gizli bilgi içerebilir.</value></data>
+  <data name="SendingCurrentDataIsTurnedOff_b622" xml:space="preserve"><value>Geçerli veri gönderimi YZ Sağlayıcı Ayarları'nda kapalı.</value></data>
+  <data name="ResearchingTheRequestHasBeenSent_ee04" xml:space="preserve"><value>Araştırılıyor… İstek şuraya gönderildi: </value></data>
+  <data name="TheModelDoesNotKnowThis_559d" xml:space="preserve"><value>Model bu girdiyi bilmiyor. Hiçbir şey kaydedilmedi; girdi bilinmeyen olarak kalıyor.</value></data>
+  <data name="DoneTheAnswerWasValidatedAnd_2a61" xml:space="preserve"><value>Tamamlandı. Yanıt doğrulandı ve YZ Çıkarımı bilgisi olarak kaydedildi.</value></data>
+  <data name="DoneTheAnswerWasValidatedBut_617f" xml:space="preserve"><value>Tamamlandı. Yanıt doğrulandı ancak kaydedilmedi.</value></data>
+  <data name="CancelledAnyAnswerThatArrivesLater_8daf" xml:space="preserve"><value>İptal edildi. Sonradan gelen yanıtlar atılır.</value></data>
+  <data name="VerificationAIInferred" xml:space="preserve"><value> · Doğrulama: YZ Çıkarımı</value></data>
+  <data name="InputAndOutputTokensFormat" xml:space="preserve"><value>{0}: {1:N0} girdi ve {2:N0} çıktı belirteci.</value></data>
+  <data name="RegLensKnowledgePackagesJsonJsonAll_51f8" xml:space="preserve"><value>RegLens bilgi paketleri (*.json)|*.json|Tüm dosyalar (*.*)|*.*</value></data>
+  <data name="BrowsingHistoryCleared" xml:space="preserve"><value>Gezinme geçmişi temizlendi.</value></data>
+  <data name="DiagnosticsCopiedToTheClipboard" xml:space="preserve"><value>Tanılama bilgileri panoya kopyalandı.</value></data>
+  <data name="Native64BitOn64Bit_4e32" xml:space="preserve"><value>Yerel (64 bit Windows'ta 64 bit)</value></data>
+  <data name="N32BitWOW6432Node" xml:space="preserve"><value>32 bit (WOW6432Node)</value></data>
+  <data name="AIResearchIsTurnedOffRegLens_c4d3" xml:space="preserve"><value>YZ araştırması kapalı. RegLens onsuz da tam olarak çalışır.</value></data>
+  <data name="UsedTodayOfRequestsThisMonth_b7e6Format" xml:space="preserve"><value>Bugün kullanılan: {0}/{1} istek; bu ay: {2:N0} belirteç.</value></data>
+  <data name="KeepBackupsFor1To3650_8e6d" xml:space="preserve"><value>Yedekleri 1 ile 3650 gün arasında saklayın.</value></data>
+  <data name="KeepLogsFor1To365_8345" xml:space="preserve"><value>Günlükleri 1 ile 365 gün arasında saklayın.</value></data>
+  <data name="AdministrativeTemplateFolder" xml:space="preserve"><value>Yönetim Şablonu Klasörü</value></data>
+  <data name="ImportKnowledgePackage" xml:space="preserve"><value>Bilgi Paketini İçeri Aktar</value></data>
+  <data name="ThePackageCannotBeImported" xml:space="preserve"><value>Paket içeri aktarılamaz.
+
+</value></data>
+  <data name="EntriesAreInvalidAndWillBe_136dFormat" xml:space="preserve"><value>{0} girdi geçersiz ve atlanacak (ilki: {1}: {2}).</value></data>
+  <data name="EntriesWouldReplaceKnowledgeFromAnother_6e13Format" xml:space="preserve"><value>{0} girdi başka bir kaynaktan gelen bilginin yerine geçeceği için atlanacak.</value></data>
+  <data name="VerificationClaimsWereLoweredBecauseThe_38f3Format" xml:space="preserve"><value>Paket eşleşen kaynaklara başvurmadığı için {0} doğrulama iddiası düşürüldü.</value></data>
+  <data name="PackagesAreSharedKnowledgeFromOther_eb21" xml:space="preserve"><value>Paketler başka kişilerin paylaştığı bilgilerdir. Doğrulama durumları listeledikleri kaynaklardan türetilir. İçeri aktarma kayıt defterini değiştirmez. Aynı paketin önceki sürümü değiştirilir.</value></data>
+  <data name="ThereIsNoAIResearchedOr_f13b" xml:space="preserve"><value>Dışarı aktarılacak YZ ile araştırılmış veya kullanıcı bilgisi yok.</value></data>
+  <data name="ExportKnowledgePackage" xml:space="preserve"><value>Bilgi Paketini Dışarı Aktar</value></data>
+  <data name="ExportedEntriesToFormat" xml:space="preserve"><value>{0} girdi {1} konumuna dışarı aktarıldı.</value></data>
+  <data name="ThePackageCouldNotBeWritten" xml:space="preserve"><value>Paket yazılamadı.
+
+</value></data>
+  <data name="CompactingDatabases" xml:space="preserve"><value>Veritabanları sıkıştırılıyor…</value></data>
+  <data name="DatabasesCompacted" xml:space="preserve"><value>Veritabanları sıkıştırıldı.</value></data>
+  <data name="ThereIsNoAIResearchedKnowledge" xml:space="preserve"><value>YZ ile araştırılmış bilgi yok.</value></data>
+  <data name="DeleteEntriesCreatedByAIResearch_1330Format" xml:space="preserve"><value>YZ araştırmasıyla oluşturulan {0} girdi silinsin mi? Diğer bilgiler etkilenmez. Bu girdiler için daha sonra yeni araştırma istekleri gönderilebilir.</value></data>
+  <data name="DeleteAIKnowledge" xml:space="preserve"><value>YZ Bilgisini Sil</value></data>
+  <data name="DeletedAIResearchedEntriesFormat" xml:space="preserve"><value>YZ ile araştırılmış {0} girdi silindi.</value></data>
+  <data name="EntriesKeysValuesPatternsSourcesFormat" xml:space="preserve"><value>{0:N0} girdi ({1:N0} anahtar, {2:N0} değer, {3:N0} desen), {4:N0} kaynak. </value></data>
+  <data name="BuildFormat" xml:space="preserve"><value> (derleme {0})</value></data>
+  <data name="SearchStoppedMatchesSoFarInFormat" xml:space="preserve"><value>Arama durduruldu. {1} içinde şu ana kadar {0:N0} eşleşme.</value></data>
+  <data name="MatchesInFormat" xml:space="preserve"><value>{1} içinde {0:N0} eşleşme.</value></data>
+  <data name="KnowledgeEntriesVerifiedFormat" xml:space="preserve"><value>Bilgi: {0} girdi ({1} doğrulanmış)</value></data>
+  <data name="ExportedKeysAndValuesToFormat" xml:space="preserve"><value>{0:N0} anahtar ve {1:N0} değer {2} konumuna dışarı aktarıldı.</value></data>
+  <data name="TheKnowledgeEntryRefersToA_5b04Format" xml:space="preserve"><value>Bilgi girdisi açılamayan bir yola başvuruyor: {0}</value></data>
+  <data name="LineFormat3" xml:space="preserve"><value>Satır {0}, {1}, {2} {3}, {4}</value></data>
+  <data name="UnknownCannotBeReadFormat" xml:space="preserve"><value>, {0} bilinmiyor (okunamıyor)</value></data>
+  <data name="HighestRiskFormat" xml:space="preserve"><value> En yüksek risk: {0}.</value></data>
+  <data name="ConflictSWithVerifiedKnowledgeFormat" xml:space="preserve"><value> Doğrulanmış bilgiyle {0} çakışma.</value></data>
+  <data name="ChangeSAppliedAndVerifiedFormat" xml:space="preserve"><value>{0} değişiklik uygulandı ve doğrulandı.</value></data>
+  <data name="IsNotAKnownLanguageName_9395Format" xml:space="preserve"><value>'{0}' bilinen bir dil adı değil (örneğin en-US). Windows'u izlemek için boş bırakın.</value></data>
+  <data name="OfEntriesCanBeImportedFormat" xml:space="preserve"><value>{1} girdiden {0} tanesi içeri aktarılabilir.</value></data>
+  <data name="ImportedEntriesFromFormat" xml:space="preserve"><value>{1} paketinden {0} girdi içeri aktarıldı.</value></data>
+  <data name="RiskLow" xml:space="preserve"><value>Düşük</value></data>
+  <data name="RiskMedium" xml:space="preserve"><value>Orta</value></data>
+  <data name="RiskHigh" xml:space="preserve"><value>Yüksek</value></data>
+  <data name="RiskCritical" xml:space="preserve"><value>Kritik</value></data>
+  <data name="RiskLevelUnknown" xml:space="preserve"><value>Bilinmiyor</value></data>
+  <data name="SortedAscending" xml:space="preserve"><value>Artan sıralı</value></data>
+  <data name="SortedDescending" xml:space="preserve"><value>Azalan sıralı</value></data>
+  <data name="UndoneAtFormat" xml:space="preserve"><value>Geri alındı: {0}</value></data>
+  <data name="FailedWithErrorFormat" xml:space="preserve"><value>Başarısız: {0}</value></data>
+  <data name="DocumentedValuesFormat" xml:space="preserve"><value>Belgelenmiş değerler ({0}: {1})</value></data>
+  <data name="KnowledgeEntry" xml:space="preserve"><value>bilgi girdisi</value></data>
+  <data name="RetrievedOnFormat" xml:space="preserve"><value>Alınma: {0}</value></data>
+  <data name="VerifiedOnFormat" xml:space="preserve"><value>Doğrulanma: {0}</value></data>
+  <data name="RiskLevelFormat" xml:space="preserve"><value>{0} risk</value></data>
+  <data name="BuildPrefix" xml:space="preserve"><value>Derleme </value></data>
+  <data name="EntriesCountFormat" xml:space="preserve"><value>{0} girdi</value></data>
+  <data name="CannotOpenContentsNotListedFormat" xml:space="preserve"><value>{0} açılamıyor: {1} içeriği listelenemiyor ({2}).</value></data>
+  <data name="AccessDeniedLower" xml:space="preserve"><value>erişim engellendi</value></data>
+  <data name="SourceLineFormat" xml:space="preserve"><value>Kaynak: {0}</value></data>
+  <data name="UndoneStatusFormat" xml:space="preserve"><value>Geri alındı: {0}</value></data>
+  <data name="FolderNameExistingFoldersFormat" xml:space="preserve"><value>_Klasör adı (klasör yoksa boş bırakın).
+Var olan klasörler: {0}</value></data>
+  <data name="RegFileVersion5" xml:space="preserve"><value>Sürüm 5.00</value></data>
+  <data name="RiskLineFormat" xml:space="preserve"><value>Risk: {0}</value></data>
+  <data name="UncertaintyLineFormat" xml:space="preserve"><value>Belirsizlik: {0}</value></data>
+  <data name="AiResearchAllowedUsingFormat" xml:space="preserve"><value>YZ araştırmasına {0} ({1}) ile izin veriliyor. </value></data>
+  <data name="DefaultModel" xml:space="preserve"><value>varsayılan model</value></data>
+  <data name="CurrentLine" xml:space="preserve"><value>
+Geçerli: </value></data>
+  <data name="EffectLine" xml:space="preserve"><value>
+Etki: </value></data>
+  <data name="RiskLine" xml:space="preserve"><value>
+Risk: </value></data>
+  <data name="ImpactLine" xml:space="preserve"><value>
+Etkisi: </value></data>
+  <data name="WarningLine" xml:space="preserve"><value>
+Uyarı: </value></data>
+  <data name="KnowledgeWord" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="Applied" xml:space="preserve"><value>Uygulandı</value></data>
+  <data name="Undo" xml:space="preserve"><value>Geri Al</value></data>
+  <data name="Computer" xml:space="preserve"><value>Bilgisayar</value></data>
+  <data name="Access" xml:space="preserve"><value>Erişim</value></data>
+  <data name="Subkeys" xml:space="preserve"><value>Alt anahtarlar</value></data>
+  <data name="Set" xml:space="preserve"><value>Ayarlı</value></data>
+  <data name="Interpretation" xml:space="preserve"><value>Yorumlama</value></data>
+  <data name="Default" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="Units" xml:space="preserve"><value>Birimler</value></data>
+  <data name="Format" xml:space="preserve"><value>Biçim</value></data>
+  <data name="Constraints" xml:space="preserve"><value>Kısıtlamalar</value></data>
+  <data name="Basis" xml:space="preserve"><value>Dayanak</value></data>
+  <data name="Notes" xml:space="preserve"><value>Notlar</value></data>
+  <data name="Conflict" xml:space="preserve"><value>Çakışma</value></data>
+  <data name="Origin" xml:space="preserve"><value>Köken</value></data>
+  <data name="Provenance" xml:space="preserve"><value>Kaynak bilgisi</value></data>
+  <data name="Revision" xml:space="preserve"><value>Düzeltme</value></data>
+  <data name="Updated" xml:space="preserve"><value>Güncelleştirilme</value></data>
+  <data name="Target" xml:space="preserve"><value>Hedef</value></data>
+  <data name="Category" xml:space="preserve"><value>Kategori</value></data>
+  <data name="Owner" xml:space="preserve"><value>Sahip</value></data>
+  <data name="Scope" xml:space="preserve"><value>Kapsam</value></data>
+  <data name="Dependencies" xml:space="preserve"><value>Bağımlılıklar</value></data>
+  <data name="Curated" xml:space="preserve"><value>Seçilmiş</value></data>
+  <data name="User" xml:space="preserve"><value>Kullanıcı</value></data>
+  <data name="Shared" xml:space="preserve"><value>Paylaşılan</value></data>
+  <data name="Administrator" xml:space="preserve"><value>Yönetici</value></data>
+  <data name="Import" xml:space="preserve"><value>İçeri Aktar</value></data>
+  <data name="UseWindowsSetting" xml:space="preserve"><value>Windows ayarını kullan</value></data>
+  <data name="Light2" xml:space="preserve"><value>Açık</value></data>
+  <data name="Dark2" xml:space="preserve"><value>Koyu</value></data>
+  <data name="N9PtWindowsDefault" xml:space="preserve"><value>9 pt (Windows varsayılanı)</value></data>
+  <data name="N10Pt" xml:space="preserve"><value>10 pt</value></data>
+  <data name="N105Pt" xml:space="preserve"><value>10,5 pt</value></data>
+  <data name="N12Pt" xml:space="preserve"><value>12 pt</value></data>
+  <data name="KeyPattern" xml:space="preserve"><value>Anahtar deseni</value></data>
+  <data name="ValuePattern" xml:space="preserve"><value>Değer deseni</value></data>
+  <data name="ReadOnly" xml:space="preserve"><value>Salt okunur</value></data>
+  <data name="RegistryViewStatusFormat" xml:space="preserve"><value>{0} görünümü</value></data>
+</root>
