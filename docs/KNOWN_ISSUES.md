@@ -11,8 +11,8 @@
 - **Package import/export and folder selection are not automated.** They use the common Open, Save and folder
   dialogs, which the UI harness does not drive. Package loading, validation, integrity, conflict handling and
   commit are covered by unit tests.
-- **The `Appearance.FontSize` setting is not used.** Text size follows WPF defaults and system DPI; the setting is
-  not shown in the Settings window.
+- **The user interface is English only.** Settings has no interface language option; the administrative template
+  language (Settings > Knowledge) selects the language of template-derived knowledge.
 
 - **AI providers are not tested against the live services.** No credentials are available in development, so the
   Anthropic provider is verified only by compilation and its pre-send checks, and the OpenAI-compatible provider
@@ -53,6 +53,9 @@
   `HideFileExt`), so a descriptive query can rank a related entry first; the intended entry appears near the top.
 
 ## Resolved
+
+- The text size setting was not used: Settings > General > Text size (9, 10, 10.5 or 12 pt) now applies to all
+  windows, menus and popups immediately; icon glyphs keep their size.
 
 - Favorites folders could not be managed: Favorites > Organize Favorites renames, moves between folders and deletes;
   the Favorites menu shows folders as submenus.

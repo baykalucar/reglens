@@ -54,6 +54,7 @@ public sealed class SettingsViewModel : ObservableObject
     private bool _restoreLocation;
     private RegistryViewKind _defaultView;
     private ThemePreference _theme;
+    private double _textSize;
     private string _templateLanguage;
     private bool _ingestAutomatically;
     private string? _selectedDirectory;
@@ -73,6 +74,7 @@ public sealed class SettingsViewModel : ObservableObject
         _restoreLocation = c.General.RestorePreviousLocation;
         _defaultView = c.General.DefaultView;
         _theme = c.Appearance.Theme;
+        _textSize = ThemeManager.NormalizeTextSize(c.Appearance.FontSize);
         TemplateDirectories = new ObservableCollection<string>(c.Knowledge.AdministrativeTemplateDirectories);
         _templateLanguage = c.Knowledge.TemplateLanguage ?? string.Empty;
         _ingestAutomatically = c.Knowledge.IngestTemplatesAutomatically;
@@ -109,6 +111,11 @@ public sealed class SettingsViewModel : ObservableObject
     public bool RestorePreviousLocation { get => _restoreLocation; set => Set(ref _restoreLocation, value); }
     public RegistryViewKind DefaultView { get => _defaultView; set => Set(ref _defaultView, value); }
     public ThemePreference Theme { get => _theme; set => Set(ref _theme, value); }
+
+    public IReadOnlyList<Choice<double>> TextSizes { get; } =
+        [new(12, "9 pt (Windows default)"), new(13, "10 pt"), new(14, "10.5 pt"), new(16, "12 pt")];
+
+    public double TextSize { get => _textSize; set => Set(ref _textSize, value); }
 
     // ------------------------------------------------------------ Knowledge
 
@@ -209,6 +216,7 @@ public sealed class SettingsViewModel : ObservableObject
         c.General.RestorePreviousLocation = _restoreLocation;
         c.General.DefaultView = _defaultView;
         c.Appearance.Theme = _theme;
+        c.Appearance.FontSize = ThemeManager.NormalizeTextSize(_textSize);
         c.Knowledge.AdministrativeTemplateDirectories = TemplateDirectories.ToList();
         c.Knowledge.TemplateLanguage = language.Length == 0 ? null : language;
         c.Knowledge.IngestTemplatesAutomatically = _ingestAutomatically;
@@ -219,6 +227,7 @@ public sealed class SettingsViewModel : ObservableObject
         c.Advanced.LogLevel = LogLevels.Contains(_logLevel) ? _logLevel : "Information";
         _s.Settings.Save();
         _s.Theme.Apply(_theme);
+        _s.Theme.ApplyTextSize(c.Appearance.FontSize);
         Error = null;
         return true;
     }

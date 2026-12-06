@@ -172,3 +172,10 @@ completes, Enter navigates, Esc closes, as in File Explorer. Favorites folders a
 Editor's flat list, grouped like the Internet Explorer menu); folder names cannot contain a backslash. Sort indicators
 are a chevron at the top of the sorted column header (File Explorer style) driven by the header's `Tag`, with the
 sort state exposed through `AutomationProperties.ItemStatus`.
+
+## D25. Text size
+The Appearance text size is applied through application-level `UiFontSize`/`UiTitleFontSize` resources used by the
+window, menu and popup styles, so it reaches menus and context menus (separate visual trees) without per-window
+code. Only four sizes are offered (12, 13, 14 and 16 px, that is 9 to 12 pt); stored values are snapped to the
+nearest one. Icon glyph sizes stay fixed so toolbars keep their native proportions. It adds to Windows display
+scaling, which WPF already honors per monitor.

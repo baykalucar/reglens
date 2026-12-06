@@ -39,12 +39,17 @@
                     </DockPanel>
                     <TextBlock Text="Appearance" Style="{StaticResource Section}" />
                     <DockPanel>
-                        <Label Content="_Theme:" Target="{Binding ElementName=ThemeBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <Label Content="_Theme:" Target="{Binding ElementName=ThemeBox}" Padding="0" Width="64" Margin="0,0,10,0" VerticalAlignment="Center" />
                         <ComboBox x:Name="ThemeBox" ItemsSource="{Binding Themes}" DisplayMemberPath="Name" SelectedValuePath="Value" SelectedValue="{Binding Theme}"
                                   Width="200" HorizontalAlignment="Left" AutomationProperties.Name="Theme" />
                     </DockPanel>
+                    <DockPanel Margin="0,6,0,0">
+                        <Label Content="Te_xt size:" Target="{Binding ElementName=TextSizeBox}" Padding="0" Width="64" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <ComboBox x:Name="TextSizeBox" ItemsSource="{Binding TextSizes}" DisplayMemberPath="Name" SelectedValuePath="Value" SelectedValue="{Binding TextSize}"
+                                  Width="200" HorizontalAlignment="Left" AutomationProperties.Name="Text size" />
+                    </DockPanel>
                     <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0"
-                               Text="Panes and value list columns are shown or hidden from the View menu." />
+                               Text="Text size applies to RegLens only and adds to the Windows display scaling. Panes and value list columns are shown or hidden from the View menu." />
                 </StackPanel>
             </TabItem>
 

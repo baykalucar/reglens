@@ -51,6 +51,7 @@ public partial class App : Application
 
         var theme = new ThemeManager(this);
         theme.Apply(settings.Current.Appearance.Theme);
+        theme.ApplyTextSize(settings.Current.Appearance.FontSize);
 
         var services = new ServiceCollection();
         services.AddLogging(b =>

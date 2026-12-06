@@ -453,12 +453,16 @@ var ui = new Thread(() =>
             for (var i = 0; i < 50 && !s.Status.StartsWith("Deleted"); i++) await Task.Delay(100);
             Log("SETTINGS STATUS: " + s.Status);
             Check("AI-researched knowledge deleted", s.Status == "Deleted 1 AI-researched entries.");
+            s.TextSize = 14;
             Press((Button)d.FindName("OkButton"));
         });
         vm.SettingsCommand.Execute(null);
         await WaitFor(() => vm.Inspector.StatusText != "AI Inferred", "Inspector no longer shows deleted AI knowledge", 10000);
         var dataFolder = args.First(a => a.StartsWith("--data=")).Substring(7);
         await WaitFor(() => File.ReadAllText(Path.Combine(dataFolder, "settings.json")).Contains("\"LogRetentionDays\": 21"), "settings saved");
+        Check("text size applied to windows and menus", app.Resources["UiFontSize"] is 14.0 && app.MainWindow!.FontSize == 14.0
+            && ((Menu)LogicalTreeHelper.GetChildren(((DockPanel)app.MainWindow.Content)).OfType<object>().First(o => o is Menu)).FontSize == 14.0);
+        Check("text size saved", File.ReadAllText(Path.Combine(dataFolder, "settings.json")).Contains("\"FontSize\": 14"));
 
         // s. Navigation polish: sort indicators, address bar suggestions, favorites folders and Organize Favorites.
         await vm.NavigateToTextAsync(pathArg);

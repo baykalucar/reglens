@@ -52,6 +52,21 @@ public sealed class ThemeManager
         ThemeChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>Supported text sizes in device-independent pixels (12 px = 9 pt, the Windows default UI size).</summary>
+    public static readonly IReadOnlyList<double> TextSizes = [12, 13, 14, 16];
+
+    /// <summary>Returns the supported text size closest to <paramref name="size"/>.</summary>
+    public static double NormalizeTextSize(double size) =>
+        double.IsFinite(size) ? TextSizes.MinBy(s => Math.Abs(s - size)) : TextSizes[0];
+
+    /// <summary>Applies the text size to every window, menu and popup through the UiFontSize resources.</summary>
+    public void ApplyTextSize(double size)
+    {
+        var normalized = NormalizeTextSize(size);
+        _app.Resources["UiFontSize"] = normalized;
+        _app.Resources["UiTitleFontSize"] = normalized + 1;
+    }
+
     /// <summary>Reads the documented personalization setting used by Windows apps (AppsUseLightTheme).</summary>
     private static bool SystemUsesDarkTheme()
     {
