@@ -27,6 +27,10 @@ public sealed class RegistryBrowser(IRegistryReader reader, ILogger<RegistryBrow
             return children;
         }, cancellationToken);
 
+    /// <summary>Subkey names only (no per-child queries); used for address bar suggestions.</summary>
+    public Task<IReadOnlyList<string>> GetSubKeyNamesAsync(RegistryPath path, RegistryViewKind view, CancellationToken cancellationToken = default) =>
+        Task.Run<IReadOnlyList<string>>(() => reader.GetSubKeyNames(path, view).ToArray(), cancellationToken);
+
     public Task<KeyContents> GetContentsAsync(RegistryPath path, RegistryViewKind view, CancellationToken cancellationToken = default) =>
         Task.Run(() =>
         {

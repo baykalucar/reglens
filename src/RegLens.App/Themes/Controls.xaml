@@ -740,9 +740,20 @@
                         <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Header.Separator}" BorderThickness="0,0,1,1">
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True" />
                         </Border>
+                        <!-- Sort indicator: a small chevron at the top centre, as in File Explorer. Tag = Ascending | Descending. -->
+                        <Path x:Name="SortArrow" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,1,0,0"
+                              Stroke="{TemplateBinding Foreground}" StrokeThickness="1" Opacity="0.7" SnapsToDevicePixels="True" IsHitTestVisible="False" />
                         <Thumb x:Name="PART_HeaderGripper" Style="{StaticResource HeaderGripper}" HorizontalAlignment="Right" Margin="0,0,-4,0" />
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="Ascending">
+                            <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SortArrow" Property="Data" Value="M0.5,4 L4.5,0.5 L8.5,4" />
+                        </Trigger>
+                        <Trigger Property="Tag" Value="Descending">
+                            <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SortArrow" Property="Data" Value="M0.5,0.5 L4.5,4 L8.5,0.5" />
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Header.Hover}" />
                         </Trigger>

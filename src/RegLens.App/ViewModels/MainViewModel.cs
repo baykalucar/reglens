@@ -114,6 +114,7 @@ public sealed partial class MainViewModel : ObservableObject
         SortCommand = new RelayCommand(p => SortBy(Enum.Parse<ValueSortColumn>((string)p!)));
         AddFavoriteCommand = new RelayCommand(AddFavorite, () => SelectedNode?.Path is not null);
         RemoveFavoriteCommand = new RelayCommand(p => RemoveFavorite(p as Favorite));
+        OrganizeFavoritesCommand = new AsyncRelayCommand(OrganizeFavoritesAsync, onError: ReportError);
         OpenFavoriteCommand = new AsyncRelayCommand(p => p is Favorite f ? NavigateToTextAsync(f.Path) : Task.CompletedTask, onError: ReportError);
         OpenRecentCommand = new AsyncRelayCommand(p => p is string s ? NavigateToTextAsync(s) : Task.CompletedTask, onError: ReportError);
         ClearHistoryCommand = new RelayCommand(() => { _userData.ClearHistory(); RefreshRecent(); });
@@ -152,6 +153,7 @@ public sealed partial class MainViewModel : ObservableObject
     public ICommand SortCommand { get; }
     public ICommand AddFavoriteCommand { get; }
     public ICommand RemoveFavoriteCommand { get; }
+    public ICommand OrganizeFavoritesCommand { get; }
     public ICommand OpenFavoriteCommand { get; }
     public ICommand OpenRecentCommand { get; }
     public ICommand ClearHistoryCommand { get; }
@@ -712,6 +714,14 @@ public sealed partial class MainViewModel : ObservableObject
         _userData.AddFavorite(name.Trim(), path.FullPath, null);
         RefreshFavorites();
         StatusText = $"Added '{name.Trim()}' to Favorites.";
+    }
+
+    private async Task OrganizeFavoritesAsync()
+    {
+        var organize = new OrganizeFavoritesViewModel(_userData, _dialogs);
+        _dialogs.ShowOrganizeFavorites(organize);
+        if (organize.Changed) RefreshFavorites();
+        if (organize.OpenRequested is { } favorite) await NavigateToTextAsync(favorite.Path);
     }
 
     private void RemoveFavorite(Favorite? favorite)

@@ -94,6 +94,18 @@ public sealed class UserDataRepository : SqliteDatabase, IUserDataRepository
         cmd.ExecuteNonQuery();
     }
 
+    public void UpdateFavorite(long id, string name, string? folder)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        using var c = Open();
+        using var cmd = c.CreateCommand();
+        cmd.CommandText = "UPDATE favorite SET name = $n, folder = $f WHERE id = $id;";
+        cmd.Parameters.AddWithValue("$n", name.Trim());
+        cmd.Parameters.AddWithValue("$f", Db(string.IsNullOrWhiteSpace(folder) ? null : folder.Trim()));
+        cmd.Parameters.AddWithValue("$id", id);
+        cmd.ExecuteNonQuery();
+    }
+
     public void AddHistory(string path)
     {
         using var c = Open();

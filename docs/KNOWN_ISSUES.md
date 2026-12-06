@@ -34,7 +34,6 @@
   than listing names alone; the UI stays responsive because the work runs on the thread pool.
 - **Tree expander buttons** are exposed to UI Automation without a name; screen readers use the tree item's
   Expand/Collapse pattern instead.
-- **Favorites** support folders in the data model, but the Favorites menu does not yet offer folder management.
 
 - **Template context across files.** Category names and "supported on" texts declared in one template (for example
   `Windows.admx`) are used when indexing other templates. If only the declaring file changes, records from other
@@ -54,6 +53,9 @@
   `HideFileExt`), so a descriptive query can rank a related entry first; the intended entry appears near the top.
 
 ## Resolved
+
+- Favorites folders could not be managed: Favorites > Organize Favorites renames, moves between folders and deletes;
+  the Favorites menu shows folders as submenus.
 
 - Value list rows were announced by their type name to screen readers; rows now expose the value name.
 - Navigation notices ("Key not found", "cannot be listed") were overwritten by the asynchronous key load.

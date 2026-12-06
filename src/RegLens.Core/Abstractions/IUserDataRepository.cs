@@ -12,6 +12,8 @@ public interface IUserDataRepository
     IReadOnlyList<Favorite> GetFavorites();
     Favorite AddFavorite(string name, string path, string? folder);
     void RemoveFavorite(long id);
+    /// <summary>Renames a favorite or moves it to another folder (<see langword="null"/> or blank: no folder).</summary>
+    void UpdateFavorite(long id, string name, string? folder);
 
     void AddHistory(string path);
     IReadOnlyList<HistoryEntry> GetRecentHistory(int limit = 25);

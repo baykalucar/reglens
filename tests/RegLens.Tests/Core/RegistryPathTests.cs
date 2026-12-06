@@ -98,4 +98,42 @@ public class RegistryPathTests
         Assert.Equal(value, RegistryEntryIdentity.ForValue(RegistryPath.Parse(@"hkcu\software\test"), "NAME", 4).CacheKey("22631"));
         Assert.Contains(KnowledgeSchema.Version.ToString(), value);
     }
+
+    [Fact]
+    public void Address_completion_lists_matching_subkeys_keeping_typed_text()
+    {
+        var query = RegistryAddressCompletion.Analyze(@"Computer\HKCU\Software\mic", "Computer");
+        Assert.NotNull(query);
+        Assert.Equal(RegistryPath.Parse(@"HKEY_CURRENT_USER\Software"), query.Parent);
+        Assert.Equal("mic", query.Prefix);
+
+        var suggestions = RegistryAddressCompletion.Complete(query, ["Policies", "Microsoft", "Mozilla", "MICROS"]);
+        Assert.Equal([@"Computer\HKCU\Software\MICROS", @"Computer\HKCU\Software\Microsoft"], suggestions);
+    }
+
+    [Fact]
+    public void Address_completion_offers_root_keys_and_all_children_after_a_backslash()
+    {
+        var roots = RegistryAddressCompletion.Analyze("HKEY_C", "Computer")!;
+        Assert.True(roots.CompletesRootKeys);
+        Assert.Equal(["HKEY_CLASSES_ROOT", "HKEY_CURRENT_CONFIG", "HKEY_CURRENT_USER"],
+            RegistryAddressCompletion.Complete(roots, RegistryAddressCompletion.RootKeyNames));
+
+        var afterComputer = RegistryAddressCompletion.Analyze(@"computer\HKEY_U", "Computer")!;
+        Assert.True(afterComputer.CompletesRootKeys);
+        Assert.Equal([@"computer\HKEY_USERS"], RegistryAddressCompletion.Complete(afterComputer, RegistryAddressCompletion.RootKeyNames));
+
+        var all = RegistryAddressCompletion.Analyze(@"HKLM\SOFTWARE\", "Computer")!;
+        Assert.Equal("", all.Prefix);
+        Assert.Equal(3, RegistryAddressCompletion.Complete(all, ["a", "b", "c"]).Count);
+        Assert.Equal(2, RegistryAddressCompletion.Complete(all, ["a", "b", "c"], maxSuggestions: 2).Count);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData(@"NotARoot\Software\x")]
+    [InlineData(@"""HKCU\Software")]
+    public void Address_completion_ignores_text_it_cannot_complete(string text) =>
+        Assert.Null(RegistryAddressCompletion.Analyze(text, "Computer"));
 }

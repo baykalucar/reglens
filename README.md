@@ -24,6 +24,8 @@ without a network connection.
 - **Smart .reg viewer**: opening a `.reg` file shows what each line would do to this computer, with risk and
   knowledge, without importing anything. Import is a separate, confirmed step; each change is backed up and undoable.
   Keys can be exported to `.reg` files.
+- **Navigation**: address bar with subkey autocomplete (Up/Down to choose, Tab to complete, Enter to go), Back/Forward/Up,
+  Favorites with folders (Favorites > Organize Favorites), recent locations, sortable value columns.
 - **Find** (registry search) and **Knowledge Search** (search the knowledge base in your own words).
 - **AI research on demand** (optional, off by default): "Research this entry" asks a configured provider
   (Anthropic, or any OpenAI-compatible endpoint including local models) about an entry. The exact request is shown

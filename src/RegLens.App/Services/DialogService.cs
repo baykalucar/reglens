@@ -20,6 +20,8 @@ public interface IDialogService
 
     void ShowChangeHistory(ChangeHistoryViewModel history);
 
+    void ShowOrganizeFavorites(OrganizeFavoritesViewModel favorites);
+
     /// <summary>Confirmation with an optional acknowledgement check box that must be ticked before OK is enabled.</summary>
     bool ConfirmWithAcknowledgement(string title, string message, string? acknowledgement, string okText);
 
@@ -73,6 +75,9 @@ public sealed class DialogService(ThemeManager theme) : IDialogService
         var dialog = Prepare(new InputDialog(title, label, initialText), Owner);
         return dialog.ShowDialog() == true ? dialog.Text : null;
     }
+
+    public void ShowOrganizeFavorites(OrganizeFavoritesViewModel favorites) =>
+        Prepare(new OrganizeFavoritesDialog(favorites), Owner).ShowDialog();
 
     public bool EditValue(EditValueViewModel editor) => Prepare(new EditValueDialog(editor), Owner).ShowDialog() == true;
 

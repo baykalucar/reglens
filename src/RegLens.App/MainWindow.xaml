@@ -112,13 +112,33 @@
                     <Button Style="{StaticResource ToolButton}" Content="&#xE72C;" Command="{Binding RefreshCommand}" ToolTip="Refresh (F5)" AutomationProperties.Name="Refresh" />
                 </StackPanel>
                 <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Content="&#xE734;" Command="{Binding AddFavoriteCommand}" ToolTip="Add to Favorites" AutomationProperties.Name="Add to Favorites" Margin="4,0,0,0" />
-                <TextBox x:Name="AddressBox" Text="{Binding AddressText, UpdateSourceTrigger=PropertyChanged}" Height="24" Padding="4,0"
-                         AutomationProperties.Name="Address" ToolTip="Type or paste a registry path and press Enter (Ctrl+L)"
-                         GotKeyboardFocus="OnAddressFocused" PreviewKeyDown="OnAddressKeyDown">
-                    <TextBox.InputBindings>
-                        <KeyBinding Key="Return" Command="{Binding NavigateCommand}" />
-                    </TextBox.InputBindings>
-                </TextBox>
+                <Grid>
+                    <TextBox x:Name="AddressBox" Text="{Binding AddressText, UpdateSourceTrigger=PropertyChanged}" Height="24" Padding="4,0"
+                             AutomationProperties.Name="Address" ToolTip="Type or paste a registry path and press Enter (Ctrl+L)"
+                             GotKeyboardFocus="OnAddressFocused" PreviewKeyDown="OnAddressKeyDown" TextChanged="OnAddressTextChanged"
+                             LostKeyboardFocus="OnAddressLostFocus">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Return" Command="{Binding NavigateCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+                    <!-- Autocomplete: subkeys of the typed parent key. Up/Down select, Enter navigates, Tab completes, Esc closes. -->
+                    <Popup x:Name="AddressPopup" PlacementTarget="{Binding ElementName=AddressBox}" Placement="Bottom" StaysOpen="True"
+                           IsOpen="{Binding AddressSuggestionsOpen, Mode=OneWay}" AllowsTransparency="False" Focusable="False"
+                           Width="{Binding ActualWidth, ElementName=AddressBox}">
+                        <Border Background="{DynamicResource Window.Background}" BorderBrush="{DynamicResource Chrome.Border}" BorderThickness="1">
+                            <ListBox x:Name="AddressSuggestionList" ItemsSource="{Binding AddressSuggestions}" MaxHeight="300" BorderThickness="0"
+                                     Focusable="False" AutomationProperties.Name="Address suggestions"
+                                     PreviewMouseLeftButtonUp="OnAddressSuggestionClicked">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                        <Setter Property="Focusable" Value="False" />
+                                        <Setter Property="AutomationProperties.Name" Value="{Binding}" />
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+                        </Border>
+                    </Popup>
+                </Grid>
             </DockPanel>
         </Border>
 

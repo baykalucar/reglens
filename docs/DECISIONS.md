@@ -162,3 +162,13 @@ skipped (`KnowledgePackageService.FindConflicts`), so a package can never replac
 knowledge; re-importing a package replaces only its own entries. Export offers researched knowledge (AI and user) or
 all knowledge. Diagnostics list versions, data locations, database schema and sizes, knowledge statistics and the AI
 state (never keys or registry data) and can be copied.
+
+## D24. Navigation polish
+Address bar suggestions list subkey names only (`RegistryBrowser.GetSubKeyNamesAsync`, no per-child queries) after a
+120 ms pause, keep the text exactly as typed before the last backslash, and are limited to 50 alphabetical matches;
+the splitting logic is in Core (`RegistryAddressCompletion`) so it is unit-tested. Suggestions open only for edits
+typed by the user, never for programmatic address changes. The popup does not take focus: Up/Down select, Tab
+completes, Enter navigates, Esc closes, as in File Explorer. Favorites folders are one level deep (as in Registry
+Editor's flat list, grouped like the Internet Explorer menu); folder names cannot contain a backslash. Sort indicators
+are a chevron at the top of the sorted column header (File Explorer style) driven by the header's `Tag`, with the
+sort state exposed through `AutomationProperties.ItemStatus`.

@@ -36,6 +36,7 @@ public partial class MainWindow : Window
 
         ApplyLayout();
         UpdateOptionalColumns();
+        UpdateSortIndicators();
         UpdateInspectorVisibility();
 
         vm.PropertyChanged += OnViewModelPropertyChanged;
@@ -58,6 +59,9 @@ public partial class MainWindow : Window
             Activate();
         };
         MouseDown += OnMouseNavigation;
+        // The suggestion popup is a separate window: close it when the main window moves or loses activation.
+        Deactivated += (_, _) => _vm.CloseAddressSuggestions();
+        LocationChanged += (_, _) => _vm.CloseAddressSuggestions();
         Closing += OnClosing;
     }
 
@@ -134,6 +138,10 @@ public partial class MainWindow : Window
             case nameof(MainViewModel.InspectorVisible):
                 UpdateInspectorVisibility();
                 break;
+            case nameof(MainViewModel.SortColumn):
+            case nameof(MainViewModel.SortDescending):
+                UpdateSortIndicators();
+                break;
             case nameof(MainViewModel.SelectedValue) when _vm.SelectedValue is { } item:
                 ValueList.ScrollIntoView(item);
                 break;
@@ -156,6 +164,20 @@ public partial class MainWindow : Window
             Header = new GridViewColumnHeader { Content = header, Command = _vm.SortCommand, CommandParameter = sort.ToString() },
             CellTemplate = new DataTemplate { VisualTree = text },
         };
+    }
+
+    /// <summary>Shows the sort chevron on the sorted column header and reports the sort state to assistive technology.</summary>
+    private void UpdateSortIndicators()
+    {
+        var columns = ValueGrid.Columns.Concat([_descriptionColumn, _knowledgeColumn, _riskColumn]).Distinct();
+        foreach (var column in columns)
+        {
+            if (column.Header is not GridViewColumnHeader header) continue;
+            var sorted = header.CommandParameter is string name && name == _vm.SortColumn.ToString();
+            var state = !sorted ? null : _vm.SortDescending ? "Descending" : "Ascending";
+            header.Tag = state;
+            System.Windows.Automation.AutomationProperties.SetItemStatus(header, state is null ? string.Empty : "Sorted " + state.ToLowerInvariant());
+        }
     }
 
     private void UpdateOptionalColumns()
@@ -321,8 +343,94 @@ public partial class MainWindow : Window
 
     private void OnRenameClick(object sender, RoutedEventArgs e) => Run(ValueListHasFocus ? _vm.RenameValueCommand : _vm.RenameKeyCommand);
 
+    // ---------------------------------------------------------------- address bar autocomplete
+
+    private static readonly HashSet<Key> AddressNonEditingKeys =
+    [
+        Key.Left, Key.Right, Key.Up, Key.Down, Key.Home, Key.End, Key.PageUp, Key.PageDown, Key.Enter, Key.Escape, Key.Tab,
+        Key.LeftShift, Key.RightShift, Key.LeftCtrl, Key.RightCtrl, Key.LeftAlt, Key.RightAlt, Key.System, Key.F6,
+    ];
+
+    /// <summary>Set by keys that edit the text, so that programmatic address changes do not open suggestions.</summary>
+    private bool _addressEditPending;
+
+    private void OnAddressTextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (!_addressEditPending || !AddressBox.IsKeyboardFocusWithin) return;
+        _addressEditPending = false;
+        _ = _vm.UpdateAddressSuggestionsAsync(AddressBox.Text);
+    }
+
+    private void OnAddressLostFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        _addressEditPending = false;
+        _vm.CloseAddressSuggestions();
+    }
+
+    private void MoveAddressSuggestion(int delta)
+    {
+        var count = AddressSuggestionList.Items.Count;
+        if (count == 0) return;
+        var index = AddressSuggestionList.SelectedIndex + delta;
+        index = index < 0 ? count - 1 : index >= count ? 0 : index;
+        AddressSuggestionList.SelectedIndex = index;
+        AddressSuggestionList.ScrollIntoView(AddressSuggestionList.SelectedItem);
+    }
+
+    /// <summary>Puts a suggestion into the address bar; navigating is left to the caller (Enter) or the user (Tab).</summary>
+    private void AcceptAddressSuggestion(string suggestion)
+    {
+        _addressEditPending = false;
+        _vm.AddressText = suggestion;
+        _vm.CloseAddressSuggestions();
+        AddressBox.CaretIndex = AddressBox.Text.Length;
+    }
+
+    private void OnAddressSuggestionClicked(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is not DependencyObject source ||
+            ItemsControl.ContainerFromElement(AddressSuggestionList, source) is not ListBoxItem { Content: string suggestion }) return;
+        AcceptAddressSuggestion(suggestion);
+        Run(_vm.NavigateCommand);
+        e.Handled = true;
+    }
+
+    private bool HandleAddressSuggestionKey(KeyEventArgs e)
+    {
+        if (!_vm.AddressSuggestionsOpen) return false;
+        var selected = AddressSuggestionList.SelectedItem as string;
+        switch (e.Key)
+        {
+            case Key.Down:
+                MoveAddressSuggestion(1);
+                return true;
+            case Key.Up:
+                MoveAddressSuggestion(-1);
+                return true;
+            case Key.Tab when selected is not null || AddressSuggestionList.Items.Count == 1:
+                AcceptAddressSuggestion(selected ?? (string)AddressSuggestionList.Items[0]);
+                return true;
+            case Key.Enter:
+                // Not handled: the Return key binding then navigates to the accepted text.
+                if (selected is not null) AcceptAddressSuggestion(selected);
+                else _vm.CloseAddressSuggestions();
+                return false;
+            case Key.Escape:
+                _vm.CloseAddressSuggestions();
+                return true;
+            default:
+                return false;
+        }
+    }
+
     private void OnAddressKeyDown(object sender, KeyEventArgs e)
     {
+        if (HandleAddressSuggestionKey(e))
+        {
+            e.Handled = true;
+            return;
+        }
+        if (!AddressNonEditingKeys.Contains(e.Key)) _addressEditPending = true;
         if (e.Key == Key.Escape)
         {
             _vm.AddressText = _vm.SelectedNode?.Path?.ToAddressBarText(MainViewModel.ComputerLabel) ?? MainViewModel.ComputerLabel;
@@ -373,11 +481,20 @@ public partial class MainWindow : Window
 
         var remove = new MenuItem { Header = "_Remove Favorite", IsEnabled = _vm.Favorites.Count > 0 };
         foreach (var f in _vm.Favorites)
-            remove.Items.Add(new MenuItem { Header = EscapeAccessKey(f.Name), Command = _vm.RemoveFavoriteCommand, CommandParameter = f, ToolTip = f.Path });
+            remove.Items.Add(new MenuItem { Header = EscapeAccessKey(f.Folder is null ? f.Name : f.Folder + " › " + f.Name), Command = _vm.RemoveFavoriteCommand, CommandParameter = f, ToolTip = f.Path });
         FavoritesMenu.Items.Add(remove);
+        FavoritesMenu.Items.Add(new MenuItem { Header = "_Organize Favorites...", Command = _vm.OrganizeFavoritesCommand, IsEnabled = _vm.Favorites.Count > 0 });
 
+        // Folders first (as submenus), then favorites without a folder, as in the Internet Explorer favorites menu.
         if (_vm.Favorites.Count > 0) FavoritesMenu.Items.Add(new Separator());
-        foreach (var f in _vm.Favorites)
+        foreach (var folder in _vm.Favorites.Where(f => f.Folder is not null).GroupBy(f => f.Folder!, StringComparer.CurrentCultureIgnoreCase))
+        {
+            var sub = new MenuItem { Header = EscapeAccessKey(folder.Key) };
+            foreach (var f in folder)
+                sub.Items.Add(new MenuItem { Header = EscapeAccessKey(f.Name), Command = _vm.OpenFavoriteCommand, CommandParameter = f, ToolTip = f.Path });
+            FavoritesMenu.Items.Add(sub);
+        }
+        foreach (var f in _vm.Favorites.Where(f => f.Folder is null))
             FavoritesMenu.Items.Add(new MenuItem { Header = EscapeAccessKey(f.Name), Command = _vm.OpenFavoriteCommand, CommandParameter = f, ToolTip = f.Path });
 
         FavoritesMenu.Items.Add(new Separator());

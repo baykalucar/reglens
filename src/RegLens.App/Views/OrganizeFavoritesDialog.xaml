@@ -1,0 +1,40 @@
+<Window x:Class="RegLens.App.Views.OrganizeFavoritesDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource AppWindow}"
+        Title="Organize Favorites" Width="720" Height="380" MinWidth="480" MinHeight="240"
+        ShowInTaskbar="False" ResizeMode="CanResizeWithGrip"
+        FocusManager.FocusedElement="{Binding ElementName=FavoriteList}">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Right" Margin="10,0,0,0" Width="120">
+            <Button Content="_Open" Command="{Binding OpenCommand}" Margin="0,0,0,6" HorizontalAlignment="Stretch" />
+            <Button Content="_Rename..." Command="{Binding RenameCommand}" Margin="0,0,0,6" HorizontalAlignment="Stretch" />
+            <Button Content="_Move to Folder..." Command="{Binding MoveCommand}" Margin="0,0,0,6" HorizontalAlignment="Stretch" />
+            <Button Content="_Delete" Command="{Binding DeleteCommand}" Margin="0,0,0,18" HorizontalAlignment="Stretch" />
+            <Button Content="Close" IsCancel="True" Click="OnClose" HorizontalAlignment="Stretch" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,6"
+                   Text="Favorites are shown in the Favorites menu, grouped by folder." />
+        <ListView x:Name="FavoriteList" ItemsSource="{Binding Favorites}" SelectedItem="{Binding Selected}" SelectionMode="Single"
+                  AutomationProperties.Name="Favorites" MouseDoubleClick="OnRowDoubleClick" KeyDown="OnListKeyDown">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Name" Width="170" DisplayMemberBinding="{Binding Name}" />
+                    <GridViewColumn Header="Folder" Width="110" DisplayMemberBinding="{Binding Folder}" />
+                    <GridViewColumn Header="Key" Width="280">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</Window>

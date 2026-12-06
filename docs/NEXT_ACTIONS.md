@@ -17,5 +17,5 @@ Update this list as work completes. The first unchecked item is the next task.
        privacy preview, validation, caching, cost limits) and "Research this entry".
 9. [x] Settings dialog (all categories), knowledge package import/export UI, diagnostics.
 10. [x] Installer (MSI via WiX SDK), publish profile, README, architecture/knowledge/threat-model/testing docs.
-11. [ ] Navigation polish: address bar autocomplete for subkeys, Favorites folders and an Organize Favorites dialog,
+11. [x] Navigation polish: address bar autocomplete for subkeys, Favorites folders and an Organize Favorites dialog,
        sort indicators in column headers.

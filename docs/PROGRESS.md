@@ -17,7 +17,7 @@ _Last updated: 2026-12-06_
 | Registry access (raw-type reader/writer, change service, backups, undo, search) | Done, integration-tested |
 | Persistence (SQLite, migrations, FTS5, knowledge + user data repositories, corruption recovery) | Done, tested |
 | Knowledge (patterns, aliases, resolver, packages, 5 seed packages / 109 entries) | Done, tested |
-| Phase 1 UI (native WPF explorer: tree, values, Inspector, navigation, favorites, themes) | Done; polish items in NEXT_ACTIONS |
+| Phase 1 UI (native WPF explorer: tree, values, Inspector, navigation, favorites, themes) | Done, including address bar autocomplete, Favorites folders with Organize Favorites, sort indicators |
 | Phase 3 ADMX/ADML ingestion | Done: 225 templates, 8,606 records in 3-4 s; unchanged re-check 0.3 s |
 | Phase 4 AI enrichment | Done: Anthropic (official SDK) and OpenAI-compatible providers, Credential Manager keys, previewed and redacted requests, schema-validated answers stored as AI Inferred, limits, deduplication, reuse |
 | Phase 5 editing UI | Done: editors, preview, approval, undo, history, elevation restart; verified by UI harness |
@@ -27,8 +27,8 @@ _Last updated: 2026-12-06_
 
 ## Test results
 
-- `dotnet test RegLens.sln`: 205 passed (193 unit, 12 registry integration), 0 failed.
-- `tests/UiHarness/WorkflowHarness.cs`: 60 checks of the editing, undo, history, Find, Knowledge Search, registry file, AI research and Settings workflows in the real application, all passed.
+- `dotnet test RegLens.sln`: 211 passed (199 unit, 12 registry integration), 0 failed.
+- `tests/UiHarness/WorkflowHarness.cs`: 71 checks of the editing, undo, history, Find, Knowledge Search, registry file, AI research, Settings and navigation (sort indicators, address suggestions, Organize Favorites) workflows in the real application, all passed.
 
 ## Verification of the UI
 

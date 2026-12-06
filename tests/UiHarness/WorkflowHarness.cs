@@ -460,6 +460,55 @@ var ui = new Thread(() =>
         var dataFolder = args.First(a => a.StartsWith("--data=")).Substring(7);
         await WaitFor(() => File.ReadAllText(Path.Combine(dataFolder, "settings.json")).Contains("\"LogRetentionDays\": 21"), "settings saved");
 
+        // s. Navigation polish: sort indicators, address bar suggestions, favorites folders and Organize Favorites.
+        await vm.NavigateToTextAsync(pathArg);
+        await Task.Delay(800);
+        var main = app.MainWindow!;
+        GridViewColumnHeader HeaderOf(string column) => (GridViewColumnHeader)((GridViewColumn)main.FindName(column)).Header;
+        Check("name column shows ascending sort", HeaderOf("NameColumn").Tag as string == "Ascending" && HeaderOf("TypeColumn").Tag is null);
+        vm.SortCommand.Execute("Type");
+        Check("type column shows ascending sort", HeaderOf("TypeColumn").Tag as string == "Ascending" && HeaderOf("NameColumn").Tag is null);
+        vm.SortCommand.Execute("Type");
+        Check("type column shows descending sort", HeaderOf("TypeColumn").Tag as string == "Descending"
+            && System.Windows.Automation.AutomationProperties.GetItemStatus(HeaderOf("TypeColumn")) == "Sorted descending");
+        vm.SortCommand.Execute("Name");
+
+        await vm.UpdateAddressSuggestionsAsync(pathArg + @"\su");
+        Log("SUGGESTIONS: " + string.Join(", ", vm.AddressSuggestions));
+        Check("address bar suggests subkeys", vm.AddressSuggestionsOpen && vm.AddressSuggestions.Contains(pathArg + @"\Sub"));
+        Check("suggestion popup open", ((System.Windows.Controls.Primitives.Popup)main.FindName("AddressPopup")).IsOpen);
+        await vm.UpdateAddressSuggestionsAsync(@"Computer\HKEY_CURRENT_U");
+        Check("address bar suggests root keys", vm.AddressSuggestions.SequenceEqual([@"Computer\HKEY_CURRENT_USER"]));
+        await vm.UpdateAddressSuggestionsAsync(pathArg + @"\NoSuchKey\x");
+        Check("no suggestions under a missing key", !vm.AddressSuggestionsOpen);
+        vm.CloseAddressSuggestions();
+
+        Prompt("Harness favorite");
+        vm.AddFavoriteCommand.Execute(null);
+        await vm.NavigateToTextAsync(@"HKEY_CURRENT_USER\Software");
+        await Task.Delay(500);
+        Expect<RegLens.App.Views.OrganizeFavoritesDialog>(async d =>
+        {
+            // Leave the handler's timer tick first: the commands below open nested modal prompts that the timer answers.
+            await Task.Delay(100);
+            var o = (OrganizeFavoritesViewModel)d.DataContext;
+            o.Selected = o.Favorites.First(f => f.Name == "Harness favorite");
+            o.MoveCommand.Execute(null);
+            Check("favorite moved to folder", o.Selected?.Folder == "Harness folder");
+            o.RenameCommand.Execute(null);
+            Check("favorite renamed", o.Selected?.Name == "Harness renamed" && o.Selected.Folder == "Harness folder");
+            o.OpenCommand.Execute(null);
+        });
+        Prompt("Harness folder");
+        Prompt("Harness renamed");
+        vm.OrganizeFavoritesCommand.Execute(null);
+        var testKey = RegLens.Core.Registry.RegistryPath.Parse(pathArg).FullPath;
+        await WaitFor(() => string.Equals(vm.SelectedNode?.Path?.FullPath, testKey, StringComparison.OrdinalIgnoreCase), "Open in Organize Favorites navigates");
+        var favoritesMenu = (MenuItem)main.FindName("FavoritesMenu");
+        favoritesMenu.RaiseEvent(new RoutedEventArgs(MenuItem.SubmenuOpenedEvent, favoritesMenu));
+        var folderMenu = favoritesMenu.Items.OfType<MenuItem>().FirstOrDefault(m => m.Header as string == "Harness folder");
+        Check("favorites menu groups by folder", folderMenu is not null && folderMenu.Items.OfType<MenuItem>().Any(m => m.Header as string == "Harness renamed"));
+
         // m. Read-only mode: viewer only, editing commands disabled.
         await vm.NavigateToTextAsync(pathArg);
         await Task.Delay(800);

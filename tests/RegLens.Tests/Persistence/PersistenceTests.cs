@@ -123,6 +123,12 @@ public class PersistenceTests : IDisposable
     {
         var fav = _db.UserData.AddFavorite("Run", @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run", "Startup");
         Assert.Single(_db.UserData.GetFavorites());
+        _db.UserData.UpdateFavorite(fav.Id, " Startup programs ", "  ");
+        var updated = Assert.Single(_db.UserData.GetFavorites());
+        Assert.Equal("Startup programs", updated.Name);
+        Assert.Null(updated.Folder);
+        _db.UserData.UpdateFavorite(fav.Id, "Run", "Startup");
+        Assert.Equal("Startup", Assert.Single(_db.UserData.GetFavorites()).Folder);
         _db.UserData.RemoveFavorite(fav.Id);
         Assert.Empty(_db.UserData.GetFavorites());
 
