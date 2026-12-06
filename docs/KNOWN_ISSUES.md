@@ -28,10 +28,6 @@
   UI behavior is verified through UI Automation instead (tree, list, Inspector content, accessible names). Visual
   review of themes, spacing and high-DPI rendering must be done on an interactive desktop.
 
-- **Template context across files.** Category names and "supported on" texts declared in one template (for example
-  `Windows.admx`) are used when indexing other templates. If only the declaring file changes, records from other
-  files keep the old texts until they change themselves or the user runs Tools > Rebuild Administrative Template
-  Knowledge.
 - **Knowledge database size.** With all 225 Windows templates indexed the database is about 54 MB, mostly policy
   explanation text (each element of a policy carries the policy's explanation so the Inspector is self-contained).
 - **Settings outside administrative templates** (for example Security Settings such as certificate auto-enrollment)
@@ -47,6 +43,8 @@
 
 ## Resolved
 
+- Template context across files: when a template that declares categories or "supported on" definitions changes, is
+  added or is removed, the templates that reference its namespace are indexed again in the same run.
 - OpenAI-compatible models that reject `max_tokens` (asking for `max_completion_tokens`) are retried once with
   `max_completion_tokens`.
 - Large keys: keys with more than 1,000 subkeys list their children by name first (`HKCR\CLSID`: about 0.1-0.25 s

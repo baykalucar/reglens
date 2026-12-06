@@ -256,6 +256,35 @@ public sealed class AdmxTests : IDisposable
     }
 
     [Fact]
+    public void Changing_a_declaring_template_reindexes_the_templates_that_use_it()
+    {
+        var service = new AdmxIngestionService(_db.Knowledge, KnowledgeRecordValidator.Validate);
+        service.Ingest([_dir], new CultureInfo("en-US"));
+        RegistryValueKnowledge Main() => _db.Knowledge.GetExact(@"HKEY_LOCAL_MACHINE\SOFTWARE\POLICIES\CONTOSO\UPDATES", KnowledgeEntryKind.Value, "NOUPDATES")
+            .OfType<RegistryValueKnowledge>().Single();
+        Assert.Equal("At least Windows 10", Main().Compatibility.WindowsVersions);
+
+        // Only Windows.adml changes; Contoso.admx uses its supportedOn and category texts.
+        File.WriteAllText(Path.Combine(_dir, "en-US", "Windows.adml"), BaseAdml
+            .Replace("At least Windows 10", "At least Windows 10 version 1809", StringComparison.Ordinal)
+            .Replace(">Windows Components<", ">Windows Components (renamed)<", StringComparison.Ordinal));
+        var summary = service.Ingest([_dir], new CultureInfo("en-US"));
+        Assert.Equal(2, summary.FilesIngested);
+        Assert.Equal("At least Windows 10 version 1809", Main().Compatibility.WindowsVersions);
+        Assert.Equal("Group Policy > Windows Components (renamed) > Contoso Updates", Main().Category);
+
+        // Removing the declaring template re-indexes its users without the shared texts.
+        File.Delete(Path.Combine(_dir, "Windows.admx"));
+        var removal = service.Ingest([_dir], new CultureInfo("en-US"));
+        Assert.Equal(1, removal.FilesRemoved);
+        Assert.Equal(1, removal.FilesIngested);
+        Assert.DoesNotContain("1809", Main().Compatibility.WindowsVersions ?? string.Empty);
+
+        // Nothing changed: nothing is re-indexed, even though a referenced namespace is missing.
+        Assert.Equal(0, service.Ingest([_dir], new CultureInfo("en-US")).FilesIngested);
+    }
+
+    [Fact]
     public void Curated_verified_knowledge_outranks_template_knowledge_without_conflict()
     {
         new AdmxIngestionService(_db.Knowledge, KnowledgeRecordValidator.Validate).Ingest([_dir], new CultureInfo("en-US"));

@@ -213,3 +213,11 @@ relative to a parent handle (`IRegistryReader.GetSubKeyInfos`) was measured and 
 the per-child open in the kernel. Keys with more than 1,000 subkeys are therefore shown with every child expandable,
 and a background query removes expanders from children without subkeys. Children the user has already expanded and
 results for a reloaded key are left alone. Smaller keys keep the exact listing in one step.
+
+## D30. Re-indexing templates that use changed definitions
+Each ADMX lists the namespaces it references (`policyNamespaces/using`). When a file changes or is added, unchanged
+files that reference its target namespace are generated again in the same run, because their category paths and
+"supported on" texts come from it. A removed file cannot be parsed any more, so after a removal the files that
+reference a namespace no present file declares are regenerated. No new database columns are needed. Because nearly
+every Windows template references `Microsoft.Policies.Windows`, an update of `Windows.admx`/`Windows.adml`
+re-indexes almost all templates (a full run takes about 17 s).

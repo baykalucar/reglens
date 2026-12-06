@@ -97,7 +97,7 @@ public sealed class AdmxIngestionService(IKnowledgeRepository repository, Func<K
         }
 
         var toIngest = plan.Where(p => p.Changed).ToList();
-        if (toIngest.Count == 0)
+        if (toIngest.Count == 0 && removed == 0)
         {
             return new AdmxIngestionSummary(admxFiles.Count, 0, plan.Count, errors.Count, removed, 0, errors, DateTime.UtcNow - started);
         }
@@ -106,10 +106,11 @@ public sealed class AdmxIngestionService(IKnowledgeRepository repository, Func<K
         var parsed = new Dictionary<string, (AdmxFile File, AdmlResources Adml)>(StringComparer.OrdinalIgnoreCase);
         var context = new AdmxContext();
         var processed = 0;
+        var estimatedTotal = plan.Count + toIngest.Count;
         foreach (var (admx, adml, _, _) in plan)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            progress?.Report(new AdmxIngestionProgress(processed, plan.Count + toIngest.Count, Path.GetFileName(admx)));
+            progress?.Report(new AdmxIngestionProgress(processed, estimatedTotal, Path.GetFileName(admx)));
             processed++;
             try
             {
@@ -125,12 +126,27 @@ public sealed class AdmxIngestionService(IKnowledgeRepository repository, Func<K
             }
         }
 
-        // Pass 3: generate and store records for changed files.
+        // Unchanged files that reference a namespace declared by a changed file use its categories and supportedOn
+        // texts, so they are generated again. After a removal, files referencing a namespace that no present file
+        // declares any more are generated again too (the removed file's namespace is not known without parsing it).
+        var dependents = FindDependents(plan.Where(p => !p.Changed).Select(p => p.Admx), toIngest.Select(p => p.Admx), parsed, removed > 0);
+        if (dependents.Count > 0)
+        {
+            _logger.LogInformation("Re-indexing {Count} administrative templates that use definitions from changed templates", dependents.Count);
+            toIngest.AddRange(plan.Where(p => dependents.Contains(p.Admx)));
+        }
+        if (toIngest.Count == 0)
+        {
+            return new AdmxIngestionSummary(admxFiles.Count, 0, plan.Count, errors.Count, removed, 0, errors, DateTime.UtcNow - started);
+        }
+
+        // Pass 3: generate and store records for changed files and their dependents.
         int ingested = 0, failed = 0, written = 0;
+        var total = plan.Count + toIngest.Count;
         foreach (var (admx, adml, hash, _) in toIngest)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            progress?.Report(new AdmxIngestionProgress(processed++, plan.Count + toIngest.Count, Path.GetFileName(admx)));
+            progress?.Report(new AdmxIngestionProgress(processed++, total, Path.GetFileName(admx)));
             var lastWrite = new DateTimeOffset(File.GetLastWriteTimeUtc(admx), TimeSpan.Zero);
             if (!parsed.TryGetValue(admx, out var entry))
             {
@@ -166,7 +182,7 @@ public sealed class AdmxIngestionService(IKnowledgeRepository repository, Func<K
             }
         }
 
-        progress?.Report(new AdmxIngestionProgress(plan.Count + toIngest.Count, plan.Count + toIngest.Count, string.Empty));
+        progress?.Report(new AdmxIngestionProgress(total, total, string.Empty));
         var summary = new AdmxIngestionSummary(admxFiles.Count, ingested, plan.Count - toIngest.Count, failed, removed, written, errors, DateTime.UtcNow - started);
         _logger.LogInformation("Administrative templates: {Ingested} ingested, {Unchanged} unchanged, {Failed} failed, {Removed} removed, {Records} records in {Seconds:F1}s",
             summary.FilesIngested, summary.FilesUnchanged, summary.FilesFailed, summary.FilesRemoved, summary.RecordsWritten, summary.Duration.TotalSeconds);
@@ -184,6 +200,33 @@ public sealed class AdmxIngestionService(IKnowledgeRepository repository, Func<K
         }
         repository.ClearIngestion();
         return removed;
+    }
+
+    private static HashSet<string> FindDependents(IEnumerable<string> unchanged, IEnumerable<string> changed,
+        Dictionary<string, (AdmxFile File, AdmlResources Adml)> parsed, bool anyRemoved)
+    {
+        var changedNamespaces = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var admx in changed)
+        {
+            if (parsed.TryGetValue(admx, out var entry)) changedNamespaces.Add(entry.File.TargetNamespace);
+        }
+        var declared = new HashSet<string>(parsed.Values.Select(p => p.File.TargetNamespace), StringComparer.OrdinalIgnoreCase);
+        var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var admx in unchanged)
+        {
+            if (!parsed.TryGetValue(admx, out var entry)) continue;
+            var file = entry.File;
+            foreach (var ns in file.Namespaces.Values)
+            {
+                if (string.Equals(ns, file.TargetNamespace, StringComparison.OrdinalIgnoreCase)) continue;
+                if (changedNamespaces.Contains(ns) || (anyRemoved && !declared.Contains(ns)))
+                {
+                    result.Add(admx);
+                    break;
+                }
+            }
+        }
+        return result;
     }
 
     private static string Key(string admxPath) => Path.GetFullPath(admxPath).ToUpperInvariant();

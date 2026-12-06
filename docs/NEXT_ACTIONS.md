@@ -24,7 +24,7 @@ Update this list as work completes. The first unchecked item is the next task.
 
 16. [x] OpenAI-compatible providers: Azure resource addresses, structured-output fallback, `max_completion_tokens`.
 17. [x] Tree: accessible expander names; large keys list names first and resolve expanders in the background.
-18. [ ] Administrative templates: re-index dependent templates when a file that declares shared categories or
+18. [x] Administrative templates: re-index dependent templates when a file that declares shared categories or
         "supported on" definitions changes.
 19. [ ] Installer: install folder selection dialog (WixUI_InstallDir without a license page).
 
