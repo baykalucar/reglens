@@ -61,6 +61,44 @@ public sealed class WindowsRegistryReader : IRegistryReader
         }
     }
 
+    /// <summary>Opens the parent once and each child relative to it, instead of resolving every child's full path.</summary>
+    public IReadOnlyList<RegistrySubKeyInfo> GetSubKeyInfos(RegistryPath path, RegistryViewKind view, CancellationToken cancellationToken = default)
+    {
+        using var parent = RegistryHandles.OpenExisting(path, view, writable: false);
+        string[] names;
+        try
+        {
+            names = parent.GetSubKeyNames();
+        }
+        catch (Exception ex)
+        {
+            throw RegistryHandles.Map(ex, path);
+        }
+        var result = new List<RegistrySubKeyInfo>(names.Length);
+        foreach (var name in names)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            RegistryKeyInfo info;
+            try
+            {
+                using var child = parent.OpenSubKey(name, RegistryKeyPermissionCheck.ReadSubTree);
+                // A child deleted between listing and opening is skipped, as a fresh listing would not show it.
+                if (child is null) continue;
+                info = QueryInfo(child);
+            }
+            catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException)
+            {
+                info = new RegistryKeyInfo(true, true, 0, 0, null);
+            }
+            catch (Exception ex) when (ex is not RegistryOperationException)
+            {
+                throw RegistryHandles.Map(ex, path.Append(name));
+            }
+            result.Add(new RegistrySubKeyInfo(name, info));
+        }
+        return result;
+    }
+
     public IReadOnlyList<RegistryValueData> GetValues(RegistryPath path, RegistryViewKind view)
     {
         using var key = RegistryHandles.OpenExisting(path, view, writable: false);

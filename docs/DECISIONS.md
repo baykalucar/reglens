@@ -205,3 +205,11 @@ so verified knowledge is never overridden.
 The token rule of `SensitiveDataRedactor` redacted readable URL paths (documentation links became
 `https://learn.microsoft.<token>`). Runs made of at least three short word segments joined by separators are now
 kept; random base64/hex runs (long segments, or segments mixing letters with several digits) are still redacted.
+
+## D29. Large keys list names first
+Deciding whether a child shows an expander needs one open and `RegQueryInfoKey` per child. For `HKCR\CLSID`
+(about 13,000 children, a merged view) that takes 1.2-3.9 s, against 0.1-0.25 s for names alone; opening children
+relative to a parent handle (`IRegistryReader.GetSubKeyInfos`) was measured and is not faster, because the cost is
+the per-child open in the kernel. Keys with more than 1,000 subkeys are therefore shown with every child expandable,
+and a background query removes expanders from children without subkeys. Children the user has already expanded and
+results for a reloaded key are left alone. Smaller keys keep the exact listing in one step.

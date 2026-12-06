@@ -477,6 +477,38 @@ var ui = new Thread(() =>
             && System.Windows.Automation.AutomationProperties.GetItemStatus(HeaderOf("TypeColumn")) == "Sorted descending");
         vm.SortCommand.Execute("Name");
 
+        // Large keys: children are listed by name first and their expanders corrected in the background.
+        using (var large = Registry.CurrentUser.CreateSubKey(sub + @"\Large"))
+        {
+            for (var i = 0; i <= 1000; i++) large.CreateSubKey("Child" + i.ToString("D4")).Dispose();
+            large.CreateSubKey(@"Child0500\Inner").Dispose();
+        }
+        await vm.NavigateToTextAsync(pathArg + @"\Large");
+        await Task.Delay(500);
+        var largeNode = vm.SelectedNode!;
+        largeNode.IsExpanded = true;
+        await largeNode.EnsureLoadedAsync();
+        Check("large key lists all children", largeNode.Children.Count == 1001);
+        await largeNode.ResolvingTask;
+        Check("large key: leaf children lose their expander", largeNode.FindChild("Child0001")!.Children.Count == 0);
+        Check("large key: child with subkeys keeps its expander", largeNode.FindChild("Child0500")!.Children.Count == 1);
+        main.UpdateLayout();
+        static IEnumerable<DependencyObject> VisualDescendants(DependencyObject d)
+        {
+            for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(d); i++)
+            {
+                var c = System.Windows.Media.VisualTreeHelper.GetChild(d, i);
+                yield return c;
+                foreach (var x in VisualDescendants(c)) yield return x;
+            }
+        }
+        var expander = VisualDescendants(main).OfType<System.Windows.Controls.Primitives.ToggleButton>().FirstOrDefault(t => t.Name == "Expander" && t.IsChecked == true);
+        Check("tree expander has an accessible name", expander is not null
+            && System.Windows.Automation.AutomationProperties.GetName(expander) == "Collapse");
+        largeNode.IsExpanded = false;
+        await vm.NavigateToTextAsync(pathArg);
+        await Task.Delay(500);
+
         await vm.UpdateAddressSuggestionsAsync(pathArg + @"\su");
         Log("SUGGESTIONS: " + string.Join(", ", vm.AddressSuggestions));
         Check("address bar suggests subkeys", vm.AddressSuggestionsOpen && vm.AddressSuggestions.Contains(pathArg + @"\Sub"));

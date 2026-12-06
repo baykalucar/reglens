@@ -45,6 +45,23 @@ public sealed class RegistryIntegrationTests : IDisposable
     }
 
     [Fact]
+    public void Subkey_infos_match_per_child_queries()
+    {
+        _writer.CreateKey(_root.Append("Leaf"), View);
+        _writer.CreateKey(_root.Append("Branch").Append("Inner"), View);
+        _writer.SetValue(_root.Append("Branch"), RegistryValueData.FromString("v", "x"), View);
+
+        var infos = _reader.GetSubKeyInfos(_root, View).ToDictionary(i => i.Name, i => i.Info);
+        Assert.Equal(["Branch", "Leaf"], infos.Keys.Order());
+        Assert.Equal(_reader.GetKeyInfo(_root.Append("Branch"), View), infos["Branch"]);
+        Assert.Equal(_reader.GetKeyInfo(_root.Append("Leaf"), View), infos["Leaf"]);
+        Assert.Equal(1, infos["Branch"].SubKeyCount);
+        Assert.Equal(1, infos["Branch"].ValueCount);
+        Assert.Equal(0, infos["Leaf"].SubKeyCount);
+        Assert.Throws<RegistryOperationException>(() => _reader.GetSubKeyInfos(_root.Append("Missing"), View));
+    }
+
+    [Fact]
     public void Reads_and_writes_every_value_type_with_exact_bytes()
     {
         var values = new[]

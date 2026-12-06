@@ -12,6 +12,23 @@ public interface IRegistryReader
     /// <summary>Returns subkey names. Throws <see cref="RegistryOperationException"/> on failure.</summary>
     IReadOnlyList<string> GetSubKeyNames(RegistryPath path, RegistryViewKind view);
 
+    /// <summary>
+    /// Returns each subkey with its key information (subkey count, access). Implementations should open the parent
+    /// once; the default queries every child by its full path. Throws <see cref="RegistryOperationException"/> when
+    /// the parent cannot be read.
+    /// </summary>
+    IReadOnlyList<RegistrySubKeyInfo> GetSubKeyInfos(RegistryPath path, RegistryViewKind view, CancellationToken cancellationToken = default)
+    {
+        var names = GetSubKeyNames(path, view);
+        var result = new List<RegistrySubKeyInfo>(names.Count);
+        foreach (var name in names)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            result.Add(new RegistrySubKeyInfo(name, GetKeyInfo(path.Append(name), view)));
+        }
+        return result;
+    }
+
     /// <summary>Returns all values with raw type and bytes. Throws <see cref="RegistryOperationException"/> on failure.</summary>
     IReadOnlyList<RegistryValueData> GetValues(RegistryPath path, RegistryViewKind view);
 

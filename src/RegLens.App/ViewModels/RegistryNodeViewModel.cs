@@ -12,6 +12,8 @@ public sealed class RegistryNodeViewModel : ObservableObject
     private static readonly ObservableCollection<RegistryNodeViewModel> NoChildren = [];
 
     private readonly Func<RegistryNodeViewModel, Task<IReadOnlyList<KeyChild>>>? _loader;
+    private readonly Func<RegistryNodeViewModel, Task<IReadOnlyList<KeyChild>>>? _resolver;
+    private int _loadVersion;
     private ObservableCollection<RegistryNodeViewModel> _children;
     private Task? _loading;
     private bool _isExpanded;
@@ -21,21 +23,29 @@ public sealed class RegistryNodeViewModel : ObservableObject
     private string _name;
 
     private RegistryNodeViewModel(string name, RegistryPath? path, RegistryNodeViewModel? parent, bool hasChildren,
-        Func<RegistryNodeViewModel, Task<IReadOnlyList<KeyChild>>>? loader)
+        Func<RegistryNodeViewModel, Task<IReadOnlyList<KeyChild>>>? loader,
+        Func<RegistryNodeViewModel, Task<IReadOnlyList<KeyChild>>>? resolver = null)
     {
         _name = name;
         Path = path;
         Parent = parent;
         _loader = loader;
+        _resolver = resolver;
         _children = hasChildren ? [CreatePlaceholder(this)] : NoChildren;
     }
 
-    public static RegistryNodeViewModel CreateComputer(string label, Func<RegistryNodeViewModel, Task<IReadOnlyList<KeyChild>>> loader)
+    /// <param name="loader">Lists a node's children.</param>
+    /// <param name="resolver">
+    /// Optional: queries the children of a node whose listing returned unresolved children (large keys), so their
+    /// expanders can be corrected in the background.
+    /// </param>
+    public static RegistryNodeViewModel CreateComputer(string label, Func<RegistryNodeViewModel, Task<IReadOnlyList<KeyChild>>> loader,
+        Func<RegistryNodeViewModel, Task<IReadOnlyList<KeyChild>>>? resolver = null)
     {
-        var computer = new RegistryNodeViewModel(label, null, null, false, loader);
+        var computer = new RegistryNodeViewModel(label, null, null, false, loader, resolver);
         var hives = new ObservableCollection<RegistryNodeViewModel>();
         foreach (var hive in RegistryHiveInfo.All)
-            hives.Add(new RegistryNodeViewModel(hive.FullName(), RegistryPath.Root(hive), computer, true, loader));
+            hives.Add(new RegistryNodeViewModel(hive.FullName(), RegistryPath.Root(hive), computer, true, loader, resolver));
         computer._children = hives;
         computer.IsLoaded = true;
         return computer;
@@ -109,13 +119,16 @@ public sealed class RegistryNodeViewModel : ObservableObject
 
     private async Task LoadAsync()
     {
+        var version = ++_loadVersion;
+        var unresolved = false;
         try
         {
             var children = await _loader!(this);
             var list = new ObservableCollection<RegistryNodeViewModel>();
             foreach (var child in children)
             {
-                list.Add(new RegistryNodeViewModel(child.Name, Path!.Append(child.Name), this, child.HasChildren, _loader) { AccessDenied = child.AccessDenied });
+                list.Add(new RegistryNodeViewModel(child.Name, Path!.Append(child.Name), this, child.HasChildren, _loader, _resolver) { AccessDenied = child.AccessDenied });
+                unresolved |= !child.Resolved;
             }
             Children = list.Count == 0 ? NoChildren : list;
             Error = null;
@@ -132,6 +145,35 @@ public sealed class RegistryNodeViewModel : ObservableObject
             _loading = null;
             OnPropertyChanged(nameof(Icon));
             OnPropertyChanged(nameof(AutomationName));
+        }
+        if (unresolved && _resolver is not null) _resolving = ResolveChildrenAsync(version);
+    }
+
+    private Task? _resolving;
+
+    /// <summary>Completes when the background check of a large key's children has finished (for tests).</summary>
+    public Task ResolvingTask => _resolving ?? Task.CompletedTask;
+
+    /// <summary>Corrects the expanders of children listed without checking for subkeys. Stale results are ignored.</summary>
+    private async Task ResolveChildrenAsync(int version)
+    {
+        IReadOnlyList<KeyChild> resolved;
+        try
+        {
+            resolved = await _resolver!(this);
+        }
+        catch (Exception ex) when (ex is RegistryOperationException or OperationCanceledException)
+        {
+            return; // Children keep their expanders; expanding one shows its actual state or error.
+        }
+        if (version != _loadVersion) return;
+        var byName = resolved.ToDictionary(c => c.Name, StringComparer.OrdinalIgnoreCase);
+        foreach (var child in Children)
+        {
+            if (child.IsLoaded || child._loading is not null || !byName.TryGetValue(child.Name, out var info)) continue;
+            child.AccessDenied = info.AccessDenied;
+            if (!info.HasChildren) child.Children = NoChildren;
+            child.OnPropertyChanged(nameof(AutomationName));
         }
     }
 

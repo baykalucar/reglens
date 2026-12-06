@@ -626,6 +626,7 @@
         <Setter Property="Width" Value="16" />
         <Setter Property="Height" Value="16" />
         <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}" />
+        <Setter Property="AutomationProperties.Name" Value="Expand" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
@@ -643,6 +644,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="AutomationProperties.Name" Value="Collapse" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style TargetType="TreeView">

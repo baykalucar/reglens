@@ -20,6 +20,14 @@ Update this list as work completes. The first unchecked item is the next task.
 11. [x] Navigation polish: address bar autocomplete for subkeys, Favorites folders and an Organize Favorites dialog,
        sort indicators in column headers.
 
+## Follow-up improvements (from KNOWN_ISSUES)
+
+16. [x] OpenAI-compatible providers: Azure resource addresses, structured-output fallback, `max_completion_tokens`.
+17. [x] Tree: accessible expander names; large keys list names first and resolve expanders in the background.
+18. [ ] Administrative templates: re-index dependent templates when a file that declares shared categories or
+        "supported on" definitions changes.
+19. [ ] Installer: install folder selection dialog (WixUI_InstallDir without a license page).
+
 ## Remaining (needs an interactive desktop, credentials or a certificate)
 
 12. [ ] Manual desktop pass (docs/TESTING.md "Manual checks"): menus and accelerators, light/dark/high-contrast at

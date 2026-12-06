@@ -179,3 +179,6 @@ public sealed class RegistryOperationException : Exception
 
 /// <summary>Metadata of an open key.</summary>
 public sealed record RegistryKeyInfo(bool Exists, bool AccessDenied, int SubKeyCount, int ValueCount, DateTimeOffset? LastWriteTimeUtc);
+
+/// <summary>A subkey name with its key information.</summary>
+public sealed record RegistrySubKeyInfo(string Name, RegistryKeyInfo Info);

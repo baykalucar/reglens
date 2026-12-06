@@ -334,7 +334,8 @@ public sealed partial class MainViewModel : ObservableObject
 
     private RegistryNodeViewModel CreateComputer()
     {
-        var computer = RegistryNodeViewModel.CreateComputer(ComputerLabel, node => _browser.GetChildrenAsync(node.Path!, _view));
+        var computer = RegistryNodeViewModel.CreateComputer(ComputerLabel, node => _browser.GetChildrenAsync(node.Path!, _view),
+            node => _browser.ResolveChildrenAsync(node.Path!, _view));
         computer.IsExpanded = true;
         return computer;
     }
