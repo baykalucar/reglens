@@ -4220,6 +4220,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Report _Undescribed Entries....
+        /// </summary>
+        public static string ReportUndescribedEntriesEllipsis {
+            get {
+                return ResourceManager.GetString("ReportUndescribedEntriesEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Requests per _day:.
         /// </summary>
         public static string RequestsPerDayColon {
@@ -5543,6 +5552,343 @@ namespace RegLens.App.Resources {
         public static string UncertaintyLineFormat {
             get {
                 return ResourceManager.GetString("UncertaintyLineFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check _All.
+        /// </summary>
+        public static string UndescribedCheckAll {
+            get {
+                return ResourceManager.GetString("UndescribedCheckAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} checked.
+        /// </summary>
+        public static string UndescribedCheckedFormat {
+            get {
+                return ResourceManager.GetString("UndescribedCheckedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Research {0} entries with {1}? Each entry is a separate request.
+        ///
+        ///Only the path, the value name and type, the Windows version and documentation about the nearest documented parent are sent. Current data is never sent, and personal identifiers are removed. The request for any entry is shown when you select it.
+        ///
+        ///Requests used today: {2} of {3}..
+        /// </summary>
+        public static string UndescribedConfirmFormat {
+            get {
+                return ResourceManager.GetString("UndescribedConfirmFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Context.
+        /// </summary>
+        public static string UndescribedContextHeader {
+            get {
+                return ResourceManager.GetString("UndescribedContextHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CSV files (*.csv)|*.csv|All files (*.*)|*.*.
+        /// </summary>
+        public static string UndescribedCsvFilter {
+            get {
+                return ResourceManager.GetString("UndescribedCsvFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Depth.
+        /// </summary>
+        public static string UndescribedDepth {
+            get {
+                return ResourceManager.GetString("UndescribedDepth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Depth:.
+        /// </summary>
+        public static string UndescribedDepthColon {
+            get {
+                return ResourceManager.GetString("UndescribedDepthColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} undescribed entries under {1} ({2} keys read)..
+        /// </summary>
+        public static string UndescribedDoneFormat {
+            get {
+                return ResourceManager.GetString("UndescribedDoneFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undescribed Entries.
+        /// </summary>
+        public static string UndescribedEntries {
+            get {
+                return ResourceManager.GetString("UndescribedEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Export CSV....
+        /// </summary>
+        public static string UndescribedExportCsv {
+            get {
+                return ResourceManager.GetString("UndescribedExportCsv", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export Undescribed Entries.
+        /// </summary>
+        public static string UndescribedExportCsvTitle {
+            get {
+                return ResourceManager.GetString("UndescribedExportCsvTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exported {0} entries to {1}..
+        /// </summary>
+        public static string UndescribedExportedFormat {
+            get {
+                return ResourceManager.GetString("UndescribedExportedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include in research.
+        /// </summary>
+        public static string UndescribedIncludeInResearch {
+            get {
+                return ResourceManager.GetString("UndescribedIncludeInResearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include _subkeys.
+        /// </summary>
+        public static string UndescribedIncludeSubkeys {
+            get {
+                return ResourceManager.GetString("UndescribedIncludeSubkeys", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include _values.
+        /// </summary>
+        public static string UndescribedIncludeValues {
+            get {
+                return ResourceManager.GetString("UndescribedIncludeValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lists the keys and values under the selected key that no knowledge describes. Nothing is sent anywhere until you research checked entries..
+        /// </summary>
+        public static string UndescribedIntro {
+            get {
+                return ResourceManager.GetString("UndescribedIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a key in the main window first..
+        /// </summary>
+        public static string UndescribedNoKeySelected {
+            get {
+                return ResourceManager.GetString("UndescribedNoKeySelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Re_quest that would be sent for the selected entry:.
+        /// </summary>
+        public static string UndescribedRequestPreview {
+            get {
+                return ResourceManager.GetString("UndescribedRequestPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Research _Checked....
+        /// </summary>
+        public static string UndescribedResearchChecked {
+            get {
+                return ResourceManager.GetString("UndescribedResearchChecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Research finished: {0} described, {1} not described, {2} failed..
+        /// </summary>
+        public static string UndescribedResearchDoneFormat {
+            get {
+                return ResourceManager.GetString("UndescribedResearchDoneFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Researching {0} of {1}: {2}.
+        /// </summary>
+        public static string UndescribedResearchingFormat {
+            get {
+                return ResourceManager.GetString("UndescribedResearchingFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Report.
+        /// </summary>
+        public static string UndescribedScan {
+            get {
+                return ResourceManager.GetString("UndescribedScan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading... {0} keys, {1} undescribed. {2}.
+        /// </summary>
+        public static string UndescribedScanningFormat {
+            get {
+                return ResourceManager.GetString("UndescribedScanningFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an entry to see the exact request that would be sent for it..
+        /// </summary>
+        public static string UndescribedSelectEntryToPreview {
+            get {
+                return ResourceManager.GetString("UndescribedSelectEntryToPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start key: {0}.
+        /// </summary>
+        public static string UndescribedStartKeyFormat {
+            get {
+                return ResourceManager.GetString("UndescribedStartKeyFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelled.
+        /// </summary>
+        public static string UndescribedStatusCancelled {
+            get {
+                return ResourceManager.GetString("UndescribedStatusCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Described (AI Inferred).
+        /// </summary>
+        public static string UndescribedStatusDescribed {
+            get {
+                return ResourceManager.GetString("UndescribedStatusDescribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed: {0}.
+        /// </summary>
+        public static string UndescribedStatusFailedFormat {
+            get {
+                return ResourceManager.GetString("UndescribedStatusFailedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not described.
+        /// </summary>
+        public static string UndescribedStatusNotDescribed {
+            get {
+                return ResourceManager.GetString("UndescribedStatusNotDescribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The model does not know this entry.
+        /// </summary>
+        public static string UndescribedStatusNotRecognized {
+            get {
+                return ResourceManager.GetString("UndescribedStatusNotRecognized", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Answer not stored (path identifies this computer).
+        /// </summary>
+        public static string UndescribedStatusNotStored {
+            get {
+                return ResourceManager.GetString("UndescribedStatusNotStored", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Researching....
+        /// </summary>
+        public static string UndescribedStatusResearching {
+            get {
+                return ResourceManager.GetString("UndescribedStatusResearching", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting.
+        /// </summary>
+        public static string UndescribedStatusWaiting {
+            get {
+                return ResourceManager.GetString("UndescribedStatusWaiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped. {0} undescribed entries so far..
+        /// </summary>
+        public static string UndescribedStoppedFormat {
+            get {
+                return ResourceManager.GetString("UndescribedStoppedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At most {0} entries can be researched at once; {1} are checked. Uncheck some entries and try again..
+        /// </summary>
+        public static string UndescribedTooManyFormat {
+            get {
+                return ResourceManager.GetString("UndescribedTooManyFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped at {0} entries. Lower the depth or start from a narrower key..
+        /// </summary>
+        public static string UndescribedTruncatedFormat {
+            get {
+                return ResourceManager.GetString("UndescribedTruncatedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to U_ncheck All.
+        /// </summary>
+        public static string UndescribedUncheckAll {
+            get {
+                return ResourceManager.GetString("UndescribedUncheckAll", resourceCulture);
             }
         }
         

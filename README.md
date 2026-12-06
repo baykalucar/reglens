@@ -31,7 +31,8 @@ without a network connection.
 - **AI research on demand** (optional, off by default): "Research this entry" asks a configured provider
   (Anthropic, or any OpenAI-compatible endpoint including local models) about an entry. The exact request is shown
   first, personal identifiers are removed, and current value data is only sent if you include it. Answers are
-  validated, stored as *AI Inferred* and reused; they never replace verified knowledge. API keys are kept in Windows
+  validated, stored as *AI Inferred* and reused. Tools > Report Undescribed Entries lists the keys and values under
+  a key that have no description, exports the list as CSV, and researches only the entries you check; they never replace verified knowledge. API keys are kept in Windows
   Credential Manager.
 - **Privacy**: no telemetry; logs never contain registry values, credentials or API keys.
 

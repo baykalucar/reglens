@@ -255,3 +255,16 @@ prompts must stay English for consistent model behaviour and validation, so the 
 texts through `NeutralLanguage.Use`, which selects the neutral resources for the calling thread. Tests pin the UI
 culture to English and check from source that every XAML key exists, that every translation has exactly the English
 keys with the same placeholders, access keys and surrounding whitespace, and that views contain no literal text.
+
+## D34. Reporting undescribed entries and researching the checked ones
+There is no automatic "describe everything": most registry keys are undocumented application data, AI is only called
+on an explicit, previewed request, and unknown must stay unknown. Instead, Tools > Report Undescribed Entries lists
+the keys and values under the selected key for which the resolver finds no knowledge (inherited parent context does
+not count as a description). The scan reads names and types only, walks at most a chosen depth (default 3) and stops
+at 2,000 entries; the default value is left out because it is described with its key. The list can be exported as CSV.
+The user checks entries and chooses Research Checked: one confirmation states the count, provider, what is sent and
+today's usage, and the exact request of any entry is visible by selecting it. Each entry is a separate request through
+the existing enrichment service, so redaction, validation, AI Inferred storage, daily and monthly limits all apply
+unchanged; current data is never sent in a batch. At most 50 entries per batch; the batch stops at the first limit,
+configuration, authentication or rate-limit failure instead of repeating it. The scanner lives in RegLens.Knowledge
+(reader and resolver interfaces only) so it is unit-tested with an in-memory registry.

@@ -301,6 +301,32 @@ var ui = new Thread(() =>
         await WaitFor(() => vm.SelectedValue?.ValueName == "Mode2", "go to selects the found value");
         find.Close();
 
+        // n2. Undescribed entries report: lists the test key's content, previews a request, sends nothing.
+        await vm.NavigateToTextAsync(pathArg);
+        await Task.Delay(800);
+        Expect<RegLens.App.Views.UndescribedReportWindow>(_ => { });
+        vm.ReportUndescribedCommand.Execute(null);
+        await Task.Delay(1000);
+        var report = app.Windows.OfType<RegLens.App.Views.UndescribedReportWindow>().Single();
+        var uvm = (UndescribedReportViewModel)report.DataContext;
+        uvm.ScanCommand.Execute(null);
+        await Task.Delay(300);
+        for (var i = 0; i < 100 && uvm.IsBusy; i++) await Task.Delay(100);
+        Log("REPORT: " + uvm.Status + " -> " + string.Join("; ", uvm.Rows.Take(8).Select(r => $"{r.KeyPath.Split('\\')[^1]} {r.ValueName} {r.TypeText} {r.StatusText}")));
+        Check("report lists undescribed subkeys and values", uvm.Rows.Any(r => r.KeyPath.EndsWith(@"\Sub") && r.ValueName.Length == 0) && uvm.Rows.Any(r => r.ValueName == "Mode2"));
+        Check("report reaches nested keys", uvm.Rows.Any(r => r.KeyPath.EndsWith(@"Sub\Deeper")));
+        Check("nothing checked and nothing researched yet", uvm.CheckedCount == 0 && !uvm.ResearchCommand.CanExecute(null));
+        uvm.SelectedRow = uvm.Rows.First(r => r.ValueName == "Mode2");
+        Log("REPORT PREVIEW: " + uvm.PreviewText.Replace("\n", " / "));
+        Check("selected entry shows its exact request without current data", uvm.PreviewText.Contains("Mode2") && !uvm.PreviewText.Contains("changed elsewhere"));
+        uvm.SelectedRow.IsChecked = true;
+        Check("checking an entry enables research", uvm.CheckedCount == 1 && uvm.ResearchCommand.CanExecute(null));
+        var csv = UndescribedReportViewModel.BuildCsv(uvm.Rows.ToList()).Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        Check("CSV has a header and one line per entry", csv.Length == uvm.Rows.Count + 1 && csv[0].StartsWith("Key,Value,Type"));
+        uvm.GoToCommand.Execute(null);
+        await WaitFor(() => vm.SelectedValue?.ValueName == "Mode2", "report go to selects the value");
+        report.Close();
+
         // o. Knowledge search: words, not names, find the entry; Go to opens it.
         Expect<RegLens.App.Views.KnowledgeSearchWindow>(_ => { });
         vm.SearchKnowledgeCommand.Execute(null);

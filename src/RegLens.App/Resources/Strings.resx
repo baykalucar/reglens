@@ -726,4 +726,46 @@ Warning: </value></data>
   <data name="ValuePattern" xml:space="preserve"><value>Value pattern</value></data>
   <data name="ReadOnly" xml:space="preserve"><value>Read-only</value></data>
   <data name="RegistryViewStatusFormat" xml:space="preserve"><value>{0} view</value></data>
+  <data name="ReportUndescribedEntriesEllipsis" xml:space="preserve"><value>Report _Undescribed Entries...</value></data>
+  <data name="UndescribedEntries" xml:space="preserve"><value>Undescribed Entries</value></data>
+  <data name="UndescribedIntro" xml:space="preserve"><value>Lists the keys and values under the selected key that no knowledge describes. Nothing is sent anywhere until you research checked entries.</value></data>
+  <data name="UndescribedStartKeyFormat" xml:space="preserve"><value>Start key: {0}</value></data>
+  <data name="UndescribedNoKeySelected" xml:space="preserve"><value>Select a key in the main window first.</value></data>
+  <data name="UndescribedIncludeSubkeys" xml:space="preserve"><value>Include _subkeys</value></data>
+  <data name="UndescribedIncludeValues" xml:space="preserve"><value>Include _values</value></data>
+  <data name="UndescribedDepthColon" xml:space="preserve"><value>_Depth:</value></data>
+  <data name="UndescribedDepth" xml:space="preserve"><value>Depth</value></data>
+  <data name="UndescribedScan" xml:space="preserve"><value>_Report</value></data>
+  <data name="UndescribedCheckAll" xml:space="preserve"><value>Check _All</value></data>
+  <data name="UndescribedUncheckAll" xml:space="preserve"><value>U_ncheck All</value></data>
+  <data name="UndescribedExportCsv" xml:space="preserve"><value>_Export CSV...</value></data>
+  <data name="UndescribedExportCsvTitle" xml:space="preserve"><value>Export Undescribed Entries</value></data>
+  <data name="UndescribedCsvFilter" xml:space="preserve"><value>CSV files (*.csv)|*.csv|All files (*.*)|*.*</value></data>
+  <data name="UndescribedExportedFormat" xml:space="preserve"><value>Exported {0} entries to {1}.</value></data>
+  <data name="UndescribedResearchChecked" xml:space="preserve"><value>Research _Checked...</value></data>
+  <data name="UndescribedCheckedFormat" xml:space="preserve"><value>{0} of {1} checked</value></data>
+  <data name="UndescribedIncludeInResearch" xml:space="preserve"><value>Include in research</value></data>
+  <data name="UndescribedContextHeader" xml:space="preserve"><value>Context</value></data>
+  <data name="UndescribedRequestPreview" xml:space="preserve"><value>Re_quest that would be sent for the selected entry:</value></data>
+  <data name="UndescribedSelectEntryToPreview" xml:space="preserve"><value>Select an entry to see the exact request that would be sent for it.</value></data>
+  <data name="UndescribedScanningFormat" xml:space="preserve"><value>Reading... {0} keys, {1} undescribed. {2}</value></data>
+  <data name="UndescribedDoneFormat" xml:space="preserve"><value>{0} undescribed entries under {1} ({2} keys read).</value></data>
+  <data name="UndescribedTruncatedFormat" xml:space="preserve"><value>Stopped at {0} entries. Lower the depth or start from a narrower key.</value></data>
+  <data name="UndescribedStoppedFormat" xml:space="preserve"><value>Stopped. {0} undescribed entries so far.</value></data>
+  <data name="UndescribedTooManyFormat" xml:space="preserve"><value>At most {0} entries can be researched at once; {1} are checked. Uncheck some entries and try again.</value></data>
+  <data name="UndescribedConfirmFormat" xml:space="preserve"><value>Research {0} entries with {1}? Each entry is a separate request.
+
+Only the path, the value name and type, the Windows version and documentation about the nearest documented parent are sent. Current data is never sent, and personal identifiers are removed. The request for any entry is shown when you select it.
+
+Requests used today: {2} of {3}.</value></data>
+  <data name="UndescribedResearchingFormat" xml:space="preserve"><value>Researching {0} of {1}: {2}</value></data>
+  <data name="UndescribedResearchDoneFormat" xml:space="preserve"><value>Research finished: {0} described, {1} not described, {2} failed.</value></data>
+  <data name="UndescribedStatusNotDescribed" xml:space="preserve"><value>Not described</value></data>
+  <data name="UndescribedStatusWaiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="UndescribedStatusResearching" xml:space="preserve"><value>Researching...</value></data>
+  <data name="UndescribedStatusDescribed" xml:space="preserve"><value>Described (AI Inferred)</value></data>
+  <data name="UndescribedStatusNotStored" xml:space="preserve"><value>Answer not stored (path identifies this computer)</value></data>
+  <data name="UndescribedStatusNotRecognized" xml:space="preserve"><value>The model does not know this entry</value></data>
+  <data name="UndescribedStatusFailedFormat" xml:space="preserve"><value>Failed: {0}</value></data>
+  <data name="UndescribedStatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
 </root>

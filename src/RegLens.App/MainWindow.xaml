@@ -89,6 +89,7 @@
             </MenuItem>
             <MenuItem Header="{l:Loc Tools}">
                 <MenuItem Header="{l:Loc ResearchThisEntryEllipsis}" Command="{Binding ResearchCommand}" />
+                <MenuItem Header="{l:Loc ReportUndescribedEntriesEllipsis}" Command="{Binding ReportUndescribedCommand}" />
                 <MenuItem Header="{l:Loc AIProviderSettingsEllipsis}" Command="{Binding AiSettingsCommand}" />
                 <Separator />
                 <MenuItem Header="{l:Loc UpdateAdministrativeTemplateKnowledge}" Command="{Binding UpdateTemplatesCommand}" />
@@ -232,6 +233,7 @@
                             <Separator />
                             <MenuItem Header="{l:Loc ExportEllipsis}" Command="{Binding ExportKeyCommand}" />
                             <MenuItem Header="{l:Loc AddToFavoritesEllipsis}" Command="{Binding AddFavoriteCommand}" />
+                            <MenuItem Header="{l:Loc ReportUndescribedEntriesEllipsis}" Command="{Binding ReportUndescribedCommand}" />
                             <Separator />
                             <MenuItem Header="{l:Loc Refresh}" InputGestureText="F5" Command="{Binding RefreshCommand}" />
                         </ContextMenu>

@@ -4,6 +4,7 @@ using System.Windows.Input;
 using RegLens.App.Infrastructure;
 using RegLens.App.Views;
 using RegLens.Core.Registry;
+using RegLens.Knowledge;
 using RegLens.Registry;
 
 namespace RegLens.App.ViewModels;
@@ -20,6 +21,13 @@ public sealed partial class MainViewModel
 
     public ICommand FindCommand => _findCommand ??= new RelayCommand(() => _dialogs.ShowToolWindow(() =>
         new FindWindow(new FindViewModel(_search, () => _selectedNode?.Path, () => _view, GoToFromToolAsync))));
+
+    private ICommand? _reportUndescribedCommand;
+
+    /// <summary>Lists entries under the selected key that no knowledge describes; researching them is a separate, approved step.</summary>
+    public ICommand ReportUndescribedCommand => _reportUndescribedCommand ??= new RelayCommand(() => _dialogs.ShowToolWindow(() =>
+        new UndescribedReportWindow(new UndescribedReportViewModel(new UndescribedEntryScanner(_reader, _resolver), _ai, _dialogs,
+            () => _selectedNode?.Path, () => _view, GoToFromToolAsync, ReloadAfterKnowledgeChangeAsync))));
 
     public ICommand SearchKnowledgeCommand => _searchKnowledgeCommand ??= new RelayCommand(() => _dialogs.ShowToolWindow(() =>
         new KnowledgeSearchWindow(new KnowledgeSearchViewModel(_knowledge, GoToKnowledgeEntryAsync))));

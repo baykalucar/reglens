@@ -16,7 +16,7 @@ dotnet test RegLens.sln
 | `tests/RegLens.Tests` | Unit tests without registry access. Core: paths, value data and formatting, value editing and parsing, `.reg` parsing and writing, risk classification, redaction, verification rules. Knowledge: patterns, aliases, resolver ranking and parent context, value interpretation, constraints, packages (integrity, rejection, conflicts), `.reg` analysis. Documentation: ADMX/ADML parsing and incremental ingestion from generated templates. Persistence: migrations, FTS search, revisions, corruption recovery, user data. AI: request building and redaction, response schema and parser (URL filtering, status, rejection of invalid answers), limits, deduplication, both providers against HTTP stubs. |
 | `tests/RegLens.Integration.Tests` | Real Win32 registry reads and writes through `RegistryChangeService` under the test key: every value type round trip, create/rename/delete of values and keys, backups, verification, undo, undo conflicts after concurrent changes, permissions restored by undo of a key deletion, read-only refusal, search. Each test asserts its key is inside the test namespace before writing. |
 
-Current result: 253 tests (239 unit, 14 integration), all passing. Tests use the English resources whatever the
+Current result: 258 tests (244 unit, 14 integration), all passing. Tests use the English resources whatever the
 language of the computer (`TestCulture` module initializers); `LocalizationTests` checks the resource files of every
 project from source, and `ResearchTests` checks that prompts stay English when the interface is Turkish.
 
@@ -34,10 +34,10 @@ dotnet build tests/UiHarness/WorkflowHarness.cs
 <harness exe> --data=<folder> --path=HKCU\Software\RegLensTests\<new guid> --log=<log file>
 ```
 
-The log lists `PASS`/`FAIL` lines and ends with `ALL PASSED`. Coverage (77 checks): value editing for every editor
+The log lists `PASS`/`FAIL` lines and ends with `ALL PASSED`. Coverage (86 checks): value editing for every editor
 and validation, hexadecimal/decimal switching, preview cancel, new/rename/delete of values and keys, acknowledgement
 for key deletion, subtree backup and undo, undo refusal after a concurrent change, change history, read-only
-enforcement, Find, Knowledge Search, the registry file viewer and import, Credential Manager round trip with a
+enforcement, Find, the undescribed entries report (listing, request preview without data, CSV, Go to), Knowledge Search, the registry file viewer and import, Credential Manager round trip with a
 temporary `RegLens/Test/<guid>` target, AI research against a loopback stub provider (request preview, send, stored
 as AI Inferred and shown in the Inspector), Settings (validation, deleting AI knowledge, text size applied and saved, persistence), and navigation
 (column sort indicators and their accessible state, address bar suggestions for subkeys and root keys, Organize

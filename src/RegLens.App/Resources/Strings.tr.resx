@@ -726,4 +726,46 @@ Uyarı: </value></data>
   <data name="ValuePattern" xml:space="preserve"><value>Değer deseni</value></data>
   <data name="ReadOnly" xml:space="preserve"><value>Salt okunur</value></data>
   <data name="RegistryViewStatusFormat" xml:space="preserve"><value>{0} görünümü</value></data>
+  <data name="ReportUndescribedEntriesEllipsis" xml:space="preserve"><value>Açıklaması _Olmayanları Raporla...</value></data>
+  <data name="UndescribedEntries" xml:space="preserve"><value>Açıklaması Olmayan Girdiler</value></data>
+  <data name="UndescribedIntro" xml:space="preserve"><value>Seçili anahtarın altında hiçbir bilginin açıklamadığı anahtarları ve değerleri listeler. İşaretlediğiniz girdileri araştırana kadar hiçbir yere bir şey gönderilmez.</value></data>
+  <data name="UndescribedStartKeyFormat" xml:space="preserve"><value>Başlangıç anahtarı: {0}</value></data>
+  <data name="UndescribedNoKeySelected" xml:space="preserve"><value>Önce ana pencerede bir anahtar seçin.</value></data>
+  <data name="UndescribedIncludeSubkeys" xml:space="preserve"><value>Alt anahtarları da_hil et</value></data>
+  <data name="UndescribedIncludeValues" xml:space="preserve"><value>_Değerleri dahil et</value></data>
+  <data name="UndescribedDepthColon" xml:space="preserve"><value>Deri_nlik:</value></data>
+  <data name="UndescribedDepth" xml:space="preserve"><value>Derinlik</value></data>
+  <data name="UndescribedScan" xml:space="preserve"><value>_Raporla</value></data>
+  <data name="UndescribedCheckAll" xml:space="preserve"><value>_Tümünü İşaretle</value></data>
+  <data name="UndescribedUncheckAll" xml:space="preserve"><value>İşaretleri _Kaldır</value></data>
+  <data name="UndescribedExportCsv" xml:space="preserve"><value>CSV Olarak _Dışarı Aktar...</value></data>
+  <data name="UndescribedExportCsvTitle" xml:space="preserve"><value>Açıklaması Olmayan Girdileri Dışarı Aktar</value></data>
+  <data name="UndescribedCsvFilter" xml:space="preserve"><value>CSV dosyaları (*.csv)|*.csv|Tüm dosyalar (*.*)|*.*</value></data>
+  <data name="UndescribedExportedFormat" xml:space="preserve"><value>{0} girdi {1} dosyasına aktarıldı.</value></data>
+  <data name="UndescribedResearchChecked" xml:space="preserve"><value>İşaretlileri _Araştır...</value></data>
+  <data name="UndescribedCheckedFormat" xml:space="preserve"><value>{0} / {1} işaretli</value></data>
+  <data name="UndescribedIncludeInResearch" xml:space="preserve"><value>Araştırmaya dahil et</value></data>
+  <data name="UndescribedContextHeader" xml:space="preserve"><value>Bağlam</value></data>
+  <data name="UndescribedRequestPreview" xml:space="preserve"><value>Seçili girdi için gönderilecek _istek:</value></data>
+  <data name="UndescribedSelectEntryToPreview" xml:space="preserve"><value>Gönderilecek isteğin tam metnini görmek için bir girdi seçin.</value></data>
+  <data name="UndescribedScanningFormat" xml:space="preserve"><value>Okunuyor... {0} anahtar, {1} açıklamasız. {2}</value></data>
+  <data name="UndescribedDoneFormat" xml:space="preserve"><value>{1} altında açıklaması olmayan {0} girdi ({2} anahtar okundu).</value></data>
+  <data name="UndescribedTruncatedFormat" xml:space="preserve"><value>{0} girdide durduruldu. Derinliği azaltın ya da daha dar bir anahtardan başlayın.</value></data>
+  <data name="UndescribedStoppedFormat" xml:space="preserve"><value>Durduruldu. Şu ana kadar açıklaması olmayan {0} girdi.</value></data>
+  <data name="UndescribedTooManyFormat" xml:space="preserve"><value>Tek seferde en fazla {0} girdi araştırılabilir; {1} girdi işaretli. Bazılarının işaretini kaldırıp yeniden deneyin.</value></data>
+  <data name="UndescribedConfirmFormat" xml:space="preserve"><value>{0} girdi {1} ile araştırılsın mı? Her girdi ayrı bir istektir.
+
+Yalnızca yol, değer adı ve türü, Windows sürümü ve belgelenmiş en yakın üst anahtarın açıklaması gönderilir. Geçerli veri asla gönderilmez, kişisel tanımlayıcılar çıkarılır. Herhangi bir girdinin isteği, girdiyi seçtiğinizde gösterilir.
+
+Bugün kullanılan istek: {2} / {3}.</value></data>
+  <data name="UndescribedResearchingFormat" xml:space="preserve"><value>{0} / {1} araştırılıyor: {2}</value></data>
+  <data name="UndescribedResearchDoneFormat" xml:space="preserve"><value>Araştırma bitti: {0} açıklandı, {1} açıklanamadı, {2} başarısız.</value></data>
+  <data name="UndescribedStatusNotDescribed" xml:space="preserve"><value>Açıklama yok</value></data>
+  <data name="UndescribedStatusWaiting" xml:space="preserve"><value>Bekliyor</value></data>
+  <data name="UndescribedStatusResearching" xml:space="preserve"><value>Araştırılıyor...</value></data>
+  <data name="UndescribedStatusDescribed" xml:space="preserve"><value>Açıklandı (YZ Çıkarımı)</value></data>
+  <data name="UndescribedStatusNotStored" xml:space="preserve"><value>Yanıt kaydedilmedi (yol bu bilgisayarı tanımlıyor)</value></data>
+  <data name="UndescribedStatusNotRecognized" xml:space="preserve"><value>Model bu girdiyi tanımıyor</value></data>
+  <data name="UndescribedStatusFailedFormat" xml:space="preserve"><value>Başarısız: {0}</value></data>
+  <data name="UndescribedStatusCancelled" xml:space="preserve"><value>İptal edildi</value></data>
 </root>
