@@ -258,9 +258,10 @@ public sealed partial class MainViewModel
                     "Undo")) return;
             try
             {
-                await Task.Run(() => _changes.Undo(change));
+                var result = await Task.Run(() => _changes.Undo(change));
                 _sessionChanges.RemoveAt(i);
                 StatusText = "Undone: " + change.Description;
+                if (result.Notes.Count > 0) _dialogs.ShowInfo("The change was undone. " + string.Join("\n\n", result.Notes), "Undo");
             }
             catch (RegistryOperationException ex)
             {

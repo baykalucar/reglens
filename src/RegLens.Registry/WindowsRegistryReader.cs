@@ -1,3 +1,4 @@
+using System.Security.AccessControl;
 using Microsoft.Win32;
 using RegLens.Core.Abstractions;
 using RegLens.Core.Registry;
@@ -155,13 +156,16 @@ public sealed class WindowsRegistryReader : IRegistryReader
         throw new RegistryOperationException(RegistryErrorKind.ConcurrentModification, $"The value '{name}' in {path.FullPath} kept changing while it was read.");
     }
 
-    public RegistryKeySnapshot Snapshot(RegistryPath path, RegistryViewKind view, bool recursive, int maxKeys = 50_000, CancellationToken cancellationToken = default)
+    public RegistryKeySnapshot Snapshot(RegistryPath path, RegistryViewKind view, bool recursive, int maxKeys = 50_000, CancellationToken cancellationToken = default,
+        bool includeSecurity = false)
     {
         var budget = maxKeys;
-        return SnapshotCore(path, view, recursive, ref budget, cancellationToken);
+        return SnapshotCore(path, view, recursive, includeSecurity, ref budget, cancellationToken);
     }
 
-    private RegistryKeySnapshot SnapshotCore(RegistryPath path, RegistryViewKind view, bool recursive, ref int budget, CancellationToken ct)
+    internal const AccessControlSections CapturedSecurity = AccessControlSections.Owner | AccessControlSections.Group | AccessControlSections.Access;
+
+    private RegistryKeySnapshot SnapshotCore(RegistryPath path, RegistryViewKind view, bool recursive, bool includeSecurity, ref int budget, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
         var snapshot = new RegistryKeySnapshot { Path = path.FullPath };
@@ -188,6 +192,18 @@ public sealed class WindowsRegistryReader : IRegistryReader
         {
             snapshot.Exists = true;
             snapshot.LastWriteTimeUtc = QueryInfo(key).LastWriteTimeUtc;
+            if (includeSecurity)
+            {
+                try
+                {
+                    snapshot.SecurityDescriptor = key.GetAccessControl(CapturedSecurity).GetSecurityDescriptorSddlForm(CapturedSecurity);
+                }
+                catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException or IOException)
+                {
+                    snapshot.IsComplete = false;
+                    snapshot.Problems.Add($"The permissions of {path.FullPath} could not be read.");
+                }
+            }
             try
             {
                 foreach (var name in key.GetValueNames())
@@ -224,7 +240,7 @@ public sealed class WindowsRegistryReader : IRegistryReader
                     snapshot.Problems.Add("The subtree is too large to back up completely.");
                     return snapshot;
                 }
-                var child = SnapshotCore(path.Append(sub), view, true, ref budget, ct);
+                var child = SnapshotCore(path.Append(sub), view, true, includeSecurity, ref budget, ct);
                 if (!child.IsComplete)
                 {
                     snapshot.IsComplete = false;

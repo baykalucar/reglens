@@ -14,9 +14,9 @@ dotnet test RegLens.sln
 | Project | Scope |
 |---|---|
 | `tests/RegLens.Tests` | Unit tests without registry access. Core: paths, value data and formatting, value editing and parsing, `.reg` parsing and writing, risk classification, redaction, verification rules. Knowledge: patterns, aliases, resolver ranking and parent context, value interpretation, constraints, packages (integrity, rejection, conflicts), `.reg` analysis. Documentation: ADMX/ADML parsing and incremental ingestion from generated templates. Persistence: migrations, FTS search, revisions, corruption recovery, user data. AI: request building and redaction, response schema and parser (URL filtering, status, rejection of invalid answers), limits, deduplication, both providers against HTTP stubs. |
-| `tests/RegLens.Integration.Tests` | Real Win32 registry reads and writes through `RegistryChangeService` under the test key: every value type round trip, create/rename/delete of values and keys, backups, verification, undo, undo conflicts after concurrent changes, read-only refusal, search. Each test asserts its key is inside the test namespace before writing. |
+| `tests/RegLens.Integration.Tests` | Real Win32 registry reads and writes through `RegistryChangeService` under the test key: every value type round trip, create/rename/delete of values and keys, backups, verification, undo, undo conflicts after concurrent changes, permissions restored by undo of a key deletion, read-only refusal, search. Each test asserts its key is inside the test namespace before writing. |
 
-Current result: 234 tests (221 unit, 13 integration), all passing.
+Current result: 235 tests (221 unit, 14 integration), all passing.
 
 ## UI workflow harness
 

@@ -36,7 +36,7 @@ public class RegFileAnalyzerTests
         public RegistryKeyInfo GetKeyInfo(RegistryPath path, RegistryViewKind view) => new(KeyExists(path, view), false, 0, 0, null);
         public IReadOnlyList<string> GetSubKeyNames(RegistryPath path, RegistryViewKind view) => [];
         public IReadOnlyList<RegistryValueData> GetValues(RegistryPath path, RegistryViewKind view) => Keys.TryGetValue(path.FullPath, out var v) ? v : [];
-        public RegistryKeySnapshot Snapshot(RegistryPath path, RegistryViewKind view, bool recursive, int maxKeys = 50000, CancellationToken cancellationToken = default) =>
+        public RegistryKeySnapshot Snapshot(RegistryPath path, RegistryViewKind view, bool recursive, int maxKeys = 50000, CancellationToken cancellationToken = default, bool includeSecurity = false) =>
             throw new NotSupportedException();
     }
 

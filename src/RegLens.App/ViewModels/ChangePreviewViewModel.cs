@@ -62,6 +62,7 @@ public sealed class ChangePreviewViewModel : ObservableObject
 
     public string UndoText =>
         "The change can be undone from Edit > Change History. Undo is refused if the entry is changed again afterwards, " +
-        "so later changes are never overwritten. Permissions and security descriptors are not part of the backup, and " +
-        "programs that already read the old data are not notified.";
+        "so later changes are never overwritten. Backups of deleted keys include their owner and permissions (not " +
+        "auditing settings); restoring a different owner requires administrator rights. Programs that already read the " +
+        "old data are not notified.";
 }

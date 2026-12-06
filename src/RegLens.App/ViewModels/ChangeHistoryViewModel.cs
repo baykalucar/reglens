@@ -135,9 +135,10 @@ public sealed class ChangeHistoryViewModel : ObservableObject
         try
         {
             var change = row.Change;
-            await Task.Run(() => _changes.Undo(change));
+            var result = await Task.Run(() => _changes.Undo(change));
             Refresh();
             await _afterUndo(change);
+            if (result.Notes.Count > 0) _dialogs.ShowInfo("The change was undone. " + string.Join("\n\n", result.Notes), "Undo Change");
         }
         catch (RegistryOperationException ex)
         {

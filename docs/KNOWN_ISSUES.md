@@ -33,14 +33,18 @@
 
 - **Menus are not covered by automated UI tests** (popups cannot open in the non-interactive session). Editing
   commands are tested through the in-process harness; menu wiring needs a manual check on a desktop.
-- **Backups do not include security descriptors.** Undo restores keys, values and data types but not permissions.
-  The preview states this limitation.
+- **Key owners and auditing settings in undo.** Backups of deleted keys include owner, group and DACL; undo restores
+  the DACL (explicit entries and protection; inherited entries are recomputed from the parent). A different owner is
+  only restored when RegLens may set it (normally as administrator); otherwise undo reports the difference. Auditing
+  settings (SACL) are not backed up, because reading them requires a privilege. Backups made before this version
+  contain no permissions; their undo says so. Owner restoration as administrator has not been exercised in tests.
 
 - **Knowledge search ranking** uses FTS5 BM25 weights. Seed entries are titled with their value names (for example
   `HideFileExt`), so a descriptive query can rank a related entry first; the intended entry appears near the top.
 
 ## Resolved
 
+- Backups of deleted keys now include permissions (owner, group, DACL), and undo restores them.
 - The MSI now has a wizard with an install folder page (Welcome, Destination Folder, Ready to Install).
 - Template context across files: when a template that declares categories or "supported on" definitions changes, is
   added or is removed, the templates that reference its namespace are indexed again in the same run.

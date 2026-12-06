@@ -154,6 +154,8 @@ var ui = new Thread(() =>
         await WaitFor(() => vm.StatusText.Contains("applied and verified"), "status reports verification");
 
         // b. Cancel in the preview changes nothing; base switch converts the number.
+        // The value list reloads after a change; wait for it instead of racing it.
+        for (var i = 0; i < 50 && !vm.Values.Any(v => v.ValueName == "Count"); i++) await Task.Delay(100);
         vm.SelectedValue = V("Count");
         Expect<RegLens.App.Views.EditValueDialog>(d =>
         {
@@ -368,10 +370,18 @@ var ui = new Thread(() =>
         Check("credential round trip", credentials.Read(credentialTarget) == "test-secret-value");
         Check("credential deleted", credentials.Delete(credentialTarget) && credentials.Read(credentialTarget) is null && !credentials.Delete(credentialTarget));
 
-        var port = 49152 + Random.Shared.Next(10000);
-        using var listener = new System.Net.HttpListener();
-        listener.Prefixes.Add($"http://localhost:{port}/");
-        listener.Start();
+        // A random port can be in use; try a few.
+        int port = 0;
+        System.Net.HttpListener? started = null;
+        for (var attempt = 0; started is null; attempt++)
+        {
+            port = 49152 + Random.Shared.Next(10000);
+            var candidate = new System.Net.HttpListener();
+            candidate.Prefixes.Add($"http://localhost:{port}/");
+            try { candidate.Start(); started = candidate; }
+            catch (System.Net.HttpListenerException) when (attempt < 10) { candidate.Close(); }
+        }
+        using var listener = started;
         string? receivedBody = null;
         var serve = Task.Run(async () =>
         {

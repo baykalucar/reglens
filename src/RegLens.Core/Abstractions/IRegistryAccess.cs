@@ -36,7 +36,12 @@ public interface IRegistryReader
     RegistryValueData? GetValue(RegistryPath path, string valueName, RegistryViewKind view);
 
     /// <summary>Captures a key (and optionally its subtree) for backup and comparison.</summary>
-    RegistryKeySnapshot Snapshot(RegistryPath path, RegistryViewKind view, bool recursive, int maxKeys = 50_000, CancellationToken cancellationToken = default);
+    /// <param name="includeSecurity">
+    /// Also capture each key's owner, group and DACL (<see cref="RegistryKeySnapshot.SecurityDescriptor"/>). A key whose
+    /// security cannot be read makes the snapshot incomplete.
+    /// </param>
+    RegistryKeySnapshot Snapshot(RegistryPath path, RegistryViewKind view, bool recursive, int maxKeys = 50_000, CancellationToken cancellationToken = default,
+        bool includeSecurity = false);
 }
 
 /// <summary>Low-level registry modification primitives. Only the change service should call these.</summary>
@@ -47,8 +52,13 @@ public interface IRegistryWriter
     void RenameKey(RegistryPath path, string newName, RegistryViewKind view);
     void SetValue(RegistryPath path, RegistryValueData value, RegistryViewKind view);
     void DeleteValue(RegistryPath path, string valueName, RegistryViewKind view);
-    /// <summary>Recreates a key subtree from a snapshot. The key must not already exist.</summary>
-    void RestoreSnapshot(RegistryKeySnapshot snapshot, RegistryViewKind view);
+    /// <summary>
+    /// Recreates a key subtree from a snapshot. The key must not already exist. Captured permissions (DACL) are
+    /// applied after all keys and values exist, deepest keys first; the owner is restored when the process may set
+    /// it. Returns notes about security that could not be restored exactly (data is always restored or an
+    /// exception is thrown).
+    /// </summary>
+    IReadOnlyList<string> RestoreSnapshot(RegistryKeySnapshot snapshot, RegistryViewKind view);
 }
 
 public interface IWindowsVersionProvider

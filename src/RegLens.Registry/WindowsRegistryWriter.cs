@@ -1,3 +1,5 @@
+using System.Security.AccessControl;
+using System.Security.Principal;
 using Microsoft.Win32;
 using RegLens.Core.Abstractions;
 using RegLens.Core.Registry;
@@ -87,12 +89,96 @@ public sealed class WindowsRegistryWriter : IRegistryWriter
         }
     }
 
-    public void RestoreSnapshot(RegistryKeySnapshot snapshot, RegistryViewKind view)
+    public IReadOnlyList<string> RestoreSnapshot(RegistryKeySnapshot snapshot, RegistryViewKind view)
+    {
+        RestoreData(snapshot, view);
+        // Permissions last and deepest first: a restrictive DACL on a parent must not block recreating its children.
+        var notes = new List<string>();
+        RestoreSecurity(snapshot, view, notes);
+        return notes;
+    }
+
+    private void RestoreData(RegistryKeySnapshot snapshot, RegistryViewKind view)
     {
         var path = RegistryPath.Parse(snapshot.Path);
         if (!snapshot.Exists) return;
         CreateKey(path, view);
         foreach (var value in snapshot.Values) SetValue(path, value.ToData(), view);
-        foreach (var sub in snapshot.SubKeys) RestoreSnapshot(sub, view);
+        foreach (var sub in snapshot.SubKeys) RestoreData(sub, view);
+    }
+
+    private static void RestoreSecurity(RegistryKeySnapshot snapshot, RegistryViewKind view, List<string> notes)
+    {
+        if (!snapshot.Exists) return;
+        foreach (var sub in snapshot.SubKeys) RestoreSecurity(sub, view, notes);
+        if (string.IsNullOrEmpty(snapshot.SecurityDescriptor)) return;
+        var path = RegistryPath.Parse(snapshot.Path);
+
+        RegistrySecurity saved;
+        try
+        {
+            saved = new RegistrySecurity();
+            saved.SetSecurityDescriptorSddlForm(snapshot.SecurityDescriptor, WindowsRegistryReader.CapturedSecurity);
+        }
+        catch (ArgumentException)
+        {
+            notes.Add($"The saved permissions of {path.FullPath} are invalid and were not applied.");
+            return;
+        }
+
+        // DACL: inherited entries are recomputed from the parent; explicit entries and protection are restored.
+        try
+        {
+            var dacl = new RegistrySecurity();
+            dacl.SetSecurityDescriptorSddlForm(snapshot.SecurityDescriptor, AccessControlSections.Access);
+            using var key = OpenWithRights(path, view, RegistryRights.ReadPermissions | RegistryRights.ChangePermissions);
+            key.SetAccessControl(dacl);
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException or IOException or RegistryOperationException)
+        {
+            notes.Add($"The permissions of {path.FullPath} could not be restored: {ex.Message}");
+            return;
+        }
+
+        // Owner: the recreated key is owned by the current user. Another owner can only be set with WRITE_OWNER
+        // rights for that principal or the restore privilege (administrators).
+        var savedOwner = saved.GetOwner(typeof(SecurityIdentifier)) as SecurityIdentifier;
+        if (savedOwner is null) return;
+        SecurityIdentifier? currentOwner = null;
+        try
+        {
+            using var key = OpenWithRights(path, view, RegistryRights.ReadPermissions);
+            currentOwner = key.GetAccessControl(AccessControlSections.Owner).GetOwner(typeof(SecurityIdentifier)) as SecurityIdentifier;
+            if (currentOwner is not null && savedOwner.Equals(currentOwner)) return;
+            using var ownerKey = OpenWithRights(path, view, RegistryRights.ReadPermissions | RegistryRights.TakeOwnership);
+            var owner = new RegistrySecurity();
+            owner.SetOwner(savedOwner);
+            ownerKey.SetAccessControl(owner);
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException or IOException or RegistryOperationException)
+        {
+            notes.Add($"The owner of {path.FullPath} could not be restored to {AccountName(savedOwner)}; it is {AccountName(currentOwner)}. " +
+                      "Restoring a different owner requires administrator rights.");
+        }
+    }
+
+    private static RegistryKey OpenWithRights(RegistryPath path, RegistryViewKind view, RegistryRights rights)
+    {
+        using var baseKey = RegistryHandles.OpenBase(path.Hive, view);
+        var key = path.IsHiveRoot ? null : baseKey.OpenSubKey(path.SubKey, RegistryKeyPermissionCheck.ReadWriteSubTree, rights); // .NET checks the mode before SetAccessControl; only the given rights are requested
+        return key ?? throw new RegistryOperationException(RegistryErrorKind.NotFound, $"The key {path.FullPath} does not exist.", NativeMethods.ERROR_FILE_NOT_FOUND);
+    }
+
+    private static string AccountName(SecurityIdentifier? sid)
+    {
+        if (sid is null) return "unknown";
+        try
+        {
+            return ((NTAccount)sid.Translate(typeof(NTAccount))).Value;
+        }
+        catch (SystemException) // IdentityNotMappedException, or no domain controller reachable
+        {
+            return sid.Value;
+        }
     }
 }

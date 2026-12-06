@@ -48,6 +48,11 @@ public sealed class RegistryKeySnapshot
     public DateTimeOffset? LastWriteTimeUtc { get; set; }
     public List<RegistryValueSnapshot> Values { get; set; } = [];
     public List<RegistryKeySnapshot> SubKeys { get; set; } = [];
+    /// <summary>
+    /// Owner, group and DACL in SDDL form, captured for key deletions so undo can restore permissions. Null when not
+    /// captured (older backups, other snapshots). The SACL (auditing) is not captured: reading it needs a privilege.
+    /// </summary>
+    public string? SecurityDescriptor { get; set; }
     /// <summary>False when part of the subtree could not be read (for example access denied).</summary>
     public bool IsComplete { get; set; } = true;
     public List<string> Problems { get; set; } = [];
@@ -182,3 +187,6 @@ public sealed record RegistryKeyInfo(bool Exists, bool AccessDenied, int SubKeyC
 
 /// <summary>A subkey name with its key information.</summary>
 public sealed record RegistrySubKeyInfo(string Name, RegistryKeyInfo Info);
+
+/// <summary>Result of an undo: the updated change and notes about state that could not be restored exactly.</summary>
+public sealed record RegistryUndoResult(RegistryChange Change, IReadOnlyList<string> Notes);

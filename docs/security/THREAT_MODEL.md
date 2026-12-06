@@ -88,7 +88,7 @@ implemented.
 
 ## Residual risks
 
-- Backups do not include security descriptors; undo restores data, not permissions.
+- Backups of deleted keys include owner, group and DACL, not the SACL; undo restores the DACL and, when permitted, the owner, and reports what it could not restore.
 - An elevated instance can change machine-wide settings; risk classification and approval are the only guard.
 - Redaction is pattern-based and cannot recognize every personal identifier in free text; the preview is the final
   control.

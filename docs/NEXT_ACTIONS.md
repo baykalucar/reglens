@@ -27,6 +27,8 @@ Update this list as work completes. The first unchecked item is the next task.
 18. [x] Administrative templates: re-index dependent templates when a file that declares shared categories or
         "supported on" definitions changes.
 19. [x] Installer: install folder selection dialog (WixUI_InstallDir without a license page).
+20. [x] Backups of deleted keys include permissions; undo restores the DACL and, when permitted, the owner.
+21. [ ] Localization: resource-based UI strings, English and Turkish, Settings > General > Language.
 
 ## Remaining (needs an interactive desktop, credentials or a certificate)
 

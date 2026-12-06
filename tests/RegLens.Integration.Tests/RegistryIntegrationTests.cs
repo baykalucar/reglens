@@ -1,3 +1,5 @@
+using System.Security.AccessControl;
+using System.Security.Principal;
 using Microsoft.Data.Sqlite;
 using RegLens.Core.Registry;
 using RegLens.Persistence;
@@ -182,6 +184,55 @@ public sealed class RegistryIntegrationTests : IDisposable
         _changes.Undo(change);
         var after = _reader.Snapshot(target, View, recursive: true);
         Assert.True(before.ContentEquals(after));
+    }
+
+    [Fact]
+    public void Undo_of_a_key_deletion_restores_permissions()
+    {
+        // Only keys inside the test namespace get changed permissions; the current user keeps full control.
+        var parent = _root.Append("Secured");
+        var child = parent.Append("Child");
+        _writer.CreateKey(child, View);
+        _writer.SetValue(child, RegistryValueData.FromString("v", "x"), View);
+        var users = new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null);
+        using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(child.SubKey, writable: true)!)
+        {
+            var security = key.GetAccessControl();
+            security.AddAccessRule(new RegistryAccessRule(users, RegistryRights.QueryValues, AccessControlType.Allow));
+            key.SetAccessControl(security);
+        }
+        using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(parent.SubKey, writable: true)!)
+        {
+            var security = key.GetAccessControl();
+            security.SetAccessRuleProtection(isProtected: true, preserveInheritance: true);
+            key.SetAccessControl(security);
+        }
+        // Protection and explicit entries are restored; inherited entries are recomputed from the parent.
+        string Dacl(RegistryPath p)
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(p.SubKey)!;
+            var raw = new RawSecurityDescriptor(key.GetAccessControl(AccessControlSections.Access).GetSecurityDescriptorSddlForm(AccessControlSections.Access));
+            var explicitAces = raw.DiscretionaryAcl!.Cast<GenericAce>().Where(a => !a.IsInherited)
+                .Select(a => a.AceFlags + ":" + (a is CommonAce ca ? ca.AceQualifier + ":" + ca.SecurityIdentifier.Value + "=" + ca.AccessMask : a.AceType.ToString()))
+                .Order();
+            return ((raw.ControlFlags & ControlFlags.DiscretionaryAclProtected) != 0 ? "D:P " : "D: ") + string.Join(";", explicitAces);
+        }
+        var parentBefore = Dacl(parent);
+        var childBefore = Dacl(child);
+        Assert.StartsWith("D:P", parentBefore);
+
+        var change = _changes.Apply(_changes.Prepare(RegistryOperation.DeleteKey(parent, View)));
+        Assert.False(_reader.KeyExists(parent, View));
+        var backup = new RegistryBackupStore(Path.Combine(_tempDir, "Backups")).Load(change.BackupFile!);
+        Assert.NotNull(backup.KeyBefore!.SecurityDescriptor);
+        Assert.NotNull(backup.KeyBefore.SubKeys.Single().SecurityDescriptor);
+
+        var result = _changes.Undo(change);
+        Assert.True(result.Notes.Count == 0, string.Join(" | ", result.Notes));
+        Assert.Equal("x", _reader.GetValue(child, "v", View)!.GetString());
+        Assert.Equal(parentBefore, Dacl(parent));
+        Assert.Equal(childBefore, Dacl(child));
+        Assert.Contains(users.Value, childBefore);
     }
 
     [Fact]

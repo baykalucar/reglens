@@ -229,3 +229,13 @@ Its license page is bypassed by two `Publish` events (Welcome Next, Destination 
 text; the license dialog remains in the package but is never shown. The bypass applies to new installations
 (`NOT Installed`) so the standard maintenance and patch flows are unchanged. Silent installs and
 `INSTALLFOLDER=<dir>` on the command line keep working.
+
+## D32. Permissions in key-deletion backups
+Deleting a key captures each key's owner, group and DACL as SDDL in the backup snapshot (`RegistryKeySnapshot.
+SecurityDescriptor`); a key whose security cannot be read makes the backup incomplete, so the deletion is refused as
+for unreadable data. Undo recreates all keys and values first and then applies permissions deepest first, so a
+restrictive parent DACL cannot block recreating its children. The DACL is written with `SetAccessControl`, which
+keeps explicit entries and protection and recomputes inherited entries from the current parent. The owner is set only
+when it differs and the process may set it; otherwise undo succeeds with a note. Undo now returns
+`RegistryUndoResult` with these notes, shown after the undo. The SACL is not captured (it needs
+`SeSecurityPrivilege`). Other snapshots (exports, conflict checks) do not read security.

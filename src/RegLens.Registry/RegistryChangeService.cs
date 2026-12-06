@@ -76,7 +76,8 @@ public sealed class RegistryChangeService
             {
                 if (op.KeyPath.IsHiveRoot) return Blocked(op, risk, "Root keys cannot be deleted.");
                 if (!keyInfo.Exists) return Blocked(op, risk, "The key does not exist.");
-                var snapshot = _reader.Snapshot(op.KeyPath, op.View, recursive: true);
+                // Permissions are part of the backup so that undo can restore them with the keys.
+                var snapshot = _reader.Snapshot(op.KeyPath, op.View, recursive: true, includeSecurity: true);
                 var blocking = snapshot.IsComplete
                     ? null
                     : "A complete backup of this key cannot be created, so it will not be deleted. " + string.Join(" ", snapshot.Problems.Distinct().Take(3));
@@ -307,10 +308,12 @@ public sealed class RegistryChangeService
 
     /// <summary>
     /// Restores the state recorded in the change's backup. Refuses when the current state no longer matches the
-    /// state produced by the change, so that later external changes are never silently overwritten.
+    /// state produced by the change, so that later external changes are never silently overwritten. The notes say
+    /// what could not be restored exactly (for example a key owner that requires administrator rights).
     /// </summary>
-    public RegistryChange Undo(RegistryChange change)
+    public RegistryUndoResult Undo(RegistryChange change)
     {
+        IReadOnlyList<string> notes = [];
         if (!_accessMode.IsEditingEnabled)
             throw new RegistryOperationException(RegistryErrorKind.ReadOnlyMode, "Registry editing is disabled. Enable editing before undoing changes.");
         if (change.Status != RegistryChangeStatus.Applied)
@@ -365,7 +368,9 @@ public sealed class RegistryChangeService
             case RegistryOperationKind.DeleteKey:
             {
                 if (_reader.KeyExists(path, view)) throw Conflict("A key with the same name has been created since the deletion.");
-                _writer.RestoreSnapshot(backup.KeyBefore!, view);
+                notes = _writer.RestoreSnapshot(backup.KeyBefore!, view);
+                if (backup.KeyBefore!.SecurityDescriptor is null)
+                    notes = [.. notes, "This backup was made without permissions; the restored keys inherit the permissions of their parent."];
                 break;
             }
             case RegistryOperationKind.RenameKey:
@@ -383,8 +388,8 @@ public sealed class RegistryChangeService
         change.UndoneUtc = DateTimeOffset.UtcNow;
         _history.UpdateChange(change);
         ChangeRecorded?.Invoke(this, change);
-        _logger.LogInformation("Undid {Operation} (change {ChangeId})", change.Operation, change.Id);
-        return change;
+        _logger.LogInformation("Undid {Operation} (change {ChangeId}); {Notes} security notes", change.Operation, change.Id, notes.Count);
+        return new RegistryUndoResult(change, notes);
     }
 
     private bool IsEmpty(RegistryPath path, RegistryViewKind view)
