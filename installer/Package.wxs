@@ -1,0 +1,40 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Per-machine installation into Program Files. The application itself always runs as the user (asInvoker);
+       only the installer needs administrator rights. User data stays in %LOCALAPPDATA%\RegLens and is not removed
+       on uninstall. -->
+  <Package Name="RegLens" Manufacturer="RegLens" Version="$(var.ProductVersion)"
+           UpgradeCode="6B1F3E52-8C4A-4F0D-9A57-2E8C1B7D4A30" Scope="perMachine" Compressed="yes">
+    <SummaryInformation Description="RegLens - Understand your registry" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of RegLens is already installed." AllowSameVersionUpgrades="yes" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="RegLensIcon" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="RegLensIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="RegLens" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="RegLens" Level="1">
+      <ComponentGroupRef Id="ApplicationFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)**">
+        <Exclude Files="$(var.PublishDir)**\*.pdb" />
+      </Files>
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder" Guid="3C2A9E1D-5B7F-4E62-8D14-A9F0C6B2E785">
+      <Shortcut Id="RegLensShortcut" Name="RegLens" Description="Windows Registry explorer and editor with an offline knowledge base"
+                Target="[INSTALLFOLDER]RegLens.exe" WorkingDirectory="INSTALLFOLDER" Icon="RegLensIcon" />
+      <RegistryValue Root="HKCU" Key="Software\RegLens\Installer" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- No wizard UI: the project has no license text for the standard license dialog, so the installer uses the
+         basic Windows Installer progress UI and installs to Program Files\RegLens. -->
+  </Package>
+</Wix>

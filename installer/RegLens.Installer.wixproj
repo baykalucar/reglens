@@ -1,0 +1,17 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!-- Builds the MSI from the self-contained publish output. Use tools/Build-Installer.ps1, which publishes first.
+       Kept out of RegLens.sln so that regular builds do not need the WiX toolset. -->
+  <PropertyGroup>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">1.0.0</ProductVersion>
+    <InstallerPlatform Condition="'$(InstallerPlatform)' == ''">x64</InstallerPlatform>
+    <OutputName>RegLens-$(ProductVersion)-$(InstallerPlatform)</OutputName>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)..\artifacts\publish\win-$(InstallerPlatform)\</PublishDir>
+    <DefineConstants>ProductVersion=$(ProductVersion);PublishDir=$(PublishDir);IconFile=$(MSBuildThisFileDirectory)..\src\RegLens.App\Assets\RegLens.ico</DefineConstants>
+    <!-- Harvested files are not part of the incremental-build inputs: keep platforms apart and always rebuild. -->
+    <IntermediateOutputPath>obj\$(Configuration)\$(InstallerPlatform)\</IntermediateOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)..\artifacts\installer\</OutputPath>
+    <SuppressValidation>false</SuppressValidation>
+    <!-- ICE60: runtime data files without version/language are expected in a self-contained .NET publish. -->
+    <SuppressIces>ICE60</SuppressIces>
+  </PropertyGroup>
+</Project>
