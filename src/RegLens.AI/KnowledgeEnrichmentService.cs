@@ -74,12 +74,22 @@ public sealed class KnowledgeEnrichmentService(
     {
         var key = plan.RecordId + (plan.IncludesCurrentValue ? "+value" : string.Empty);
         // Lazy ensures that only one request is started even if two callers race to add the entry.
-        var candidate = new Lazy<Task<ResearchOutcome>>(() => RunAsync(plan, provider, limits, cancellationToken));
-        var entry = _inFlight.GetOrAdd(key, candidate);
-        var task = entry.Value;
-        if (ReferenceEquals(entry, candidate))
-            _ = task.ContinueWith(_ => _inFlight.TryRemove(new KeyValuePair<string, Lazy<Task<ResearchOutcome>>>(key, entry)), TaskScheduler.Default);
-        return task;
+        Lazy<Task<ResearchOutcome>>? candidate = null;
+        candidate = new Lazy<Task<ResearchOutcome>>(() => RunAndReleaseAsync(key, candidate!, plan, provider, limits, cancellationToken));
+        return _inFlight.GetOrAdd(key, candidate).Value;
+    }
+
+    // The entry is removed before the returned task completes, so a request made after completion is sent again.
+    private async Task<ResearchOutcome> RunAndReleaseAsync(string key, Lazy<Task<ResearchOutcome>> entry, ResearchPlan plan, IAiProvider provider, AiUsageLimits limits, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await RunAsync(plan, provider, limits, cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            _inFlight.TryRemove(new KeyValuePair<string, Lazy<Task<ResearchOutcome>>>(key, entry));
+        }
     }
 
     private async Task<ResearchOutcome> RunAsync(ResearchPlan plan, IAiProvider provider, AiUsageLimits limits, CancellationToken cancellationToken)
