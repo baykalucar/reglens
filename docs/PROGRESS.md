@@ -23,11 +23,12 @@ _Last updated: 2026-12-06_
 | Phase 5 editing UI | Done: editors, preview, approval, undo, history, elevation restart; verified by UI harness |
 | Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Done: Find, Knowledge Search, .reg viewer/import/export, packages, Settings |
 | Packaging | Done: self-contained publish profiles (x64, Arm64); WiX 5 MSI via `tools/Build-Installer.ps1` (ICE-validated, unsigned) |
+| Localization | Done: English and Turkish for all user-facing text (app and libraries), language setting applied at startup; Turkish layouts not yet reviewed visually |
 | Documentation | README, ARCHITECTURE, KNOWLEDGE_MODEL, THREAT_MODEL, TESTING, IMPLEMENTATION_PLAN written |
 
 ## Test results
 
-- `dotnet test RegLens.sln`: 235 passed (221 unit, 14 registry integration), 0 failed.
+- `dotnet test RegLens.sln`: 253 passed (239 unit, 14 registry integration), 0 failed.
 - `tests/UiHarness/WorkflowHarness.cs`: 77 checks of the editing, undo, history, Find, Knowledge Search, registry file, AI research, Settings and navigation (sort indicators, address suggestions, Organize Favorites, large-key listing, expander names) workflows in the real application, all passed.
 
 ## Verification of the UI

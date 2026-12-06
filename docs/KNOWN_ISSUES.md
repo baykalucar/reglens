@@ -9,8 +9,15 @@
 - **Package import/export and folder selection are not automated.** They use the common Open, Save and folder
   dialogs, which the UI harness does not drive. Package loading, validation, integrity, conflict handling and
   commit are covered by unit tests.
-- **The user interface is English only.** Settings has no interface language option; the administrative template
-  language (Settings > Knowledge) selects the language of template-derived knowledge.
+- **Turkish is the only translation, and its layouts have not been reviewed on the desktop.** Settings > Appearance >
+  Language (Windows, English, Türkçe) applies at the next start. Dialog sizes were made for English; longer Turkish
+  labels may wrap or be cut off. The UI harness runs in English; Turkish was checked through UI Automation (menus,
+  status bar, address bar, Inspector) but not visually. Access keys in Turkish menus were assigned by hand and are not
+  checked for duplicates within a menu.
+- **Some texts stay English in Turkish mode by design.** Knowledge records (built-in, ADMX-derived and AI-researched)
+  are knowledge data in English, and the administrative template language setting still selects the language of
+  template-derived records. AI prompts, the diagnostics report and logs are English. Change descriptions, preview
+  summaries and template ingestion messages are stored in the language that was active when they were recorded.
 
 - **AI providers are not tested against the live services.** No credentials are available in development, so the
   Anthropic provider is verified only by compilation and its pre-send checks, and the OpenAI-compatible provider

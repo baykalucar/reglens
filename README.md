@@ -27,6 +27,7 @@ without a network connection.
 - **Navigation**: address bar with subkey autocomplete (Up/Down to choose, Tab to complete, Enter to go), Back/Forward/Up,
   Favorites with folders (Favorites > Organize Favorites), recent locations, sortable value columns.
 - **Find** (registry search) and **Knowledge Search** (search the knowledge base in your own words).
+- **English and Turkish** user interface (Tools > Settings > Appearance > Language; follows Windows by default).
 - **AI research on demand** (optional, off by default): "Research this entry" asks a configured provider
   (Anthropic, or any OpenAI-compatible endpoint including local models) about an entry. The exact request is shown
   first, personal identifiers are removed, and current value data is only sent if you include it. Answers are

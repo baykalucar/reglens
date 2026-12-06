@@ -28,7 +28,8 @@ Update this list as work completes. The first unchecked item is the next task.
         "supported on" definitions changes.
 19. [x] Installer: install folder selection dialog (WixUI_InstallDir without a license page).
 20. [x] Backups of deleted keys include permissions; undo restores the DACL and, when permitted, the owner.
-21. [ ] Localization: resource-based UI strings, English and Turkish, Settings > General > Language.
+21. [x] Localization: resource-based UI strings, English and Turkish, Settings > Appearance > Language (D33).
+22. [ ] Desktop review of the Turkish layouts (dialog widths, wrapping, access keys within each menu).
 
 ## Remaining (needs an interactive desktop, credentials or a certificate)
 
