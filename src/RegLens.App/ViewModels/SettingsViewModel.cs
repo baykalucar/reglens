@@ -7,6 +7,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Input;
 using RegLens.App.Infrastructure;
+using RegLens.App.Resources;
 using RegLens.App.Services;
 using RegLens.Core.Abstractions;
 using RegLens.Core.Knowledge;
@@ -55,6 +56,7 @@ public sealed class SettingsViewModel : ObservableObject
     private RegistryViewKind _defaultView;
     private ThemePreference _theme;
     private double _textSize;
+    private string _language = string.Empty;
     private string _templateLanguage;
     private bool _ingestAutomatically;
     private string? _selectedDirectory;
@@ -75,6 +77,7 @@ public sealed class SettingsViewModel : ObservableObject
         _defaultView = c.General.DefaultView;
         _theme = c.Appearance.Theme;
         _textSize = ThemeManager.NormalizeTextSize(c.Appearance.FontSize);
+        _language = UiLanguage.Normalize(c.General.Language) ?? string.Empty;
         TemplateDirectories = new ObservableCollection<string>(c.Knowledge.AdministrativeTemplateDirectories);
         _templateLanguage = c.Knowledge.TemplateLanguage ?? string.Empty;
         _ingestAutomatically = c.Knowledge.IngestTemplatesAutomatically;
@@ -116,6 +119,15 @@ public sealed class SettingsViewModel : ObservableObject
         [new(12, "9 pt (Windows default)"), new(13, "10 pt"), new(14, "10.5 pt"), new(16, "12 pt")];
 
     public double TextSize { get => _textSize; set => Set(ref _textSize, value); }
+
+    /// <summary>Language names are shown in their own language so they can be found in any user interface language.</summary>
+    public IReadOnlyList<Choice<string>> Languages { get; } =
+        [new(string.Empty, Strings.UseWindowsLanguage), new("en", "English"), new("tr", "Türkçe")];
+
+    public string Language { get => _language; set => Set(ref _language, value ?? string.Empty); }
+
+    /// <summary>True when the user interface language changed; it takes effect after a restart.</summary>
+    public bool LanguageChanged { get; private set; }
 
     // ------------------------------------------------------------ Knowledge
 
@@ -215,6 +227,9 @@ public sealed class SettingsViewModel : ObservableObject
                                  || !string.Equals(c.Knowledge.TemplateLanguage ?? string.Empty, language, StringComparison.OrdinalIgnoreCase);
         c.General.RestorePreviousLocation = _restoreLocation;
         c.General.DefaultView = _defaultView;
+        var newLanguage = UiLanguage.Normalize(_language);
+        LanguageChanged = !string.Equals(UiLanguage.Normalize(c.General.Language), newLanguage, StringComparison.Ordinal);
+        c.General.Language = newLanguage;
         c.Appearance.Theme = _theme;
         c.Appearance.FontSize = ThemeManager.NormalizeTextSize(_textSize);
         c.Knowledge.AdministrativeTemplateDirectories = TemplateDirectories.ToList();

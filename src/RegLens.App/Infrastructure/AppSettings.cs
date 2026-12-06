@@ -17,6 +17,8 @@ public sealed class GeneralSettings
     public bool RestorePreviousLocation { get; set; } = true;
     public RegistryViewKind DefaultView { get; set; } = RegistryViewKind.Default;
     public string? LastLocation { get; set; }
+    /// <summary>User interface language: null follows Windows, otherwise "en" or "tr". Applied at startup.</summary>
+    public string? Language { get; set; }
 }
 
 public sealed class AppearanceSettings

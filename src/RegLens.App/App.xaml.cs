@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -46,6 +46,7 @@ public partial class App : Application
             return;
         }
 
+        UiLanguage.Apply(settings.Current.General.Language);
         var level = Enum.TryParse<LogLevel>(settings.Current.Advanced.LogLevel, true, out var parsed) ? parsed : LogLevel.Information;
         _fileLogger = new FileLoggerProvider(paths.Logs, level, settings.Current.Privacy.LogRetentionDays);
 

@@ -1,14 +1,15 @@
 <Window x:Class="RegLens.App.Views.ChangePreviewDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:RegLens.App.Infrastructure"
         Style="{StaticResource DialogWindow}"
-        Title="Review Registry Change">
+        Title="{l:Loc ReviewRegistryChange}">
     <StackPanel Margin="12" Width="520">
         <TextBlock Text="{Binding Description}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8" />
 
         <Border Style="{StaticResource InfoBar}" Visibility="{Binding BlockingReason, Converter={StaticResource VisibleWhen}}">
             <TextBlock TextWrapping="Wrap">
-                <Run Text="This change cannot be applied. " FontWeight="SemiBold" /><Run Text="{Binding BlockingReason, Mode=OneWay}" />
+                <Run Text="{l:Loc ThisChangeCannotBeApplied}" FontWeight="SemiBold" /><Run Text="{Binding BlockingReason, Mode=OneWay}" />
             </TextBlock>
         </Border>
 
@@ -23,10 +24,10 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <TextBlock Text="Risk:" Style="{StaticResource SecondaryText}" Margin="0,0,10,4" />
+            <TextBlock Text="{l:Loc RiskColon}" Style="{StaticResource SecondaryText}" Margin="0,0,10,4" />
             <StackPanel Grid.Column="1" Margin="0,0,0,4">
                 <TextBlock Text="{Binding RiskText}" Tag="{Binding RiskKey}" Style="{StaticResource RiskText}" />
-                <ItemsControl ItemsSource="{Binding RiskReasons}" AutomationProperties.Name="Risk reasons">
+                <ItemsControl ItemsSource="{Binding RiskReasons}" AutomationProperties.Name="{l:Loc RiskReasons}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding}" TextWrapping="Wrap" Style="{StaticResource SecondaryText}" />
@@ -34,18 +35,18 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </StackPanel>
-            <TextBlock Grid.Row="1" Text="Current:" Style="{StaticResource SecondaryText}" Margin="0,2,10,4" />
+            <TextBlock Grid.Row="1" Text="{l:Loc CurrentColon}" Style="{StaticResource SecondaryText}" Margin="0,2,10,4" />
             <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Before, Mode=OneWay}" Style="{StaticResource MonoTextBox}" IsReadOnly="True"
-                     TextWrapping="Wrap" MaxHeight="90" VerticalScrollBarVisibility="Auto" Margin="0,0,0,4" AutomationProperties.Name="Current state" />
-            <TextBlock Grid.Row="2" Text="After:" Style="{StaticResource SecondaryText}" Margin="0,2,10,4" />
+                     TextWrapping="Wrap" MaxHeight="90" VerticalScrollBarVisibility="Auto" Margin="0,0,0,4" AutomationProperties.Name="{l:Loc CurrentState}" />
+            <TextBlock Grid.Row="2" Text="{l:Loc AfterColon}" Style="{StaticResource SecondaryText}" Margin="0,2,10,4" />
             <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding After, Mode=OneWay}" Style="{StaticResource MonoTextBox}" IsReadOnly="True"
-                     TextWrapping="Wrap" MaxHeight="90" VerticalScrollBarVisibility="Auto" Margin="0,0,0,4" AutomationProperties.Name="State after the change" />
-            <TextBlock Grid.Row="3" Text="Backup:" Style="{StaticResource SecondaryText}" Margin="0,0,10,0" />
+                     TextWrapping="Wrap" MaxHeight="90" VerticalScrollBarVisibility="Auto" Margin="0,0,0,4" AutomationProperties.Name="{l:Loc StateAfterTheChange}" />
+            <TextBlock Grid.Row="3" Text="{l:Loc BackupColon}" Style="{StaticResource SecondaryText}" Margin="0,0,10,0" />
             <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding BackupText}" TextWrapping="Wrap" />
         </Grid>
 
         <Border Style="{StaticResource NoteBar}" Visibility="{Binding Warnings, Converter={StaticResource VisibleWhen}}">
-            <ItemsControl ItemsSource="{Binding Warnings}" AutomationProperties.Name="Warnings">
+            <ItemsControl ItemsSource="{Binding Warnings}" AutomationProperties.Name="{l:Loc Warnings}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,1" />
@@ -60,8 +61,8 @@
                   Visibility="{Binding RequiresAcknowledgement, Converter={StaticResource BoolToVisibility}}" />
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button x:Name="ApplyButton" Content="_Apply" Click="OnApply" Margin="0,0,6,0" IsEnabled="{Binding CanApply}" />
-            <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" />
+            <Button x:Name="ApplyButton" Content="{l:Loc Apply}" Click="OnApply" Margin="0,0,6,0" IsEnabled="{Binding CanApply}" />
+            <Button x:Name="CancelButton" Content="{l:Loc Cancel}" IsCancel="True" />
         </StackPanel>
     </StackPanel>
 </Window>

@@ -1,6 +1,7 @@
 <Window x:Class="RegLens.App.Views.InputDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:RegLens.App.Infrastructure"
         Style="{StaticResource DialogWindow}"
         MinWidth="360"
         FocusManager.FocusedElement="{Binding ElementName=Input}">
@@ -13,8 +14,8 @@
         <Label x:Name="Prompt" Padding="0" Margin="0,0,0,4" Target="{Binding ElementName=Input}" Foreground="{DynamicResource Window.Foreground}" />
         <TextBox x:Name="Input" Grid.Row="1" Width="340" HorizontalAlignment="Left" />
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Content="OK" IsDefault="True" Click="OnOk" Margin="0,0,6,0" />
-            <Button Content="Cancel" IsCancel="True" />
+            <Button Content="{l:Loc OK}" IsDefault="True" Click="OnOk" Margin="0,0,6,0" />
+            <Button Content="{l:Loc Cancel}" IsCancel="True" />
         </StackPanel>
     </Grid>
 </Window>

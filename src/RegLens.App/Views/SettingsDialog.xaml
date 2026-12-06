@@ -1,7 +1,8 @@
 <Window x:Class="RegLens.App.Views.SettingsDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Style="{StaticResource DialogWindow}" Title="Settings">
+        xmlns:l="clr-namespace:RegLens.App.Infrastructure"
+        Style="{StaticResource DialogWindow}" Title="{l:Loc Settings}">
     <Window.Resources>
         <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource SectionHeading}">
             <Setter Property="Margin" Value="0,10,0,4" />
@@ -17,8 +18,8 @@
     <DockPanel Margin="12" Width="600">
         <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                <Button x:Name="OkButton" Content="OK" IsDefault="True" Click="OnOk" Margin="0,0,6,0" />
-                <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" />
+                <Button x:Name="OkButton" Content="{l:Loc OK}" IsDefault="True" Click="OnOk" Margin="0,0,6,0" />
+                <Button x:Name="CancelButton" Content="{l:Loc Cancel}" IsCancel="True" />
             </StackPanel>
             <TextBlock x:Name="StatusText" Text="{Binding Status}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
         </DockPanel>
@@ -28,140 +29,140 @@
 
         <TabControl x:Name="Tabs" Height="430">
             <!-- ============================================================ General -->
-            <TabItem Header="_General">
+            <TabItem Header="{l:Loc General}">
                 <StackPanel Margin="10">
-                    <TextBlock Text="Startup" Style="{StaticResource Section}" Margin="0,0,0,4" />
-                    <CheckBox IsChecked="{Binding RestorePreviousLocation}" Content="Open the last viewed key at startup" />
+                    <TextBlock Text="{l:Loc Startup}" Style="{StaticResource Section}" Margin="0,0,0,4" />
+                    <CheckBox IsChecked="{Binding RestorePreviousLocation}" Content="{l:Loc OpenTheLastViewedKeyAt_0865}" />
                     <DockPanel Margin="0,8,0,0">
-                        <Label Content="Default registry _view:" Target="{Binding ElementName=ViewBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <Label Content="{l:Loc DefaultRegistryViewColon}" Target="{Binding ElementName=ViewBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
                         <ComboBox x:Name="ViewBox" ItemsSource="{Binding Views}" DisplayMemberPath="Name" SelectedValuePath="Value" SelectedValue="{Binding DefaultView}"
-                                  Width="260" HorizontalAlignment="Left" AutomationProperties.Name="Default registry view" />
+                                  Width="260" HorizontalAlignment="Left" AutomationProperties.Name="{l:Loc DefaultRegistryView}" />
                     </DockPanel>
-                    <TextBlock Text="Appearance" Style="{StaticResource Section}" />
+                    <TextBlock Text="{l:Loc Appearance}" Style="{StaticResource Section}" />
                     <DockPanel>
-                        <Label Content="_Theme:" Target="{Binding ElementName=ThemeBox}" Padding="0" Width="64" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <Label Content="{l:Loc ThemeColon}" Target="{Binding ElementName=ThemeBox}" Padding="0" Width="96" Margin="0,0,10,0" VerticalAlignment="Center" />
                         <ComboBox x:Name="ThemeBox" ItemsSource="{Binding Themes}" DisplayMemberPath="Name" SelectedValuePath="Value" SelectedValue="{Binding Theme}"
-                                  Width="200" HorizontalAlignment="Left" AutomationProperties.Name="Theme" />
+                                  Width="200" HorizontalAlignment="Left" AutomationProperties.Name="{l:Loc Theme2}" />
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <Label Content="Te_xt size:" Target="{Binding ElementName=TextSizeBox}" Padding="0" Width="64" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <Label Content="{l:Loc TextSizeColon}" Target="{Binding ElementName=TextSizeBox}" Padding="0" Width="96" Margin="0,0,10,0" VerticalAlignment="Center" />
                         <ComboBox x:Name="TextSizeBox" ItemsSource="{Binding TextSizes}" DisplayMemberPath="Name" SelectedValuePath="Value" SelectedValue="{Binding TextSize}"
-                                  Width="200" HorizontalAlignment="Left" AutomationProperties.Name="Text size" />
+                                  Width="200" HorizontalAlignment="Left" AutomationProperties.Name="{l:Loc TextSize}" />
                     </DockPanel>
                     <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0"
-                               Text="Text size applies to RegLens only and adds to the Windows display scaling. Panes and value list columns are shown or hidden from the View menu." />
+                               Text="{l:Loc TextSizeAppliesToRegLensOnly_257d}" />
                 </StackPanel>
             </TabItem>
 
             <!-- ============================================================ Knowledge -->
-            <TabItem Header="_Knowledge">
+            <TabItem Header="{l:Loc Knowledge}">
                 <StackPanel Margin="10">
                     <TextBlock Text="{Binding KnowledgeStatistics}" TextWrapping="Wrap" Style="{StaticResource SecondaryText}" />
-                    <TextBlock Text="Administrative template (ADMX) folders" Style="{StaticResource Section}" />
+                    <TextBlock Text="{l:Loc AdministrativeTemplateADMXFolders}" Style="{StaticResource Section}" />
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Margin="6,0,0,0">
-                            <Button Content="_Add..." Command="{Binding AddDirectoryCommand}" Margin="0,0,0,4" />
-                            <Button Content="_Remove" Command="{Binding RemoveDirectoryCommand}" />
+                            <Button Content="{l:Loc AddEllipsis}" Command="{Binding AddDirectoryCommand}" Margin="0,0,0,4" />
+                            <Button Content="{l:Loc Remove}" Command="{Binding RemoveDirectoryCommand}" />
                         </StackPanel>
                         <ListBox x:Name="DirectoryList" ItemsSource="{Binding TemplateDirectories}" SelectedItem="{Binding SelectedDirectory}" Height="70"
-                                 AutomationProperties.Name="Administrative template folders" />
+                                 AutomationProperties.Name="{l:Loc AdministrativeTemplateFolders}" />
                     </DockPanel>
                     <DockPanel Margin="0,6,0,0">
-                        <Label Content="Template _language:" Target="{Binding ElementName=LanguageBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
-                        <TextBox x:Name="LanguageBox" Text="{Binding TemplateLanguage, UpdateSourceTrigger=PropertyChanged}" Width="90" AutomationProperties.Name="Template language" />
-                        <TextBlock Text="For example en-US. Empty follows the Windows display language." Style="{StaticResource SecondaryText}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        <Label Content="{l:Loc TemplateLanguageColon}" Target="{Binding ElementName=LanguageBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <TextBox x:Name="LanguageBox" Text="{Binding TemplateLanguage, UpdateSourceTrigger=PropertyChanged}" Width="90" AutomationProperties.Name="{l:Loc TemplateLanguage}" />
+                        <TextBlock Text="{l:Loc ForExampleEnUSEmptyFollows_b999}" Style="{StaticResource SecondaryText}" Margin="8,0,0,0" VerticalAlignment="Center" />
                     </DockPanel>
-                    <CheckBox IsChecked="{Binding IngestTemplatesAutomatically}" Content="Update template knowledge in the background at startup (only changed files are read)" />
+                    <CheckBox IsChecked="{Binding IngestTemplatesAutomatically}" Content="{l:Loc UpdateTemplateKnowledgeInTheBackground_8a56}" />
 
-                    <TextBlock Text="Knowledge packages" Style="{StaticResource Section}" />
-                    <ListView x:Name="PackageList" ItemsSource="{Binding Packages}" Height="90" AutomationProperties.Name="Installed knowledge packages">
+                    <TextBlock Text="{l:Loc KnowledgePackages}" Style="{StaticResource Section}" />
+                    <ListView x:Name="PackageList" ItemsSource="{Binding Packages}" Height="90" AutomationProperties.Name="{l:Loc InstalledKnowledgePackages}">
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" Width="200" />
-                                <GridViewColumn Header="Version" DisplayMemberBinding="{Binding Version}" Width="70" />
-                                <GridViewColumn Header="Publisher" DisplayMemberBinding="{Binding Publisher}" Width="120" />
-                                <GridViewColumn Header="Entries" DisplayMemberBinding="{Binding EntryCount}" Width="60" />
-                                <GridViewColumn Header="Imported" DisplayMemberBinding="{Binding ImportedUtc, StringFormat=d}" Width="80" />
+                                <GridViewColumn Header="{l:Loc Name}" DisplayMemberBinding="{Binding Name}" Width="200" />
+                                <GridViewColumn Header="{l:Loc Version}" DisplayMemberBinding="{Binding Version}" Width="70" />
+                                <GridViewColumn Header="{l:Loc Publisher}" DisplayMemberBinding="{Binding Publisher}" Width="120" />
+                                <GridViewColumn Header="{l:Loc Entries}" DisplayMemberBinding="{Binding EntryCount}" Width="60" />
+                                <GridViewColumn Header="{l:Loc Imported}" DisplayMemberBinding="{Binding ImportedUtc, StringFormat=d}" Width="80" />
                             </GridView>
                         </ListView.View>
                     </ListView>
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                        <Button Content="_Import Package..." Command="{Binding ImportPackageCommand}" Margin="0,0,6,0" />
-                        <Button Content="Export _Researched Knowledge..." Command="{Binding ExportPackageCommand}" CommandParameter="researched" Margin="0,0,6,0" />
-                        <Button Content="Export A_ll Knowledge..." Command="{Binding ExportPackageCommand}" CommandParameter="all" />
+                        <Button Content="{l:Loc ImportPackageEllipsis}" Command="{Binding ImportPackageCommand}" Margin="0,0,6,0" />
+                        <Button Content="{l:Loc ExportResearchedKnowledgeEllipsis}" Command="{Binding ExportPackageCommand}" CommandParameter="researched" Margin="0,0,6,0" />
+                        <Button Content="{l:Loc ExportAllKnowledgeEllipsis}" Command="{Binding ExportPackageCommand}" CommandParameter="all" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,6,0,0"
-                               Text="Import and export happen immediately. Packages never contain data from your registry, and importing never changes the registry." />
+                               Text="{l:Loc ImportAndExportHappenImmediatelyPackages_6f23}" />
                 </StackPanel>
             </TabItem>
 
             <!-- ============================================================ AI -->
-            <TabItem Header="_AI">
+            <TabItem Header="{l:Loc AI}">
                 <StackPanel Margin="10">
                     <TextBlock Text="{Binding AiSummary}" TextWrapping="Wrap" />
-                    <Button Content="AI _Provider Settings..." Command="{Binding ConfigureAiCommand}" HorizontalAlignment="Left" Margin="0,10,0,0" />
+                    <Button Content="{l:Loc AIProviderSettingsEllipsis}" Command="{Binding ConfigureAiCommand}" HorizontalAlignment="Left" Margin="0,10,0,0" />
                     <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,10,0,0"
-                               Text="AI is used only when you choose Research This Entry. Each request shows what will be sent first; personal identifiers are removed, and current value data is sent only when you include it. Answers are stored as AI Inferred and never replace verified knowledge." />
-                    <TextBlock Text="AI knowledge" Style="{StaticResource Section}" />
-                    <Button Content="_Delete AI-Researched Knowledge..." Command="{Binding DeleteAiKnowledgeCommand}" HorizontalAlignment="Left" />
+                               Text="{l:Loc AIIsUsedOnlyWhenYou_d619}" />
+                    <TextBlock Text="{l:Loc AIKnowledge}" Style="{StaticResource Section}" />
+                    <Button Content="{l:Loc DeleteAIResearchedKnowledgeEllipsis}" Command="{Binding DeleteAiKnowledgeCommand}" HorizontalAlignment="Left" />
                 </StackPanel>
             </TabItem>
 
             <!-- ============================================================ Security -->
-            <TabItem Header="_Security">
+            <TabItem Header="{l:Loc Security}">
                 <StackPanel Margin="10">
-                    <CheckBox IsChecked="{Binding StartWithEditingEnabled}" Content="Start with editing enabled" />
-                    <TextBlock Style="{StaticResource Hint}" Text="Not recommended. RegLens otherwise starts read-only; Edit > Enable Editing turns editing on for the session." />
+                    <CheckBox IsChecked="{Binding StartWithEditingEnabled}" Content="{l:Loc StartWithEditingEnabled}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="{l:Loc NotRecommendedRegLensOtherwiseStartsRead_d117}" />
                     <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0"
-                               Text="Every change is previewed, backed up, verified and recorded in Change History. High-risk changes and key deletions always require an explicit acknowledgement; this cannot be turned off." />
-                    <TextBlock Text="Backups" Style="{StaticResource Section}" />
+                               Text="{l:Loc EveryChangeIsPreviewedBackedUp_424a}" />
+                    <TextBlock Text="{l:Loc Backups}" Style="{StaticResource Section}" />
                     <DockPanel>
-                        <Label Content="_Keep backups for (days):" Target="{Binding ElementName=BackupBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
-                        <TextBox x:Name="BackupBox" Text="{Binding BackupRetentionDays, UpdateSourceTrigger=PropertyChanged}" Width="70" HorizontalAlignment="Left" AutomationProperties.Name="Keep backups for days" />
+                        <Label Content="{l:Loc KeepBackupsForDaysColon}" Target="{Binding ElementName=BackupBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <TextBox x:Name="BackupBox" Text="{Binding BackupRetentionDays, UpdateSourceTrigger=PropertyChanged}" Width="70" HorizontalAlignment="Left" AutomationProperties.Name="{l:Loc KeepBackupsForDays}" />
                     </DockPanel>
-                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,4,0,0" Text="Older backups are removed at startup. Changes whose backup was removed can no longer be undone." />
-                    <Button Content="Open _Backup Folder" Command="{Binding OpenFolderCommand}" CommandParameter="{Binding BackupsFolder}" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,4,0,0" Text="{l:Loc OlderBackupsAreRemovedAtStartup_f880}" />
+                    <Button Content="{l:Loc OpenBackupFolder}" Command="{Binding OpenFolderCommand}" CommandParameter="{Binding BackupsFolder}" HorizontalAlignment="Left" Margin="0,8,0,0" />
                 </StackPanel>
             </TabItem>
 
             <!-- ============================================================ Privacy -->
-            <TabItem Header="_Privacy">
+            <TabItem Header="{l:Loc Privacy}">
                 <StackPanel Margin="10">
-                    <TextBlock TextWrapping="Wrap" Text="RegLens has no telemetry and sends nothing over the network unless you send an AI research request." />
-                    <TextBlock Text="History" Style="{StaticResource Section}" />
-                    <CheckBox IsChecked="{Binding KeepBrowsingHistory}" Content="Remember recently viewed keys" />
-                    <Button Content="_Clear Browsing History" Command="{Binding ClearHistoryCommand}" HorizontalAlignment="Left" Margin="0,8,0,0" />
-                    <TextBlock Text="Logs" Style="{StaticResource Section}" />
+                    <TextBlock TextWrapping="Wrap" Text="{l:Loc RegLensHasNoTelemetryAndSends_2559}" />
+                    <TextBlock Text="{l:Loc History}" Style="{StaticResource Section}" />
+                    <CheckBox IsChecked="{Binding KeepBrowsingHistory}" Content="{l:Loc RememberRecentlyViewedKeys}" />
+                    <Button Content="{l:Loc ClearBrowsingHistory}" Command="{Binding ClearHistoryCommand}" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                    <TextBlock Text="{l:Loc Logs}" Style="{StaticResource Section}" />
                     <DockPanel>
-                        <Label Content="Keep _logs for (days):" Target="{Binding ElementName=LogBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
-                        <TextBox x:Name="LogBox" Text="{Binding LogRetentionDays, UpdateSourceTrigger=PropertyChanged}" Width="70" HorizontalAlignment="Left" AutomationProperties.Name="Keep logs for days" />
+                        <Label Content="{l:Loc KeepLogsForDaysColon}" Target="{Binding ElementName=LogBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <TextBox x:Name="LogBox" Text="{Binding LogRetentionDays, UpdateSourceTrigger=PropertyChanged}" Width="70" HorizontalAlignment="Left" AutomationProperties.Name="{l:Loc KeepLogsForDays}" />
                     </DockPanel>
                     <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,4,0,0"
-                               Text="Logs record operations and errors. They never contain registry value data, credentials or API keys." />
-                    <TextBlock Text="Redaction" Style="{StaticResource Section}" />
+                               Text="{l:Loc LogsRecordOperationsAndErrorsThey_8a51}" />
+                    <TextBlock Text="{l:Loc Redaction}" Style="{StaticResource Section}" />
                     <TextBlock TextWrapping="Wrap" Style="{StaticResource SecondaryText}"
-                               Text="Before anything leaves this computer, security identifiers, user and computer names, profile paths, e-mail addresses, device instance identifiers and long tokens are replaced with placeholders. Redaction is always on." />
+                               Text="{l:Loc BeforeAnythingLeavesThisComputerSecurity_d553}" />
                 </StackPanel>
             </TabItem>
 
             <!-- ============================================================ Advanced -->
-            <TabItem Header="A_dvanced">
+            <TabItem Header="{l:Loc Advanced}">
                 <DockPanel Margin="10">
                     <StackPanel DockPanel.Dock="Top">
                         <DockPanel>
-                            <Label Content="Log le_vel:" Target="{Binding ElementName=LevelBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
-                            <ComboBox x:Name="LevelBox" ItemsSource="{Binding LogLevels}" SelectedItem="{Binding LogLevel}" Width="140" HorizontalAlignment="Left" AutomationProperties.Name="Log level" />
+                            <Label Content="{l:Loc LogLevelColon}" Target="{Binding ElementName=LevelBox}" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <ComboBox x:Name="LevelBox" ItemsSource="{Binding LogLevels}" SelectedItem="{Binding LogLevel}" Width="140" HorizontalAlignment="Left" AutomationProperties.Name="{l:Loc LogLevel}" />
                         </DockPanel>
-                        <TextBlock Style="{StaticResource SecondaryText}" Margin="0,2,0,0" Text="Log level and log retention take effect at the next start." />
+                        <TextBlock Style="{StaticResource SecondaryText}" Margin="0,2,0,0" Text="{l:Loc LogLevelAndLogRetentionTake_86af}" />
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                            <Button Content="Open Data _Folder" Command="{Binding OpenFolderCommand}" CommandParameter="{Binding DataFolder}" Margin="0,0,6,0" />
-                            <Button Content="Compact _Databases" Command="{Binding CompactCommand}" Margin="0,0,6,0" />
-                            <Button Content="_Copy Diagnostics" Command="{Binding CopyDiagnosticsCommand}" />
+                            <Button Content="{l:Loc OpenDataFolder}" Command="{Binding OpenFolderCommand}" CommandParameter="{Binding DataFolder}" Margin="0,0,6,0" />
+                            <Button Content="{l:Loc CompactDatabases}" Command="{Binding CompactCommand}" Margin="0,0,6,0" />
+                            <Button Content="{l:Loc CopyDiagnostics}" Command="{Binding CopyDiagnosticsCommand}" />
                         </StackPanel>
-                        <TextBlock Text="Diagnostics" Style="{StaticResource Section}" />
+                        <TextBlock Text="{l:Loc Diagnostics}" Style="{StaticResource Section}" />
                     </StackPanel>
                     <TextBox x:Name="DiagnosticsBox" Text="{Binding Diagnostics, Mode=OneWay}" IsReadOnly="True" Style="{StaticResource MonoTextBox}"
-                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Diagnostics" />
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{l:Loc Diagnostics}" />
                 </DockPanel>
             </TabItem>
         </TabControl>

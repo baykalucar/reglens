@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AI" xml:space="preserve"><value>_AI</value></data>
+  <data name="AIIsUsedOnlyWhenYou_d619" xml:space="preserve"><value>AI is used only when you choose Research This Entry. Each request shows what will be sent first; personal identifiers are removed, and current value data is sent only when you include it. Answers are stored as AI Inferred and never replace verified knowledge.</value></data>
+  <data name="AIKnowledge" xml:space="preserve"><value>AI knowledge</value></data>
+  <data name="AIProviderSettings" xml:space="preserve"><value>AI Provider Settings</value></data>
+  <data name="AIProviderSettingsEllipsis" xml:space="preserve"><value>AI _Provider Settings...</value></data>
+  <data name="APIKey" xml:space="preserve"><value>API key</value></data>
+  <data name="APIKeyColon" xml:space="preserve"><value>API _key:</value></data>
+  <data name="AboutRegLens" xml:space="preserve"><value>_About RegLens</value></data>
+  <data name="AccessDenied" xml:space="preserve"><value>Access denied</value></data>
+  <data name="AddEllipsis" xml:space="preserve"><value>_Add...</value></data>
+  <data name="AddToFavorites" xml:space="preserve"><value>Add to Favorites</value></data>
+  <data name="AddToFavoritesEllipsis" xml:space="preserve"><value>Add to _Favorites...</value></data>
+  <data name="Address" xml:space="preserve"><value>Address</value></data>
+  <data name="AddressBar" xml:space="preserve"><value>_Address Bar</value></data>
+  <data name="AddressSuggestions" xml:space="preserve"><value>Address suggestions</value></data>
+  <data name="AdministrativeTemplateADMXFolders" xml:space="preserve"><value>Administrative template (ADMX) folders</value></data>
+  <data name="AdministrativeTemplateFolders" xml:space="preserve"><value>Administrative template folders</value></data>
+  <data name="Advanced" xml:space="preserve"><value>A_dvanced</value></data>
+  <data name="After" xml:space="preserve"><value>After</value></data>
+  <data name="AfterColon" xml:space="preserve"><value>After:</value></data>
+  <data name="AllRootKeys" xml:space="preserve"><value>_All root keys</value></data>
+  <data name="AllowAIResearchRequestsAreSent_8fe3" xml:space="preserve"><value>_Allow AI research (requests are sent only when you choose Send)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Apply" xml:space="preserve"><value>_Apply</value></data>
+  <data name="AskTheConfiguredAIProviderAbout_85b2" xml:space="preserve"><value>Ask the configured AI provider about this entry. Shows what will be sent first.</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="BackAltLeft" xml:space="preserve"><value>Back (Alt+Left)</value></data>
+  <data name="BackgroundTaskProgress" xml:space="preserve"><value>Background task progress</value></data>
+  <data name="BackupColon" xml:space="preserve"><value>Backup:</value></data>
+  <data name="Backups" xml:space="preserve"><value>Backups</value></data>
+  <data name="Base" xml:space="preserve"><value>Base</value></data>
+  <data name="Before" xml:space="preserve"><value>Before</value></data>
+  <data name="BeforeAnythingLeavesThisComputerSecurity_d553" xml:space="preserve"><value>Before anything leaves this computer, security identifiers, user and computer names, profile paths, e-mail addresses, device instance identifiers and long tokens are replaced with placeholders. Redaction is always on.</value></data>
+  <data name="BinaryValue" xml:space="preserve"><value>_Binary Value</value></data>
+  <data name="BrowsingLocalKnowledgeAndSearchNever_f225" xml:space="preserve"><value>Browsing, local knowledge and search never use AI. Each research request shows exactly what is sent before it is sent.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CancelBackgroundTask" xml:space="preserve"><value>_Cancel Background Task</value></data>
+  <data name="CancelBackgroundTask2" xml:space="preserve"><value>Cancel background task</value></data>
+  <data name="ChangeHistory" xml:space="preserve"><value>Change _History</value></data>
+  <data name="ChangeHistory2" xml:space="preserve"><value>Change History</value></data>
+  <data name="Changes" xml:space="preserve"><value>Changes</value></data>
+  <data name="ClearBrowsingHistory" xml:space="preserve"><value>_Clear Browsing History</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Columns" xml:space="preserve"><value>_Columns</value></data>
+  <data name="CommonSubkeys" xml:space="preserve"><value>Common subkeys</value></data>
+  <data name="CommonValues" xml:space="preserve"><value>Common values</value></data>
+  <data name="CompactDatabases" xml:space="preserve"><value>Compact _Databases</value></data>
+  <data name="CopyDiagnostics" xml:space="preserve"><value>_Copy Diagnostics</value></data>
+  <data name="CopyInspectorSummary" xml:space="preserve"><value>Copy _Inspector Summary</value></data>
+  <data name="CopyKeyName" xml:space="preserve"><value>_Copy Key Name</value></data>
+  <data name="CopyShortKeyName" xml:space="preserve"><value>Copy _Short Key Name</value></data>
+  <data name="CopyValueData" xml:space="preserve"><value>Copy Value _Data</value></data>
+  <data name="CopyValueName" xml:space="preserve"><value>Copy Value _Name</value></data>
+  <data name="Current" xml:space="preserve"><value>Current</value></data>
+  <data name="CurrentColon" xml:space="preserve"><value>Current:</value></data>
+  <data name="CurrentData" xml:space="preserve"><value>Current data</value></data>
+  <data name="CurrentState" xml:space="preserve"><value>Current state</value></data>
+  <data name="DWORD32BitValue" xml:space="preserve"><value>_DWORD (32-bit) Value</value></data>
+  <data name="Dark" xml:space="preserve"><value>_Dark</value></data>
+  <data name="Data" xml:space="preserve"><value>Data</value></data>
+  <data name="Data2" xml:space="preserve"><value>_Data</value></data>
+  <data name="Decimal" xml:space="preserve"><value>_Decimal</value></data>
+  <data name="DefaultRegistryView" xml:space="preserve"><value>Default registry view</value></data>
+  <data name="DefaultRegistryViewColon" xml:space="preserve"><value>Default registry _view:</value></data>
+  <data name="Delete" xml:space="preserve"><value>_Delete</value></data>
+  <data name="DeleteAIResearchedKnowledgeEllipsis" xml:space="preserve"><value>_Delete AI-Researched Knowledge...</value></data>
+  <data name="Description" xml:space="preserve"><value>_Description</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="DocumentedFlags" xml:space="preserve"><value>Documented flags</value></data>
+  <data name="DocumentedValues" xml:space="preserve"><value>Documented values</value></data>
+  <data name="Edit" xml:space="preserve"><value>_Edit</value></data>
+  <data name="Effect" xml:space="preserve"><value>Effect</value></data>
+  <data name="EffectOfChangingIt" xml:space="preserve"><value>Effect of changing it</value></data>
+  <data name="EffectOfDeletingIt" xml:space="preserve"><value>Effect of deleting it</value></data>
+  <data name="EmptyForNoBudget" xml:space="preserve"><value>Empty for no budget</value></data>
+  <data name="EmptyLinesAreRemovedAMulti_65aa" xml:space="preserve"><value>Empty lines are removed: a multi-string value cannot contain empty strings.</value></data>
+  <data name="EnableEditing" xml:space="preserve"><value>_Enable Editing</value></data>
+  <data name="Endpoint" xml:space="preserve"><value>Endpoint</value></data>
+  <data name="EndpointColon" xml:space="preserve"><value>_Endpoint:</value></data>
+  <data name="Entries" xml:space="preserve"><value>Entries</value></data>
+  <data name="Entry" xml:space="preserve"><value>Entry</value></data>
+  <data name="EveryChangeIsPreviewedBackedUp_424a" xml:space="preserve"><value>Every change is previewed, backed up, verified and recorded in Change History. High-risk changes and key deletions always require an explicit acknowledgement; this cannot be turned off.</value></data>
+  <data name="Examples" xml:space="preserve"><value>_Examples</value></data>
+  <data name="Exit" xml:space="preserve"><value>E_xit</value></data>
+  <data name="ExpandableStringValue" xml:space="preserve"><value>_Expandable String Value</value></data>
+  <data name="ExportAllKnowledgeEllipsis" xml:space="preserve"><value>Export A_ll Knowledge...</value></data>
+  <data name="ExportEllipsis" xml:space="preserve"><value>_Export...</value></data>
+  <data name="ExportKeyEllipsis" xml:space="preserve"><value>_Export Key...</value></data>
+  <data name="ExportResearchedKnowledgeEllipsis" xml:space="preserve"><value>Export _Researched Knowledge...</value></data>
+  <data name="Favorites" xml:space="preserve"><value>F_avorites</value></data>
+  <data name="Favorites2" xml:space="preserve"><value>Favorites</value></data>
+  <data name="FavoritesAreShownInTheFavorites_8b1d" xml:space="preserve"><value>Favorites are shown in the Favorites menu, grouped by folder.</value></data>
+  <data name="File" xml:space="preserve"><value>_File</value></data>
+  <data name="FileErrors" xml:space="preserve"><value>File errors</value></data>
+  <data name="Find" xml:space="preserve"><value>Find</value></data>
+  <data name="Find2" xml:space="preserve"><value>_Find</value></data>
+  <data name="FindEllipsis" xml:space="preserve"><value>_Find...</value></data>
+  <data name="FindWhat" xml:space="preserve"><value>Find what</value></data>
+  <data name="FindWhatColon" xml:space="preserve"><value>Fi_nd what:</value></data>
+  <data name="FixedInstructions" xml:space="preserve"><value>Fixed instructions</value></data>
+  <data name="FixedInstructionsSentWithEveryRequest" xml:space="preserve"><value>Fixed instructions sent with every request</value></data>
+  <data name="Folder" xml:space="preserve"><value>Folder</value></data>
+  <data name="ForExampleEnUSEmptyFollows_b999" xml:space="preserve"><value>For example en-US. Empty follows the Windows display language.</value></data>
+  <data name="Forward" xml:space="preserve"><value>Forward</value></data>
+  <data name="ForwardAltRight" xml:space="preserve"><value>Forward (Alt+Right)</value></data>
+  <data name="General" xml:space="preserve"><value>_General</value></data>
+  <data name="GoTo" xml:space="preserve"><value>_Go to</value></data>
+  <data name="GoToEntry" xml:space="preserve"><value>_Go to Entry</value></data>
+  <data name="GoToKey" xml:space="preserve"><value>_Go to Key</value></data>
+  <data name="GoToThisKey" xml:space="preserve"><value>Go to this key</value></data>
+  <data name="Help" xml:space="preserve"><value>_Help</value></data>
+  <data name="Hexadecimal" xml:space="preserve"><value>_Hexadecimal</value></data>
+  <data name="History" xml:space="preserve"><value>History</value></data>
+  <data name="ImportAndExportHappenImmediatelyPackages_6f23" xml:space="preserve"><value>Import and export happen immediately. Packages never contain data from your registry, and importing never changes the registry.</value></data>
+  <data name="ImportEllipsis" xml:space="preserve"><value>_Import...</value></data>
+  <data name="ImportPackageEllipsis" xml:space="preserve"><value>_Import Package...</value></data>
+  <data name="Imported" xml:space="preserve"><value>Imported</value></data>
+  <data name="InFile" xml:space="preserve"><value>In file</value></data>
+  <data name="IncludeTheCurrentValueDataIn_f760" xml:space="preserve"><value>Include the current value data in this request</value></data>
+  <data name="Inspector" xml:space="preserve"><value>_Inspector</value></data>
+  <data name="Inspector2" xml:space="preserve"><value>Inspector</value></data>
+  <data name="InstalledKnowledgePackages" xml:space="preserve"><value>Installed knowledge packages</value></data>
+  <data name="KeepBackupsForDays" xml:space="preserve"><value>Keep backups for days</value></data>
+  <data name="KeepBackupsForDaysColon" xml:space="preserve"><value>_Keep backups for (days):</value></data>
+  <data name="KeepLogsForDays" xml:space="preserve"><value>Keep logs for days</value></data>
+  <data name="KeepLogsForDaysColon" xml:space="preserve"><value>Keep _logs for (days):</value></data>
+  <data name="Key" xml:space="preserve"><value>_Key</value></data>
+  <data name="Key2" xml:space="preserve"><value>Key</value></data>
+  <data name="Keys" xml:space="preserve"><value>_Keys</value></data>
+  <data name="Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="Knowledge" xml:space="preserve"><value>_Knowledge</value></data>
+  <data name="Knowledge2" xml:space="preserve"><value>Knowledge</value></data>
+  <data name="KnowledgePackages" xml:space="preserve"><value>Knowledge packages</value></data>
+  <data name="KnowledgeRecord" xml:space="preserve"><value>Knowledge record</value></data>
+  <data name="KnowledgeResults" xml:space="preserve"><value>Knowledge results</value></data>
+  <data name="Light" xml:space="preserve"><value>_Light</value></data>
+  <data name="Line" xml:space="preserve"><value>Line</value></data>
+  <data name="LogLevel" xml:space="preserve"><value>Log level</value></data>
+  <data name="LogLevelAndLogRetentionTake_86af" xml:space="preserve"><value>Log level and log retention take effect at the next start.</value></data>
+  <data name="LogLevelColon" xml:space="preserve"><value>Log le_vel:</value></data>
+  <data name="Logs" xml:space="preserve"><value>Logs</value></data>
+  <data name="LogsRecordOperationsAndErrorsThey_8a51" xml:space="preserve"><value>Logs record operations and errors. They never contain registry value data, credentials or API keys.</value></data>
+  <data name="LookAt" xml:space="preserve"><value>Look at</value></data>
+  <data name="MainMenu" xml:space="preserve"><value>Main menu</value></data>
+  <data name="Match" xml:space="preserve"><value>Match</value></data>
+  <data name="MatchCase" xml:space="preserve"><value>Match _case</value></data>
+  <data name="MatchWholeStringOnly" xml:space="preserve"><value>Match _whole string only</value></data>
+  <data name="MaximumRequestsPerDay" xml:space="preserve"><value>Maximum requests per day</value></data>
+  <data name="Meaning" xml:space="preserve"><value>Meaning</value></data>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="ModelColon" xml:space="preserve"><value>_Model:</value></data>
+  <data name="ModifyBinaryDataEllipsis" xml:space="preserve"><value>Modify _Binary Data...</value></data>
+  <data name="ModifyEllipsis" xml:space="preserve"><value>_Modify...</value></data>
+  <data name="MonthlyTokenBudget" xml:space="preserve"><value>Monthly token budget</value></data>
+  <data name="MonthlyTokenBudgetColon" xml:space="preserve"><value>Monthly token _budget:</value></data>
+  <data name="MoveToFolderEllipsis" xml:space="preserve"><value>_Move to Folder...</value></data>
+  <data name="MultiStringValue" xml:space="preserve"><value>_Multi-String Value</value></data>
+  <data name="N32BitWOW64" xml:space="preserve"><value>_32-bit (WOW64)</value></data>
+  <data name="N64Bit" xml:space="preserve"><value>_64-bit</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="New" xml:space="preserve"><value>_New</value></data>
+  <data name="NoExamplesAreRecordedForThis_8ba0" xml:space="preserve"><value>No examples are recorded for this entry. RegLens only shows examples that come from its knowledge sources.</value></data>
+  <data name="NotRecommendedRegLensOtherwiseStartsRead_d117" xml:space="preserve"><value>Not recommended. RegLens otherwise starts read-only; Edit &gt; Enable Editing turns editing on for the session.</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="OfferToIncludeTheCurrentValue_7517" xml:space="preserve"><value>Offer to include the current value data in a research request (asked each time)</value></data>
+  <data name="OlderBackupsAreRemovedAtStartup_f880" xml:space="preserve"><value>Older backups are removed at startup. Changes whose backup was removed can no longer be undone.</value></data>
+  <data name="Open" xml:space="preserve"><value>_Open</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>Open _Backup Folder</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Open Data _Folder</value></data>
+  <data name="OpenInYourWebBrowser" xml:space="preserve"><value>Open in your web browser</value></data>
+  <data name="OpenRegistryFileEllipsis" xml:space="preserve"><value>_Open Registry File...</value></data>
+  <data name="OpenTheLastViewedKeyAt_0865" xml:space="preserve"><value>Open the last viewed key at startup</value></data>
+  <data name="Operation" xml:space="preserve"><value>Operation</value></data>
+  <data name="Operations" xml:space="preserve"><value>Operations</value></data>
+  <data name="Options" xml:space="preserve"><value>Options</value></data>
+  <data name="OrganizeFavorites" xml:space="preserve"><value>Organize Favorites</value></data>
+  <data name="OtherMatchingKnowledgeLowerPrecedence" xml:space="preserve"><value>Other matching knowledge (lower precedence)</value></data>
+  <data name="OutputTokenLimitColon" xml:space="preserve"><value>_Output token limit:</value></data>
+  <data name="OutputTokenLimitPerRequest" xml:space="preserve"><value>Output token limit per request</value></data>
+  <data name="Overview" xml:space="preserve"><value>_Overview</value></data>
+  <data name="Placeholder" xml:space="preserve"><value>Placeholder</value></data>
+  <data name="Privacy" xml:space="preserve"><value>_Privacy</value></data>
+  <data name="Provider" xml:space="preserve"><value>Provider</value></data>
+  <data name="ProviderColon" xml:space="preserve"><value>_Provider:</value></data>
+  <data name="Publisher" xml:space="preserve"><value>Publisher</value></data>
+  <data name="Purpose" xml:space="preserve"><value>Purpose</value></data>
+  <data name="QWORD64BitValue" xml:space="preserve"><value>_QWORD (64-bit) Value</value></data>
+  <data name="RebuildAdministrativeTemplateKnowledgeEllipsis" xml:space="preserve"><value>_Rebuild Administrative Template Knowledge...</value></data>
+  <data name="Redaction" xml:space="preserve"><value>Redaction</value></data>
+  <data name="Refresh" xml:space="preserve"><value>_Refresh</value></data>
+  <data name="Refresh2" xml:space="preserve"><value>Refresh</value></data>
+  <data name="RefreshF5" xml:space="preserve"><value>Refresh (F5)</value></data>
+  <data name="RegLens" xml:space="preserve"><value>RegLens</value></data>
+  <data name="RegLensHasNoInformationAboutThis_f6ca" xml:space="preserve"><value>RegLens has no information about this specific entry. Its meaning is unknown; nothing is assumed from its name or data.</value></data>
+  <data name="RegLensHasNoTelemetryAndSends_2559" xml:space="preserve"><value>RegLens has no telemetry and sends nothing over the network unless you send an AI research request.</value></data>
+  <data name="RegLensIsInReadOnlyMode_4e1f" xml:space="preserve"><value>RegLens is in read-only mode. Choose Edit &gt; Enable Editing to change this value.</value></data>
+  <data name="RegistryKeys" xml:space="preserve"><value>Registry keys</value></data>
+  <data name="RegistryView" xml:space="preserve"><value>Registry _View</value></data>
+  <data name="RelatedEntries" xml:space="preserve"><value>Related entries</value></data>
+  <data name="RememberRecentlyViewedKeys" xml:space="preserve"><value>Remember recently viewed keys</value></data>
+  <data name="Remove" xml:space="preserve"><value>_Remove</value></data>
+  <data name="RemoveKey" xml:space="preserve"><value>_Remove Key</value></data>
+  <data name="Rename" xml:space="preserve"><value>_Rename</value></data>
+  <data name="Rename2" xml:space="preserve"><value>Re_name</value></data>
+  <data name="RenameEllipsis" xml:space="preserve"><value>_Rename...</value></data>
+  <data name="RequestThatWillBeSent" xml:space="preserve"><value>Request that will be sent</value></data>
+  <data name="RequestsPerDayColon" xml:space="preserve"><value>Requests per _day:</value></data>
+  <data name="ResearchEntry" xml:space="preserve"><value>Research Entry</value></data>
+  <data name="ResearchThisEntry" xml:space="preserve"><value>Research this entry</value></data>
+  <data name="ResearchThisEntryEllipsis" xml:space="preserve"><value>Research This _Entry...</value></data>
+  <data name="ResearchThisEntryEllipsis2" xml:space="preserve"><value>Research this entry...</value></data>
+  <data name="RestartAsAdministratorEllipsis" xml:space="preserve"><value>Restart as _Administrator...</value></data>
+  <data name="Result" xml:space="preserve"><value>Result</value></data>
+  <data name="ResultColon" xml:space="preserve"><value>Result:</value></data>
+  <data name="ReviewRegistryChange" xml:space="preserve"><value>Review Registry Change</value></data>
+  <data name="Risk" xml:space="preserve"><value>_Risk</value></data>
+  <data name="Risk2" xml:space="preserve"><value>Risk</value></data>
+  <data name="RiskColon" xml:space="preserve"><value>Risk:</value></data>
+  <data name="RiskReasons" xml:space="preserve"><value>Risk reasons</value></data>
+  <data name="Search" xml:space="preserve"><value>_Search</value></data>
+  <data name="SearchFor" xml:space="preserve"><value>Search for</value></data>
+  <data name="SearchForColon" xml:space="preserve"><value>_Search for:</value></data>
+  <data name="SearchIn" xml:space="preserve"><value>Search in</value></data>
+  <data name="SearchKnowledge" xml:space="preserve"><value>Search Knowledge</value></data>
+  <data name="SearchKnowledgeEllipsis" xml:space="preserve"><value>Search _Knowledge...</value></data>
+  <data name="SearchResults" xml:space="preserve"><value>Search results</value></data>
+  <data name="SearchStatus" xml:space="preserve"><value>Search status</value></data>
+  <data name="SearchesDescriptionsCategoriesExamplesComponentsPaths_366f" xml:space="preserve"><value>Searches descriptions, categories, examples, components, paths and value meanings in the local knowledge base. No data leaves this computer.</value></data>
+  <data name="Security" xml:space="preserve"><value>_Security</value></data>
+  <data name="SecurityImplications" xml:space="preserve"><value>Security implications</value></data>
+  <data name="SelectedEntryDescription" xml:space="preserve"><value>Selected entry description</value></data>
+  <data name="SelectedOperationDetails" xml:space="preserve"><value>Selected operation details</value></data>
+  <data name="Send" xml:space="preserve"><value>_Send</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsEllipsis" xml:space="preserve"><value>_Settings...</value></data>
+  <data name="Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Sources" xml:space="preserve"><value>_Sources</value></data>
+  <data name="Sources2" xml:space="preserve"><value>Sources</value></data>
+  <data name="StartWithEditingEnabled" xml:space="preserve"><value>Start with editing enabled</value></data>
+  <data name="Startup" xml:space="preserve"><value>Startup</value></data>
+  <data name="StateAfterTheChange" xml:space="preserve"><value>State after the change</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="StatusBar" xml:space="preserve"><value>_Status Bar</value></data>
+  <data name="StatusBar2" xml:space="preserve"><value>Status bar</value></data>
+  <data name="Stop" xml:space="preserve"><value>_Stop</value></data>
+  <data name="Stop2" xml:space="preserve"><value>S_top</value></data>
+  <data name="StringValue" xml:space="preserve"><value>_String Value</value></data>
+  <data name="Summary" xml:space="preserve"><value>Summary</value></data>
+  <data name="Technical" xml:space="preserve"><value>_Technical</value></data>
+  <data name="TechnicalDescription" xml:space="preserve"><value>Technical description</value></data>
+  <data name="TemplateLanguage" xml:space="preserve"><value>Template language</value></data>
+  <data name="TemplateLanguageColon" xml:space="preserve"><value>Template _language:</value></data>
+  <data name="TestConnection" xml:space="preserve"><value>Test _Connection</value></data>
+  <data name="TextSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="TextSizeAppliesToRegLensOnly_257d" xml:space="preserve"><value>Text size applies to RegLens only and adds to the Windows display scaling. Panes and value list columns are shown or hidden from the View menu.</value></data>
+  <data name="TextSizeColon" xml:space="preserve"><value>Te_xt size:</value></data>
+  <data name="TheDataDoesNotMatchThe_9406" xml:space="preserve"><value>The data does not match the format of its type, so it is shown as bytes. Saving keeps the type.</value></data>
+  <data name="Theme" xml:space="preserve"><value>_Theme</value></data>
+  <data name="Theme2" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeColon" xml:space="preserve"><value>_Theme:</value></data>
+  <data name="ThereIsNoKnowledgeForThis_9514" xml:space="preserve"><value>There is no knowledge for this entry, so there are no sources.</value></data>
+  <data name="ThisChangeCannotBeApplied" xml:space="preserve"><value>This change cannot be applied. </value></data>
+  <data name="ThisRecordCitesNoSources" xml:space="preserve"><value>This record cites no sources.</value></data>
+  <data name="Time" xml:space="preserve"><value>Time</value></data>
+  <data name="TimeoutInSeconds" xml:space="preserve"><value>Timeout in seconds</value></data>
+  <data name="TimeoutSecondsColon" xml:space="preserve"><value>_Timeout (seconds):</value></data>
+  <data name="Title" xml:space="preserve"><value>Title</value></data>
+  <data name="Tools" xml:space="preserve"><value>_Tools</value></data>
+  <data name="Type" xml:space="preserve"><value>Type</value></data>
+  <data name="TypeOrPasteARegistryPath_a404" xml:space="preserve"><value>Type or paste a registry path and press Enter (Ctrl+L)</value></data>
+  <data name="UndoChangeEllipsis" xml:space="preserve"><value>_Undo Change...</value></data>
+  <data name="UndoLastChangeEllipsis" xml:space="preserve"><value>_Undo Last Change...</value></data>
+  <data name="Up" xml:space="preserve"><value>Up</value></data>
+  <data name="UpToParentKeyAltUp" xml:space="preserve"><value>Up to parent key (Alt+Up)</value></data>
+  <data name="UpdateAdministrativeTemplateKnowledge" xml:space="preserve"><value>_Update Administrative Template Knowledge</value></data>
+  <data name="UpdateTemplateKnowledgeInTheBackground_8a56" xml:space="preserve"><value>Update template knowledge in the background at startup (only changed files are read)</value></data>
+  <data name="UseSystemSetting" xml:space="preserve"><value>Use _System Setting</value></data>
+  <data name="Value" xml:space="preserve"><value>Value</value></data>
+  <data name="ValueData" xml:space="preserve"><value>Value data</value></data>
+  <data name="ValueName" xml:space="preserve"><value>Value name</value></data>
+  <data name="ValueNameColon" xml:space="preserve"><value>Value _name:</value></data>
+  <data name="Values" xml:space="preserve"><value>Values</value></data>
+  <data name="Values2" xml:space="preserve"><value>_Values</value></data>
+  <data name="Verification" xml:space="preserve"><value>Verification</value></data>
+  <data name="Version" xml:space="preserve"><value>Version</value></data>
+  <data name="View" xml:space="preserve"><value>_View</value></data>
+  <data name="View2" xml:space="preserve"><value>View</value></data>
+  <data name="ViewingARegistryFileDoesNot_21a3" xml:space="preserve"><value>Viewing a registry file does not change the registry. Nothing is imported unless you choose Import.</value></data>
+  <data name="Warnings" xml:space="preserve"><value>Warnings</value></data>
+  <data name="LanguageChangesAfterRestart" xml:space="preserve"><value>The new language is used the next time RegLens starts.</value></data>
+  <data name="UseWindowsLanguage" xml:space="preserve"><value>Use Windows language</value></data>
+  <data name="LanguageColon" xml:space="preserve"><value>_Language:</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="VerificationFormat" xml:space="preserve"><value>Verification: {0}</value></data>
+  <data name="SectionFormat" xml:space="preserve"><value> · Section: {0}</value></data>
+  <data name="CurrentMarker" xml:space="preserve"><value>   (current)</value></data>
+  <data name="MatchFormat" xml:space="preserve"><value>, {0} match</value></data>
+  <data name="Collapse" xml:space="preserve"><value>Collapse</value></data>
+  <data name="Expand" xml:space="preserve"><value>Expand</value></data>
+</root>

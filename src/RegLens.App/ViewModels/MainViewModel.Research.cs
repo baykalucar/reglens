@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Windows.Input;
 using RegLens.App.Infrastructure;
 using RegLens.App.Services;
@@ -22,6 +23,7 @@ public sealed partial class MainViewModel
         OnPropertyChanged(nameof(IsThemeSystem));
         OnPropertyChanged(nameof(IsThemeLight));
         OnPropertyChanged(nameof(IsThemeDark));
+        if (settings.LanguageChanged) _dialogs.ShowInfo(Strings.LanguageChangesAfterRestart, Strings.Settings);
         if (settings.TemplateSourcesChanged && !_templates.IsRunning &&
             _dialogs.Confirm("The administrative template folders or language changed. Update template knowledge now?", "Settings"))
             await RunTemplateIngestionAsync(rebuild: false, interactive: true);

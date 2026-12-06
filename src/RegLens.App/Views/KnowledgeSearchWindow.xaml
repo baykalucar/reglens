@@ -1,8 +1,9 @@
 <Window x:Class="RegLens.App.Views.KnowledgeSearchWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:RegLens.App.Infrastructure"
         Style="{StaticResource AppWindow}"
-        Title="Search Knowledge" Width="900" Height="560" MinWidth="560" MinHeight="320" ShowInTaskbar="False"
+        Title="{l:Loc SearchKnowledge}" Width="900" Height="560" MinWidth="560" MinHeight="320" ShowInTaskbar="False"
         FocusManager.FocusedElement="{Binding ElementName=QueryBox}">
     <DockPanel Margin="10">
         <Grid DockPanel.Dock="Top">
@@ -11,15 +12,15 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Label Content="_Search for:" Target="{Binding ElementName=QueryBox}" Padding="0" VerticalAlignment="Center" Margin="0,0,8,0"
+            <Label Content="{l:Loc SearchForColon}" Target="{Binding ElementName=QueryBox}" Padding="0" VerticalAlignment="Center" Margin="0,0,8,0"
                    Foreground="{DynamicResource Window.Foreground}" />
-            <TextBox x:Name="QueryBox" Grid.Column="1" Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Search for" />
-            <Button Grid.Column="2" Content="_Search" Command="{Binding SearchCommand}" IsDefault="True" Margin="8,0,0,0" />
+            <TextBox x:Name="QueryBox" Grid.Column="1" Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{l:Loc SearchFor}" />
+            <Button Grid.Column="2" Content="{l:Loc Search}" Command="{Binding SearchCommand}" IsDefault="True" Margin="8,0,0,0" />
         </Grid>
-        <TextBlock DockPanel.Dock="Top" Text="Searches descriptions, categories, examples, components, paths and value meanings in the local knowledge base. No data leaves this computer."
+        <TextBlock DockPanel.Dock="Top" Text="{l:Loc SearchesDescriptionsCategoriesExamplesComponentsPaths_366f}"
                    Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,6,0,0" />
         <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}" Style="{StaticResource SecondaryText}" Margin="0,6,0,0"
-                   AutomationProperties.Name="Search status" AutomationProperties.LiveSetting="Polite" />
+                   AutomationProperties.Name="{l:Loc SearchStatus}" AutomationProperties.LiveSetting="Polite" />
         <Grid Margin="0,8,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" MinHeight="80" />
@@ -27,7 +28,7 @@
                 <RowDefinition Height="120" MinHeight="40" />
             </Grid.RowDefinitions>
             <ListView x:Name="ResultList" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}" SelectionMode="Single"
-                      AutomationProperties.Name="Knowledge results" MouseDoubleClick="OnResultDoubleClick" PreviewKeyDown="OnResultKeyDown">
+                      AutomationProperties.Name="{l:Loc KnowledgeResults}" MouseDoubleClick="OnResultDoubleClick" PreviewKeyDown="OnResultKeyDown">
                 <ListView.ItemContainerStyle>
                     <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
                         <Setter Property="AutomationProperties.Name" Value="{Binding AutomationName}" />
@@ -35,48 +36,48 @@
                 </ListView.ItemContainerStyle>
                 <ListView.View>
                     <GridView>
-                        <GridViewColumn Header="Title" Width="240">
+                        <GridViewColumn Header="{l:Loc Title}" Width="240">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Snippet}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Entry" Width="330">
+                        <GridViewColumn Header="{l:Loc Entry}" Width="330">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Entry}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Entry}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Kind" Width="80" DisplayMemberBinding="{Binding Kind}" />
-                        <GridViewColumn Header="Knowledge" Width="110">
+                        <GridViewColumn Header="{l:Loc Kind}" Width="80" DisplayMemberBinding="{Binding Kind}" />
+                        <GridViewColumn Header="{l:Loc Knowledge2}" Width="110">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Status}" Tag="{Binding StatusKey}" Style="{StaticResource StatusText}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Risk" Width="60">
+                        <GridViewColumn Header="{l:Loc Risk2}" Width="60">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Risk}" Tag="{Binding RiskKey}" Style="{StaticResource RiskText}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Source" Width="140" DisplayMemberBinding="{Binding Origin}" />
+                        <GridViewColumn Header="{l:Loc Source}" Width="140" DisplayMemberBinding="{Binding Origin}" />
                     </GridView>
                 </ListView.View>
                 <ListView.ContextMenu>
                     <ContextMenu>
-                        <MenuItem Header="_Go to Entry" Command="{Binding GoToCommand}" FontWeight="SemiBold" />
+                        <MenuItem Header="{l:Loc GoToEntry}" Command="{Binding GoToCommand}" FontWeight="SemiBold" />
                     </ContextMenu>
                 </ListView.ContextMenu>
             </ListView>
             <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" ResizeBehavior="PreviousAndNext" />
             <TextBox Grid.Row="2" Style="{StaticResource SelectableText}" Text="{Binding Detail, Mode=OneWay}" TextWrapping="Wrap"
                      VerticalScrollBarVisibility="Auto" BorderThickness="1" BorderBrush="{DynamicResource Pane.Border}" Padding="4"
-                     AutomationProperties.Name="Selected entry description" />
+                     AutomationProperties.Name="{l:Loc SelectedEntryDescription}" />
         </Grid>
     </DockPanel>
 </Window>

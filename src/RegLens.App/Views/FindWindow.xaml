@@ -1,8 +1,9 @@
 <Window x:Class="RegLens.App.Views.FindWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:RegLens.App.Infrastructure"
         Style="{StaticResource AppWindow}"
-        Title="Find" Width="820" Height="520" MinWidth="560" MinHeight="300" ShowInTaskbar="False"
+        Title="{l:Loc Find}" Width="820" Height="520" MinWidth="560" MinHeight="300" ShowInTaskbar="False"
         FocusManager.FocusedElement="{Binding ElementName=FindBox}">
     <DockPanel Margin="10">
         <Grid DockPanel.Dock="Top">
@@ -11,12 +12,12 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Label Content="Fi_nd what:" Target="{Binding ElementName=FindBox}" Padding="0" VerticalAlignment="Center" Margin="0,0,8,0"
+            <Label Content="{l:Loc FindWhatColon}" Target="{Binding ElementName=FindBox}" Padding="0" VerticalAlignment="Center" Margin="0,0,8,0"
                    Foreground="{DynamicResource Window.Foreground}" />
-            <TextBox x:Name="FindBox" Grid.Column="1" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Find what" />
+            <TextBox x:Name="FindBox" Grid.Column="1" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{l:Loc FindWhat}" />
             <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="8,0,0,0">
-                <Button Content="_Find" Command="{Binding FindCommand}" IsDefault="True" Margin="0,0,6,0" />
-                <Button Content="_Stop" Command="{Binding StopCommand}" />
+                <Button Content="{l:Loc Find2}" Command="{Binding FindCommand}" IsDefault="True" Margin="0,0,6,0" />
+                <Button Content="{l:Loc Stop}" Command="{Binding StopCommand}" />
             </StackPanel>
         </Grid>
         <Grid DockPanel.Dock="Top" Margin="0,8,0,0">
@@ -25,32 +26,32 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <GroupBox Header="Look at" Padding="6,4">
+            <GroupBox Header="{l:Loc LookAt}" Padding="6,4">
                 <StackPanel>
-                    <CheckBox Content="_Keys" IsChecked="{Binding MatchKeys}" Margin="0,0,0,3" />
-                    <CheckBox Content="_Values" IsChecked="{Binding MatchValueNames}" Margin="0,0,0,3" />
-                    <CheckBox Content="_Data" IsChecked="{Binding MatchData}" />
+                    <CheckBox Content="{l:Loc Keys}" IsChecked="{Binding MatchKeys}" Margin="0,0,0,3" />
+                    <CheckBox Content="{l:Loc Values2}" IsChecked="{Binding MatchValueNames}" Margin="0,0,0,3" />
+                    <CheckBox Content="{l:Loc Data2}" IsChecked="{Binding MatchData}" />
                 </StackPanel>
             </GroupBox>
-            <GroupBox Grid.Column="1" Header="Options" Padding="6,4" Margin="8,0,0,0">
+            <GroupBox Grid.Column="1" Header="{l:Loc Options}" Padding="6,4" Margin="8,0,0,0">
                 <StackPanel>
-                    <CheckBox Content="Match _whole string only" IsChecked="{Binding WholeString}" Margin="0,0,0,3" />
-                    <CheckBox Content="Match _case" IsChecked="{Binding CaseSensitive}" />
+                    <CheckBox Content="{l:Loc MatchWholeStringOnly}" IsChecked="{Binding WholeString}" Margin="0,0,0,3" />
+                    <CheckBox Content="{l:Loc MatchCase}" IsChecked="{Binding CaseSensitive}" />
                 </StackPanel>
             </GroupBox>
-            <GroupBox Grid.Column="2" Header="Search in" Padding="6,4" Margin="8,0,0,0">
+            <GroupBox Grid.Column="2" Header="{l:Loc SearchIn}" Padding="6,4" Margin="8,0,0,0">
                 <StackPanel>
                     <RadioButton IsChecked="{Binding SearchCurrent}" Margin="0,0,0,3">
                         <TextBlock Text="{Binding CurrentKeyText}" TextTrimming="CharacterEllipsis" />
                     </RadioButton>
-                    <RadioButton Content="_All root keys" IsChecked="{Binding SearchAll}" />
+                    <RadioButton Content="{l:Loc AllRootKeys}" IsChecked="{Binding SearchAll}" />
                 </StackPanel>
             </GroupBox>
         </Grid>
         <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}" Style="{StaticResource SecondaryText}" TextTrimming="CharacterEllipsis"
-                   Margin="0,6,0,0" AutomationProperties.Name="Search status" AutomationProperties.LiveSetting="Polite" />
+                   Margin="0,6,0,0" AutomationProperties.Name="{l:Loc SearchStatus}" AutomationProperties.LiveSetting="Polite" />
         <ListView x:Name="ResultList" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}" SelectionMode="Single" Margin="0,8,0,0"
-                  AutomationProperties.Name="Search results" MouseDoubleClick="OnResultDoubleClick" PreviewKeyDown="OnResultKeyDown"
+                  AutomationProperties.Name="{l:Loc SearchResults}" MouseDoubleClick="OnResultDoubleClick" PreviewKeyDown="OnResultKeyDown"
                   VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
@@ -59,16 +60,16 @@
             </ListView.ItemContainerStyle>
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Key" Width="380">
+                    <GridViewColumn Header="{l:Loc Key2}" Width="380">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding KeyPath}" TextTrimming="CharacterEllipsis" ToolTip="{Binding KeyPath}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="Match" Width="80" DisplayMemberBinding="{Binding Kind}" />
-                    <GridViewColumn Header="Value" Width="140" DisplayMemberBinding="{Binding ValueName}" />
-                    <GridViewColumn Header="Data" Width="180">
+                    <GridViewColumn Header="{l:Loc Match}" Width="80" DisplayMemberBinding="{Binding Kind}" />
+                    <GridViewColumn Header="{l:Loc Value}" Width="140" DisplayMemberBinding="{Binding ValueName}" />
+                    <GridViewColumn Header="{l:Loc Data}" Width="180">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Data}" TextTrimming="CharacterEllipsis" />
@@ -79,7 +80,7 @@
             </ListView.View>
             <ListView.ContextMenu>
                 <ContextMenu>
-                    <MenuItem Header="_Go to" Command="{Binding GoToCommand}" FontWeight="SemiBold" />
+                    <MenuItem Header="{l:Loc GoTo}" Command="{Binding GoToCommand}" FontWeight="SemiBold" />
                 </ContextMenu>
             </ListView.ContextMenu>
         </ListView>

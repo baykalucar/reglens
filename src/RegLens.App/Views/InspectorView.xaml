@@ -1,7 +1,8 @@
 <UserControl x:Class="RegLens.App.Views.InspectorView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             AutomationProperties.Name="Inspector">
+             xmlns:l="clr-namespace:RegLens.App.Infrastructure"
+             AutomationProperties.Name="{l:Loc Inspector2}">
     <UserControl.Resources>
         <!-- Label / value row used throughout the Inspector. -->
         <DataTemplate x:Key="FactTemplate">
@@ -40,18 +41,18 @@
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                                 Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}">
                         <TextBlock Text="{Binding StatusText}" Tag="{Binding StatusKey}" Style="{StaticResource StatusText}" FontWeight="SemiBold"
-                                   AutomationProperties.Name="{Binding StatusText, StringFormat='Verification: {0}'}" />
+                                   AutomationProperties.Name="{Binding StatusText, StringFormat={l:Loc VerificationFormat}}" />
                         <TextBlock Text="  ·  " Style="{StaticResource SecondaryText}" />
                         <TextBlock Text="{Binding RiskText}" Tag="{Binding RiskKey}" Style="{StaticResource RiskText}" />
                     </StackPanel>
                     <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="{DynamicResource UiTitleFontSize}" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
                 <DockPanel Margin="0,1,0,0">
-                    <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="Research this entry..."
+                    <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="{l:Loc ResearchThisEntryEllipsis2}"
                             Command="{Binding DataContext.ResearchCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                             Visibility="{Binding Identity, Converter={StaticResource VisibleWhen}}" Margin="8,0,0,0"
-                            AutomationProperties.Name="Research this entry"
-                            ToolTip="Ask the configured AI provider about this entry. Shows what will be sent first." />
+                            AutomationProperties.Name="{l:Loc ResearchThisEntry}"
+                            ToolTip="{l:Loc AskTheConfiguredAIProviderAbout_85b2}" />
                 <TextBlock Style="{StaticResource SecondaryText}" TextTrimming="CharacterEllipsis">
                     <Run Text="{Binding KindText, Mode=OneWay}" />
                     <Run Text="—" />
@@ -64,7 +65,7 @@
         <TabControl Grid.Row="1" BorderThickness="0" Margin="0,2,0,0"
                     SelectedIndex="{Binding DataContext.InspectorTabIndex, RelativeSource={RelativeSource AncestorType=Window}}">
             <!-- ======================================================== Overview -->
-            <TabItem Header="_Overview">
+            <TabItem Header="{l:Loc Overview}">
                 <ScrollViewer Style="{StaticResource TabScroll}">
                     <StackPanel Grid.IsSharedSizeScope="True">
                         <ItemsControl ItemsSource="{Binding Warnings}">
@@ -91,16 +92,16 @@
 
                         <!-- Current value -->
                         <StackPanel Visibility="{Binding IsValue, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Current data" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc CurrentData}" Style="{StaticResource SectionHeading}" />
                             <Border Style="{StaticResource CodeBlock}">
                                 <TextBox Text="{Binding CurrentValueText, Mode=OneWay}" Style="{StaticResource SelectableText}" FontFamily="{StaticResource MonoFont}"
-                                         AutomationProperties.Name="Current data" />
+                                         AutomationProperties.Name="{l:Loc CurrentData}" />
                             </Border>
                             <TextBox Text="{Binding CurrentMeaning, Mode=OneWay}" Style="{StaticResource SelectableText}" Margin="0,4,0,0"
                                      Visibility="{Binding CurrentMeaning, Converter={StaticResource VisibleWhen}}" FontWeight="SemiBold" />
 
                             <StackPanel Visibility="{Binding SupportedValues, Converter={StaticResource VisibleWhen}}">
-                                <TextBlock Text="Documented values" Style="{StaticResource SectionHeading}" />
+                                <TextBlock Text="{l:Loc DocumentedValues}" Style="{StaticResource SectionHeading}" />
                                 <ItemsControl ItemsSource="{Binding SupportedValues}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -118,7 +119,7 @@
                                                 <DataTrigger Binding="{Binding IsCurrent}" Value="True">
                                                     <Setter TargetName="V" Property="FontWeight" Value="Bold" />
                                                     <Setter TargetName="M" Property="FontWeight" Value="SemiBold" />
-                                                    <Setter TargetName="Current" Property="Text" Value="   (current)" />
+                                                    <Setter TargetName="Current" Property="Text" Value="{l:Loc CurrentMarker}" />
                                                 </DataTrigger>
                                             </DataTemplate.Triggers>
                                         </DataTemplate>
@@ -127,7 +128,7 @@
                             </StackPanel>
 
                             <StackPanel Visibility="{Binding Flags, Converter={StaticResource VisibleWhen}}">
-                                <TextBlock Text="Documented flags" Style="{StaticResource SectionHeading}" />
+                                <TextBlock Text="{l:Loc DocumentedFlags}" Style="{StaticResource SectionHeading}" />
                                 <ItemsControl ItemsSource="{Binding Flags}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -153,25 +154,25 @@
 
                         <!-- Purpose and impact -->
                         <StackPanel Visibility="{Binding Purpose, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Purpose" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc Purpose}" Style="{StaticResource SectionHeading}" />
                             <TextBox Text="{Binding Purpose, Mode=OneWay}" Style="{StaticResource Paragraph}" />
                         </StackPanel>
                         <StackPanel Visibility="{Binding ModificationImpact, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Effect of changing it" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc EffectOfChangingIt}" Style="{StaticResource SectionHeading}" />
                             <TextBox Text="{Binding ModificationImpact, Mode=OneWay}" Style="{StaticResource Paragraph}" />
                         </StackPanel>
                         <StackPanel Visibility="{Binding DeletionImpact, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Effect of deleting it" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc EffectOfDeletingIt}" Style="{StaticResource SectionHeading}" />
                             <TextBox Text="{Binding DeletionImpact, Mode=OneWay}" Style="{StaticResource Paragraph}" />
                         </StackPanel>
                         <StackPanel Visibility="{Binding SecurityImplications, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Security implications" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc SecurityImplications}" Style="{StaticResource SectionHeading}" />
                             <TextBox Text="{Binding SecurityImplications, Mode=OneWay}" Style="{StaticResource Paragraph}" />
                         </StackPanel>
 
                         <!-- Key structure -->
                         <StackPanel Visibility="{Binding CommonChildKeys, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Common subkeys" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc CommonSubkeys}" Style="{StaticResource SectionHeading}" />
                             <ItemsControl ItemsSource="{Binding CommonChildKeys}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -181,7 +182,7 @@
                             </ItemsControl>
                         </StackPanel>
                         <StackPanel Visibility="{Binding CommonValues, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Common values" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc CommonValues}" Style="{StaticResource SectionHeading}" />
                             <ItemsControl ItemsSource="{Binding CommonValues}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -191,13 +192,13 @@
                             </ItemsControl>
                         </StackPanel>
                         <StackPanel Visibility="{Binding RelatedEntries, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Related entries" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc RelatedEntries}" Style="{StaticResource SectionHeading}" />
                             <ItemsControl ItemsSource="{Binding RelatedEntries}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Button Style="{StaticResource LinkButton}" Content="{Binding}" Margin="0,1" HorizontalAlignment="Left"
                                                 Command="{Binding DataContext.NavigateToRelatedCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                CommandParameter="{Binding}" ToolTip="Go to this key" />
+                                                CommandParameter="{Binding}" ToolTip="{l:Loc GoToThisKey}" />
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
@@ -207,7 +208,7 @@
                         <StackPanel Visibility="{Binding HasKnowledge, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}">
                             <TextBlock TextWrapping="Wrap" Style="{StaticResource SecondaryText}" Margin="0,0,0,6"
                                        Visibility="{Binding IsEmpty, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}"
-                                       Text="RegLens has no information about this specific entry. Its meaning is unknown; nothing is assumed from its name or data." />
+                                       Text="{l:Loc RegLensHasNoInformationAboutThis_f6ca}" />
                             <Border Style="{StaticResource NoteBar}" Visibility="{Binding InheritedHeading, Converter={StaticResource VisibleWhen}}">
                                 <StackPanel>
                                     <TextBlock Text="{Binding InheritedHeading}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" FontStyle="Italic" />
@@ -221,12 +222,12 @@
             </TabItem>
 
             <!-- ======================================================== Examples -->
-            <TabItem Header="_Examples">
+            <TabItem Header="{l:Loc Examples}">
                 <ScrollViewer Style="{StaticResource TabScroll}">
                     <StackPanel>
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource SecondaryText}"
                                    Visibility="{Binding Examples, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}"
-                                   Text="No examples are recorded for this entry. RegLens only shows examples that come from its knowledge sources." />
+                                   Text="{l:Loc NoExamplesAreRecordedForThis_8ba0}" />
                         <ItemsControl ItemsSource="{Binding Examples}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -238,7 +239,7 @@
                                             <TextBox Text="{Binding Setting, Mode=OneWay}" Style="{StaticResource SelectableText}" FontFamily="{StaticResource MonoFont}" />
                                         </Border>
                                         <DockPanel Visibility="{Binding Outcome, Converter={StaticResource VisibleWhen}}">
-                                            <TextBlock DockPanel.Dock="Left" Text="Result:" Style="{StaticResource SecondaryText}" Margin="0,0,6,0" />
+                                            <TextBlock DockPanel.Dock="Left" Text="{l:Loc ResultColon}" Style="{StaticResource SecondaryText}" Margin="0,0,6,0" />
                                             <TextBox Text="{Binding Outcome, Mode=OneWay}" Style="{StaticResource SelectableText}" />
                                         </DockPanel>
                                     </StackPanel>
@@ -250,16 +251,16 @@
             </TabItem>
 
             <!-- ======================================================== Technical -->
-            <TabItem Header="_Technical">
+            <TabItem Header="{l:Loc Technical}">
                 <ScrollViewer Style="{StaticResource TabScroll}">
                     <StackPanel Grid.IsSharedSizeScope="True">
                         <ItemsControl ItemsSource="{Binding TechnicalFacts}" ItemTemplate="{StaticResource FactTemplate}" />
                         <StackPanel Visibility="{Binding TechnicalDescription, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Technical description" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc TechnicalDescription}" Style="{StaticResource SectionHeading}" />
                             <TextBox Text="{Binding TechnicalDescription, Mode=OneWay}" Style="{StaticResource Paragraph}" />
                         </StackPanel>
                         <StackPanel Visibility="{Binding RecordFacts, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Knowledge record" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc KnowledgeRecord}" Style="{StaticResource SectionHeading}" />
                             <ItemsControl ItemsSource="{Binding RecordFacts}" ItemTemplate="{StaticResource FactTemplate}" />
                         </StackPanel>
                     </StackPanel>
@@ -267,21 +268,21 @@
             </TabItem>
 
             <!-- ======================================================== Sources -->
-            <TabItem Header="_Sources">
+            <TabItem Header="{l:Loc Sources}">
                 <ScrollViewer Style="{StaticResource TabScroll}">
                     <StackPanel Grid.IsSharedSizeScope="True">
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource SecondaryText}"
                                    Visibility="{Binding HasKnowledge, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}"
-                                   Text="There is no knowledge for this entry, so there are no sources." />
+                                   Text="{l:Loc ThereIsNoKnowledgeForThis_9514}" />
                         <StackPanel Visibility="{Binding VerificationFacts, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Verification" Style="{StaticResource SectionHeading}" Margin="0,0,0,4" />
+                            <TextBlock Text="{l:Loc Verification}" Style="{StaticResource SectionHeading}" Margin="0,0,0,4" />
                             <ItemsControl ItemsSource="{Binding VerificationFacts}" ItemTemplate="{StaticResource FactTemplate}" />
                         </StackPanel>
                         <StackPanel Visibility="{Binding HasKnowledge, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Sources" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc Sources2}" Style="{StaticResource SectionHeading}" />
                             <TextBlock TextWrapping="Wrap" Style="{StaticResource SecondaryText}"
                                        Visibility="{Binding Sources, Converter={StaticResource VisibleWhen}, ConverterParameter=invert}"
-                                       Text="This record cites no sources." />
+                                       Text="{l:Loc ThisRecordCitesNoSources}" />
                         </StackPanel>
                         <ItemsControl ItemsSource="{Binding Sources}">
                             <ItemsControl.ItemTemplate>
@@ -289,11 +290,11 @@
                                     <StackPanel Margin="0,0,0,10">
                                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                         <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap">
-                                            <Run Text="{Binding Authority, Mode=OneWay}" /><Run Text="{Binding Publisher, Mode=OneWay, StringFormat=' · {0}'}" /><Run Text="{Binding Section, Mode=OneWay, StringFormat=' · Section: {0}'}" />
+                                            <Run Text="{Binding Authority, Mode=OneWay}" /><Run Text="{Binding Publisher, Mode=OneWay, StringFormat=' · {0}'}" /><Run Text="{Binding Section, Mode=OneWay, StringFormat={l:Loc SectionFormat}}" />
                                         </TextBlock>
                                         <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Margin="0,2,0,0"
                                                 Visibility="{Binding HasUrl, Converter={StaticResource VisibleWhen}}"
-                                                Content="{Binding Url}" ToolTip="Open in your web browser"
+                                                Content="{Binding Url}" ToolTip="{l:Loc OpenInYourWebBrowser}"
                                                 Command="{Binding DataContext.OpenUrlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                 CommandParameter="{Binding Url}" />
                                         <TextBox Text="{Binding LocalReference, Mode=OneWay}" Style="{StaticResource SelectableText}" FontFamily="{StaticResource MonoFont}"
@@ -305,12 +306,12 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <StackPanel Visibility="{Binding Alternatives, Converter={StaticResource VisibleWhen}}">
-                            <TextBlock Text="Other matching knowledge (lower precedence)" Style="{StaticResource SectionHeading}" />
+                            <TextBlock Text="{l:Loc OtherMatchingKnowledgeLowerPrecedence}" Style="{StaticResource SectionHeading}" />
                             <ItemsControl ItemsSource="{Binding Alternatives}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock TextWrapping="Wrap" Margin="0,1">
-                                            <Run Text="{Binding Title, Mode=OneWay}" /><Run Text="{Binding Status, Mode=OneWay, StringFormat=' — {0}'}" /><Run Text="{Binding Match, Mode=OneWay, StringFormat=', {0} match'}" /><Run Text="{Binding Origin, Mode=OneWay, StringFormat=', {0}'}" />
+                                            <Run Text="{Binding Title, Mode=OneWay}" /><Run Text="{Binding Status, Mode=OneWay, StringFormat=' — {0}'}" /><Run Text="{Binding Match, Mode=OneWay, StringFormat={l:Loc MatchFormat}}" /><Run Text="{Binding Origin, Mode=OneWay, StringFormat=', {0}'}" />
                                         </TextBlock>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

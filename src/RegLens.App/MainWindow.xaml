@@ -1,9 +1,10 @@
-﻿<Window x:Class="RegLens.App.MainWindow"
+<Window x:Class="RegLens.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:RegLens.App.Infrastructure"
         xmlns:vm="clr-namespace:RegLens.App.ViewModels"
         xmlns:views="clr-namespace:RegLens.App.Views"
-        Title="RegLens"
+        Title="{l:Loc RegLens}"
         Style="{StaticResource AppWindow}"
         MinWidth="640" MinHeight="400">
     <Window.InputBindings>
@@ -18,86 +19,86 @@
 
     <DockPanel>
         <!-- ============================================================ Menu -->
-        <Menu DockPanel.Dock="Top" AutomationProperties.Name="Main menu">
-            <MenuItem Header="_File">
-                <MenuItem Header="_Open Registry File..." InputGestureText="Ctrl+O" Command="{Binding OpenRegFileCommand}" />
-                <MenuItem Header="_Export Key..." Command="{Binding ExportKeyCommand}" />
+        <Menu DockPanel.Dock="Top" AutomationProperties.Name="{l:Loc MainMenu}">
+            <MenuItem Header="{l:Loc File}">
+                <MenuItem Header="{l:Loc OpenRegistryFileEllipsis}" InputGestureText="Ctrl+O" Command="{Binding OpenRegFileCommand}" />
+                <MenuItem Header="{l:Loc ExportKeyEllipsis}" Command="{Binding ExportKeyCommand}" />
                 <Separator />
-                <MenuItem Header="Restart as _Administrator..." Command="{Binding RestartAsAdminCommand}"
+                <MenuItem Header="{l:Loc RestartAsAdministratorEllipsis}" Command="{Binding RestartAsAdminCommand}"
                           Visibility="{Binding CanRestartAsAdmin, Converter={StaticResource BoolToVisibility}}" />
                 <Separator Visibility="{Binding CanRestartAsAdmin, Converter={StaticResource BoolToVisibility}}" />
-                <MenuItem Header="E_xit" InputGestureText="Alt+F4" Click="OnExit" />
+                <MenuItem Header="{l:Loc Exit}" InputGestureText="Alt+F4" Click="OnExit" />
             </MenuItem>
-            <MenuItem Header="_Edit">
-                <MenuItem Header="_Enable Editing" IsCheckable="False" IsChecked="{Binding IsEditingEnabled, Mode=OneWay}" Command="{Binding ToggleEditingCommand}" />
+            <MenuItem Header="{l:Loc Edit}">
+                <MenuItem Header="{l:Loc EnableEditing}" IsCheckable="False" IsChecked="{Binding IsEditingEnabled, Mode=OneWay}" Command="{Binding ToggleEditingCommand}" />
                 <Separator />
-                <MenuItem Header="_Undo Last Change..." InputGestureText="Ctrl+Z" Command="{Binding UndoLastCommand}" />
-                <MenuItem Header="Change _History" InputGestureText="Ctrl+H" Command="{Binding ShowHistoryCommand}" />
+                <MenuItem Header="{l:Loc UndoLastChangeEllipsis}" InputGestureText="Ctrl+Z" Command="{Binding UndoLastCommand}" />
+                <MenuItem Header="{l:Loc ChangeHistory}" InputGestureText="Ctrl+H" Command="{Binding ShowHistoryCommand}" />
                 <Separator />
-                <MenuItem Header="_Modify..." InputGestureText="Enter" Command="{Binding ModifyValueCommand}" />
-                <MenuItem Header="Modify _Binary Data..." Command="{Binding ModifyBinaryCommand}" />
+                <MenuItem Header="{l:Loc ModifyEllipsis}" InputGestureText="Enter" Command="{Binding ModifyValueCommand}" />
+                <MenuItem Header="{l:Loc ModifyBinaryDataEllipsis}" Command="{Binding ModifyBinaryCommand}" />
                 <Separator />
-                <MenuItem Header="_New" IsEnabled="{Binding IsEditingEnabled}">
-                    <MenuItem Header="_Key" Command="{Binding NewKeyCommand}" />
+                <MenuItem Header="{l:Loc New}" IsEnabled="{Binding IsEditingEnabled}">
+                    <MenuItem Header="{l:Loc Key}" Command="{Binding NewKeyCommand}" />
                     <Separator />
-                    <MenuItem Header="_String Value" Command="{Binding NewValueCommand}" CommandParameter="String" />
-                    <MenuItem Header="_Binary Value" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
-                    <MenuItem Header="_DWORD (32-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
-                    <MenuItem Header="_QWORD (64-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
-                    <MenuItem Header="_Multi-String Value" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
-                    <MenuItem Header="_Expandable String Value" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
+                    <MenuItem Header="{l:Loc StringValue}" Command="{Binding NewValueCommand}" CommandParameter="String" />
+                    <MenuItem Header="{l:Loc BinaryValue}" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
+                    <MenuItem Header="{l:Loc DWORD32BitValue}" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
+                    <MenuItem Header="{l:Loc QWORD64BitValue}" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
+                    <MenuItem Header="{l:Loc MultiStringValue}" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
+                    <MenuItem Header="{l:Loc ExpandableStringValue}" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="_Delete" InputGestureText="Del" Click="OnDeleteClick" />
-                <MenuItem Header="_Rename" InputGestureText="F2" Click="OnRenameClick" />
+                <MenuItem Header="{l:Loc Delete}" InputGestureText="Del" Click="OnDeleteClick" />
+                <MenuItem Header="{l:Loc Rename}" InputGestureText="F2" Click="OnRenameClick" />
                 <Separator />
-                <MenuItem Header="_Find..." InputGestureText="Ctrl+F" Command="{Binding FindCommand}" />
-                <MenuItem Header="Search _Knowledge..." InputGestureText="Ctrl+Shift+F" Command="{Binding SearchKnowledgeCommand}" />
+                <MenuItem Header="{l:Loc FindEllipsis}" InputGestureText="Ctrl+F" Command="{Binding FindCommand}" />
+                <MenuItem Header="{l:Loc SearchKnowledgeEllipsis}" InputGestureText="Ctrl+Shift+F" Command="{Binding SearchKnowledgeCommand}" />
                 <Separator />
-                <MenuItem Header="_Copy Key Name" InputGestureText="Ctrl+Shift+C" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
-                <MenuItem Header="Copy _Short Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="short" />
-                <MenuItem Header="Copy Value _Name" Command="{Binding CopyValueNameCommand}" />
-                <MenuItem Header="Copy Value _Data" Command="{Binding CopyValueDataCommand}" />
+                <MenuItem Header="{l:Loc CopyKeyName}" InputGestureText="Ctrl+Shift+C" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
+                <MenuItem Header="{l:Loc CopyShortKeyName}" Command="{Binding CopyKeyPathCommand}" CommandParameter="short" />
+                <MenuItem Header="{l:Loc CopyValueName}" Command="{Binding CopyValueNameCommand}" />
+                <MenuItem Header="{l:Loc CopyValueData}" Command="{Binding CopyValueDataCommand}" />
                 <Separator />
-                <MenuItem Header="Copy _Inspector Summary" Command="{Binding CopyInspectorCommand}" />
+                <MenuItem Header="{l:Loc CopyInspectorSummary}" Command="{Binding CopyInspectorCommand}" />
             </MenuItem>
-            <MenuItem Header="_View">
-                <MenuItem Header="_Address Bar" IsCheckable="True" IsChecked="{Binding AddressBarVisible}" />
-                <MenuItem Header="_Inspector" IsCheckable="True" IsChecked="{Binding InspectorVisible}" InputGestureText="Ctrl+I" />
-                <MenuItem Header="_Status Bar" IsCheckable="True" IsChecked="{Binding StatusBarVisible}" />
+            <MenuItem Header="{l:Loc View}">
+                <MenuItem Header="{l:Loc AddressBar}" IsCheckable="True" IsChecked="{Binding AddressBarVisible}" />
+                <MenuItem Header="{l:Loc Inspector}" IsCheckable="True" IsChecked="{Binding InspectorVisible}" InputGestureText="Ctrl+I" />
+                <MenuItem Header="{l:Loc StatusBar}" IsCheckable="True" IsChecked="{Binding StatusBarVisible}" />
                 <Separator />
-                <MenuItem Header="_Columns">
-                    <MenuItem Header="_Description" IsCheckable="True" IsChecked="{Binding ShowDescriptionColumn}" />
-                    <MenuItem Header="_Knowledge" IsCheckable="True" IsChecked="{Binding ShowKnowledgeColumn}" />
-                    <MenuItem Header="_Risk" IsCheckable="True" IsChecked="{Binding ShowRiskColumn}" />
+                <MenuItem Header="{l:Loc Columns}">
+                    <MenuItem Header="{l:Loc Description}" IsCheckable="True" IsChecked="{Binding ShowDescriptionColumn}" />
+                    <MenuItem Header="{l:Loc Knowledge}" IsCheckable="True" IsChecked="{Binding ShowKnowledgeColumn}" />
+                    <MenuItem Header="{l:Loc Risk}" IsCheckable="True" IsChecked="{Binding ShowRiskColumn}" />
                 </MenuItem>
-                <MenuItem Header="Registry _View" IsEnabled="{Binding CanSwitchView}">
-                    <MenuItem Header="_64-bit" IsChecked="{Binding Is64BitView, Mode=OneWay}" Command="{Binding SetViewCommand}" CommandParameter="Registry64" />
-                    <MenuItem Header="_32-bit (WOW64)" IsChecked="{Binding Is32BitView, Mode=OneWay}" Command="{Binding SetViewCommand}" CommandParameter="Registry32" />
+                <MenuItem Header="{l:Loc RegistryView}" IsEnabled="{Binding CanSwitchView}">
+                    <MenuItem Header="{l:Loc N64Bit}" IsChecked="{Binding Is64BitView, Mode=OneWay}" Command="{Binding SetViewCommand}" CommandParameter="Registry64" />
+                    <MenuItem Header="{l:Loc N32BitWOW64}" IsChecked="{Binding Is32BitView, Mode=OneWay}" Command="{Binding SetViewCommand}" CommandParameter="Registry32" />
                 </MenuItem>
-                <MenuItem Header="_Theme">
-                    <MenuItem Header="Use _System Setting" IsChecked="{Binding IsThemeSystem, Mode=OneWay}" Command="{Binding SetThemeCommand}" CommandParameter="System" />
-                    <MenuItem Header="_Light" IsChecked="{Binding IsThemeLight, Mode=OneWay}" Command="{Binding SetThemeCommand}" CommandParameter="Light" />
-                    <MenuItem Header="_Dark" IsChecked="{Binding IsThemeDark, Mode=OneWay}" Command="{Binding SetThemeCommand}" CommandParameter="Dark" />
+                <MenuItem Header="{l:Loc Theme}">
+                    <MenuItem Header="{l:Loc UseSystemSetting}" IsChecked="{Binding IsThemeSystem, Mode=OneWay}" Command="{Binding SetThemeCommand}" CommandParameter="System" />
+                    <MenuItem Header="{l:Loc Light}" IsChecked="{Binding IsThemeLight, Mode=OneWay}" Command="{Binding SetThemeCommand}" CommandParameter="Light" />
+                    <MenuItem Header="{l:Loc Dark}" IsChecked="{Binding IsThemeDark, Mode=OneWay}" Command="{Binding SetThemeCommand}" CommandParameter="Dark" />
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="_Refresh" InputGestureText="F5" Command="{Binding RefreshCommand}" />
+                <MenuItem Header="{l:Loc Refresh}" InputGestureText="F5" Command="{Binding RefreshCommand}" />
             </MenuItem>
-            <MenuItem x:Name="FavoritesMenu" Header="F_avorites" SubmenuOpened="OnFavoritesOpened">
-                <MenuItem Header="Placeholder" />
+            <MenuItem x:Name="FavoritesMenu" Header="{l:Loc Favorites}" SubmenuOpened="OnFavoritesOpened">
+                <MenuItem Header="{l:Loc Placeholder}" />
             </MenuItem>
-            <MenuItem Header="_Tools">
-                <MenuItem Header="Research This _Entry..." Command="{Binding ResearchCommand}" />
-                <MenuItem Header="AI _Provider Settings..." Command="{Binding AiSettingsCommand}" />
+            <MenuItem Header="{l:Loc Tools}">
+                <MenuItem Header="{l:Loc ResearchThisEntryEllipsis}" Command="{Binding ResearchCommand}" />
+                <MenuItem Header="{l:Loc AIProviderSettingsEllipsis}" Command="{Binding AiSettingsCommand}" />
                 <Separator />
-                <MenuItem Header="_Update Administrative Template Knowledge" Command="{Binding UpdateTemplatesCommand}" />
-                <MenuItem Header="_Rebuild Administrative Template Knowledge..." Command="{Binding RebuildTemplatesCommand}" />
-                <MenuItem Header="_Cancel Background Task" Command="{Binding CancelBackgroundCommand}" />
+                <MenuItem Header="{l:Loc UpdateAdministrativeTemplateKnowledge}" Command="{Binding UpdateTemplatesCommand}" />
+                <MenuItem Header="{l:Loc RebuildAdministrativeTemplateKnowledgeEllipsis}" Command="{Binding RebuildTemplatesCommand}" />
+                <MenuItem Header="{l:Loc CancelBackgroundTask}" Command="{Binding CancelBackgroundCommand}" />
                 <Separator />
-                <MenuItem Header="_Settings..." Command="{Binding SettingsCommand}" />
+                <MenuItem Header="{l:Loc SettingsEllipsis}" Command="{Binding SettingsCommand}" />
             </MenuItem>
-            <MenuItem Header="_Help">
-                <MenuItem Header="_About RegLens" Click="OnAbout" />
+            <MenuItem Header="{l:Loc Help}">
+                <MenuItem Header="{l:Loc AboutRegLens}" Click="OnAbout" />
             </MenuItem>
         </Menu>
 
@@ -106,15 +107,15 @@
                 Visibility="{Binding AddressBarVisible, Converter={StaticResource BoolToVisibility}}">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="0,0,4,0">
-                    <Button Style="{StaticResource ToolButton}" Content="&#xE72B;" Command="{Binding BackCommand}" ToolTip="Back (Alt+Left)" AutomationProperties.Name="Back" />
-                    <Button Style="{StaticResource ToolButton}" Content="&#xE72A;" Command="{Binding ForwardCommand}" ToolTip="Forward (Alt+Right)" AutomationProperties.Name="Forward" />
-                    <Button Style="{StaticResource ToolButton}" Content="&#xE74A;" Command="{Binding UpCommand}" ToolTip="Up to parent key (Alt+Up)" AutomationProperties.Name="Up" />
-                    <Button Style="{StaticResource ToolButton}" Content="&#xE72C;" Command="{Binding RefreshCommand}" ToolTip="Refresh (F5)" AutomationProperties.Name="Refresh" />
+                    <Button Style="{StaticResource ToolButton}" Content="&#xE72B;" Command="{Binding BackCommand}" ToolTip="{l:Loc BackAltLeft}" AutomationProperties.Name="{l:Loc Back}" />
+                    <Button Style="{StaticResource ToolButton}" Content="&#xE72A;" Command="{Binding ForwardCommand}" ToolTip="{l:Loc ForwardAltRight}" AutomationProperties.Name="{l:Loc Forward}" />
+                    <Button Style="{StaticResource ToolButton}" Content="&#xE74A;" Command="{Binding UpCommand}" ToolTip="{l:Loc UpToParentKeyAltUp}" AutomationProperties.Name="{l:Loc Up}" />
+                    <Button Style="{StaticResource ToolButton}" Content="&#xE72C;" Command="{Binding RefreshCommand}" ToolTip="{l:Loc RefreshF5}" AutomationProperties.Name="{l:Loc Refresh2}" />
                 </StackPanel>
-                <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Content="&#xE734;" Command="{Binding AddFavoriteCommand}" ToolTip="Add to Favorites" AutomationProperties.Name="Add to Favorites" Margin="4,0,0,0" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource ToolButton}" Content="&#xE734;" Command="{Binding AddFavoriteCommand}" ToolTip="{l:Loc AddToFavorites}" AutomationProperties.Name="{l:Loc AddToFavorites}" Margin="4,0,0,0" />
                 <Grid>
                     <TextBox x:Name="AddressBox" Text="{Binding AddressText, UpdateSourceTrigger=PropertyChanged}" Height="24" Padding="4,0"
-                             AutomationProperties.Name="Address" ToolTip="Type or paste a registry path and press Enter (Ctrl+L)"
+                             AutomationProperties.Name="{l:Loc Address}" ToolTip="{l:Loc TypeOrPasteARegistryPath_a404}"
                              GotKeyboardFocus="OnAddressFocused" PreviewKeyDown="OnAddressKeyDown" TextChanged="OnAddressTextChanged"
                              LostKeyboardFocus="OnAddressLostFocus">
                         <TextBox.InputBindings>
@@ -127,7 +128,7 @@
                            Width="{Binding ActualWidth, ElementName=AddressBox}">
                         <Border Background="{DynamicResource Window.Background}" BorderBrush="{DynamicResource Chrome.Border}" BorderThickness="1">
                             <ListBox x:Name="AddressSuggestionList" ItemsSource="{Binding AddressSuggestions}" MaxHeight="300" BorderThickness="0"
-                                     Focusable="False" AutomationProperties.Name="Address suggestions"
+                                     Focusable="False" AutomationProperties.Name="{l:Loc AddressSuggestions}"
                                      PreviewMouseLeftButtonUp="OnAddressSuggestionClicked">
                                 <ListBox.ItemContainerStyle>
                                     <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
@@ -143,7 +144,7 @@
         </Border>
 
         <!-- ============================================================ Status bar -->
-        <StatusBar DockPanel.Dock="Bottom" Visibility="{Binding StatusBarVisible, Converter={StaticResource BoolToVisibility}}" AutomationProperties.Name="Status bar">
+        <StatusBar DockPanel.Dock="Bottom" Visibility="{Binding StatusBarVisible, Converter={StaticResource BoolToVisibility}}" AutomationProperties.Name="{l:Loc StatusBar2}">
             <StatusBar.ItemsPanel>
                 <ItemsPanelTemplate>
                     <DockPanel LastChildFill="True" />
@@ -168,9 +169,9 @@
             <StatusBarItem DockPanel.Dock="Right" Visibility="{Binding BackgroundStatus, Converter={StaticResource VisibleWhen}}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{Binding BackgroundStatus}" MaxWidth="320" TextTrimming="CharacterEllipsis" Margin="0,0,6,0" />
-                    <ProgressBar Width="90" Value="{Binding BackgroundProgress, Mode=OneWay}" AutomationProperties.Name="Background task progress" />
+                    <ProgressBar Width="90" Value="{Binding BackgroundProgress, Mode=OneWay}" AutomationProperties.Name="{l:Loc BackgroundTaskProgress}" />
                     <Button Style="{StaticResource ToolButton}" Content="&#xE711;" FontSize="9" Width="18" Height="16" Margin="2,0,0,0"
-                            Command="{Binding CancelBackgroundCommand}" ToolTip="Cancel" AutomationProperties.Name="Cancel background task" />
+                            Command="{Binding CancelBackgroundCommand}" ToolTip="{l:Loc Cancel}" AutomationProperties.Name="{l:Loc CancelBackgroundTask2}" />
                 </StackPanel>
             </StatusBarItem>
             <StatusBarItem>
@@ -187,7 +188,7 @@
             </Grid.ColumnDefinitions>
 
             <Border BorderBrush="{DynamicResource Pane.Border}" BorderThickness="0,0,1,0">
-                <TreeView x:Name="Tree" ItemsSource="{Binding Roots}" AutomationProperties.Name="Registry keys"
+                <TreeView x:Name="Tree" ItemsSource="{Binding Roots}" AutomationProperties.Name="{l:Loc RegistryKeys}"
                           SelectedItemChanged="OnTreeSelectionChanged" PreviewKeyDown="OnTreeKeyDown"
                           VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Item">
                     <TreeView.ItemContainerStyle>
@@ -205,34 +206,34 @@
                                 <Image Source="{Binding Icon}" Width="16" Height="16" Margin="0,0,4,0" RenderOptions.BitmapScalingMode="HighQuality" />
                                 <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
                                 <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="10" Margin="5,0,0,0" VerticalAlignment="Center"
-                                           Foreground="{DynamicResource Text.Secondary}" ToolTip="Access denied"
+                                           Foreground="{DynamicResource Text.Secondary}" ToolTip="{l:Loc AccessDenied}"
                                            Visibility="{Binding AccessDenied, Converter={StaticResource BoolToVisibility}}" />
                             </StackPanel>
                         </HierarchicalDataTemplate>
                     </TreeView.ItemTemplate>
                     <TreeView.ContextMenu>
                         <ContextMenu>
-                            <MenuItem Header="_New" IsEnabled="{Binding IsEditingEnabled}">
-                                <MenuItem Header="_Key" Command="{Binding NewKeyCommand}" />
+                            <MenuItem Header="{l:Loc New}" IsEnabled="{Binding IsEditingEnabled}">
+                                <MenuItem Header="{l:Loc Key}" Command="{Binding NewKeyCommand}" />
                                 <Separator />
-                                <MenuItem Header="_String Value" Command="{Binding NewValueCommand}" CommandParameter="String" />
-                                <MenuItem Header="_Binary Value" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
-                                <MenuItem Header="_DWORD (32-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
-                                <MenuItem Header="_QWORD (64-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
-                                <MenuItem Header="_Multi-String Value" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
-                                <MenuItem Header="_Expandable String Value" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
+                                <MenuItem Header="{l:Loc StringValue}" Command="{Binding NewValueCommand}" CommandParameter="String" />
+                                <MenuItem Header="{l:Loc BinaryValue}" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
+                                <MenuItem Header="{l:Loc DWORD32BitValue}" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
+                                <MenuItem Header="{l:Loc QWORD64BitValue}" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
+                                <MenuItem Header="{l:Loc MultiStringValue}" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
+                                <MenuItem Header="{l:Loc ExpandableStringValue}" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
                             </MenuItem>
                             <Separator />
-                            <MenuItem Header="_Delete" InputGestureText="Del" Command="{Binding DeleteKeyCommand}" />
-                            <MenuItem Header="Re_name" InputGestureText="F2" Command="{Binding RenameKeyCommand}" />
+                            <MenuItem Header="{l:Loc Delete}" InputGestureText="Del" Command="{Binding DeleteKeyCommand}" />
+                            <MenuItem Header="{l:Loc Rename2}" InputGestureText="F2" Command="{Binding RenameKeyCommand}" />
                             <Separator />
-                            <MenuItem Header="_Copy Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
-                            <MenuItem Header="Copy _Short Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="short" />
+                            <MenuItem Header="{l:Loc CopyKeyName}" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
+                            <MenuItem Header="{l:Loc CopyShortKeyName}" Command="{Binding CopyKeyPathCommand}" CommandParameter="short" />
                             <Separator />
-                            <MenuItem Header="_Export..." Command="{Binding ExportKeyCommand}" />
-                            <MenuItem Header="Add to _Favorites..." Command="{Binding AddFavoriteCommand}" />
+                            <MenuItem Header="{l:Loc ExportEllipsis}" Command="{Binding ExportKeyCommand}" />
+                            <MenuItem Header="{l:Loc AddToFavoritesEllipsis}" Command="{Binding AddFavoriteCommand}" />
                             <Separator />
-                            <MenuItem Header="_Refresh" InputGestureText="F5" Command="{Binding RefreshCommand}" />
+                            <MenuItem Header="{l:Loc Refresh}" InputGestureText="F5" Command="{Binding RefreshCommand}" />
                         </ContextMenu>
                     </TreeView.ContextMenu>
                 </TreeView>
@@ -250,7 +251,7 @@
                 <Grid Background="{DynamicResource Window.Background}">
                     <ListView x:Name="ValueList" ItemsSource="{Binding Values}" SelectedItem="{Binding SelectedValue}" SelectionMode="Single"
                               MouseDoubleClick="OnValueDoubleClick" PreviewKeyDown="OnValueListKeyDown"
-                              AutomationProperties.Name="Values">
+                              AutomationProperties.Name="{l:Loc Values}">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
                                 <Setter Property="AutomationProperties.Name" Value="{Binding DisplayName}" />
@@ -260,7 +261,7 @@
                             <GridView x:Name="ValueGrid" AllowsColumnReorder="True">
                                 <GridViewColumn x:Name="NameColumn" Width="220">
                                     <GridViewColumn.Header>
-                                        <GridViewColumnHeader Content="Name" Command="{Binding SortCommand}" CommandParameter="Name" />
+                                        <GridViewColumnHeader Content="{l:Loc Name}" Command="{Binding SortCommand}" CommandParameter="Name" />
                                     </GridViewColumn.Header>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -278,7 +279,7 @@
                                 </GridViewColumn>
                                 <GridViewColumn x:Name="TypeColumn" Width="130">
                                     <GridViewColumn.Header>
-                                        <GridViewColumnHeader Content="Type" Command="{Binding SortCommand}" CommandParameter="Type" />
+                                        <GridViewColumnHeader Content="{l:Loc Type}" Command="{Binding SortCommand}" CommandParameter="Type" />
                                     </GridViewColumn.Header>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -288,7 +289,7 @@
                                 </GridViewColumn>
                                 <GridViewColumn x:Name="DataColumn" Width="360">
                                     <GridViewColumn.Header>
-                                        <GridViewColumnHeader Content="Data" Command="{Binding SortCommand}" CommandParameter="Data" />
+                                        <GridViewColumnHeader Content="{l:Loc Data}" Command="{Binding SortCommand}" CommandParameter="Data" />
                                     </GridViewColumn.Header>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -300,28 +301,28 @@
                         </ListView.View>
                         <ListView.ContextMenu>
                             <ContextMenu>
-                                <MenuItem Header="_Modify..." Command="{Binding ModifyValueCommand}" FontWeight="SemiBold" />
-                                <MenuItem Header="Modify _Binary Data..." Command="{Binding ModifyBinaryCommand}" />
+                                <MenuItem Header="{l:Loc ModifyEllipsis}" Command="{Binding ModifyValueCommand}" FontWeight="SemiBold" />
+                                <MenuItem Header="{l:Loc ModifyBinaryDataEllipsis}" Command="{Binding ModifyBinaryCommand}" />
                                 <Separator />
-                                <MenuItem Header="_New" IsEnabled="{Binding IsEditingEnabled}">
-                                    <MenuItem Header="_Key" Command="{Binding NewKeyCommand}" />
+                                <MenuItem Header="{l:Loc New}" IsEnabled="{Binding IsEditingEnabled}">
+                                    <MenuItem Header="{l:Loc Key}" Command="{Binding NewKeyCommand}" />
                                     <Separator />
-                                    <MenuItem Header="_String Value" Command="{Binding NewValueCommand}" CommandParameter="String" />
-                                    <MenuItem Header="_Binary Value" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
-                                    <MenuItem Header="_DWORD (32-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
-                                    <MenuItem Header="_QWORD (64-bit) Value" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
-                                    <MenuItem Header="_Multi-String Value" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
-                                    <MenuItem Header="_Expandable String Value" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
+                                    <MenuItem Header="{l:Loc StringValue}" Command="{Binding NewValueCommand}" CommandParameter="String" />
+                                    <MenuItem Header="{l:Loc BinaryValue}" Command="{Binding NewValueCommand}" CommandParameter="Binary" />
+                                    <MenuItem Header="{l:Loc DWORD32BitValue}" Command="{Binding NewValueCommand}" CommandParameter="DWord" />
+                                    <MenuItem Header="{l:Loc QWORD64BitValue}" Command="{Binding NewValueCommand}" CommandParameter="QWord" />
+                                    <MenuItem Header="{l:Loc MultiStringValue}" Command="{Binding NewValueCommand}" CommandParameter="MultiString" />
+                                    <MenuItem Header="{l:Loc ExpandableStringValue}" Command="{Binding NewValueCommand}" CommandParameter="ExpandString" />
                                 </MenuItem>
                                 <Separator />
-                                <MenuItem Header="_Delete" InputGestureText="Del" Command="{Binding DeleteValueCommand}" />
-                                <MenuItem Header="_Rename" InputGestureText="F2" Command="{Binding RenameValueCommand}" />
+                                <MenuItem Header="{l:Loc Delete}" InputGestureText="Del" Command="{Binding DeleteValueCommand}" />
+                                <MenuItem Header="{l:Loc Rename}" InputGestureText="F2" Command="{Binding RenameValueCommand}" />
                                 <Separator />
-                                <MenuItem Header="Copy Value _Name" Command="{Binding CopyValueNameCommand}" />
-                                <MenuItem Header="Copy Value _Data" Command="{Binding CopyValueDataCommand}" />
-                                <MenuItem Header="_Copy Key Name" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
+                                <MenuItem Header="{l:Loc CopyValueName}" Command="{Binding CopyValueNameCommand}" />
+                                <MenuItem Header="{l:Loc CopyValueData}" Command="{Binding CopyValueDataCommand}" />
+                                <MenuItem Header="{l:Loc CopyKeyName}" Command="{Binding CopyKeyPathCommand}" CommandParameter="full" />
                                 <Separator />
-                                <MenuItem Header="Copy _Inspector Summary" Command="{Binding CopyInspectorCommand}" />
+                                <MenuItem Header="{l:Loc CopyInspectorSummary}" Command="{Binding CopyInspectorCommand}" />
                             </ContextMenu>
                         </ListView.ContextMenu>
                     </ListView>
