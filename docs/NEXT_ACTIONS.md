@@ -26,7 +26,7 @@ Update this list as work completes. The first unchecked item is the next task.
 17. [x] Tree: accessible expander names; large keys list names first and resolve expanders in the background.
 18. [x] Administrative templates: re-index dependent templates when a file that declares shared categories or
         "supported on" definitions changes.
-19. [ ] Installer: install folder selection dialog (WixUI_InstallDir without a license page).
+19. [x] Installer: install folder selection dialog (WixUI_InstallDir without a license page).
 
 ## Remaining (needs an interactive desktop, credentials or a certificate)
 

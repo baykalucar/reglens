@@ -64,7 +64,7 @@ Implemented with WixToolset.Sdk 5.0.2 (build-time only, not shipped): WiX 6 and 
 Fee condition for commercial use, while 5.x is under the plain MS-RL license and has everything needed here. The
 installer project is not part of RegLens.sln, so regular builds and tests do not depend on WiX. The MSI installs per
 machine (Program Files, Start menu shortcut) from a self-contained ReadyToRun publish, so no .NET runtime is required;
-the application keeps `asInvoker`. No wizard UI or license dialog: the project has no license text to show.
+the application keeps `asInvoker`. No license dialog: the project has no license text to show (see D31 for the install folder wizard).
 
 ## D13. File-based C# tools
 Developer utilities (for example `tools/MakeIcon.cs`) use .NET 10 file-based apps (`dotnet run file.cs`) instead of
@@ -221,3 +221,11 @@ files that reference its target namespace are generated again in the same run, b
 reference a namespace no present file declares are regenerated. No new database columns are needed. Because nearly
 every Windows template references `Microsoft.Policies.Windows`, an update of `Windows.admx`/`Windows.adml`
 re-indexes almost all templates (a full run takes about 17 s).
+
+## D31. Installer wizard
+The MSI uses `WixUI_InstallDir` from `WixToolset.UI.wixext` 5.0.2 (same toolset version and MS-RL license as the
+SDK; installer project only) so the install folder can be chosen: Welcome, Destination Folder, Ready to Install.
+Its license page is bypassed by two `Publish` events (Welcome Next, Destination Back) because there is no license
+text; the license dialog remains in the package but is never shown. The bypass applies to new installations
+(`NOT Installed`) so the standard maintenance and patch flows are unchanged. Silent installs and
+`INSTALLFOLDER=<dir>` on the command line keep working.

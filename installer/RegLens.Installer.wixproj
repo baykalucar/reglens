@@ -14,4 +14,8 @@
     <!-- ICE60: runtime data files without version/language are expected in a self-contained .NET publish. -->
     <SuppressIces>ICE60</SuppressIces>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Standard installer dialogs (same toolset and MS-RL license as the SDK). -->
+    <PackageReference Include="WixToolset.UI.wixext" />
+  </ItemGroup>
 </Project>
