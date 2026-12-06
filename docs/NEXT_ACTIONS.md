@@ -16,6 +16,6 @@ Update this list as work completes. The first unchecked item is the next task.
 8. [x] AI enrichment (provider abstraction, OpenAI-compatible + Anthropic providers, credential storage,
        privacy preview, validation, caching, cost limits) and "Research this entry".
 9. [x] Settings dialog (all categories), knowledge package import/export UI, diagnostics.
-10. [ ] Installer (MSI via WiX SDK), publish profile, README, architecture/knowledge/threat-model/testing docs.
+10. [x] Installer (MSI via WiX SDK), publish profile, README, architecture/knowledge/threat-model/testing docs.
 11. [ ] Navigation polish: address bar autocomplete for subkeys, Favorites folders and an Organize Favorites dialog,
        sort indicators in column headers.

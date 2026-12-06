@@ -2,6 +2,12 @@
 
 ## Open
 
+- **The installer and binaries are unsigned.** No code-signing certificate is available in development; SmartScreen
+  will warn. Sign the MSI and `RegLens.exe` for releases. Installing, upgrading and uninstalling the MSI has not
+  been exercised on this machine (it would change the host); the package tables were inspected instead.
+- **The MSI has no wizard UI** (fixed install folder `Program Files\RegLens`; `msiexec /i <msi> INSTALLFOLDER=<dir>`
+  changes it).
+
 - **Package import/export and folder selection are not automated.** They use the common Open, Save and folder
   dialogs, which the UI harness does not drive. Package loading, validation, integrity, conflict handling and
   commit are covered by unit tests.

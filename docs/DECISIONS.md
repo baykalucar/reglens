@@ -60,6 +60,11 @@ fill in without blocking the UI.
 ## D12. Installer
 No Windows SDK packaging tools are installed on the build machine, so MSIX is not produced. The installer will be an
 MSI built with the WiX Toolset SDK (NuGet). Packages are unsigned; signing is documented for release builds.
+Implemented with WixToolset.Sdk 5.0.2 (build-time only, not shipped): WiX 6 and later add an Open Source Maintenance
+Fee condition for commercial use, while 5.x is under the plain MS-RL license and has everything needed here. The
+installer project is not part of RegLens.sln, so regular builds and tests do not depend on WiX. The MSI installs per
+machine (Program Files, Start menu shortcut) from a self-contained ReadyToRun publish, so no .NET runtime is required;
+the application keeps `asInvoker`. No wizard UI or license dialog: the project has no license text to show.
 
 ## D13. File-based C# tools
 Developer utilities (for example `tools/MakeIcon.cs`) use .NET 10 file-based apps (`dotnet run file.cs`) instead of

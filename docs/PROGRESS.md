@@ -21,7 +21,9 @@ _Last updated: 2026-12-06_
 | Phase 3 ADMX/ADML ingestion | Done: 225 templates, 8,606 records in 3-4 s; unchanged re-check 0.3 s |
 | Phase 4 AI enrichment | Done: Anthropic (official SDK) and OpenAI-compatible providers, Credential Manager keys, previewed and redacted requests, schema-validated answers stored as AI Inferred, limits, deduplication, reuse |
 | Phase 5 editing UI | Done: editors, preview, approval, undo, history, elevation restart; verified by UI harness |
-| Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Find, Knowledge Search, .reg viewer/import/export done; installer pending |
+| Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Done: Find, Knowledge Search, .reg viewer/import/export, packages, Settings |
+| Packaging | Done: self-contained publish profiles (x64, Arm64); WiX 5 MSI via `tools/Build-Installer.ps1` (ICE-validated, unsigned) |
+| Documentation | README, ARCHITECTURE, KNOWLEDGE_MODEL, THREAT_MODEL, TESTING, IMPLEMENTATION_PLAN written |
 
 ## Test results
 
