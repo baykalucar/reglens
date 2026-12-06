@@ -105,6 +105,16 @@ var ui = new Thread(() =>
     {
         foreach (var c in LogicalTreeHelper.GetChildren(d).OfType<DependencyObject>()) { yield return c; foreach (var x in Descendants(c)) yield return x; }
     }
+    static T? FindVisual<T>(DependencyObject root, string name) where T : FrameworkElement
+    {
+        for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+            if (child is T t && t.Name == name) return t;
+            if (FindVisual<T>(child, name) is { } found) return found;
+        }
+        return null;
+    }
     static void Press(Button b) => ((IInvokeProvider)new ButtonAutomationPeer(b).GetPattern(PatternInterface.Invoke)!).Invoke();
     void Prompt(string text) => Expect<RegLens.App.Views.InputDialog>(d => { ((TextBox)d.FindName("Input")).Text = text; Press(ButtonWith(d, "OK")); });
     void Approve(Action<ChangePreviewViewModel>? inspect = null) => Expect<RegLens.App.Views.ChangePreviewDialog>(d =>
@@ -451,6 +461,15 @@ var ui = new Thread(() =>
         Expect<RegLens.App.Views.SettingsDialog>(async d =>
         {
             var s = (SettingsViewModel)d.DataContext;
+            d.UpdateLayout();
+            var combos = Descendants(d).OfType<ComboBox>().ToList();
+            Check("settings drop-downs show their values", combos.Count >= 5 && combos.All(cb => cb.SelectedItem is not null && cb.Text.Length > 0));
+            Check("drop-down text differs from its background", combos.Count(cb => cb.IsLoaded) >= 4 && combos.Where(cb => cb.IsLoaded).All(cb =>
+            {
+                var shown = System.Windows.Media.VisualTreeHelper.GetChildrenCount(cb) > 0 ? cb.Foreground : null;
+                var box = FindVisual<Border>(cb, "Bd");
+                return shown is System.Windows.Media.SolidColorBrush fg && box?.Background is System.Windows.Media.SolidColorBrush bg && fg.Color != bg.Color;
+            }));
             Log("DIAGNOSTICS: " + s.Diagnostics.Replace("\r\n", " / ").Replace("\n", " / "));
             Check("diagnostics report no telemetry and AI state", s.Diagnostics.Contains("Telemetry: none") && s.Diagnostics.Contains("AI research: OpenAI-compatible"));
             Check("diagnostics contain no value data", !s.Diagnostics.Contains("Harness counter"));

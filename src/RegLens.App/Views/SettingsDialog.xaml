@@ -39,6 +39,11 @@
                                   Width="260" HorizontalAlignment="Left" AutomationProperties.Name="{l:Loc DefaultRegistryView}" />
                     </DockPanel>
                     <TextBlock Text="{l:Loc Appearance}" Style="{StaticResource Section}" />
+                    <DockPanel Margin="0,0,0,6">
+                        <Label Content="{l:Loc LanguageColon}" Target="{Binding ElementName=UiLanguageBox}" Padding="0" Width="96" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <ComboBox x:Name="UiLanguageBox" ItemsSource="{Binding Languages}" DisplayMemberPath="Name" SelectedValuePath="Value" SelectedValue="{Binding Language}"
+                                  Width="200" HorizontalAlignment="Left" AutomationProperties.Name="{l:Loc Language}" />
+                    </DockPanel>
                     <DockPanel>
                         <Label Content="{l:Loc ThemeColon}" Target="{Binding ElementName=ThemeBox}" Padding="0" Width="96" Margin="0,0,10,0" VerticalAlignment="Center" />
                         <ComboBox x:Name="ThemeBox" ItemsSource="{Binding Themes}" DisplayMemberPath="Name" SelectedValuePath="Value" SelectedValue="{Binding Theme}"
