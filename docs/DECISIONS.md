@@ -126,3 +126,23 @@ acknowledgement when keys are deleted or risk is High/Critical), then applies ea
 through the change service with a shared batch id; it stops at the first failure and reports what was applied. Each
 applied change is undoable individually from Change History. Export writes UTF-16 "Version 5.00" files and reports
 keys that could not be read.
+
+## D22. AI research
+- Providers: the Anthropic provider uses the official `Anthropic` NuGet package (13.17.0; dependencies are .NET
+  framework packages and Microsoft.Extensions.AI.Abstractions). Justification: the vendor maintains the wire
+  protocol, typed errors, retries and structured output, which RegLens would otherwise re-implement and keep current.
+  It is referenced only by RegLens.AI. The OpenAI-compatible provider uses `HttpClient` (no package). Server-side
+  refusal fallback is enabled for Anthropic requests. Default model `claude-opus-5-5`, 16,000 output tokens
+  (thinking counts against the limit).
+- Requests contain only redacted metadata (path, value name, type, view, Windows family and build) and local non-AI
+  documentation; the current value data is added only when the setting allows it and the user ticks it for that
+  request. The research dialog shows the exact text and the fixed instructions before anything is sent.
+- Answers must match a versioned JSON schema (v1) and pass a strict parser plus `KnowledgeRecordValidator`.
+  "Not recognized" stores nothing. Records are always AI Inferred, sources are AIGenerated, and links are kept only
+  when they appeared in the documentation given to the model. Verified knowledge is never replaced (separate record
+  ids; the resolver ranks verified knowledge first).
+- Identifying path segments (SIDs, user names) become pattern parameters so stored knowledge contains no data from
+  this computer; when that is not possible (identifying value names) the answer is shown but not saved.
+- Limits (requests per day, optional monthly token budget) are enforced before sending; usage counters live in
+  userdata.db. Concurrent requests for the same entry are merged. API keys are stored only in Windows Credential
+  Manager (generic credentials, per user); OpenAI-compatible endpoints must be HTTPS except loopback.

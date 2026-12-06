@@ -19,14 +19,14 @@ _Last updated: 2026-12-06_
 | Knowledge (patterns, aliases, resolver, packages, 5 seed packages / 109 entries) | Done, tested |
 | Phase 1 UI (native WPF explorer: tree, values, Inspector, navigation, favorites, themes) | Done; polish items in NEXT_ACTIONS |
 | Phase 3 ADMX/ADML ingestion | Done: 225 templates, 8,606 records in 3-4 s; unchanged re-check 0.3 s |
-| Phase 4 AI enrichment | Not started |
+| Phase 4 AI enrichment | Done: Anthropic (official SDK) and OpenAI-compatible providers, Credential Manager keys, previewed and redacted requests, schema-validated answers stored as AI Inferred, limits, deduplication, reuse |
 | Phase 5 editing UI | Done: editors, preview, approval, undo, history, elevation restart; verified by UI harness |
 | Phase 6 utilities (.reg viewer, favorites, search UI, installer) | Find, Knowledge Search, .reg viewer/import/export done; installer pending |
 
 ## Test results
 
-- `dotnet test RegLens.sln`: 177 passed (165 unit, 12 registry integration), 0 failed.
-- `tests/UiHarness/WorkflowHarness.cs`: 42 checks of the editing, undo, history, Find, Knowledge Search and registry file workflows in the real application, all passed.
+- `dotnet test RegLens.sln`: 204 passed (192 unit, 12 registry integration), 0 failed.
+- `tests/UiHarness/WorkflowHarness.cs`: 54 checks of the editing, undo, history, Find, Knowledge Search, registry file and AI research workflows in the real application, all passed.
 
 ## Verification of the UI
 

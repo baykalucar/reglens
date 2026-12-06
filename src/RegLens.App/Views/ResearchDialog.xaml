@@ -1,0 +1,45 @@
+<Window x:Class="RegLens.App.Views.ResearchDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource DialogWindow}" Title="Research Entry">
+    <StackPanel Margin="12" Width="600">
+        <TextBlock Text="Entry" Style="{StaticResource SecondaryText}" />
+        <TextBox Text="{Binding EntryText, Mode=OneWay}" Style="{StaticResource SelectableText}" FontWeight="SemiBold" AutomationProperties.Name="Entry" />
+
+        <TextBlock Text="Provider" Style="{StaticResource SecondaryText}" Margin="0,8,0,0" />
+        <TextBox Text="{Binding ProviderText, Mode=OneWay}" Style="{StaticResource SelectableText}" AutomationProperties.Name="Provider" />
+
+        <TextBlock Text="Request that will be sent" Style="{StaticResource SecondaryText}" Margin="0,8,0,2" />
+        <TextBox x:Name="PreviewBox" Text="{Binding PreviewText, Mode=OneWay}" IsReadOnly="True" Style="{StaticResource MonoTextBox}"
+                 Height="150" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Request that will be sent" />
+        <TextBlock Text="{Binding RedactionText}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,3,0,0" />
+        <Expander Header="Fixed instructions sent with every request" Margin="0,4,0,0">
+            <TextBox Text="{Binding Instructions, Mode=OneWay}" IsReadOnly="True" Style="{StaticResource MonoTextBox}" Height="120"
+                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Fixed instructions" />
+        </Expander>
+
+        <CheckBox x:Name="IncludeValue" IsChecked="{Binding IncludeValue}" IsEnabled="{Binding CanIncludeValue}" Margin="0,8,0,0"
+                  Content="Include the current value data in this request" />
+        <TextBlock Text="{Binding IncludeValueHint}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="20,1,0,0" />
+
+        <TextBlock Text="{Binding StorageText}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+        <TextBlock Text="{Binding UsageText}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,2,0,0" />
+
+        <Border Style="{StaticResource NoteBar}" Margin="0,10,0,0">
+            <StackPanel>
+                <ProgressBar IsIndeterminate="True" Height="4" Margin="0,0,0,6" Visibility="{Binding IsRunning, Converter={StaticResource VisibleWhen}}" />
+                <TextBox x:Name="StatusText" Text="{Binding Status, Mode=OneWay}" Style="{StaticResource SelectableText}" AutomationProperties.Name="Status" />
+            </StackPanel>
+        </Border>
+        <TextBox x:Name="ResultBox" Text="{Binding Result, Mode=OneWay}" IsReadOnly="True" Height="140" TextWrapping="Wrap" Margin="0,6,0,0"
+                 VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Result"
+                 Visibility="{Binding Result, Converter={StaticResource VisibleWhen}}" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="SendButton" Content="_Send" Command="{Binding SendCommand}" Margin="0,0,6,0" />
+            <Button x:Name="StopButton" Content="S_top" Command="{Binding CancelCommand}" Margin="0,0,6,0"
+                    Visibility="{Binding IsRunning, Converter={StaticResource VisibleWhen}}" />
+            <Button x:Name="CloseButton" Content="Close" IsCancel="True" Click="OnClose" />
+        </StackPanel>
+    </StackPanel>
+</Window>

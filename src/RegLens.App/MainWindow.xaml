@@ -87,6 +87,9 @@
                 <MenuItem Header="Placeholder" />
             </MenuItem>
             <MenuItem Header="_Tools">
+                <MenuItem Header="Research This _Entry..." Command="{Binding ResearchCommand}" />
+                <MenuItem Header="AI _Provider Settings..." Command="{Binding AiSettingsCommand}" />
+                <Separator />
                 <MenuItem Header="_Update Administrative Template Knowledge" Command="{Binding UpdateTemplatesCommand}" />
                 <MenuItem Header="_Rebuild Administrative Template Knowledge..." Command="{Binding RebuildTemplatesCommand}" />
                 <MenuItem Header="_Cancel Background Task" Command="{Binding CancelBackgroundCommand}" />

@@ -46,7 +46,7 @@ public sealed class AiResearchServices(
     }
 
     /// <summary>Creates the configured provider. The key is read from Credential Manager only when a request is sent.</summary>
-    public IAiProvider CreateProvider(AiSettings? settingsOverride = null)
+    public IAiProvider CreateProvider(AiSettings? settingsOverride = null, string? keyOverride = null)
     {
         var s = settingsOverride ?? Current;
         var provider = s.Provider;
@@ -56,6 +56,7 @@ public sealed class AiResearchServices(
             TimeSpan.FromSeconds(Math.Clamp(s.TimeoutSeconds, 10, 600)),
             () =>
             {
+                if (!string.IsNullOrEmpty(keyOverride)) return keyOverride;
                 try
                 {
                     return Credentials.Read(WindowsCredentialStore.AiTarget(provider));

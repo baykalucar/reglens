@@ -46,11 +46,18 @@
                     </StackPanel>
                     <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
-                <TextBlock Style="{StaticResource SecondaryText}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0">
+                <DockPanel Margin="0,1,0,0">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="Research this entry..."
+                            Command="{Binding DataContext.ResearchCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                            Visibility="{Binding Identity, Converter={StaticResource VisibleWhen}}" Margin="8,0,0,0"
+                            AutomationProperties.Name="Research this entry"
+                            ToolTip="Ask the configured AI provider about this entry. Shows what will be sent first." />
+                <TextBlock Style="{StaticResource SecondaryText}" TextTrimming="CharacterEllipsis">
                     <Run Text="{Binding KindText, Mode=OneWay}" />
                     <Run Text="—" />
                     <Run Text="{Binding MatchText, Mode=OneWay}" />
                 </TextBlock>
+                </DockPanel>
             </StackPanel>
         </Border>
 

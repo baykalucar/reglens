@@ -23,6 +23,12 @@ public interface IDialogService
     /// <summary>Confirmation with an optional acknowledgement check box that must be ticked before OK is enabled.</summary>
     bool ConfirmWithAcknowledgement(string title, string message, string? acknowledgement, string okText);
 
+    /// <summary>Shows the research dialog modally. Nothing is sent unless the user chooses Send in it.</summary>
+    void ShowResearch(ResearchViewModel research);
+
+    /// <summary>Shows the AI provider settings. Returns true when they were saved.</summary>
+    bool EditAiSettings(AiSettingsViewModel settings);
+
     string? OpenFile(string title, string filter);
 
     string? SaveFile(string title, string filter, string fileName);
@@ -81,6 +87,10 @@ public sealed class DialogService(ThemeManager theme) : IDialogService
 
     public bool ConfirmWithAcknowledgement(string title, string message, string? acknowledgement, string okText) =>
         Prepare(new ConfirmDialog(title, message, acknowledgement, okText), Owner).ShowDialog() == true;
+
+    public void ShowResearch(ResearchViewModel research) => Prepare(new ResearchDialog(research), Owner).ShowDialog();
+
+    public bool EditAiSettings(AiSettingsViewModel settings) => Prepare(new AiSettingsDialog(settings), Owner).ShowDialog() == true;
 
     public string? OpenFile(string title, string filter)
     {

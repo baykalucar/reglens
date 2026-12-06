@@ -360,6 +360,83 @@ var ui = new Thread(() =>
         Check("malformed file cannot be imported", bvm.HasErrors && !bvm.CanImport);
         badWindow.Close();
 
+        // q. AI research against a local OpenAI-compatible stub (loopback only, no network): enable it in settings,
+        //    preview without value data, send, validate and store as AI Inferred, Inspector refreshed.
+        var credentials = new RegLens.App.Infrastructure.WindowsCredentialStore();
+        var credentialTarget = "RegLens/Test/" + Guid.NewGuid().ToString("N");
+        credentials.Write(credentialTarget, "test-secret-value");
+        Check("credential round trip", credentials.Read(credentialTarget) == "test-secret-value");
+        Check("credential deleted", credentials.Delete(credentialTarget) && credentials.Read(credentialTarget) is null && !credentials.Delete(credentialTarget));
+
+        var port = 49152 + Random.Shared.Next(10000);
+        using var listener = new System.Net.HttpListener();
+        listener.Prefixes.Add($"http://localhost:{port}/");
+        listener.Start();
+        string? receivedBody = null;
+        var serve = Task.Run(async () =>
+        {
+            var ctx = await listener.GetContextAsync();
+            using (var reader = new StreamReader(ctx.Request.InputStream)) receivedBody = await reader.ReadToEndAsync();
+            var answer = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object?>
+            {
+                ["schemaVersion"] = 1, ["recognized"] = true, ["title"] = "Harness counter", ["shortDescription"] = "A counter used by the RegLens UI harness.",
+                ["plainLanguageDescription"] = null, ["technicalDescription"] = null, ["purpose"] = null, ["category"] = "Test", ["scope"] = "CurrentUser",
+                ["affectedComponents"] = Array.Empty<string>(), ["interpretation"] = "Number", ["supportedValues"] = Array.Empty<object>(), ["defaultValue"] = null,
+                ["absentBehavior"] = null, ["modificationImpact"] = null, ["deletionImpact"] = null, ["securityImplications"] = null, ["restartRequirement"] = null,
+                ["riskLevel"] = "Low", ["examples"] = Array.Empty<object>(),
+                ["sources"] = new[] { new Dictionary<string, object?> { ["title"] = "Made-up page", ["publisher"] = null, ["url"] = "https://example.invalid/x" } },
+                ["uncertainty"] = null,
+            });
+            var response = System.Text.Json.JsonSerializer.Serialize(new
+            {
+                model = "local-test",
+                choices = new[] { new { finish_reason = "stop", message = new { role = "assistant", content = answer } } },
+                usage = new { prompt_tokens = 321, completion_tokens = 123 },
+            });
+            var bytes = Encoding.UTF8.GetBytes(response);
+            ctx.Response.ContentType = "application/json";
+            await ctx.Response.OutputStream.WriteAsync(bytes);
+            ctx.Response.Close();
+        });
+
+        vm.AddressText = pathArg;
+        vm.NavigateCommand.Execute(null);
+        await Task.Delay(1000);
+        vm.SelectedValue = V("Count");
+        await Task.Delay(500);
+        Check("no AI knowledge before research", vm.Inspector.StatusText != "AI Inferred");
+        Expect<RegLens.App.Views.AiSettingsDialog>(d =>
+        {
+            var s = (AiSettingsViewModel)d.DataContext;
+            s.Enabled = true;
+            s.Provider = "OpenAICompatible";
+            s.Endpoint = $"http://localhost:{port}/v1/chat/completions";
+            s.Model = "local-test";
+            Check("remote plain HTTP endpoint refused", ((Func<bool>)(() => { s.Endpoint = "http://example.invalid/v1"; var bad = !s.CanAccept; s.Endpoint = $"http://localhost:{port}/v1/chat/completions"; return bad; }))());
+            Check("loopback endpoint accepted", s.CanAccept);
+            Press((Button)d.FindName("OkButton"));
+        });
+        Expect<RegLens.App.Views.ResearchDialog>(async d =>
+        {
+            var r = (ResearchViewModel)d.DataContext;
+            Log("RESEARCH PREVIEW: " + r.PreviewText.Replace("\r\n", " / ").Replace("\n", " / "));
+            Log("RESEARCH STATUS: " + r.Status);
+            Check("research preview names the entry", r.PreviewText.Contains("Value name: Count") && r.PreviewText.Contains("REG_DWORD"));
+            Check("research preview has no value data", !r.PreviewText.Contains("registry-data") && !r.CanIncludeValue);
+            Check("nothing sent before Send", receivedBody is null);
+            Press((Button)d.FindName("SendButton"));
+            for (var i = 0; i < 100 && !r.IsFinished; i++) await Task.Delay(100);
+            Log("RESEARCH RESULT: " + r.Status + " | " + r.Result.Replace("\r\n", " / ").Replace("\n", " / "));
+            Check("research stored", r.Stored);
+            d.Close();
+        });
+        vm.ResearchCommand.Execute(null);
+        await WaitFor(() => vm.Inspector.StatusText == "AI Inferred" && vm.Inspector.Title == "Harness counter", "Inspector shows AI Inferred knowledge", 15000);
+        Check("request contained no value data", receivedBody is not null && !receivedBody.Contains("registry-data") && receivedBody.Contains("json_schema"));
+        Check("fabricated link not stored", vm.Inspector.Sources.All(s => s.Url is null));
+        await serve;
+        listener.Stop();
+
         // m. Read-only mode: viewer only, editing commands disabled.
         await vm.NavigateToTextAsync(pathArg);
         await Task.Delay(800);

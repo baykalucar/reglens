@@ -2,6 +2,17 @@
 
 ## Open
 
+- **AI providers are not tested against the live services.** No credentials are available in development, so the
+  Anthropic provider is verified only by compilation and its pre-send checks, and the OpenAI-compatible provider
+  against a local loopback stub (UI harness) and HTTP stubs (unit tests). The first real use should start with
+  Tools > AI Provider Settings > Test Connection.
+- **OpenAI-compatible requests use `max_tokens`.** Some newer OpenAI models expect `max_completion_tokens` instead
+  and may reject the request; compatible local servers accept `max_tokens`.
+- **Connection tests are not counted** toward the daily request limit or the monthly token budget (they send a
+  fixed message of a few tokens and no registry data).
+- **AI knowledge is cached per entry, not per Windows build.** A stored answer is reused on later builds; the build it
+  was researched on is recorded in its verification notes, and sending the request again refreshes it.
+
 - **Visual verification in automation.** The development shell has no interactive desktop, so screenshots of the
   running application cannot be captured there (WPF rendering and screen capture both fail with "handle is invalid").
   UI behavior is verified through UI Automation instead (tree, list, Inspector content, accessible names). Visual
