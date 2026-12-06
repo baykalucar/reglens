@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Windows;
 using System.Windows.Controls;
 using RegLens.App.ViewModels;
@@ -24,7 +25,7 @@ public partial class EditValueDialog : Window
             DataBox.VerticalContentAlignment = VerticalAlignment.Top;
         }
         if (vm.IsBinary) DataBox.FontFamily = (System.Windows.Media.FontFamily)FindResource("MonoFont");
-        if (vm.IsReadOnly) CancelButton.Content = "Close";
+        if (vm.IsReadOnly) CancelButton.Content = Strings.Close;
 
         Loaded += (_, _) =>
         {

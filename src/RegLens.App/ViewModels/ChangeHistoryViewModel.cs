@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows.Input;
@@ -20,12 +21,12 @@ public sealed class ChangeRow(RegistryChange change)
 
     public string Operation => Change.Operation switch
     {
-        RegistryOperationKind.CreateKey => "Create key",
-        RegistryOperationKind.DeleteKey => "Delete key",
-        RegistryOperationKind.RenameKey => "Rename key",
-        RegistryOperationKind.SetValue => "Set value",
-        RegistryOperationKind.DeleteValue => "Delete value",
-        RegistryOperationKind.RenameValue => "Rename value",
+        RegistryOperationKind.CreateKey => Strings.CreateKey,
+        RegistryOperationKind.DeleteKey => Strings.DeleteKey,
+        RegistryOperationKind.RenameKey => Strings.RenameKey,
+        RegistryOperationKind.SetValue => Strings.SetValue,
+        RegistryOperationKind.DeleteValue => Strings.DeleteValue,
+        RegistryOperationKind.RenameValue => Strings.RenameValue,
         _ => Change.Operation.ToString(),
     };
 
@@ -39,13 +40,13 @@ public sealed class ChangeRow(RegistryChange change)
 
     public string RiskKey => Change.Risk.ToString();
 
-    public string Risk => Change.Risk == RiskLevel.Unknown ? "Unknown" : Change.Risk.ToString();
+    public string Risk => DisplayNames.Risk(Change.Risk);
 
     public string Status => Change.Status switch
     {
-        RegistryChangeStatus.Applied => "Applied",
-        RegistryChangeStatus.Undone => "Undone " + Change.UndoneUtc?.ToLocalTime().ToString("g", CultureInfo.CurrentCulture),
-        RegistryChangeStatus.Failed => "Failed: " + Change.Error,
+        RegistryChangeStatus.Applied => Strings.Applied,
+        RegistryChangeStatus.Undone => string.Format(CultureInfo.CurrentCulture, Strings.UndoneAtFormat, Change.UndoneUtc?.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)),
+        RegistryChangeStatus.Failed => string.Format(CultureInfo.CurrentCulture, Strings.FailedWithErrorFormat, Change.Error),
         _ => Change.Status.ToString(),
     };
 
@@ -81,7 +82,7 @@ public sealed class ChangeHistoryViewModel : ObservableObject
         _afterUndo = afterUndo;
         _goTo = goTo;
         _logger = logger;
-        UndoCommand = new AsyncRelayCommand(UndoSelectedAsync, () => _selected?.CanUndo == true && !_busy, ex => _dialogs.ShowError(ex.Message, "Undo"));
+        UndoCommand = new AsyncRelayCommand(UndoSelectedAsync, () => _selected?.CanUndo == true && !_busy, ex => _dialogs.ShowError(ex.Message, Strings.Undo));
         GoToCommand = new AsyncRelayCommand(() => _selected is null ? Task.CompletedTask : _goTo(_selected.Change.KeyPath),
             () => _selected is not null, ex => _dialogs.ShowError(ex.Message));
         OpenBackupFolderCommand = new RelayCommand(OpenBackupFolder);
@@ -106,8 +107,8 @@ public sealed class ChangeHistoryViewModel : ObservableObject
     public ICommand RefreshCommand { get; }
 
     public string Summary => Changes.Count == 0
-        ? "No changes have been made with RegLens."
-        : string.Create(CultureInfo.CurrentCulture, $"{Changes.Count} recorded changes. Backups are kept in {_backupFolder}.");
+        ? Strings.NoChangesHaveBeenMadeWith_4446
+        : string.Format(CultureInfo.CurrentCulture, Strings.RecordedChangesBackupsAreKeptInFormat, Changes.Count, _backupFolder);
 
     public void Refresh()
     {
@@ -123,13 +124,12 @@ public sealed class ChangeHistoryViewModel : ObservableObject
         if (_selected is not { CanUndo: true } row) return;
         if (!_accessMode.IsEditingEnabled)
         {
-            _dialogs.ShowInfo("RegLens is in read-only mode. Choose Edit > Enable Editing before undoing a change.", "Undo Change");
+            _dialogs.ShowInfo(Strings.RegLensIsInReadOnlyMode_08ae, Strings.UndoChange);
             return;
         }
         if (!_dialogs.Confirm(
-                $"Undo this change?\n\n{row.Change.Description}\n\nThe state before the change is restored:\n{row.Before}\n\n" +
-                "Undo is refused if the entry was changed again after this change.",
-                "Undo Change", warning: row.Change.Risk is RiskLevel.High or RiskLevel.Critical)) return;
+                string.Format(CultureInfo.CurrentCulture, Strings.UndoThisChangeTheStateBefore_63feFormat, row.Change.Description, row.Before),
+                Strings.UndoChange, warning: row.Change.Risk is RiskLevel.High or RiskLevel.Critical)) return;
 
         _busy = true;
         try
@@ -138,12 +138,12 @@ public sealed class ChangeHistoryViewModel : ObservableObject
             var result = await Task.Run(() => _changes.Undo(change));
             Refresh();
             await _afterUndo(change);
-            if (result.Notes.Count > 0) _dialogs.ShowInfo("The change was undone. " + string.Join("\n\n", result.Notes), "Undo Change");
+            if (result.Notes.Count > 0) _dialogs.ShowInfo(Strings.TheChangeWasUndone + string.Join("\n\n", result.Notes), Strings.UndoChange);
         }
         catch (RegistryOperationException ex)
         {
             _logger.LogWarning("Undo refused or failed: {Kind}", ex.Kind);
-            _dialogs.ShowError(ex.Message, "Undo Change");
+            _dialogs.ShowError(ex.Message, Strings.UndoChange);
         }
         finally
         {

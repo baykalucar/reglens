@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.App.Resources;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
@@ -41,7 +43,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"RegLens could not prepare its data folder.\n\n{ex.Message}", "RegLens", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(string.Format(CultureInfo.CurrentCulture, Strings.RegLensCouldNotPrepareItsData_0e0cFormat, ex.Message), "RegLens", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
             return;
         }
@@ -140,14 +142,14 @@ public partial class App : Application
         catch (Exception ex)
         {
             _logger!.LogCritical(ex, "Database initialization failed");
-            dialogs.ShowError($"RegLens could not open its databases.\n\n{ex.Message}");
+            dialogs.ShowError(string.Format(CultureInfo.CurrentCulture, Strings.RegLensCouldNotOpenItsDatabasesFormat, ex.Message));
             Shutdown(1);
             return false;
         }
 
         foreach (var notice in new[] { knowledge.RecoveryNotice, userData.RecoveryNotice })
         {
-            if (notice is not null) dialogs.ShowInfo(notice, "Database recovered");
+            if (notice is not null) dialogs.ShowInfo(notice, Strings.DatabaseRecovered);
         }
 
         try
@@ -159,7 +161,7 @@ public partial class App : Application
         {
             // Browsing works without knowledge; report and continue.
             _logger!.LogError(ex, "Bundled knowledge could not be installed");
-            dialogs.ShowError($"The bundled knowledge base could not be installed. Browsing still works, but descriptions may be missing.\n\n{ex.Message}");
+            dialogs.ShowError(string.Format(CultureInfo.CurrentCulture, Strings.TheBundledKnowledgeBaseCouldNot_354aFormat, ex.Message));
         }
 
         try
@@ -177,7 +179,7 @@ public partial class App : Application
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         _logger?.LogError(e.Exception, "Unhandled UI exception");
-        MessageBox.Show($"An unexpected error occurred. Details were written to the log.\n\n{e.Exception.Message}", "RegLens", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(string.Format(CultureInfo.CurrentCulture, Strings.AnUnexpectedErrorOccurredDetailsWere_8360Format, e.Exception.Message), "RegLens", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }
 

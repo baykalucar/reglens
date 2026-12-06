@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Text;
@@ -21,10 +22,10 @@ public sealed class RegFileRow(RegFileAnalysisRow row)
 
     public string Operation => Analysis.Operation.Kind switch
     {
-        RegFileOperationKind.CreateKey => "Create key",
-        RegFileOperationKind.DeleteKey => "Delete key",
-        RegFileOperationKind.SetValue => "Set value",
-        RegFileOperationKind.DeleteValue => "Delete value",
+        RegFileOperationKind.CreateKey => Strings.CreateKey,
+        RegFileOperationKind.DeleteKey => Strings.DeleteKey,
+        RegFileOperationKind.SetValue => Strings.SetValue,
+        RegFileOperationKind.DeleteValue => Strings.DeleteValue,
         _ => Analysis.Operation.Kind.ToString(),
     };
 
@@ -42,16 +43,16 @@ public sealed class RegFileRow(RegFileAnalysisRow row)
 
     public string Effect => Analysis.Effect switch
     {
-        RegFileEffect.CreateKey => "Creates key",
-        RegFileEffect.KeyAlreadyExists => "No change",
-        RegFileEffect.DeleteKey => "Deletes key",
-        RegFileEffect.KeyAlreadyAbsent => "No change",
-        RegFileEffect.CreateValue => "Creates value",
-        RegFileEffect.ModifyValue => "Modifies value",
-        RegFileEffect.ValueUnchanged => "No change",
-        RegFileEffect.DeleteValue => "Deletes value",
-        RegFileEffect.ValueAlreadyAbsent => "No change",
-        _ => "Unknown (cannot read)",
+        RegFileEffect.CreateKey => Strings.CreatesKey,
+        RegFileEffect.KeyAlreadyExists => Strings.NoChange,
+        RegFileEffect.DeleteKey => Strings.DeletesKey,
+        RegFileEffect.KeyAlreadyAbsent => Strings.NoChange,
+        RegFileEffect.CreateValue => Strings.CreatesValue,
+        RegFileEffect.ModifyValue => Strings.ModifiesValue,
+        RegFileEffect.ValueUnchanged => Strings.NoChange,
+        RegFileEffect.DeleteValue => Strings.DeletesValue,
+        RegFileEffect.ValueAlreadyAbsent => Strings.NoChange,
+        _ => Strings.UnknownCannotRead,
     };
 
     public bool ChangesRegistry => Analysis.ChangesRegistry;
@@ -63,15 +64,15 @@ public sealed class RegFileRow(RegFileAnalysisRow row)
 
     public string KnowledgeStatusKey => Analysis.Knowledge is { HasKnowledge: true } k ? k.EffectiveStatus.ToString() : "None";
 
-    public string KnowledgeStatus => Analysis.Knowledge is { HasKnowledge: true } k ? k.EffectiveStatus.DisplayName() : "No knowledge";
+    public string KnowledgeStatus => Analysis.Knowledge is { HasKnowledge: true } k ? k.EffectiveStatus.DisplayName() : Strings.NoKnowledge;
 
     public string RiskKey => Analysis.Risk.Level.ToString();
 
-    public string Risk => Analysis.Risk.Level == RiskLevel.Unknown ? "Unknown" : Analysis.Risk.Level.ToString();
+    public string Risk => DisplayNames.Risk(Analysis.Risk.Level);
 
     public bool HasWarnings => Analysis.Warnings.Count > 0;
 
-    public string AutomationName => $"Line {Line}, {Operation}, {KeyPath} {ValueName}, {Effect}";
+    public string AutomationName => string.Format(CultureInfo.CurrentCulture, Strings.LineFormat3, Line, Operation, KeyPath, ValueName, Effect);
 
     public string Detail
     {
@@ -80,21 +81,21 @@ public sealed class RegFileRow(RegFileAnalysisRow row)
             var sb = new StringBuilder();
             sb.Append(Operation).Append(": ").Append(KeyPath);
             if (ValueName.Length > 0) sb.Append(" : ").Append(ValueName);
-            sb.Append("\nCurrent: ").Append(Existing).Append("\nIn file: ").Append(Proposed).Append("\nEffect: ").Append(Effect);
-            sb.Append("\nRisk: ").Append(Risk);
+            sb.Append(Strings.CurrentLine).Append(Existing).Append(Strings.InFile2).Append(Proposed).Append(Strings.EffectLine).Append(Effect);
+            sb.Append(Strings.RiskLine).Append(Risk);
             foreach (var reason in Analysis.Risk.Reasons) sb.Append("\n  ").Append(reason);
             if (Record is { } r)
             {
-                sb.Append("\n\n").Append(r.Title ?? "Knowledge").Append(" (").Append(KnowledgeStatus).Append(')');
-                if (Analysis.ProposedMeaning is { } meaning) sb.Append("\nMeaning of the new data: ").Append(meaning);
+                sb.Append("\n\n").Append(r.Title ?? Strings.KnowledgeWord).Append(" (").Append(KnowledgeStatus).Append(')');
+                if (Analysis.ProposedMeaning is { } meaning) sb.Append(Strings.MeaningOfTheNewData).Append(meaning);
                 if ((r.PlainLanguageDescription ?? r.ShortDescription) is { } d) sb.Append('\n').Append(d);
-                if (r.ModificationImpact is { } impact) sb.Append("\nImpact: ").Append(impact);
+                if (r.ModificationImpact is { } impact) sb.Append(Strings.ImpactLine).Append(impact);
             }
             else
             {
-                sb.Append("\n\nNo local knowledge describes this entry; its meaning is unknown.");
+                sb.Append(Strings.NoLocalKnowledgeDescribesThisEntry_9adb);
             }
-            foreach (var warning in Analysis.Warnings) sb.Append("\nWarning: ").Append(warning);
+            foreach (var warning in Analysis.Warnings) sb.Append(Strings.WarningLine).Append(warning);
             return sb.ToString();
         }
     }
@@ -131,8 +132,8 @@ public sealed class RegFileViewModel : ObservableObject
         _goTo = goTo;
         _afterImport = afterImport;
         _logger = logger;
-        Errors = document.Errors.Select(e => $"Line {e.LineNumber}: {e.Message}" + (e.LineText.Length > 0 ? $"  ({Truncate(e.LineText, 120)})" : string.Empty)).ToList();
-        ImportCommand = new AsyncRelayCommand(ImportAsync, () => CanImport, ex => _dialogs.ShowError(ex.Message, "Import"));
+        Errors = document.Errors.Select(e => string.Format(CultureInfo.CurrentCulture, Strings.LineFormat, e.LineNumber, e.Message) + (e.LineText.Length > 0 ? $"  ({Truncate(e.LineText, 120)})" : string.Empty)).ToList();
+        ImportCommand = new AsyncRelayCommand(ImportAsync, () => CanImport, ex => _dialogs.ShowError(ex.Message, Strings.Import));
         RefreshCommand = new AsyncRelayCommand(AnalyzeAsync, () => !_busy);
         GoToCommand = new AsyncRelayCommand(() => _selected is null ? Task.CompletedTask
                 : _goTo(_selected.Analysis.Operation.KeyPath, _selected.ValueName.Length > 0 ? _selected.Analysis.Operation.ValueName ?? _selected.Analysis.Operation.Value?.Name : null),
@@ -141,12 +142,12 @@ public sealed class RegFileViewModel : ObservableObject
 
     public string FilePath { get; }
 
-    public string Title => "Registry File - " + Path.GetFileName(FilePath);
+    public string Title => Strings.RegistryFile + Path.GetFileName(FilePath);
 
     public RegistryViewKind View { get; }
 
-    public string FileInfo => $"{FilePath}  ·  {(_document.Format == RegFileFormat.Regedit4 ? "REGEDIT4" : "Version 5.00")}, {_document.EncodingName}  ·  " +
-                              $"compared with the {View.DisplayName()} registry view";
+    public string FileInfo => $"{FilePath}  ·  {(_document.Format == RegFileFormat.Regedit4 ? "REGEDIT4" : Strings.RegFileVersion5)}, {_document.EncodingName}  ·  " +
+                              string.Format(CultureInfo.CurrentCulture, Strings.ComparedWithTheRegistryViewFormat, View.DisplayName());
 
     public ObservableCollection<RegFileRow> Rows { get; } = [];
 
@@ -154,7 +155,7 @@ public sealed class RegFileViewModel : ObservableObject
 
     public bool HasErrors => Errors.Count > 0;
 
-    public string ErrorHeading => $"This file contains {Errors.Count} error(s) and cannot be imported. Nothing is guessed: fix the file or use a different one.";
+    public string ErrorHeading => string.Format(CultureInfo.CurrentCulture, Strings.ThisFileContainsErrorSAnd_9fdeFormat, Errors.Count);
 
     public string Summary { get => _summary; private set => Set(ref _summary, value); }
 
@@ -169,7 +170,7 @@ public sealed class RegFileViewModel : ObservableObject
         }
     }
 
-    public string Detail => _selected?.Detail ?? "Select an operation to see what it does.";
+    public string Detail => _selected?.Detail ?? Strings.SelectAnOperationToSeeWhat_ee36;
 
     public ICommand ImportCommand { get; }
     public ICommand RefreshCommand { get; }
@@ -178,8 +179,8 @@ public sealed class RegFileViewModel : ObservableObject
     public bool CanImport => !_busy && !HasErrors && _accessMode.IsEditingEnabled && Rows.Any(r => r.ChangesRegistry);
 
     public string ImportHint => HasErrors ? string.Empty
-        : !_accessMode.IsEditingEnabled ? "Read-only mode: choose Edit > Enable Editing in the main window to import."
-        : "Import applies each change shown as Creates, Modifies or Deletes after your confirmation.";
+        : !_accessMode.IsEditingEnabled ? Strings.ReadOnlyModeChooseEditEnable_e702
+        : Strings.ImportAppliesEachChangeShownAs_38d1;
 
     public async Task AnalyzeAsync()
     {
@@ -206,14 +207,13 @@ public sealed class RegFileViewModel : ObservableObject
         int Count(params RegFileEffect[] effects) => rows.Count(r => effects.Contains(r.Effect));
         var changing = rows.Where(r => r.ChangesRegistry).ToList();
         var highest = changing.Count == 0 ? RiskLevel.Unknown : changing.Max(r => r.Risk.Level);
-        var text = string.Create(CultureInfo.CurrentCulture,
-            $"{rows.Count} operations: {Count(RegFileEffect.CreateKey, RegFileEffect.CreateValue)} create, {Count(RegFileEffect.ModifyValue)} modify, " +
-            $"{Count(RegFileEffect.DeleteKey, RegFileEffect.DeleteValue)} delete, {Count(RegFileEffect.KeyAlreadyExists, RegFileEffect.KeyAlreadyAbsent, RegFileEffect.ValueUnchanged, RegFileEffect.ValueAlreadyAbsent)} without effect");
-        if (Count(RegFileEffect.Unknown) is var unknown and > 0) text += string.Create(CultureInfo.CurrentCulture, $", {unknown} unknown (cannot be read)");
+        var text = (
+            string.Format(CultureInfo.CurrentCulture, Strings.OperationsCreateModifyDeleteWithoutEffectFormat, rows.Count, Count(RegFileEffect.CreateKey, RegFileEffect.CreateValue), Count(RegFileEffect.ModifyValue), Count(RegFileEffect.DeleteKey, RegFileEffect.DeleteValue), Count(RegFileEffect.KeyAlreadyExists, RegFileEffect.KeyAlreadyAbsent, RegFileEffect.ValueUnchanged, RegFileEffect.ValueAlreadyAbsent)));
+        if (Count(RegFileEffect.Unknown) is var unknown and > 0) text += string.Format(CultureInfo.CurrentCulture, Strings.UnknownCannotBeReadFormat, unknown);
         text += ".";
-        if (changing.Count > 0 && highest != RiskLevel.Unknown) text += $" Highest risk: {highest}.";
+        if (changing.Count > 0 && highest != RiskLevel.Unknown) text += string.Format(CultureInfo.CurrentCulture, Strings.HighestRiskFormat, DisplayNames.Risk(highest));
         var warnings = rows.Sum(r => r.Warnings.Count);
-        if (warnings > 0) text += string.Create(CultureInfo.CurrentCulture, $" {warnings} conflict(s) with verified knowledge.");
+        if (warnings > 0) text += string.Format(CultureInfo.CurrentCulture, Strings.ConflictSWithVerifiedKnowledgeFormat, warnings);
         return text;
     }
 
@@ -224,7 +224,7 @@ public sealed class RegFileViewModel : ObservableObject
         await AnalyzeAsync();
         if (!displayed.SequenceEqual(Rows.Select(r => (r.Line, r.Analysis.Effect, r.Existing))))
         {
-            _dialogs.ShowInfo("The registry changed since this file was analyzed. The list has been updated; review it and import again.", "Import");
+            _dialogs.ShowInfo(Strings.TheRegistryChangedSinceThisFile_cb98, Strings.Import);
             return;
         }
 
@@ -232,14 +232,13 @@ public sealed class RegFileViewModel : ObservableObject
         if (changing.Count == 0) return;
         var highest = changing.Max(r => r.Analysis.Risk.Level);
         var deletesKeys = changing.Any(r => r.Analysis.Effect == RegFileEffect.DeleteKey);
-        var message = string.Create(CultureInfo.CurrentCulture,
-            $"Import {changing.Count} change(s) from {Path.GetFileName(FilePath)} into the {View.DisplayName()} registry view?\n\n{Summary}\n\n") +
-            "Changes are applied in file order. Each one is backed up, verified and recorded in Change History, where it can be undone individually. " +
-            "If a change fails, the import stops; changes already applied stay applied.";
+        var message = (
+            string.Format(CultureInfo.CurrentCulture, Strings.ImportChangeSFromIntoThe_33d3Format, changing.Count, Path.GetFileName(FilePath), View.DisplayName(), Summary)) +
+            Strings.ChangesAreAppliedInFileOrder_6868;
         string? acknowledgement = highest >= RiskLevel.High || deletesKeys
-            ? deletesKeys ? "I understand that keys listed as Deletes key are deleted with all of their subkeys and values." : "I understand that these changes can affect how Windows or applications work."
+            ? deletesKeys ? Strings.IUnderstandThatKeysListedAs_4775 : Strings.IUnderstandThatTheseChangesCan_02f1
             : null;
-        if (!_dialogs.ConfirmWithAcknowledgement("Import Registry File", message, acknowledgement, "_Import")) return;
+        if (!_dialogs.ConfirmWithAcknowledgement(Strings.ImportRegistryFile, message, acknowledgement, "_Import")) return;
 
         _busy = true;
         var batch = Guid.NewGuid();
@@ -257,7 +256,7 @@ public sealed class RegFileViewModel : ObservableObject
                     var preview = await Task.Run(() => _changes.Prepare(operation, knowledgeRisk));
                     if (!preview.CanApply)
                     {
-                        stoppedAt = $"Line {row.Line} ({row.Operation}): {preview.BlockingReason}";
+                        stoppedAt = string.Format(CultureInfo.CurrentCulture, Strings.LineFormat2, row.Line, row.Operation, preview.BlockingReason);
                         break;
                     }
                     await Task.Run(() => _changes.Apply(preview, batch));
@@ -266,7 +265,7 @@ public sealed class RegFileViewModel : ObservableObject
                 catch (Exception ex)
                 {
                     if (ex is not RegistryOperationException) _logger.LogError(ex, "Import step failed");
-                    stoppedAt = $"Line {row.Line} ({row.Operation}): {ex.Message}";
+                    stoppedAt = string.Format(CultureInfo.CurrentCulture, Strings.LineFormat2, row.Line, row.Operation, ex.Message);
                     break;
                 }
             }
@@ -281,13 +280,13 @@ public sealed class RegFileViewModel : ObservableObject
         await AnalyzeAsync();
         if (stoppedAt is null)
         {
-            _dialogs.ShowInfo(string.Create(CultureInfo.CurrentCulture, $"{applied} change(s) applied and verified."), "Import Registry File");
+            _dialogs.ShowInfo(string.Format(CultureInfo.CurrentCulture, Strings.ChangeSAppliedAndVerifiedFormat, applied), Strings.ImportRegistryFile);
         }
         else
         {
-            _dialogs.ShowError(string.Create(CultureInfo.CurrentCulture,
-                $"The import stopped after {applied} of {changing.Count} change(s).\n\n{stoppedAt}\n\n") +
-                "Changes that were applied are listed in Edit > Change History and can be undone there.", "Import Registry File");
+            _dialogs.ShowError((
+                string.Format(CultureInfo.CurrentCulture, Strings.TheImportStoppedAfterOfChange_7e28Format, applied, changing.Count, stoppedAt)) +
+                Strings.ChangesThatWereAppliedAreListed_ebd4, Strings.ImportRegistryFile);
         }
     }
 

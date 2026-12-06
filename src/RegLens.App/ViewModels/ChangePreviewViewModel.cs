@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using RegLens.App.Infrastructure;
 using RegLens.Core.Knowledge;
 using RegLens.Core.Registry;
@@ -22,7 +23,7 @@ public sealed class ChangePreviewViewModel : ObservableObject
 
     public string RiskKey => Preview.Risk.Level.ToString();
 
-    public string RiskText => Preview.Risk.Level == RiskLevel.Unknown ? "Unknown" : Preview.Risk.Level.ToString();
+    public string RiskText => DisplayNames.Risk(Preview.Risk.Level);
 
     public IReadOnlyList<string> RiskReasons => Preview.Risk.Reasons;
 
@@ -41,8 +42,8 @@ public sealed class ChangePreviewViewModel : ObservableObject
         && (Preview.Risk.RequiresStrongConfirmation || Preview.Operation.Kind == RegistryOperationKind.DeleteKey);
 
     public string AcknowledgementText => Preview.Operation.Kind == RegistryOperationKind.DeleteKey
-        ? "I understand that the key and all of its subkeys and values will be deleted."
-        : "I understand that this change can affect how Windows or applications work.";
+        ? Strings.IUnderstandThatTheKeyAnd_9d08
+        : Strings.IUnderstandThatThisChangeCan_fd26;
 
     public bool Acknowledged
     {
@@ -55,14 +56,11 @@ public sealed class ChangePreviewViewModel : ObservableObject
 
     public string BackupText => Preview.BackupScope switch
     {
-        BackupScope.Value => "The current state of the value, including whether it exists, is saved before the change.",
-        BackupScope.Key => "The current state of the key is saved before the change.",
-        _ => "The key and its complete subtree (all subkeys and values) are saved before the change.",
+        BackupScope.Value => Strings.TheCurrentStateOfTheValue_6ddd,
+        BackupScope.Key => Strings.TheCurrentStateOfTheKey_caee,
+        _ => Strings.TheKeyAndItsCompleteSubtree_4c6f,
     };
 
     public string UndoText =>
-        "The change can be undone from Edit > Change History. Undo is refused if the entry is changed again afterwards, " +
-        "so later changes are never overwritten. Backups of deleted keys include their owner and permissions (not " +
-        "auditing settings); restoring a different owner requires administrator rights. Programs that already read the " +
-        "old data are not notified.";
+        Strings.TheChangeCanBeUndoneFrom_0150;
 }

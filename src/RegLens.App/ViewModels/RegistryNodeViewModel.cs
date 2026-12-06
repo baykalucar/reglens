@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Collections.ObjectModel;
 using System.Windows.Media;
 using RegLens.App.Infrastructure;
@@ -107,7 +108,7 @@ public sealed class RegistryNodeViewModel : ObservableObject
         private set => Set(ref _error, value);
     }
 
-    public string AutomationName => IsComputer ? Name : AccessDenied ? Name + " (access denied)" : Name;
+    public string AutomationName => IsComputer ? Name : AccessDenied ? Name + Strings.AccessDenied2 : Name;
 
     public ImageSource? Icon => IsComputer ? StockIcons.Computer : IsExpanded && Children.Count > 0 ? StockIcons.FolderOpen : StockIcons.Folder;
 

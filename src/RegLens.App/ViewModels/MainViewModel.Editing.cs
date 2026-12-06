@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.App.Resources;
 using System.Windows;
 using System.Windows.Input;
 using Microsoft.Extensions.Logging;
@@ -15,7 +17,7 @@ namespace RegLens.App.ViewModels;
 /// </summary>
 public sealed partial class MainViewModel
 {
-    private const string ReadOnlyMessage = "RegLens is in read-only mode. Choose Edit > Enable Editing to make changes.";
+    private static string ReadOnlyMessage => Strings.RegLensIsInReadOnlyMode_38c7;
 
     private readonly RegistryChangeService _changes;
     private readonly AppPaths _paths;
@@ -73,17 +75,15 @@ public sealed partial class MainViewModel
         if (_accessMode.IsEditingEnabled)
         {
             _accessMode.IsEditingEnabled = false;
-            StatusText = "Editing disabled. RegLens is read-only.";
+            StatusText = Strings.EditingDisabledRegLensIsReadOnly;
             return;
         }
         if (!_editingConfirmed && !_dialogs.Confirm(
-                "Enable registry editing?\n\nIncorrect registry changes can prevent Windows or applications from working. " +
-                "Every change is previewed, backed up and recorded before it is applied, and can be undone from Edit > Change History " +
-                "unless the entry is changed again afterwards.",
-                "Enable Editing", warning: true)) return;
+                Strings.EnableRegistryEditingIncorrectRegistryChanges_1a42,
+                Strings.EnableEditing2, warning: true)) return;
         _editingConfirmed = true;
         _accessMode.IsEditingEnabled = true;
-        StatusText = "Editing enabled. Changes are previewed before they are applied.";
+        StatusText = Strings.EditingEnabledChangesArePreviewedBefore_c952;
     }
 
     // ---------------------------------------------------------------- values
@@ -98,7 +98,7 @@ public sealed partial class MainViewModel
         if (!_dialogs.EditValue(editor) || editor.Result is not { } data) return;
         if (item.Data is not null && item.Data.DataEquals(data))
         {
-            StatusText = "The data was not changed.";
+            StatusText = Strings.TheDataWasNotChanged;
             return;
         }
         if (await ApplyChangeAsync(RegistryOperation.SetValue(path, data, _view), knowledge, editor.Warnings) is not null)
@@ -109,7 +109,7 @@ public sealed partial class MainViewModel
     {
         if (_selectedNode?.Path is not { } path) return;
         var existing = Values.Where(v => v.Data is not null).Select(v => v.ValueName).ToList();
-        var name = RegistryValueEditing.UniqueName("New Value", existing);
+        var name = RegistryValueEditing.UniqueName(Strings.NewValue, existing);
         var editor = new EditValueViewModel(name, rawType, null, null, isNew: true, isReadOnly: false, existingNames: existing);
         if (!_dialogs.EditValue(editor) || editor.Result is not { } data) return;
         var identity = RegistryEntryIdentity.ForValue(path, data.Name, data.RawType, _view);
@@ -121,11 +121,11 @@ public sealed partial class MainViewModel
     private async Task RenameValueAsync()
     {
         if (SelectedValue is not { Data: not null } item || item.IsDefault || _selectedNode?.Path is not { } path) return;
-        var newName = _dialogs.Prompt("Rename Value", "_New value name:", item.ValueName);
+        var newName = _dialogs.Prompt(Strings.RenameValue2, Strings.NewValueName, item.ValueName);
         if (newName is null || newName == item.ValueName) return;
         if (newName.Length == 0)
         {
-            _dialogs.ShowError("A value name cannot be empty. The default value cannot be created by renaming.", "Rename Value");
+            _dialogs.ShowError(Strings.AValueNameCannotBeEmpty_80ab, Strings.RenameValue2);
             return;
         }
         if (await ApplyChangeAsync(RegistryOperation.RenameValue(path, item.ValueName, newName, _view), item.Knowledge) is not null)
@@ -145,9 +145,9 @@ public sealed partial class MainViewModel
     {
         if (_selectedNode is not { Path: { } parentPath } node) return;
         await node.EnsureLoadedAsync();
-        var name = _dialogs.Prompt("New Key", "_Key name:", RegistryValueEditing.UniqueName("New Key", node.Children.Select(c => c.Name)));
+        var name = _dialogs.Prompt(Strings.NewKey, Strings.KeyName, RegistryValueEditing.UniqueName(Strings.NewKey, node.Children.Select(c => c.Name)));
         if (string.IsNullOrEmpty(name)) return;
-        if (!TryValidateKeyName(name, "New Key")) return;
+        if (!TryValidateKeyName(name, Strings.NewKey)) return;
         var path = parentPath.Append(name);
         if (await ApplyChangeAsync(RegistryOperation.CreateKey(path, _view), _keyKnowledge) is null) return;
         await node.ReloadAsync();
@@ -158,9 +158,9 @@ public sealed partial class MainViewModel
     private async Task RenameKeyAsync()
     {
         if (_selectedNode is not { Path: { IsHiveRoot: false } path, Parent: { } parent }) return;
-        var name = _dialogs.Prompt("Rename Key", "_New key name:", path.Name);
+        var name = _dialogs.Prompt(Strings.RenameKey2, Strings.NewKeyName, path.Name);
         if (string.IsNullOrEmpty(name) || name == path.Name) return;
-        if (!TryValidateKeyName(name, "Rename Key")) return;
+        if (!TryValidateKeyName(name, Strings.RenameKey2)) return;
         if (await ApplyChangeAsync(RegistryOperation.RenameKey(path, name, _view), _keyKnowledge) is null) return;
         await parent.ReloadAsync();
         await NavigateToAsync(path.WithLastSegment(name), addToHistory: false);
@@ -196,7 +196,7 @@ public sealed partial class MainViewModel
     {
         if (!_accessMode.IsEditingEnabled)
         {
-            _dialogs.ShowInfo(ReadOnlyMessage, "Read-only Mode");
+            _dialogs.ShowInfo(ReadOnlyMessage, Strings.ReadOnlyMode);
             return null;
         }
 
@@ -205,7 +205,7 @@ public sealed partial class MainViewModel
         var preview = await Task.Run(() => _changes.Prepare(operation, knowledgeRisk));
         if (!_dialogs.ApproveChange(new ChangePreviewViewModel(preview, knowledgeWarnings ?? [])))
         {
-            StatusText = "Change cancelled. Nothing was modified.";
+            StatusText = Strings.ChangeCancelledNothingWasModified;
             return null;
         }
 
@@ -214,7 +214,7 @@ public sealed partial class MainViewModel
             var change = await Task.Run(() => _changes.Apply(preview));
             _sessionChanges.Add(change.Id);
             // Shown after the key is reloaded, which would otherwise replace it with the key summary.
-            _pendingNotice = StatusText = $"{preview.Description}: applied and verified.";
+            _pendingNotice = StatusText = string.Format(CultureInfo.CurrentCulture, Strings.AppliedAndVerifiedFormat, preview.Description);
             CommandManager.InvalidateRequerySuggested();
             return change;
         }
@@ -222,10 +222,10 @@ public sealed partial class MainViewModel
         {
             var message = ex.Message;
             if (ex is RegistryOperationException { Kind: RegistryErrorKind.AccessDenied } && !Elevation.IsElevated)
-                message += "\n\nThis key can only be changed with additional permissions. If you are an administrator, use File > Restart as Administrator.";
+                message += Strings.ThisKeyCanOnlyBeChanged_4bcd;
             if (ex is not RegistryOperationException) _logger.LogError(ex, "Applying a change failed");
-            _dialogs.ShowError(message, "Change Not Applied");
-            StatusText = "The change was not applied.";
+            _dialogs.ShowError(message, Strings.ChangeNotApplied);
+            StatusText = Strings.TheChangeWasNotApplied;
             return null;
         }
     }
@@ -254,24 +254,24 @@ public sealed partial class MainViewModel
                 _sessionChanges.RemoveAt(i);
                 continue;
             }
-            if (!_dialogs.Confirm($"Undo the last change?\n\n{change.Description}\n\nThe state before the change is restored:\n{change.BeforeSummary}",
+            if (!_dialogs.Confirm(string.Format(CultureInfo.CurrentCulture, Strings.UndoTheLastChangeTheState_3a4aFormat, change.Description, change.BeforeSummary),
                     "Undo")) return;
             try
             {
                 var result = await Task.Run(() => _changes.Undo(change));
                 _sessionChanges.RemoveAt(i);
-                StatusText = "Undone: " + change.Description;
-                if (result.Notes.Count > 0) _dialogs.ShowInfo("The change was undone. " + string.Join("\n\n", result.Notes), "Undo");
+                StatusText = string.Format(CultureInfo.CurrentCulture, Strings.UndoneStatusFormat, change.Description);
+                if (result.Notes.Count > 0) _dialogs.ShowInfo(Strings.TheChangeWasUndone + string.Join("\n\n", result.Notes), Strings.Undo);
             }
             catch (RegistryOperationException ex)
             {
-                _dialogs.ShowError(ex.Message, "Undo");
+                _dialogs.ShowError(ex.Message, Strings.Undo);
             }
             await RefreshAfterUndoAsync(change);
             CommandManager.InvalidateRequerySuggested();
             return;
         }
-        StatusText = "There is nothing to undo in this session. Earlier changes are listed in Edit > Change History.";
+        StatusText = Strings.ThereIsNothingToUndoIn_e4c0;
         CommandManager.InvalidateRequerySuggested();
     }
 
@@ -307,10 +307,9 @@ public sealed partial class MainViewModel
 
     private void RestartAsAdmin()
     {
-        if (!_dialogs.Confirm("Restart RegLens as administrator?\n\nA new elevated window opens at the current location and this window closes. " +
-                              "The new window also starts in read-only mode unless your settings say otherwise.", "Restart as Administrator")) return;
+        if (!_dialogs.Confirm(Strings.RestartRegLensAsAdministratorANew_197b, Strings.RestartAsAdministrator)) return;
         SaveState();
         if (Elevation.RestartElevated(_selectedNode?.Path?.FullPath)) Application.Current.Shutdown();
-        else StatusText = "Elevation was cancelled.";
+        else StatusText = Strings.ElevationWasCancelled;
     }
 }

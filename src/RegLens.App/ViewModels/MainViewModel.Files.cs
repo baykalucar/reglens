@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Globalization;
 using System.Windows.Input;
 using Microsoft.Extensions.Logging;
@@ -13,7 +14,7 @@ namespace RegLens.App.ViewModels;
 /// <summary>Registry files: open in the smart viewer (never imported automatically) and export keys.</summary>
 public sealed partial class MainViewModel
 {
-    private const string RegFileFilter = "Registration files (*.reg)|*.reg|All files (*.*)|*.*";
+    private static string RegFileFilter => Strings.RegistrationFilesRegRegAllFiles;
 
     private readonly IRegistryReader _reader;
     private readonly RegFileAnalyzer _regFileAnalyzer;
@@ -22,7 +23,7 @@ public sealed partial class MainViewModel
 
     public ICommand OpenRegFileCommand => _openRegFileCommand ??= new AsyncRelayCommand(async () =>
     {
-        var file = _dialogs.OpenFile("Open Registry File", RegFileFilter);
+        var file = _dialogs.OpenFile(Strings.OpenRegistryFile, RegFileFilter);
         if (file is not null) await OpenRegFileAsync(file);
     }, onError: ReportError);
 
@@ -38,7 +39,7 @@ public sealed partial class MainViewModel
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            _dialogs.ShowError($"The file could not be read.\n\n{ex.Message}", "Open Registry File");
+            _dialogs.ShowError(string.Format(CultureInfo.CurrentCulture, Strings.TheFileCouldNotBeReadFormat, ex.Message), Strings.OpenRegistryFile);
             return;
         }
         var viewer = new RegFileViewModel(file, document, _view, _regFileAnalyzer, _changes, _accessMode, _dialogs, GoToFromToolAsync,
@@ -66,29 +67,29 @@ public sealed partial class MainViewModel
     {
         if (_selectedNode?.Path is not { } path) return;
         var name = string.Concat(path.Name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
-        var file = _dialogs.SaveFile("Export Registry Key", RegFileFilter, name + ".reg");
+        var file = _dialogs.SaveFile(Strings.ExportRegistryKey, RegFileFilter, name + ".reg");
         if (file is null) return;
 
         IsBusy = true;
-        StatusText = $"Exporting {path.FullPath}…";
+        StatusText = string.Format(CultureInfo.CurrentCulture, Strings.ExportingFormat, path.FullPath);
         try
         {
             var snapshot = await Task.Run(() => _reader.Snapshot(path, _view, recursive: true, maxKeys: 1_000_000));
             await Task.Run(() => RegFileWriter.WriteFile(file, [snapshot]));
-            StatusText = string.Create(CultureInfo.CurrentCulture,
-                $"Exported {snapshot.CountKeys():N0} keys and {snapshot.CountValues():N0} values to {file}.");
+            StatusText = (
+                string.Format(CultureInfo.CurrentCulture, Strings.ExportedKeysAndValuesToFormat, snapshot.CountKeys(), snapshot.CountValues(), file));
             _logger.LogInformation("Exported a key ({Keys} keys)", snapshot.CountKeys());
             if (!snapshot.IsComplete)
             {
-                _dialogs.ShowInfo("Some keys could not be read and are missing from the exported file:\n\n" +
+                _dialogs.ShowInfo(Strings.SomeKeysCouldNotBeRead_983d +
                                   string.Join("\n", snapshot.Problems.Distinct().Take(10)) +
-                                  (snapshot.Problems.Count > 10 ? "\n…" : string.Empty), "Export Registry Key");
+                                  (snapshot.Problems.Count > 10 ? "\n…" : string.Empty), Strings.ExportRegistryKey);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or RegistryOperationException)
         {
-            _dialogs.ShowError($"The key could not be exported.\n\n{ex.Message}", "Export Registry Key");
-            StatusText = "Export failed.";
+            _dialogs.ShowError(string.Format(CultureInfo.CurrentCulture, Strings.TheKeyCouldNotBeExportedFormat, ex.Message), Strings.ExportRegistryKey);
+            StatusText = Strings.ExportFailed;
         }
         finally
         {

@@ -67,11 +67,65 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to About RegLens.
+        /// </summary>
+        public static string AboutRegLens2 {
+            get {
+                return ResourceManager.GetString("AboutRegLens2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Access.
+        /// </summary>
+        public static string Access {
+            get {
+                return ResourceManager.GetString("Access", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Access denied.
         /// </summary>
         public static string AccessDenied {
             get {
                 return ResourceManager.GetString("AccessDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  (access denied).
+        /// </summary>
+        public static string AccessDenied2 {
+            get {
+                return ResourceManager.GetString("AccessDenied2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to access denied.
+        /// </summary>
+        public static string AccessDeniedLower {
+            get {
+                return ResourceManager.GetString("AccessDeniedLower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Access is denied. Viewing this key requires additional permissions..
+        /// </summary>
+        public static string AccessIsDeniedViewingThisKey_217f {
+            get {
+                return ResourceManager.GetString("AccessIsDeniedViewingThisKey_217f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added &apos;{0}&apos; to Favorites..
+        /// </summary>
+        public static string AddedToFavoritesFormat {
+            get {
+                return ResourceManager.GetString("AddedToFavoritesFormat", resourceCulture);
             }
         }
         
@@ -121,11 +175,38 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to _Add to Favorites....
+        /// </summary>
+        public static string AddToFavorites2 {
+            get {
+                return ResourceManager.GetString("AddToFavorites2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add to _Favorites....
         /// </summary>
         public static string AddToFavoritesEllipsis {
             get {
                 return ResourceManager.GetString("AddToFavoritesEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Administrative template.
+        /// </summary>
+        public static string AdministrativeTemplate {
+            get {
+                return ResourceManager.GetString("AdministrativeTemplate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Administrative template (ADMX/ADML).
+        /// </summary>
+        public static string AdministrativeTemplateADMXADML {
+            get {
+                return ResourceManager.GetString("AdministrativeTemplateADMXADML", resourceCulture);
             }
         }
         
@@ -139,6 +220,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Administrative Template Folder.
+        /// </summary>
+        public static string AdministrativeTemplateFolder {
+            get {
+                return ResourceManager.GetString("AdministrativeTemplateFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Administrative template folders.
         /// </summary>
         public static string AdministrativeTemplateFolders {
@@ -148,11 +238,65 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Administrative template indexing was cancelled..
+        /// </summary>
+        public static string AdministrativeTemplateIndexingWasCancelled {
+            get {
+                return ResourceManager.GetString("AdministrativeTemplateIndexingWasCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Administrative templates: {0} indexed, {1} unchanged, {2} failed ({3} entries)..
+        /// </summary>
+        public static string AdministrativeTemplatesIndexedUnchangedFailedEntriesFormat {
+            get {
+                return ResourceManager.GetString("AdministrativeTemplatesIndexedUnchangedFailedEntriesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Administrator.
+        /// </summary>
+        public static string Administrator {
+            get {
+                return ResourceManager.GetString("Administrator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A_dvanced.
         /// </summary>
         public static string Advanced {
             get {
                 return ResourceManager.GetString("Advanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A favorite named &apos;{0}&apos; already exists..
+        /// </summary>
+        public static string AFavoriteNamedAlreadyExistsFormat {
+            get {
+                return ResourceManager.GetString("AFavoriteNamedAlreadyExistsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Affected components.
+        /// </summary>
+        public static string AffectedComponents {
+            get {
+                return ResourceManager.GetString("AffectedComponents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A folder name cannot contain a backslash; folders cannot be nested..
+        /// </summary>
+        public static string AFolderNameCannotContainA_c375 {
+            get {
+                return ResourceManager.GetString("AFolderNameCannotContainA_c375", resourceCulture);
             }
         }
         
@@ -184,6 +328,24 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to AI enrichment.
+        /// </summary>
+        public static string AIEnrichment {
+            get {
+                return ResourceManager.GetString("AIEnrichment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AI generated.
+        /// </summary>
+        public static string AIGenerated {
+            get {
+                return ResourceManager.GetString("AIGenerated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to AI is used only when you choose Research This Entry. Each request shows what will be sent first; personal identifiers are removed, and current value data is sent only when you include it. Answers are stored as AI Inferred and never replace verified knowledge..
         /// </summary>
         public static string AIIsUsedOnlyWhenYou_d619 {
@@ -198,6 +360,15 @@ namespace RegLens.App.Resources {
         public static string AIKnowledge {
             get {
                 return ResourceManager.GetString("AIKnowledge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AI knowledge from {0:d} is already stored for this entry. Sending again replaces it; verified knowledge is never replaced..
+        /// </summary>
+        public static string AIKnowledgeFromIsAlreadyStored_b15bFormat {
+            get {
+                return ResourceManager.GetString("AIKnowledgeFromIsAlreadyStored_b15bFormat", resourceCulture);
             }
         }
         
@@ -220,6 +391,71 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to AI research.
+        /// </summary>
+        public static string AIResearch {
+            get {
+                return ResourceManager.GetString("AIResearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AI research is allowed using {0} ({1}). .
+        /// </summary>
+        public static string AiResearchAllowedUsingFormat {
+            get {
+                return ResourceManager.GetString("AiResearchAllowedUsingFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AI research is turned off..
+        /// </summary>
+        public static string AIResearchIsTurnedOff {
+            get {
+                return ResourceManager.GetString("AIResearchIsTurnedOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AI research is turned off. RegLens works fully without it; research is only used when you ask for it.
+        ///
+        ///Open AI Provider Settings?.
+        /// </summary>
+        public static string AIResearchIsTurnedOffRegLens_7d3d {
+            get {
+                return ResourceManager.GetString("AIResearchIsTurnedOffRegLens_7d3d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AI research is turned off. RegLens works fully without it..
+        /// </summary>
+        public static string AIResearchIsTurnedOffRegLens_c4d3 {
+            get {
+                return ResourceManager.GetString("AIResearchIsTurnedOffRegLens_c4d3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AI research saved as AI Inferred knowledge..
+        /// </summary>
+        public static string AIResearchSavedAsAIInferred_438b {
+            get {
+                return ResourceManager.GetString("AIResearchSavedAsAIInferred_438b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A key is stored in Windows Credential Manager. Type a new key to replace it..
+        /// </summary>
+        public static string AKeyIsStoredInWindows_5c3b {
+            get {
+                return ResourceManager.GetString("AKeyIsStoredInWindows_5c3b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Allow AI research (requests are sent only when you choose Send).
         /// </summary>
         public static string AllowAIResearchRequestsAreSent_8fe3 {
@@ -234,6 +470,26 @@ namespace RegLens.App.Resources {
         public static string AllRootKeys {
             get {
                 return ResourceManager.GetString("AllRootKeys", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to all root keys.
+        /// </summary>
+        public static string AllRootKeys2 {
+            get {
+                return ResourceManager.GetString("AllRootKeys2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected error occurred. Details were written to the log.
+        ///
+        ///{0}.
+        /// </summary>
+        public static string AnUnexpectedErrorOccurredDetailsWere_8360Format {
+            get {
+                return ResourceManager.GetString("AnUnexpectedErrorOccurredDetailsWere_8360Format", resourceCulture);
             }
         }
         
@@ -265,6 +521,42 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Application versions.
+        /// </summary>
+        public static string ApplicationVersions {
+            get {
+                return ResourceManager.GetString("ApplicationVersions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applied.
+        /// </summary>
+        public static string Applied {
+            get {
+                return ResourceManager.GetString("Applied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: applied and verified..
+        /// </summary>
+        public static string AppliedAndVerifiedFormat {
+            get {
+                return ResourceManager.GetString("AppliedAndVerifiedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applies to .
+        /// </summary>
+        public static string AppliesTo {
+            get {
+                return ResourceManager.GetString("AppliesTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Apply.
         /// </summary>
         public static string Apply {
@@ -279,6 +571,24 @@ namespace RegLens.App.Resources {
         public static string AskTheConfiguredAIProviderAbout_85b2 {
             get {
                 return ResourceManager.GetString("AskTheConfiguredAIProviderAbout_85b2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A value name cannot be empty. The default value cannot be created by renaming..
+        /// </summary>
+        public static string AValueNameCannotBeEmpty_80ab {
+            get {
+                return ResourceManager.GetString("AValueNameCannotBeEmpty_80ab", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A value named &apos;{0}&apos; already exists in this key..
+        /// </summary>
+        public static string AValueNamedAlreadyExistsIn_80cfFormat {
+            get {
+                return ResourceManager.GetString("AValueNamedAlreadyExistsIn_80cfFormat", resourceCulture);
             }
         }
         
@@ -337,6 +647,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Basis.
+        /// </summary>
+        public static string Basis {
+            get {
+                return ResourceManager.GetString("Basis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Before.
         /// </summary>
         public static string Before {
@@ -364,11 +683,38 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Browsing history cleared..
+        /// </summary>
+        public static string BrowsingHistoryCleared {
+            get {
+                return ResourceManager.GetString("BrowsingHistoryCleared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Browsing, local knowledge and search never use AI. Each research request shows exactly what is sent before it is sent..
         /// </summary>
         public static string BrowsingLocalKnowledgeAndSearchNever_f225 {
             get {
                 return ResourceManager.GetString("BrowsingLocalKnowledgeAndSearchNever_f225", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  (build {0}).
+        /// </summary>
+        public static string BuildFormat {
+            get {
+                return ResourceManager.GetString("BuildFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Build .
+        /// </summary>
+        public static string BuildPrefix {
+            get {
+                return ResourceManager.GetString("BuildPrefix", resourceCulture);
             }
         }
         
@@ -400,6 +746,42 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cancelled. Any answer that arrives later is discarded..
+        /// </summary>
+        public static string CancelledAnyAnswerThatArrivesLater_8daf {
+            get {
+                return ResourceManager.GetString("CancelledAnyAnswerThatArrivesLater_8daf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot open {0}: the contents of {1} cannot be listed ({2})..
+        /// </summary>
+        public static string CannotOpenContentsNotListedFormat {
+            get {
+                return ResourceManager.GetString("CannotOpenContentsNotListedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Category.
+        /// </summary>
+        public static string Category {
+            get {
+                return ResourceManager.GetString("Category", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change cancelled. Nothing was modified..
+        /// </summary>
+        public static string ChangeCancelledNothingWasModified {
+            get {
+                return ResourceManager.GetString("ChangeCancelledNothingWasModified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Change _History.
         /// </summary>
         public static string ChangeHistory {
@@ -418,6 +800,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Change Not Applied.
+        /// </summary>
+        public static string ChangeNotApplied {
+            get {
+                return ResourceManager.GetString("ChangeNotApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Changes.
         /// </summary>
         public static string Changes {
@@ -427,11 +818,65 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} change(s) applied and verified..
+        /// </summary>
+        public static string ChangeSAppliedAndVerifiedFormat {
+            get {
+                return ResourceManager.GetString("ChangeSAppliedAndVerifiedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes are applied in file order. Each one is backed up, verified and recorded in Change History, where it can be undone individually. If a change fails, the import stops; changes already applied stay applied..
+        /// </summary>
+        public static string ChangesAreAppliedInFileOrder_6868 {
+            get {
+                return ResourceManager.GetString("ChangesAreAppliedInFileOrder_6868", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes that were applied are listed in Edit &gt; Change History and can be undone there..
+        /// </summary>
+        public static string ChangesThatWereAppliedAreListed_ebd4 {
+            get {
+                return ResourceManager.GetString("ChangesThatWereAppliedAreListed_ebd4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat Completions address, for example https://api.openai.com/v1/chat/completions or a local server. An Azure OpenAI resource address (https://&lt;name&gt;.openai.azure.com) uses the v1 API; enter the deployment name as the model..
+        /// </summary>
+        public static string ChatCompletionsAddressForExampleHttps_b51a {
+            get {
+                return ResourceManager.GetString("ChatCompletionsAddressForExampleHttps_b51a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking administrative templates….
+        /// </summary>
+        public static string CheckingAdministrativeTemplates {
+            get {
+                return ResourceManager.GetString("CheckingAdministrativeTemplates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Clear Browsing History.
         /// </summary>
         public static string ClearBrowsingHistory {
             get {
                 return ResourceManager.GetString("ClearBrowsingHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Clear Recent Locations.
+        /// </summary>
+        public static string ClearRecentLocations {
+            get {
+                return ResourceManager.GetString("ClearRecentLocations", resourceCulture);
             }
         }
         
@@ -481,11 +926,119 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Community source.
+        /// </summary>
+        public static string CommunitySource {
+            get {
+                return ResourceManager.GetString("CommunitySource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Compact _Databases.
         /// </summary>
         public static string CompactDatabases {
             get {
                 return ResourceManager.GetString("CompactDatabases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compacting databases….
+        /// </summary>
+        public static string CompactingDatabases {
+            get {
+                return ResourceManager.GetString("CompactingDatabases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to compared with the {0} registry view.
+        /// </summary>
+        public static string ComparedWithTheRegistryViewFormat {
+            get {
+                return ResourceManager.GetString("ComparedWithTheRegistryViewFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Computer.
+        /// </summary>
+        public static string Computer {
+            get {
+                return ResourceManager.GetString("Computer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Conflict.
+        /// </summary>
+        public static string Conflict {
+            get {
+                return ResourceManager.GetString("Conflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  {0} conflict(s) with verified knowledge..
+        /// </summary>
+        public static string ConflictSWithVerifiedKnowledgeFormat {
+            get {
+                return ResourceManager.GetString("ConflictSWithVerifiedKnowledgeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection failed: .
+        /// </summary>
+        public static string ConnectionFailed {
+            get {
+                return ResourceManager.GetString("ConnectionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection failed: the request timed out..
+        /// </summary>
+        public static string ConnectionFailedTheRequestTimedOut {
+            get {
+                return ResourceManager.GetString("ConnectionFailedTheRequestTimedOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection succeeded ({0})..
+        /// </summary>
+        public static string ConnectionSucceededFormat {
+            get {
+                return ResourceManager.GetString("ConnectionSucceededFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Constraints.
+        /// </summary>
+        public static string Constraints {
+            get {
+                return ResourceManager.GetString("Constraints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Context from parent key {0} — this describes the parent, not this entry.
+        /// </summary>
+        public static string ContextFromParentKeyThisDescribes_3e93Format {
+            get {
+                return ResourceManager.GetString("ContextFromParentKeyThisDescribes_3e93Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copied to the clipboard..
+        /// </summary>
+        public static string CopiedToTheClipboard {
+            get {
+                return ResourceManager.GetString("CopiedToTheClipboard", resourceCulture);
             }
         }
         
@@ -544,6 +1097,51 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Create key.
+        /// </summary>
+        public static string CreateKey {
+            get {
+                return ResourceManager.GetString("CreateKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Creates key.
+        /// </summary>
+        public static string CreatesKey {
+            get {
+                return ResourceManager.GetString("CreatesKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Creates value.
+        /// </summary>
+        public static string CreatesValue {
+            get {
+                return ResourceManager.GetString("CreatesValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Curated.
+        /// </summary>
+        public static string Curated {
+            get {
+                return ResourceManager.GetString("Curated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Curated RegLens knowledge.
+        /// </summary>
+        public static string CuratedRegLensKnowledge {
+            get {
+                return ResourceManager.GetString("CuratedRegLensKnowledge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Current.
         /// </summary>
         public static string Current {
@@ -567,6 +1165,34 @@ namespace RegLens.App.Resources {
         public static string CurrentData {
             get {
                 return ResourceManager.GetString("CurrentData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current key: .
+        /// </summary>
+        public static string CurrentKey {
+            get {
+                return ResourceManager.GetString("CurrentKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current key (none selected: all root keys are searched).
+        /// </summary>
+        public static string CurrentKeyNoneSelectedAllRoot_8657 {
+            get {
+                return ResourceManager.GetString("CurrentKeyNoneSelectedAllRoot_8657", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///Current: .
+        /// </summary>
+        public static string CurrentLine {
+            get {
+                return ResourceManager.GetString("CurrentLine", resourceCulture);
             }
         }
         
@@ -598,6 +1224,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dark.
+        /// </summary>
+        public static string Dark2 {
+            get {
+                return ResourceManager.GetString("Dark2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Data.
         /// </summary>
         public static string Data {
@@ -616,11 +1251,56 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Database recovered.
+        /// </summary>
+        public static string DatabaseRecovered {
+            get {
+                return ResourceManager.GetString("DatabaseRecovered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Databases compacted..
+        /// </summary>
+        public static string DatabasesCompacted {
+            get {
+                return ResourceManager.GetString("DatabasesCompacted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data size.
+        /// </summary>
+        public static string DataSize {
+            get {
+                return ResourceManager.GetString("DataSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Decimal.
         /// </summary>
         public static string Decimal {
             get {
                 return ResourceManager.GetString("Decimal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default.
+        /// </summary>
+        public static string Default {
+            get {
+                return ResourceManager.GetString("Default", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to default model.
+        /// </summary>
+        public static string DefaultModel {
+            get {
+                return ResourceManager.GetString("DefaultModel", resourceCulture);
             }
         }
         
@@ -643,6 +1323,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (Default) — the key&apos;s unnamed value.
+        /// </summary>
+        public static string DefaultTheKeySUnnamedValue {
+            get {
+                return ResourceManager.GetString("DefaultTheKeySUnnamedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Delete.
         /// </summary>
         public static string Delete {
@@ -652,11 +1341,101 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete AI Knowledge.
+        /// </summary>
+        public static string DeleteAIKnowledge {
+            get {
+                return ResourceManager.GetString("DeleteAIKnowledge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Delete AI-Researched Knowledge....
         /// </summary>
         public static string DeleteAIResearchedKnowledgeEllipsis {
             get {
                 return ResourceManager.GetString("DeleteAIResearchedKnowledgeEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleted {0} AI-researched entries..
+        /// </summary>
+        public static string DeletedAIResearchedEntriesFormat {
+            get {
+                return ResourceManager.GetString("DeletedAIResearchedEntriesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete {0} entries created by AI research? Other knowledge is not affected. New research requests may be sent for these entries later..
+        /// </summary>
+        public static string DeleteEntriesCreatedByAIResearch_1330Format {
+            get {
+                return ResourceManager.GetString("DeleteEntriesCreatedByAIResearch_1330Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete key.
+        /// </summary>
+        public static string DeleteKey {
+            get {
+                return ResourceManager.GetString("DeleteKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deletes key.
+        /// </summary>
+        public static string DeletesKey {
+            get {
+                return ResourceManager.GetString("DeletesKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deletes value.
+        /// </summary>
+        public static string DeletesValue {
+            get {
+                return ResourceManager.GetString("DeletesValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete value.
+        /// </summary>
+        public static string DeleteValue {
+            get {
+                return ResourceManager.GetString("DeleteValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Denied for the current user.
+        /// </summary>
+        public static string DeniedForTheCurrentUser {
+            get {
+                return ResourceManager.GetString("DeniedForTheCurrentUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dependencies.
+        /// </summary>
+        public static string Dependencies {
+            get {
+                return ResourceManager.GetString("Dependencies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Describe a setting in words, for example &quot;file extension visibility&quot; or &quot;remote desktop&quot;..
+        /// </summary>
+        public static string DescribeASettingInWordsFor_7d7c {
+            get {
+                return ResourceManager.GetString("DescribeASettingInWordsFor_7d7c", resourceCulture);
             }
         }
         
@@ -679,6 +1458,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Diagnostics copied to the clipboard..
+        /// </summary>
+        public static string DiagnosticsCopiedToTheClipboard {
+            get {
+                return ResourceManager.GetString("DiagnosticsCopiedToTheClipboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Documented flags.
         /// </summary>
         public static string DocumentedFlags {
@@ -688,11 +1476,47 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Documented range.
+        /// </summary>
+        public static string DocumentedRange {
+            get {
+                return ResourceManager.GetString("DocumentedRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Documented values.
         /// </summary>
         public static string DocumentedValues {
             get {
                 return ResourceManager.GetString("DocumentedValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Documented values ({0}: {1}).
+        /// </summary>
+        public static string DocumentedValuesFormat {
+            get {
+                return ResourceManager.GetString("DocumentedValuesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Done. The answer was validated and saved as AI Inferred knowledge..
+        /// </summary>
+        public static string DoneTheAnswerWasValidatedAnd_2a61 {
+            get {
+                return ResourceManager.GetString("DoneTheAnswerWasValidatedAnd_2a61", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Done. The answer was validated but not saved..
+        /// </summary>
+        public static string DoneTheAnswerWasValidatedBut_617f {
+            get {
+                return ResourceManager.GetString("DoneTheAnswerWasValidatedBut_617f", resourceCulture);
             }
         }
         
@@ -715,11 +1539,57 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit Binary Data.
+        /// </summary>
+        public static string EditBinaryData {
+            get {
+                return ResourceManager.GetString("EditBinaryData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editing disabled. RegLens is read-only..
+        /// </summary>
+        public static string EditingDisabledRegLensIsReadOnly {
+            get {
+                return ResourceManager.GetString("EditingDisabledRegLensIsReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editing enabled.
+        /// </summary>
+        public static string EditingEnabled {
+            get {
+                return ResourceManager.GetString("EditingEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editing enabled. Changes are previewed before they are applied..
+        /// </summary>
+        public static string EditingEnabledChangesArePreviewedBefore_c952 {
+            get {
+                return ResourceManager.GetString("EditingEnabledChangesArePreviewedBefore_c952", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Effect.
         /// </summary>
         public static string Effect {
             get {
                 return ResourceManager.GetString("Effect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///Effect: .
+        /// </summary>
+        public static string EffectLine {
+            get {
+                return ResourceManager.GetString("EffectLine", resourceCulture);
             }
         }
         
@@ -738,6 +1608,15 @@ namespace RegLens.App.Resources {
         public static string EffectOfDeletingIt {
             get {
                 return ResourceManager.GetString("EffectOfDeletingIt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Elevation was cancelled..
+        /// </summary>
+        public static string ElevationWasCancelled {
+            get {
+                return ResourceManager.GetString("ElevationWasCancelled", resourceCulture);
             }
         }
         
@@ -769,6 +1648,26 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enable Editing.
+        /// </summary>
+        public static string EnableEditing2 {
+            get {
+                return ResourceManager.GetString("EnableEditing2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable registry editing?
+        ///
+        ///Incorrect registry changes can prevent Windows or applications from working. Every change is previewed, backed up and recorded before it is applied, and can be undone from Edit &gt; Change History unless the entry is changed again afterwards..
+        /// </summary>
+        public static string EnableRegistryEditingIncorrectRegistryChanges_1a42 {
+            get {
+                return ResourceManager.GetString("EnableRegistryEditingIncorrectRegistryChanges_1a42", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Endpoint.
         /// </summary>
         public static string Endpoint {
@@ -787,11 +1686,101 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter a model name..
+        /// </summary>
+        public static string EnterAModelName {
+            get {
+                return ResourceManager.GetString("EnterAModelName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter an HTTPS endpoint address (HTTP is allowed only for this computer)..
+        /// </summary>
+        public static string EnterAnHTTPSEndpointAddressHTTP_114e {
+            get {
+                return ResourceManager.GetString("EnterAnHTTPSEndpointAddressHTTP_114e", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a value name..
+        /// </summary>
+        public static string EnterAValueName {
+            get {
+                return ResourceManager.GetString("EnterAValueName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter pairs of hexadecimal digits, for example 01 a0 ff..
+        /// </summary>
+        public static string EnterPairsOfHexadecimalDigitsFor_dab7 {
+            get {
+                return ResourceManager.GetString("EnterPairsOfHexadecimalDigitsFor_dab7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter text to find. Text containing a backslash also matches key paths..
+        /// </summary>
+        public static string EnterTextToFindTextContaining_927f {
+            get {
+                return ResourceManager.GetString("EnterTextToFindTextContaining_927f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter words to search the local knowledge base..
+        /// </summary>
+        public static string EnterWordsToSearchTheLocal_0234 {
+            get {
+                return ResourceManager.GetString("EnterWordsToSearchTheLocal_0234", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Entries.
         /// </summary>
         public static string Entries {
             get {
                 return ResourceManager.GetString("Entries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} entries are invalid and will be skipped (first: {1}: {2})..
+        /// </summary>
+        public static string EntriesAreInvalidAndWillBe_136dFormat {
+            get {
+                return ResourceManager.GetString("EntriesAreInvalidAndWillBe_136dFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} entries.
+        /// </summary>
+        public static string EntriesCountFormat {
+            get {
+                return ResourceManager.GetString("EntriesCountFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0:N0} entries ({1:N0} keys, {2:N0} values, {3:N0} patterns), {4:N0} sources. .
+        /// </summary>
+        public static string EntriesKeysValuesPatternsSourcesFormat {
+            get {
+                return ResourceManager.GetString("EntriesKeysValuesPatternsSourcesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} entries would replace knowledge from another source and will be skipped..
+        /// </summary>
+        public static string EntriesWouldReplaceKnowledgeFromAnother_6e13Format {
+            get {
+                return ResourceManager.GetString("EntriesWouldReplaceKnowledgeFromAnother_6e13Format", resourceCulture);
             }
         }
         
@@ -810,6 +1799,15 @@ namespace RegLens.App.Resources {
         public static string EveryChangeIsPreviewedBackedUp_424a {
             get {
                 return ResourceManager.GetString("EveryChangeIsPreviewedBackedUp_424a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exact match for this entry.
+        /// </summary>
+        public static string ExactMatchForThisEntry {
+            get {
+                return ResourceManager.GetString("ExactMatchForThisEntry", resourceCulture);
             }
         }
         
@@ -859,11 +1857,47 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Exported {0} entries to {1}..
+        /// </summary>
+        public static string ExportedEntriesToFormat {
+            get {
+                return ResourceManager.GetString("ExportedEntriesToFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exported {0:N0} keys and {1:N0} values to {2}..
+        /// </summary>
+        public static string ExportedKeysAndValuesToFormat {
+            get {
+                return ResourceManager.GetString("ExportedKeysAndValuesToFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Export....
         /// </summary>
         public static string ExportEllipsis {
             get {
                 return ResourceManager.GetString("ExportEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export failed..
+        /// </summary>
+        public static string ExportFailed {
+            get {
+                return ResourceManager.GetString("ExportFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exporting {0}….
+        /// </summary>
+        public static string ExportingFormat {
+            get {
+                return ResourceManager.GetString("ExportingFormat", resourceCulture);
             }
         }
         
@@ -877,11 +1911,47 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Export Knowledge Package.
+        /// </summary>
+        public static string ExportKnowledgePackage {
+            get {
+                return ResourceManager.GetString("ExportKnowledgePackage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export Registry Key.
+        /// </summary>
+        public static string ExportRegistryKey {
+            get {
+                return ResourceManager.GetString("ExportRegistryKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export _Researched Knowledge....
         /// </summary>
         public static string ExportResearchedKnowledgeEllipsis {
             get {
                 return ResourceManager.GetString("ExportResearchedKnowledgeEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed: {0}.
+        /// </summary>
+        public static string FailedWithErrorFormat {
+            get {
+                return ResourceManager.GetString("FailedWithErrorFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Favorite name:.
+        /// </summary>
+        public static string FavoriteName {
+            get {
+                return ResourceManager.GetString("FavoriteName", resourceCulture);
             }
         }
         
@@ -976,6 +2046,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to  (first 200 shown)..
+        /// </summary>
+        public static string First200Shown {
+            get {
+                return ResourceManager.GetString("First200Shown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fixed instructions.
         /// </summary>
         public static string FixedInstructions {
@@ -1003,11 +2082,39 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to _Folder name (leave empty for no folder).
+        ///Existing folders: {0}.
+        /// </summary>
+        public static string FolderNameExistingFoldersFormat {
+            get {
+                return ResourceManager.GetString("FolderNameExistingFoldersFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Folder name (leave empty for no folder):.
+        /// </summary>
+        public static string FolderNameLeaveEmptyForNo_8eb1 {
+            get {
+                return ResourceManager.GetString("FolderNameLeaveEmptyForNo_8eb1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to For example en-US. Empty follows the Windows display language..
         /// </summary>
         public static string ForExampleEnUSEmptyFollows_b999 {
             get {
                 return ResourceManager.GetString("ForExampleEnUSEmptyFollows_b999", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format.
+        /// </summary>
+        public static string Format {
+            get {
+                return ResourceManager.GetString("Format", resourceCulture);
             }
         }
         
@@ -1026,6 +2133,15 @@ namespace RegLens.App.Resources {
         public static string ForwardAltRight {
             get {
                 return ResourceManager.GetString("ForwardAltRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Full path.
+        /// </summary>
+        public static string FullPath {
+            get {
+                return ResourceManager.GetString("FullPath", resourceCulture);
             }
         }
         
@@ -1066,11 +2182,29 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Go to Key.
+        /// </summary>
+        public static string GoToKey2 {
+            get {
+                return ResourceManager.GetString("GoToKey2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Go to this key.
         /// </summary>
         public static string GoToThisKey {
             get {
                 return ResourceManager.GetString("GoToThisKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group Policy.
+        /// </summary>
+        public static string GroupPolicy {
+            get {
+                return ResourceManager.GetString("GroupPolicy", resourceCulture);
             }
         }
         
@@ -1093,11 +2227,39 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to  Highest risk: {0}..
+        /// </summary>
+        public static string HighestRiskFormat {
+            get {
+                return ResourceManager.GetString("HighestRiskFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to History.
         /// </summary>
         public static string History {
             get {
                 return ResourceManager.GetString("History", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///Impact: .
+        /// </summary>
+        public static string ImpactLine {
+            get {
+                return ResourceManager.GetString("ImpactLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import.
+        /// </summary>
+        public static string Import {
+            get {
+                return ResourceManager.GetString("Import", resourceCulture);
             }
         }
         
@@ -1111,11 +2273,51 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Import applies each change shown as Creates, Modifies or Deletes after your confirmation..
+        /// </summary>
+        public static string ImportAppliesEachChangeShownAs_38d1 {
+            get {
+                return ResourceManager.GetString("ImportAppliesEachChangeShownAs_38d1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import {0} change(s) from {1} into the {2} registry view?
+        ///
+        ///{3}
+        ///
+        ///.
+        /// </summary>
+        public static string ImportChangeSFromIntoThe_33d3Format {
+            get {
+                return ResourceManager.GetString("ImportChangeSFromIntoThe_33d3Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Imported.
         /// </summary>
         public static string Imported {
             get {
                 return ResourceManager.GetString("Imported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imported {0} entries from {1}..
+        /// </summary>
+        public static string ImportedEntriesFromFormat {
+            get {
+                return ResourceManager.GetString("ImportedEntriesFromFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Imported knowledge package.
+        /// </summary>
+        public static string ImportedKnowledgePackage {
+            get {
+                return ResourceManager.GetString("ImportedKnowledgePackage", resourceCulture);
             }
         }
         
@@ -1129,11 +2331,29 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Import Knowledge Package.
+        /// </summary>
+        public static string ImportKnowledgePackage {
+            get {
+                return ResourceManager.GetString("ImportKnowledgePackage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Import Package....
         /// </summary>
         public static string ImportPackageEllipsis {
             get {
                 return ResourceManager.GetString("ImportPackageEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import Registry File.
+        /// </summary>
+        public static string ImportRegistryFile {
+            get {
+                return ResourceManager.GetString("ImportRegistryFile", resourceCulture);
             }
         }
         
@@ -1147,11 +2367,39 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Indexing administrative templates: {0}.
+        /// </summary>
+        public static string IndexingAdministrativeTemplatesFormat {
+            get {
+                return ResourceManager.GetString("IndexingAdministrativeTemplatesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to In file.
         /// </summary>
         public static string InFile {
             get {
                 return ResourceManager.GetString("InFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///In file: .
+        /// </summary>
+        public static string InFile2 {
+            get {
+                return ResourceManager.GetString("InFile2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1:N0} input and {2:N0} output tokens..
+        /// </summary>
+        public static string InputAndOutputTokensFormat {
+            get {
+                return ResourceManager.GetString("InputAndOutputTokensFormat", resourceCulture);
             }
         }
         
@@ -1183,6 +2431,80 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Interpretation.
+        /// </summary>
+        public static string Interpretation {
+            get {
+                return ResourceManager.GetString("Interpretation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &apos;{0}&apos; is not a known language name (for example en-US). Leave it empty to follow Windows..
+        /// </summary>
+        public static string IsNotAKnownLanguageName_9395Format {
+            get {
+                return ResourceManager.GetString("IsNotAKnownLanguageName_9395Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &apos;{0}&apos; is not a valid registry path.
+        ///
+        ///{1}.
+        /// </summary>
+        public static string IsNotAValidRegistryPathFormat {
+            get {
+                return ResourceManager.GetString("IsNotAValidRegistryPathFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I understand that keys listed as Deletes key are deleted with all of their subkeys and values..
+        /// </summary>
+        public static string IUnderstandThatKeysListedAs_4775 {
+            get {
+                return ResourceManager.GetString("IUnderstandThatKeysListedAs_4775", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I understand that the key and all of its subkeys and values will be deleted..
+        /// </summary>
+        public static string IUnderstandThatTheKeyAnd_9d08 {
+            get {
+                return ResourceManager.GetString("IUnderstandThatTheKeyAnd_9d08", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I understand that these changes can affect how Windows or applications work..
+        /// </summary>
+        public static string IUnderstandThatTheseChangesCan_02f1 {
+            get {
+                return ResourceManager.GetString("IUnderstandThatTheseChangesCan_02f1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I understand that this change can affect how Windows or applications work..
+        /// </summary>
+        public static string IUnderstandThatThisChangeCan_fd26 {
+            get {
+                return ResourceManager.GetString("IUnderstandThatThisChangeCan_fd26", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep backups for 1 to 3650 days..
+        /// </summary>
+        public static string KeepBackupsFor1To3650_8e6d {
+            get {
+                return ResourceManager.GetString("KeepBackupsFor1To3650_8e6d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Keep backups for days.
         /// </summary>
         public static string KeepBackupsForDays {
@@ -1197,6 +2519,15 @@ namespace RegLens.App.Resources {
         public static string KeepBackupsForDaysColon {
             get {
                 return ResourceManager.GetString("KeepBackupsForDaysColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep logs for 1 to 365 days..
+        /// </summary>
+        public static string KeepLogsFor1To365_8345 {
+            get {
+                return ResourceManager.GetString("KeepLogsFor1To365_8345", resourceCulture);
             }
         }
         
@@ -1237,11 +2568,47 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to _Key name:.
+        /// </summary>
+        public static string KeyName {
+            get {
+                return ResourceManager.GetString("KeyName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Key not found: {0}. Showing the closest existing parent..
+        /// </summary>
+        public static string KeyNotFoundShowingTheClosest_91a1Format {
+            get {
+                return ResourceManager.GetString("KeyNotFoundShowingTheClosest_91a1Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Key pattern.
+        /// </summary>
+        public static string KeyPattern {
+            get {
+                return ResourceManager.GetString("KeyPattern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Keys.
         /// </summary>
         public static string Keys {
             get {
                 return ResourceManager.GetString("Keys", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  {0:N0} keys could not be read (access denied)..
+        /// </summary>
+        public static string KeysCouldNotBeReadAccess_ba7fFormat {
+            get {
+                return ResourceManager.GetString("KeysCouldNotBeReadAccess_ba7fFormat", resourceCulture);
             }
         }
         
@@ -1273,6 +2640,42 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Knowledge: {0} entries ({1} verified).
+        /// </summary>
+        public static string KnowledgeEntriesVerifiedFormat {
+            get {
+                return ResourceManager.GetString("KnowledgeEntriesVerifiedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to knowledge entry.
+        /// </summary>
+        public static string KnowledgeEntry {
+            get {
+                return ResourceManager.GetString("KnowledgeEntry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knowledge: {0}; {1}.
+        /// </summary>
+        public static string KnowledgeFormat {
+            get {
+                return ResourceManager.GetString("KnowledgeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knowledge ID.
+        /// </summary>
+        public static string KnowledgeID {
+            get {
+                return ResourceManager.GetString("KnowledgeID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Knowledge packages.
         /// </summary>
         public static string KnowledgePackages {
@@ -1296,6 +2699,33 @@ namespace RegLens.App.Resources {
         public static string KnowledgeResults {
             get {
                 return ResourceManager.GetString("KnowledgeResults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knowledge sources disagree about this entry. Review the Sources tab before relying on it..
+        /// </summary>
+        public static string KnowledgeSourcesDisagreeAboutThisEntry_ea4b {
+            get {
+                return ResourceManager.GetString("KnowledgeSourcesDisagreeAboutThisEntry_ea4b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knowledge: unavailable.
+        /// </summary>
+        public static string KnowledgeUnavailable {
+            get {
+                return ResourceManager.GetString("KnowledgeUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knowledge.
+        /// </summary>
+        public static string KnowledgeWord {
+            get {
+                return ResourceManager.GetString("KnowledgeWord", resourceCulture);
             }
         }
         
@@ -1327,6 +2757,33 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Last modified.
+        /// </summary>
+        public static string LastModified {
+            get {
+                return ResourceManager.GetString("LastModified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last verified.
+        /// </summary>
+        public static string LastVerified {
+            get {
+                return ResourceManager.GetString("LastVerified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leave empty for the standard Anthropic endpoint..
+        /// </summary>
+        public static string LeaveEmptyForTheStandardAnthropic_73f5 {
+            get {
+                return ResourceManager.GetString("LeaveEmptyForTheStandardAnthropic_73f5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Light.
         /// </summary>
         public static string Light {
@@ -1336,11 +2793,56 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string Light2 {
+            get {
+                return ResourceManager.GetString("Light2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Line.
         /// </summary>
         public static string Line {
             get {
                 return ResourceManager.GetString("Line", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line {0}: {1}.
+        /// </summary>
+        public static string LineFormat {
+            get {
+                return ResourceManager.GetString("LineFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line {0} ({1}): {2}.
+        /// </summary>
+        public static string LineFormat2 {
+            get {
+                return ResourceManager.GetString("LineFormat2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line {0}, {1}, {2} {3}, {4}.
+        /// </summary>
+        public static string LineFormat3 {
+            get {
+                return ResourceManager.GetString("LineFormat3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Local registry.
+        /// </summary>
+        public static string LocalRegistry {
+            get {
+                return ResourceManager.GetString("LocalRegistry", resourceCulture);
             }
         }
         
@@ -1426,6 +2928,24 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Matched through an equivalent path.
+        /// </summary>
+        public static string MatchedThroughAnEquivalentPath {
+            get {
+                return ResourceManager.GetString("MatchedThroughAnEquivalentPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0:N0} matches in {1}..
+        /// </summary>
+        public static string MatchesInFormat {
+            get {
+                return ResourceManager.GetString("MatchesInFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to , {0} match.
         /// </summary>
         public static string MatchFormat {
@@ -1453,11 +2973,30 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MDM / CSP.
+        /// </summary>
+        public static string MDMCSP {
+            get {
+                return ResourceManager.GetString("MDMCSP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Meaning.
         /// </summary>
         public static string Meaning {
             get {
                 return ResourceManager.GetString("Meaning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///Meaning of the new data: .
+        /// </summary>
+        public static string MeaningOfTheNewData {
+            get {
+                return ResourceManager.GetString("MeaningOfTheNewData", resourceCulture);
             }
         }
         
@@ -1476,6 +3015,15 @@ namespace RegLens.App.Resources {
         public static string ModelColon {
             get {
                 return ResourceManager.GetString("ModelColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Modifies value.
+        /// </summary>
+        public static string ModifiesValue {
+            get {
+                return ResourceManager.GetString("ModifiesValue", resourceCulture);
             }
         }
         
@@ -1516,6 +3064,24 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Monthly token budget must be a positive number, or empty for no budget..
+        /// </summary>
+        public static string MonthlyTokenBudgetMustBeA_e257 {
+            get {
+                return ResourceManager.GetString("MonthlyTokenBudgetMustBeA_e257", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move to Folder.
+        /// </summary>
+        public static string MoveToFolder {
+            get {
+                return ResourceManager.GetString("MoveToFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Move to Folder....
         /// </summary>
         public static string MoveToFolderEllipsis {
@@ -1534,11 +3100,65 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 0x{0:x} are set but not described by the knowledge record.
+        /// </summary>
+        public static string N0xAreSetButNotDescribed_9c28Format {
+            get {
+                return ResourceManager.GetString("N0xAreSetButNotDescribed_9c28Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 10.5 pt.
+        /// </summary>
+        public static string N105Pt {
+            get {
+                return ResourceManager.GetString("N105Pt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 10 pt.
+        /// </summary>
+        public static string N10Pt {
+            get {
+                return ResourceManager.GetString("N10Pt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 12 pt.
+        /// </summary>
+        public static string N12Pt {
+            get {
+                return ResourceManager.GetString("N12Pt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _32-bit (WOW64).
         /// </summary>
         public static string N32BitWOW64 {
             get {
                 return ResourceManager.GetString("N32BitWOW64", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 32-bit (WOW6432Node).
+        /// </summary>
+        public static string N32BitWOW6432Node {
+            get {
+                return ResourceManager.GetString("N32BitWOW6432Node", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 5 root keys.
+        /// </summary>
+        public static string N5RootKeys {
+            get {
+                return ResourceManager.GetString("N5RootKeys", resourceCulture);
             }
         }
         
@@ -1552,11 +3172,29 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 9 pt (Windows default).
+        /// </summary>
+        public static string N9PtWindowsDefault {
+            get {
+                return ResourceManager.GetString("N9PtWindowsDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
         public static string Name {
             get {
                 return ResourceManager.GetString("Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Native (64-bit on 64-bit Windows).
+        /// </summary>
+        public static string Native64BitOn64Bit_4e32 {
+            get {
+                return ResourceManager.GetString("Native64BitOn64Bit_4e32", resourceCulture);
             }
         }
         
@@ -1570,11 +3208,202 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New Key.
+        /// </summary>
+        public static string NewKey {
+            get {
+                return ResourceManager.GetString("NewKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _New key name:.
+        /// </summary>
+        public static string NewKeyName {
+            get {
+                return ResourceManager.GetString("NewKeyName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New Value.
+        /// </summary>
+        public static string NewValue {
+            get {
+                return ResourceManager.GetString("NewValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _New value name:.
+        /// </summary>
+        public static string NewValueName {
+            get {
+                return ResourceManager.GetString("NewValueName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No administrative templates were found in the configured folders..
+        /// </summary>
+        public static string NoAdministrativeTemplatesWereFoundIn_7382 {
+            get {
+                return ResourceManager.GetString("NoAdministrativeTemplatesWereFoundIn_7382", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No API key is stored..
+        /// </summary>
+        public static string NoAPIKeyIsStored {
+            get {
+                return ResourceManager.GetString("NoAPIKeyIsStored", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No change.
+        /// </summary>
+        public static string NoChange {
+            get {
+                return ResourceManager.GetString("NoChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No changes have been made with RegLens..
+        /// </summary>
+        public static string NoChangesHaveBeenMadeWith_4446 {
+            get {
+                return ResourceManager.GetString("NoChangesHaveBeenMadeWith_4446", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No description..
+        /// </summary>
+        public static string NoDescription {
+            get {
+                return ResourceManager.GetString("NoDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No examples are recorded for this entry. RegLens only shows examples that come from its knowledge sources..
         /// </summary>
         public static string NoExamplesAreRecordedForThis_8ba0 {
             get {
                 return ResourceManager.GetString("NoExamplesAreRecordedForThis_8ba0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No key is stored. The key is kept in Windows Credential Manager..
+        /// </summary>
+        public static string NoKeyIsStoredTheKey_d579 {
+            get {
+                return ResourceManager.GetString("NoKeyIsStoredTheKey_d579", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No knowledge.
+        /// </summary>
+        public static string NoKnowledge {
+            get {
+                return ResourceManager.GetString("NoKnowledge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No knowledge exists for this entry in the local knowledge base..
+        /// </summary>
+        public static string NoKnowledgeExistsForThisEntry_dcfd {
+            get {
+                return ResourceManager.GetString("NoKnowledgeExistsForThisEntry_dcfd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///
+        ///No local knowledge describes this entry; its meaning is unknown..
+        /// </summary>
+        public static string NoLocalKnowledgeDescribesThisEntry_9adb {
+            get {
+                return ResourceManager.GetString("NoLocalKnowledgeDescribesThisEntry_9adb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No local knowledge matches. Unknown entries stay unknown; try other words..
+        /// </summary>
+        public static string NoLocalKnowledgeMatchesUnknownEntries_dc91 {
+            get {
+                return ResourceManager.GetString("NoLocalKnowledgeMatchesUnknownEntries_dc91", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No model is configured..
+        /// </summary>
+        public static string NoModelIsConfigured {
+            get {
+                return ResourceManager.GetString("NoModelIsConfigured", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  (no monthly budget)..
+        /// </summary>
+        public static string NoMonthlyBudget {
+            get {
+                return ResourceManager.GetString("NoMonthlyBudget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No personal identifiers were found in the request..
+        /// </summary>
+        public static string NoPersonalIdentifiersWereFoundIn_9f27 {
+            get {
+                return ResourceManager.GetString("NoPersonalIdentifiersWereFoundIn_9f27", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not documented.
+        /// </summary>
+        public static string NotDocumented {
+            get {
+                return ResourceManager.GetString("NotDocumented", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notes.
+        /// </summary>
+        public static string Notes {
+            get {
+                return ResourceManager.GetString("Notes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing has been sent. Review the request, then choose Send..
+        /// </summary>
+        public static string NothingHasBeenSentReviewThe_5c1d {
+            get {
+                return ResourceManager.GetString("NothingHasBeenSentReviewThe_5c1d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not present.
+        /// </summary>
+        public static string NotPresent {
+            get {
+                return ResourceManager.GetString("NotPresent", resourceCulture);
             }
         }
         
@@ -1588,11 +3417,56 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not set.
+        /// </summary>
+        public static string NotSet {
+            get {
+                return ResourceManager.GetString("NotSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Observed format.
+        /// </summary>
+        public static string ObservedFormat {
+            get {
+                return ResourceManager.GetString("ObservedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} entries can be imported..
+        /// </summary>
+        public static string OfEntriesCanBeImportedFormat {
+            get {
+                return ResourceManager.GetString("OfEntriesCanBeImportedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Offer to include the current value data in a research request (asked each time).
         /// </summary>
         public static string OfferToIncludeTheCurrentValue_7517 {
             get {
                 return ResourceManager.GetString("OfferToIncludeTheCurrentValue_7517", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Official Microsoft documentation.
+        /// </summary>
+        public static string OfficialMicrosoftDocumentation {
+            get {
+                return ResourceManager.GetString("OfficialMicrosoftDocumentation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  of {0:N0}..
+        /// </summary>
+        public static string OfFormat {
+            get {
+                return ResourceManager.GetString("OfFormat", resourceCulture);
             }
         }
         
@@ -1615,11 +3489,29 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Only metadata is sent; the current data is never included for keys..
+        /// </summary>
+        public static string OnlyMetadataIsSentTheCurrent_c7b8 {
+            get {
+                return ResourceManager.GetString("OnlyMetadataIsSentTheCurrent_c7b8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Open.
         /// </summary>
         public static string Open {
             get {
                 return ResourceManager.GetString("Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  Open AI Provider Settings to configure research..
+        /// </summary>
+        public static string OpenAIProviderSettingsToConfigure_d528 {
+            get {
+                return ResourceManager.GetString("OpenAIProviderSettingsToConfigure_d528", resourceCulture);
             }
         }
         
@@ -1647,6 +3539,15 @@ namespace RegLens.App.Resources {
         public static string OpenInYourWebBrowser {
             get {
                 return ResourceManager.GetString("OpenInYourWebBrowser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open Registry File.
+        /// </summary>
+        public static string OpenRegistryFile {
+            get {
+                return ResourceManager.GetString("OpenRegistryFile", resourceCulture);
             }
         }
         
@@ -1687,6 +3588,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} operations: {1} create, {2} modify, {3} delete, {4} without effect.
+        /// </summary>
+        public static string OperationsCreateModifyDeleteWithoutEffectFormat {
+            get {
+                return ResourceManager.GetString("OperationsCreateModifyDeleteWithoutEffectFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Options.
         /// </summary>
         public static string Options {
@@ -1701,6 +3611,24 @@ namespace RegLens.App.Resources {
         public static string OrganizeFavorites {
             get {
                 return ResourceManager.GetString("OrganizeFavorites", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Organize Favorites....
+        /// </summary>
+        public static string OrganizeFavorites2 {
+            get {
+                return ResourceManager.GetString("OrganizeFavorites2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Origin.
+        /// </summary>
+        public static string Origin {
+            get {
+                return ResourceManager.GetString("Origin", resourceCulture);
             }
         }
         
@@ -1723,6 +3651,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Output token limit must be between 1000 and 64000..
+        /// </summary>
+        public static string OutputTokenLimitMustBeBetween_e9c9 {
+            get {
+                return ResourceManager.GetString("OutputTokenLimitMustBeBetween_e9c9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Output token limit per request.
         /// </summary>
         public static string OutputTokenLimitPerRequest {
@@ -1741,6 +3678,33 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Owner.
+        /// </summary>
+        public static string Owner {
+            get {
+                return ResourceManager.GetString("Owner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packages are shared knowledge from other people. Their verification status is derived from the sources they list. Importing does not change the registry. A previous version of the same package is replaced..
+        /// </summary>
+        public static string PackagesAreSharedKnowledgeFromOther_eb21 {
+            get {
+                return ResourceManager.GetString("PackagesAreSharedKnowledgeFromOther_eb21", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pattern match: {0}.
+        /// </summary>
+        public static string PatternMatchFormat {
+            get {
+                return ResourceManager.GetString("PatternMatchFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Placeholder.
         /// </summary>
         public static string Placeholder {
@@ -1755,6 +3719,15 @@ namespace RegLens.App.Resources {
         public static string Privacy {
             get {
                 return ResourceManager.GetString("Privacy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Provenance.
+        /// </summary>
+        public static string Provenance {
+            get {
+                return ResourceManager.GetString("Provenance", resourceCulture);
             }
         }
         
@@ -1804,11 +3777,65 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Range check.
+        /// </summary>
+        public static string RangeCheck {
+            get {
+                return ResourceManager.GetString("RangeCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read-only Mode.
+        /// </summary>
+        public static string ReadOnlyMode {
+            get {
+                return ResourceManager.GetString("ReadOnlyMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read-only mode: choose Edit &gt; Enable Editing in the main window to import..
+        /// </summary>
+        public static string ReadOnlyModeChooseEditEnable_e702 {
+            get {
+                return ResourceManager.GetString("ReadOnlyModeChooseEditEnable_e702", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Rebuild Administrative Template Knowledge....
         /// </summary>
         public static string RebuildAdministrativeTemplateKnowledgeEllipsis {
             get {
                 return ResourceManager.GetString("RebuildAdministrativeTemplateKnowledgeEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebuild Template Knowledge.
+        /// </summary>
+        public static string RebuildTemplateKnowledge {
+            get {
+                return ResourceManager.GetString("RebuildTemplateKnowledge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recent _Locations.
+        /// </summary>
+        public static string RecentLocations {
+            get {
+                return ResourceManager.GetString("RecentLocations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} recorded changes. Backups are kept in {1}..
+        /// </summary>
+        public static string RecordedChangesBackupsAreKeptInFormat {
+            get {
+                return ResourceManager.GetString("RecordedChangesBackupsAreKeptInFormat", resourceCulture);
             }
         }
         
@@ -1849,11 +3876,56 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Version 5.00.
+        /// </summary>
+        public static string RegFileVersion5 {
+            get {
+                return ResourceManager.GetString("RegFileVersion5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registration files (*.reg)|*.reg|All files (*.*)|*.*.
+        /// </summary>
+        public static string RegistrationFilesRegRegAllFiles {
+            get {
+                return ResourceManager.GetString("RegistrationFilesRegRegAllFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registry File - .
+        /// </summary>
+        public static string RegistryFile {
+            get {
+                return ResourceManager.GetString("RegistryFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registry key.
+        /// </summary>
+        public static string RegistryKey {
+            get {
+                return ResourceManager.GetString("RegistryKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Registry keys.
         /// </summary>
         public static string RegistryKeys {
             get {
                 return ResourceManager.GetString("RegistryKeys", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registry value · {0}.
+        /// </summary>
+        public static string RegistryValueFormat {
+            get {
+                return ResourceManager.GetString("RegistryValueFormat", resourceCulture);
             }
         }
         
@@ -1867,11 +3939,42 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Registry view.
+        /// </summary>
+        public static string RegistryView2 {
+            get {
+                return ResourceManager.GetString("RegistryView2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to RegLens.
         /// </summary>
         public static string RegLens {
             get {
                 return ResourceManager.GetString("RegLens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RegLens could not open its databases.
+        ///
+        ///{0}.
+        /// </summary>
+        public static string RegLensCouldNotOpenItsDatabasesFormat {
+            get {
+                return ResourceManager.GetString("RegLensCouldNotOpenItsDatabasesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RegLens could not prepare its data folder.
+        ///
+        ///{0}.
+        /// </summary>
+        public static string RegLensCouldNotPrepareItsData_0e0cFormat {
+            get {
+                return ResourceManager.GetString("RegLensCouldNotPrepareItsData_0e0cFormat", resourceCulture);
             }
         }
         
@@ -1894,11 +3997,52 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to RegLens is in read-only mode. Choose Edit &gt; Enable Editing before undoing a change..
+        /// </summary>
+        public static string RegLensIsInReadOnlyMode_08ae {
+            get {
+                return ResourceManager.GetString("RegLensIsInReadOnlyMode_08ae", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RegLens is in read-only mode. Choose Edit &gt; Enable Editing to make changes..
+        /// </summary>
+        public static string RegLensIsInReadOnlyMode_38c7 {
+            get {
+                return ResourceManager.GetString("RegLensIsInReadOnlyMode_38c7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to RegLens is in read-only mode. Choose Edit &gt; Enable Editing to change this value..
         /// </summary>
         public static string RegLensIsInReadOnlyMode_4e1f {
             get {
                 return ResourceManager.GetString("RegLensIsInReadOnlyMode_4e1f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RegLens knowledge packages (*.json)|*.json|All files (*.*)|*.*.
+        /// </summary>
+        public static string RegLensKnowledgePackagesJsonJsonAll_51f8 {
+            get {
+                return ResourceManager.GetString("RegLensKnowledgePackagesJsonJsonAll_51f8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RegLens {0}
+        ///Understand your registry.
+        ///
+        ///A Windows Registry explorer with an offline knowledge base. RegLens starts in read-only mode and sends no data anywhere unless you explicitly ask it to.
+        ///
+        ///Data folder: {1}.
+        /// </summary>
+        public static string RegLensUnderstandYourRegistryAWindows_7fccFormat {
+            get {
+                return ResourceManager.GetString("RegLensUnderstandYourRegistryAWindows_7fccFormat", resourceCulture);
             }
         }
         
@@ -1926,6 +4070,53 @@ namespace RegLens.App.Resources {
         public static string Remove {
             get {
                 return ResourceManager.GetString("Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove all knowledge derived from administrative templates and index the templates again?
+        ///
+        ///Curated knowledge is not affected..
+        /// </summary>
+        public static string RemoveAllKnowledgeDerivedFromAdministrative_7bed {
+            get {
+                return ResourceManager.GetString("RemoveAllKnowledgeDerivedFromAdministrative_7bed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Removed before sending: .
+        /// </summary>
+        public static string RemovedBeforeSending {
+            get {
+                return ResourceManager.GetString("RemovedBeforeSending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Remove Favorite.
+        /// </summary>
+        public static string RemoveFavorite {
+            get {
+                return ResourceManager.GetString("RemoveFavorite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove Favorite.
+        /// </summary>
+        public static string RemoveFavorite2 {
+            get {
+                return ResourceManager.GetString("RemoveFavorite2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove &apos;{0}&apos; from Favorites?.
+        /// </summary>
+        public static string RemoveFromFavoritesFormat {
+            get {
+                return ResourceManager.GetString("RemoveFromFavoritesFormat", resourceCulture);
             }
         }
         
@@ -1966,11 +4157,65 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Rename Favorite.
+        /// </summary>
+        public static string RenameFavorite {
+            get {
+                return ResourceManager.GetString("RenameFavorite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rename key.
+        /// </summary>
+        public static string RenameKey {
+            get {
+                return ResourceManager.GetString("RenameKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rename Key.
+        /// </summary>
+        public static string RenameKey2 {
+            get {
+                return ResourceManager.GetString("RenameKey2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rename value.
+        /// </summary>
+        public static string RenameValue {
+            get {
+                return ResourceManager.GetString("RenameValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rename Value.
+        /// </summary>
+        public static string RenameValue2 {
+            get {
+                return ResourceManager.GetString("RenameValue2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Requests per _day:.
         /// </summary>
         public static string RequestsPerDayColon {
             get {
                 return ResourceManager.GetString("RequestsPerDayColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Requests per day must be between 0 and 10000..
+        /// </summary>
+        public static string RequestsPerDayMustBeBetween_7288 {
+            get {
+                return ResourceManager.GetString("RequestsPerDayMustBeBetween_7288", resourceCulture);
             }
         }
         
@@ -1984,11 +4229,29 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Required permissions.
+        /// </summary>
+        public static string RequiredPermissions {
+            get {
+                return ResourceManager.GetString("RequiredPermissions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Research Entry.
         /// </summary>
         public static string ResearchEntry {
             get {
                 return ResourceManager.GetString("ResearchEntry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Researching… The request has been sent to .
+        /// </summary>
+        public static string ResearchingTheRequestHasBeenSent_ee04 {
+            get {
+                return ResourceManager.GetString("ResearchingTheRequestHasBeenSent_ee04", resourceCulture);
             }
         }
         
@@ -2020,11 +4283,31 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Restart as Administrator.
+        /// </summary>
+        public static string RestartAsAdministrator {
+            get {
+                return ResourceManager.GetString("RestartAsAdministrator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restart as _Administrator....
         /// </summary>
         public static string RestartAsAdministratorEllipsis {
             get {
                 return ResourceManager.GetString("RestartAsAdministratorEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart RegLens as administrator?
+        ///
+        ///A new elevated window opens at the current location and this window closes. The new window also starts in read-only mode unless your settings say otherwise..
+        /// </summary>
+        public static string RestartRegLensAsAdministratorANew_197b {
+            get {
+                return ResourceManager.GetString("RestartRegLensAsAdministratorANew_197b", resourceCulture);
             }
         }
         
@@ -2047,11 +4330,29 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Retrieved {0}.
+        /// </summary>
+        public static string RetrievedOnFormat {
+            get {
+                return ResourceManager.GetString("RetrievedOnFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Review Registry Change.
         /// </summary>
         public static string ReviewRegistryChange {
             get {
                 return ResourceManager.GetString("ReviewRegistryChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Revision.
+        /// </summary>
+        public static string Revision {
+            get {
+                return ResourceManager.GetString("Revision", resourceCulture);
             }
         }
         
@@ -2083,11 +4384,102 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Critical.
+        /// </summary>
+        public static string RiskCritical {
+            get {
+                return ResourceManager.GetString("RiskCritical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to High.
+        /// </summary>
+        public static string RiskHigh {
+            get {
+                return ResourceManager.GetString("RiskHigh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} risk.
+        /// </summary>
+        public static string RiskLevelFormat {
+            get {
+                return ResourceManager.GetString("RiskLevelFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown.
+        /// </summary>
+        public static string RiskLevelUnknown {
+            get {
+                return ResourceManager.GetString("RiskLevelUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///Risk: .
+        /// </summary>
+        public static string RiskLine {
+            get {
+                return ResourceManager.GetString("RiskLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Risk: {0}.
+        /// </summary>
+        public static string RiskLineFormat {
+            get {
+                return ResourceManager.GetString("RiskLineFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Low.
+        /// </summary>
+        public static string RiskLow {
+            get {
+                return ResourceManager.GetString("RiskLow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Medium.
+        /// </summary>
+        public static string RiskMedium {
+            get {
+                return ResourceManager.GetString("RiskMedium", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Risk reasons.
         /// </summary>
         public static string RiskReasons {
             get {
                 return ResourceManager.GetString("RiskReasons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Risk unknown.
+        /// </summary>
+        public static string RiskUnknown {
+            get {
+                return ResourceManager.GetString("RiskUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scope.
+        /// </summary>
+        public static string Scope {
+            get {
+                return ResourceManager.GetString("Scope", resourceCulture);
             }
         }
         
@@ -2137,6 +4529,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Searching… {0:N0} keys, {1:N0} matches. {2}.
+        /// </summary>
+        public static string SearchingKeysMatchesFormat {
+            get {
+                return ResourceManager.GetString("SearchingKeysMatchesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search Knowledge.
         /// </summary>
         public static string SearchKnowledge {
@@ -2173,6 +4574,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Search stopped. {0:N0} matches so far in {1}..
+        /// </summary>
+        public static string SearchStoppedMatchesSoFarInFormat {
+            get {
+                return ResourceManager.GetString("SearchStoppedMatchesSoFarInFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to  · Section: {0}.
         /// </summary>
         public static string SectionFormat {
@@ -2196,6 +4606,24 @@ namespace RegLens.App.Resources {
         public static string SecurityImplications {
             get {
                 return ResourceManager.GetString("SecurityImplications", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a key to see what it is, where the information comes from and how trustworthy it is..
+        /// </summary>
+        public static string SelectAKeyToSeeWhat_dc62 {
+            get {
+                return ResourceManager.GetString("SelectAKeyToSeeWhat_dc62", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an operation to see what it does..
+        /// </summary>
+        public static string SelectAnOperationToSeeWhat_ee36 {
+            get {
+                return ResourceManager.GetString("SelectAnOperationToSeeWhat_ee36", resourceCulture);
             }
         }
         
@@ -2227,6 +4655,33 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sending current data is turned off in AI Provider Settings..
+        /// </summary>
+        public static string SendingCurrentDataIsTurnedOff_b622 {
+            get {
+                return ResourceManager.GetString("SendingCurrentDataIsTurnedOff_b622", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending the current data can help explain it, but it may contain personal or confidential information..
+        /// </summary>
+        public static string SendingTheCurrentDataCanHelp_7f45 {
+            get {
+                return ResourceManager.GetString("SendingTheCurrentDataCanHelp_7f45", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set.
+        /// </summary>
+        public static string Set {
+            get {
+                return ResourceManager.GetString("Set", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Settings.
         /// </summary>
         public static string Settings {
@@ -2245,11 +4700,76 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Set value.
+        /// </summary>
+        public static string SetValue {
+            get {
+                return ResourceManager.GetString("SetValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shared.
+        /// </summary>
+        public static string Shared {
+            get {
+                return ResourceManager.GetString("Shared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Short path.
+        /// </summary>
+        public static string ShortPath {
+            get {
+                return ResourceManager.GetString("ShortPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some keys could not be read and are missing from the exported file:
+        ///
+        ///.
+        /// </summary>
+        public static string SomeKeysCouldNotBeRead_983d {
+            get {
+                return ResourceManager.GetString("SomeKeysCouldNotBeRead_983d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sorted ascending.
+        /// </summary>
+        public static string SortedAscending {
+            get {
+                return ResourceManager.GetString("SortedAscending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sorted descending.
+        /// </summary>
+        public static string SortedDescending {
+            get {
+                return ResourceManager.GetString("SortedDescending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Source.
         /// </summary>
         public static string Source {
             get {
                 return ResourceManager.GetString("Source", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source: {0}.
+        /// </summary>
+        public static string SourceLineFormat {
+            get {
+                return ResourceManager.GetString("SourceLineFormat", resourceCulture);
             }
         }
         
@@ -2268,6 +4788,24 @@ namespace RegLens.App.Resources {
         public static string Sources2 {
             get {
                 return ResourceManager.GetString("Sources2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to standard endpoint.
+        /// </summary>
+        public static string StandardEndpoint {
+            get {
+                return ResourceManager.GetString("StandardEndpoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard user.
+        /// </summary>
+        public static string StandardUser {
+            get {
+                return ResourceManager.GetString("StandardUser", resourceCulture);
             }
         }
         
@@ -2344,6 +4882,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Stopped at {0:N0} matches. Narrow the search or search from a deeper key..
+        /// </summary>
+        public static string StoppedAtMatchesNarrowTheSearch_872dFormat {
+            get {
+                return ResourceManager.GetString("StoppedAtMatchesNarrowTheSearch_872dFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _String Value.
         /// </summary>
         public static string StringValue {
@@ -2353,11 +4900,47 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Subkeys.
+        /// </summary>
+        public static string Subkeys {
+            get {
+                return ResourceManager.GetString("Subkeys", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} subkeys, {1} values.
+        /// </summary>
+        public static string SubkeysValuesFormat {
+            get {
+                return ResourceManager.GetString("SubkeysValuesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Summary.
         /// </summary>
         public static string Summary {
             get {
                 return ResourceManager.GetString("Summary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Takes effect.
+        /// </summary>
+        public static string TakesEffect {
+            get {
+                return ResourceManager.GetString("TakesEffect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Target.
+        /// </summary>
+        public static string Target {
+            get {
+                return ResourceManager.GetString("Target", resourceCulture);
             }
         }
         
@@ -2407,6 +4990,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Testing the connection….
+        /// </summary>
+        public static string TestingTheConnection {
+            get {
+                return ResourceManager.GetString("TestingTheConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text size.
         /// </summary>
         public static string TextSize {
@@ -2434,11 +5026,264 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The administrative template folders or language changed. Update template knowledge now?.
+        /// </summary>
+        public static string TheAdministrativeTemplateFoldersOrLanguage_b233 {
+            get {
+                return ResourceManager.GetString("TheAdministrativeTemplateFoldersOrLanguage_b233", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The answer will be saved for the pattern .
+        /// </summary>
+        public static string TheAnswerWillBeSavedFor_3877 {
+            get {
+                return ResourceManager.GetString("TheAnswerWillBeSavedFor_3877", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The answer will be saved to the local knowledge base as AI Inferred..
+        /// </summary>
+        public static string TheAnswerWillBeSavedTo_e29c {
+            get {
+                return ResourceManager.GetString("TheAnswerWillBeSavedTo_e29c", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The answer will be shown but not saved, because the entry name contains identifying information..
+        /// </summary>
+        public static string TheAnswerWillBeShownBut_c9d7 {
+            get {
+                return ResourceManager.GetString("TheAnswerWillBeShownBut_c9d7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The API key could not be read from Windows Credential Manager: .
+        /// </summary>
+        public static string TheAPIKeyCouldNotBe_0006 {
+            get {
+                return ResourceManager.GetString("TheAPIKeyCouldNotBe_0006", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The bundled knowledge base could not be installed. Browsing still works, but descriptions may be missing.
+        ///
+        ///{0}.
+        /// </summary>
+        public static string TheBundledKnowledgeBaseCouldNot_354aFormat {
+            get {
+                return ResourceManager.GetString("TheBundledKnowledgeBaseCouldNot_354aFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The change can be undone from Edit &gt; Change History. Undo is refused if the entry is changed again afterwards, so later changes are never overwritten. Backups of deleted keys include their owner and permissions (not auditing settings); restoring a different owner requires administrator rights. Programs that already read the old data are not notified..
+        /// </summary>
+        public static string TheChangeCanBeUndoneFrom_0150 {
+            get {
+                return ResourceManager.GetString("TheChangeCanBeUndoneFrom_0150", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The change was not applied..
+        /// </summary>
+        public static string TheChangeWasNotApplied {
+            get {
+                return ResourceManager.GetString("TheChangeWasNotApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The change was undone. .
+        /// </summary>
+        public static string TheChangeWasUndone {
+            get {
+                return ResourceManager.GetString("TheChangeWasUndone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The clipboard is in use by another application. Try again..
+        /// </summary>
+        public static string TheClipboardIsInUseBy_eeea {
+            get {
+                return ResourceManager.GetString("TheClipboardIsInUseBy_eeea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The current data is not one of the documented values..
+        /// </summary>
+        public static string TheCurrentDataIsNotOne_6c93 {
+            get {
+                return ResourceManager.GetString("TheCurrentDataIsNotOne_6c93", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The current data is outside the documented range..
+        /// </summary>
+        public static string TheCurrentDataIsOutsideThe_b224 {
+            get {
+                return ResourceManager.GetString("TheCurrentDataIsOutsideThe_b224", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The current state of the key is saved before the change..
+        /// </summary>
+        public static string TheCurrentStateOfTheKey_caee {
+            get {
+                return ResourceManager.GetString("TheCurrentStateOfTheKey_caee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The current state of the value, including whether it exists, is saved before the change..
+        /// </summary>
+        public static string TheCurrentStateOfTheValue_6ddd {
+            get {
+                return ResourceManager.GetString("TheCurrentStateOfTheValue_6ddd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The data does not match the format of its type, so it is shown as bytes. Saving keeps the type..
         /// </summary>
         public static string TheDataDoesNotMatchThe_9406 {
             get {
                 return ResourceManager.GetString("TheDataDoesNotMatchThe_9406", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The data was not changed..
+        /// </summary>
+        public static string TheDataWasNotChanged {
+            get {
+                return ResourceManager.GetString("TheDataWasNotChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The endpoint must be an HTTPS address (HTTP is allowed only for this computer)..
+        /// </summary>
+        public static string TheEndpointMustBeAnHTTPS_6e11 {
+            get {
+                return ResourceManager.GetString("TheEndpointMustBeAnHTTPS_6e11", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The endpoint must be an HTTPS address, or empty..
+        /// </summary>
+        public static string TheEndpointMustBeAnHTTPS_cdd0 {
+            get {
+                return ResourceManager.GetString("TheEndpointMustBeAnHTTPS_cdd0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file could not be read.
+        ///
+        ///{0}.
+        /// </summary>
+        public static string TheFileCouldNotBeReadFormat {
+            get {
+                return ResourceManager.GetString("TheFileCouldNotBeReadFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The import stopped after {0} of {1} change(s).
+        ///
+        ///{2}
+        ///
+        ///.
+        /// </summary>
+        public static string TheImportStoppedAfterOfChange_7e28Format {
+            get {
+                return ResourceManager.GetString("TheImportStoppedAfterOfChange_7e28Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key and its complete subtree (all subkeys and values) are saved before the change..
+        /// </summary>
+        public static string TheKeyAndItsCompleteSubtree_4c6f {
+            get {
+                return ResourceManager.GetString("TheKeyAndItsCompleteSubtree_4c6f", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key could not be exported.
+        ///
+        ///{0}.
+        /// </summary>
+        public static string TheKeyCouldNotBeExportedFormat {
+            get {
+                return ResourceManager.GetString("TheKeyCouldNotBeExportedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key could not be read: .
+        /// </summary>
+        public static string TheKeyCouldNotBeRead {
+            get {
+                return ResourceManager.GetString("TheKeyCouldNotBeRead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key could not be removed: .
+        /// </summary>
+        public static string TheKeyCouldNotBeRemoved {
+            get {
+                return ResourceManager.GetString("TheKeyCouldNotBeRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key could not be stored in Windows Credential Manager: .
+        /// </summary>
+        public static string TheKeyCouldNotBeStored_d4dc {
+            get {
+                return ResourceManager.GetString("TheKeyCouldNotBeStored_d4dc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key no longer exists..
+        /// </summary>
+        public static string TheKeyNoLongerExists {
+            get {
+                return ResourceManager.GetString("TheKeyNoLongerExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key {0} no longer exists..
+        /// </summary>
+        public static string TheKeyNoLongerExistsFormat {
+            get {
+                return ResourceManager.GetString("TheKeyNoLongerExistsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The knowledge entry refers to a path that cannot be opened: {0}.
+        /// </summary>
+        public static string TheKnowledgeEntryRefersToA_5b04Format {
+            get {
+                return ResourceManager.GetString("TheKnowledgeEntryRefersToA_5b04Format", resourceCulture);
             }
         }
         
@@ -2470,6 +5315,91 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The model does not know this entry. Nothing was saved; the entry stays unknown..
+        /// </summary>
+        public static string TheModelDoesNotKnowThis_559d {
+            get {
+                return ResourceManager.GetString("TheModelDoesNotKnowThis_559d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The package cannot be imported.
+        ///
+        ///.
+        /// </summary>
+        public static string ThePackageCannotBeImported {
+            get {
+                return ResourceManager.GetString("ThePackageCannotBeImported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The package could not be written.
+        ///
+        ///.
+        /// </summary>
+        public static string ThePackageCouldNotBeWritten {
+            get {
+                return ResourceManager.GetString("ThePackageCouldNotBeWritten", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The provider answered, but not in the requested format. Research answers may be rejected..
+        /// </summary>
+        public static string TheProviderAnsweredButNotIn_08d6 {
+            get {
+                return ResourceManager.GetString("TheProviderAnsweredButNotIn_08d6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The provider answered, but not with JSON. Structured output may not be supported by this model..
+        /// </summary>
+        public static string TheProviderAnsweredButNotWith_0f3d {
+            get {
+                return ResourceManager.GetString("TheProviderAnsweredButNotWith_0f3d", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The provider &apos;{0}&apos; is not supported..
+        /// </summary>
+        public static string TheProviderIsNotSupportedFormat {
+            get {
+                return ResourceManager.GetString("TheProviderIsNotSupportedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The registry changed since this file was analyzed. The list has been updated; review it and import again..
+        /// </summary>
+        public static string TheRegistryChangedSinceThisFile_cb98 {
+            get {
+                return ResourceManager.GetString("TheRegistryChangedSinceThisFile_cb98", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no AI-researched knowledge..
+        /// </summary>
+        public static string ThereIsNoAIResearchedKnowledge {
+            get {
+                return ResourceManager.GetString("ThereIsNoAIResearchedKnowledge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no AI-researched or user knowledge to export..
+        /// </summary>
+        public static string ThereIsNoAIResearchedOr_f13b {
+            get {
+                return ResourceManager.GetString("ThereIsNoAIResearchedOr_f13b", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to There is no knowledge for this entry, so there are no sources..
         /// </summary>
         public static string ThereIsNoKnowledgeForThis_9514 {
@@ -2479,11 +5409,59 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to There is nothing to undo in this session. Earlier changes are listed in Edit &gt; Change History..
+        /// </summary>
+        public static string ThereIsNothingToUndoIn_e4c0 {
+            get {
+                return ResourceManager.GetString("ThereIsNothingToUndoIn_e4c0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The stored key was removed from Windows Credential Manager..
+        /// </summary>
+        public static string TheStoredKeyWasRemovedFrom_4b0a {
+            get {
+                return ResourceManager.GetString("TheStoredKeyWasRemovedFrom_4b0a", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This change cannot be applied. .
         /// </summary>
         public static string ThisChangeCannotBeApplied {
             get {
                 return ResourceManager.GetString("ThisChangeCannotBeApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///This entry describes a family of keys or values matching a pattern..
+        /// </summary>
+        public static string ThisEntryDescribesAFamilyOf_f940 {
+            get {
+                return ResourceManager.GetString("ThisEntryDescribesAFamilyOf_f940", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This file contains {0} error(s) and cannot be imported. Nothing is guessed: fix the file or use a different one..
+        /// </summary>
+        public static string ThisFileContainsErrorSAnd_9fdeFormat {
+            get {
+                return ResourceManager.GetString("ThisFileContainsErrorSAnd_9fdeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///
+        ///This key can only be changed with additional permissions. If you are an administrator, use File &gt; Restart as Administrator..
+        /// </summary>
+        public static string ThisKeyCanOnlyBeChanged_4bcd {
+            get {
+                return ResourceManager.GetString("ThisKeyCanOnlyBeChanged_4bcd", resourceCulture);
             }
         }
         
@@ -2515,6 +5493,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Timeout must be between 10 and 600 seconds..
+        /// </summary>
+        public static string TimeoutMustBeBetween10And_4186 {
+            get {
+                return ResourceManager.GetString("TimeoutMustBeBetween10And_4186", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Timeout (seconds):.
         /// </summary>
         public static string TimeoutSecondsColon {
@@ -2529,6 +5516,15 @@ namespace RegLens.App.Resources {
         public static string Title {
             get {
                 return ResourceManager.GetString("Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Today: {0} of {1} requests. This month: {2:N0} tokens.
+        /// </summary>
+        public static string TodayOfRequestsThisMonthTokensFormat {
+            get {
+                return ResourceManager.GetString("TodayOfRequestsThisMonthTokensFormat", resourceCulture);
             }
         }
         
@@ -2560,6 +5556,33 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Uncertainty: {0}.
+        /// </summary>
+        public static string UncertaintyLineFormat {
+            get {
+                return ResourceManager.GetString("UncertaintyLineFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo.
+        /// </summary>
+        public static string Undo {
+            get {
+                return ResourceManager.GetString("Undo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo Change.
+        /// </summary>
+        public static string UndoChange {
+            get {
+                return ResourceManager.GetString("UndoChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Undo Change....
         /// </summary>
         public static string UndoChangeEllipsis {
@@ -2569,11 +5592,113 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Undocumented bits.
+        /// </summary>
+        public static string UndocumentedBits {
+            get {
+                return ResourceManager.GetString("UndocumentedBits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Undo Last Change....
         /// </summary>
         public static string UndoLastChangeEllipsis {
             get {
                 return ResourceManager.GetString("UndoLastChangeEllipsis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undone {0}.
+        /// </summary>
+        public static string UndoneAtFormat {
+            get {
+                return ResourceManager.GetString("UndoneAtFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undone: {0}.
+        /// </summary>
+        public static string UndoneStatusFormat {
+            get {
+                return ResourceManager.GetString("UndoneStatusFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo the last change?
+        ///
+        ///{0}
+        ///
+        ///The state before the change is restored:
+        ///{1}.
+        /// </summary>
+        public static string UndoTheLastChangeTheState_3a4aFormat {
+            get {
+                return ResourceManager.GetString("UndoTheLastChangeTheState_3a4aFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo this change?
+        ///
+        ///{0}
+        ///
+        ///The state before the change is restored:
+        ///{1}
+        ///
+        ///Undo is refused if the entry was changed again after this change..
+        /// </summary>
+        public static string UndoThisChangeTheStateBefore_63feFormat {
+            get {
+                return ResourceManager.GetString("UndoThisChangeTheStateBefore_63feFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Units.
+        /// </summary>
+        public static string Units {
+            get {
+                return ResourceManager.GetString("Units", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown — an absent value is not assumed to equal zero.
+        /// </summary>
+        public static string UnknownAnAbsentValueIsNot_dabb {
+            get {
+                return ResourceManager.GetString("UnknownAnAbsentValueIsNot_dabb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown authority.
+        /// </summary>
+        public static string UnknownAuthority {
+            get {
+                return ResourceManager.GetString("UnknownAuthority", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to , {0} unknown (cannot be read).
+        /// </summary>
+        public static string UnknownCannotBeReadFormat {
+            get {
+                return ResourceManager.GetString("UnknownCannotBeReadFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown (cannot read).
+        /// </summary>
+        public static string UnknownCannotRead {
+            get {
+                return ResourceManager.GetString("UnknownCannotRead", resourceCulture);
             }
         }
         
@@ -2596,6 +5721,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Updated.
+        /// </summary>
+        public static string Updated {
+            get {
+                return ResourceManager.GetString("Updated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update template knowledge in the background at startup (only changed files are read).
         /// </summary>
         public static string UpdateTemplateKnowledgeInTheBackground_8a56 {
@@ -2610,6 +5744,42 @@ namespace RegLens.App.Resources {
         public static string UpToParentKeyAltUp {
             get {
                 return ResourceManager.GetString("UpToParentKeyAltUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Used today: {0} of {1} requests; this month: {2:N0} tokens..
+        /// </summary>
+        public static string UsedTodayOfRequestsThisMonth_b7e6Format {
+            get {
+                return ResourceManager.GetString("UsedTodayOfRequestsThisMonth_b7e6Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Used today: {0} requests. Used this month: {1:N0} tokens..
+        /// </summary>
+        public static string UsedTodayRequestsUsedThisMonth_a6efFormat {
+            get {
+                return ResourceManager.GetString("UsedTodayRequestsUsedThisMonth_a6efFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User.
+        /// </summary>
+        public static string User {
+            get {
+                return ResourceManager.GetString("User", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User provided.
+        /// </summary>
+        public static string UserProvided {
+            get {
+                return ResourceManager.GetString("UserProvided", resourceCulture);
             }
         }
         
@@ -2632,6 +5802,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Use Windows setting.
+        /// </summary>
+        public static string UseWindowsSetting {
+            get {
+                return ResourceManager.GetString("UseWindowsSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Value.
         /// </summary>
         public static string Value {
@@ -2646,6 +5825,33 @@ namespace RegLens.App.Resources {
         public static string ValueData {
             get {
                 return ResourceManager.GetString("ValueData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Value data:.
+        /// </summary>
+        public static string ValueData2 {
+            get {
+                return ResourceManager.GetString("ValueData2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Value data (hexadecimal bytes):.
+        /// </summary>
+        public static string ValueDataHexadecimalBytes {
+            get {
+                return ResourceManager.GetString("ValueDataHexadecimalBytes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Value data (one string per line):.
+        /// </summary>
+        public static string ValueDataOneStringPerLine {
+            get {
+                return ResourceManager.GetString("ValueDataOneStringPerLine", resourceCulture);
             }
         }
         
@@ -2668,6 +5874,24 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Value names cannot be longer than 16,383 characters..
+        /// </summary>
+        public static string ValueNamesCannotBeLongerThan_5af2 {
+            get {
+                return ResourceManager.GetString("ValueNamesCannotBeLongerThan_5af2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value pattern.
+        /// </summary>
+        public static string ValuePattern {
+            get {
+                return ResourceManager.GetString("ValuePattern", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Values.
         /// </summary>
         public static string Values {
@@ -2686,6 +5910,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Vendor documentation.
+        /// </summary>
+        public static string VendorDocumentation {
+            get {
+                return ResourceManager.GetString("VendorDocumentation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Verification.
         /// </summary>
         public static string Verification {
@@ -2695,11 +5928,38 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to  · Verification: AI Inferred.
+        /// </summary>
+        public static string VerificationAIInferred {
+            get {
+                return ResourceManager.GetString("VerificationAIInferred", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} verification claims were lowered because the package does not reference matching sources..
+        /// </summary>
+        public static string VerificationClaimsWereLoweredBecauseThe_38f3Format {
+            get {
+                return ResourceManager.GetString("VerificationClaimsWereLoweredBecauseThe_38f3Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Verification: {0}.
         /// </summary>
         public static string VerificationFormat {
             get {
                 return ResourceManager.GetString("VerificationFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verified {0}.
+        /// </summary>
+        public static string VerifiedOnFormat {
+            get {
+                return ResourceManager.GetString("VerifiedOnFormat", resourceCulture);
             }
         }
         
@@ -2731,6 +5991,15 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to View Binary Data.
+        /// </summary>
+        public static string ViewBinaryData {
+            get {
+                return ResourceManager.GetString("ViewBinaryData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Viewing a registry file does not change the registry. Nothing is imported unless you choose Import..
         /// </summary>
         public static string ViewingARegistryFileDoesNot_21a3 {
@@ -2740,11 +6009,39 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 
+        ///Warning: .
+        /// </summary>
+        public static string WarningLine {
+            get {
+                return ResourceManager.GetString("WarningLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Warnings.
         /// </summary>
         public static string Warnings {
             get {
                 return ResourceManager.GetString("Warnings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When absent.
+        /// </summary>
+        public static string WhenAbsent {
+            get {
+                return ResourceManager.GetString("WhenAbsent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows versions.
+        /// </summary>
+        public static string WindowsVersions {
+            get {
+                return ResourceManager.GetString("WindowsVersions", resourceCulture);
             }
         }
     }

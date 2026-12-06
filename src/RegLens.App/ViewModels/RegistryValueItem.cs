@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using RegLens.App.Infrastructure;
 using RegLens.Core.Knowledge;
 using RegLens.Core.Registry;
@@ -64,11 +65,11 @@ public sealed class RegistryValueItem : ObservableObject
 
     public string KnowledgeStatusKey => _knowledge is null ? string.Empty : _knowledge.HasKnowledge ? _knowledge.EffectiveStatus.ToString() : "None";
 
-    public string KnowledgeStatusText => _knowledge is null ? string.Empty : _knowledge.HasKnowledge ? _knowledge.EffectiveStatus.DisplayName() : "No knowledge";
+    public string KnowledgeStatusText => _knowledge is null ? string.Empty : _knowledge.HasKnowledge ? _knowledge.EffectiveStatus.DisplayName() : Strings.NoKnowledge;
 
     public string RiskKey => _knowledge?.Record?.RiskLevel.ToString() ?? string.Empty;
 
-    public string RiskText => _knowledge?.Record is { } r && r.RiskLevel != RiskLevel.Unknown ? r.RiskLevel.ToString() : string.Empty;
+    public string RiskText => _knowledge?.Record is { } r && r.RiskLevel != RiskLevel.Unknown ? DisplayNames.Risk(r.RiskLevel) : string.Empty;
 
     /// <summary>Sort key placing (Default) first, as Registry Editor does.</summary>
     public string SortName => IsDefault ? string.Empty : ValueName;

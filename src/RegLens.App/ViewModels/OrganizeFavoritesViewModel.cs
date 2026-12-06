@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.App.Resources;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using RegLens.App.Infrastructure;
@@ -63,11 +65,11 @@ public sealed class OrganizeFavoritesViewModel : ObservableObject
     private void Rename()
     {
         if (Selected is not { } favorite) return;
-        var name = _dialogs.Prompt("Rename Favorite", "_Favorite name:", favorite.Name)?.Trim();
+        var name = _dialogs.Prompt(Strings.RenameFavorite, Strings.FavoriteName, favorite.Name)?.Trim();
         if (string.IsNullOrEmpty(name) || name == favorite.Name) return;
         if (Favorites.Any(f => f.Id != favorite.Id && string.Equals(f.Name, name, StringComparison.CurrentCultureIgnoreCase)))
         {
-            _dialogs.ShowError($"A favorite named '{name}' already exists.", "Rename Favorite");
+            _dialogs.ShowError(string.Format(CultureInfo.CurrentCulture, Strings.AFavoriteNamedAlreadyExistsFormat, name), Strings.RenameFavorite);
             return;
         }
         _userData.UpdateFavorite(favorite.Id, name, favorite.Folder);
@@ -80,14 +82,14 @@ public sealed class OrganizeFavoritesViewModel : ObservableObject
         if (Selected is not { } favorite) return;
         var existing = Folders;
         var label = existing.Count == 0
-            ? "_Folder name (leave empty for no folder):"
-            : $"_Folder name (leave empty for no folder).\nExisting folders: {string.Join(", ", existing)}";
-        var folder = _dialogs.Prompt("Move to Folder", label, favorite.Folder ?? string.Empty);
+            ? Strings.FolderNameLeaveEmptyForNo_8eb1
+            : string.Format(CultureInfo.CurrentCulture, Strings.FolderNameExistingFoldersFormat, string.Join(", ", existing));
+        var folder = _dialogs.Prompt(Strings.MoveToFolder, label, favorite.Folder ?? string.Empty);
         if (folder is null) return;
         folder = folder.Trim();
         if (folder.Contains('\\'))
         {
-            _dialogs.ShowError("A folder name cannot contain a backslash; folders cannot be nested.", "Move to Folder");
+            _dialogs.ShowError(Strings.AFolderNameCannotContainA_c375, Strings.MoveToFolder);
             return;
         }
         // Reuse the spelling of an existing folder that differs only in case.
@@ -101,7 +103,7 @@ public sealed class OrganizeFavoritesViewModel : ObservableObject
     private void Delete()
     {
         if (Selected is not { } favorite) return;
-        if (!_dialogs.Confirm($"Remove '{favorite.Name}' from Favorites?", "Remove Favorite")) return;
+        if (!_dialogs.Confirm(string.Format(CultureInfo.CurrentCulture, Strings.RemoveFromFavoritesFormat, favorite.Name), Strings.RemoveFavorite2)) return;
         var index = Favorites.IndexOf(favorite);
         _userData.RemoveFavorite(favorite.Id);
         Changed = true;

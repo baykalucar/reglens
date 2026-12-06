@@ -1,4 +1,6 @@
-﻿using System.ComponentModel;
+using System.Globalization;
+using RegLens.App.Resources;
+using System.ComponentModel;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -176,7 +178,7 @@ public partial class MainWindow : Window
             var sorted = header.CommandParameter is string name && name == _vm.SortColumn.ToString();
             var state = !sorted ? null : _vm.SortDescending ? "Descending" : "Ascending";
             header.Tag = state;
-            System.Windows.Automation.AutomationProperties.SetItemStatus(header, state is null ? string.Empty : "Sorted " + state.ToLowerInvariant());
+            System.Windows.Automation.AutomationProperties.SetItemStatus(header, state is null ? string.Empty : (state == "Ascending" ? Strings.SortedAscending : Strings.SortedDescending));
         }
     }
 
@@ -477,13 +479,13 @@ public partial class MainWindow : Window
         _vm.RefreshFavorites();
         _vm.RefreshRecent();
         FavoritesMenu.Items.Clear();
-        FavoritesMenu.Items.Add(new MenuItem { Header = "_Add to Favorites...", Command = _vm.AddFavoriteCommand });
+        FavoritesMenu.Items.Add(new MenuItem { Header = Strings.AddToFavorites2, Command = _vm.AddFavoriteCommand });
 
-        var remove = new MenuItem { Header = "_Remove Favorite", IsEnabled = _vm.Favorites.Count > 0 };
+        var remove = new MenuItem { Header = Strings.RemoveFavorite, IsEnabled = _vm.Favorites.Count > 0 };
         foreach (var f in _vm.Favorites)
             remove.Items.Add(new MenuItem { Header = EscapeAccessKey(f.Folder is null ? f.Name : f.Folder + " › " + f.Name), Command = _vm.RemoveFavoriteCommand, CommandParameter = f, ToolTip = f.Path });
         FavoritesMenu.Items.Add(remove);
-        FavoritesMenu.Items.Add(new MenuItem { Header = "_Organize Favorites...", Command = _vm.OrganizeFavoritesCommand, IsEnabled = _vm.Favorites.Count > 0 });
+        FavoritesMenu.Items.Add(new MenuItem { Header = Strings.OrganizeFavorites2, Command = _vm.OrganizeFavoritesCommand, IsEnabled = _vm.Favorites.Count > 0 });
 
         // Folders first (as submenus), then favorites without a folder, as in the Internet Explorer favorites menu.
         if (_vm.Favorites.Count > 0) FavoritesMenu.Items.Add(new Separator());
@@ -498,13 +500,13 @@ public partial class MainWindow : Window
             FavoritesMenu.Items.Add(new MenuItem { Header = EscapeAccessKey(f.Name), Command = _vm.OpenFavoriteCommand, CommandParameter = f, ToolTip = f.Path });
 
         FavoritesMenu.Items.Add(new Separator());
-        var recent = new MenuItem { Header = "Recent _Locations", IsEnabled = _vm.RecentLocations.Count > 0 };
+        var recent = new MenuItem { Header = Strings.RecentLocations, IsEnabled = _vm.RecentLocations.Count > 0 };
         foreach (var path in _vm.RecentLocations)
             recent.Items.Add(new MenuItem { Header = EscapeAccessKey(path), Command = _vm.OpenRecentCommand, CommandParameter = path });
         if (_vm.RecentLocations.Count > 0)
         {
             recent.Items.Add(new Separator());
-            recent.Items.Add(new MenuItem { Header = "_Clear Recent Locations", Command = _vm.ClearHistoryCommand });
+            recent.Items.Add(new MenuItem { Header = Strings.ClearRecentLocations, Command = _vm.ClearHistoryCommand });
         }
         FavoritesMenu.Items.Add(recent);
     }
@@ -517,9 +519,7 @@ public partial class MainWindow : Window
     {
         var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0";
         MessageBox.Show(this,
-            $"RegLens {version}\nUnderstand your registry.\n\n" +
-            "A Windows Registry explorer with an offline knowledge base. RegLens starts in read-only mode and sends no data anywhere unless you explicitly ask it to.\n\n" +
-            $"Data folder: {_paths.Root}",
-            "About RegLens", MessageBoxButton.OK, MessageBoxImage.Information);
+            string.Format(CultureInfo.CurrentCulture, Strings.RegLensUnderstandYourRegistryAWindows_7fccFormat, version, _paths.Root),
+            Strings.AboutRegLens2, MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

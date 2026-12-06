@@ -1,3 +1,5 @@
+using RegLens.App.Infrastructure;
+using RegLens.App.Resources;
 using System.Globalization;
 using RegLens.Core.Knowledge;
 using RegLens.Core.Registry;
@@ -12,7 +14,7 @@ public sealed record FactRow(string Label, string Value)
 
 public sealed record SupportedValueRow(string Value, string Meaning, bool IsCurrent)
 {
-    public override string ToString() => $"{Value}: {Meaning}{(IsCurrent ? " (current)" : string.Empty)}";
+    public override string ToString() => $"{Value}: {Meaning}{(IsCurrent ? Strings.CurrentMarker : string.Empty)}";
 }
 
 public sealed record FlagRow(string Mask, string Name, string Meaning, string State)
@@ -43,7 +45,7 @@ public sealed record AlternativeRow(string Title, string Status, string Match, s
 /// </summary>
 public sealed record InspectorViewModel
 {
-    private const string NotDocumented = "Not documented";
+    private static string NotDocumented => Strings.NotDocumented;
 
     private InspectorViewModel()
     {
@@ -111,9 +113,9 @@ public sealed record InspectorViewModel
 
     public static InspectorViewModel ForComputer() => new()
     {
-        DisplayName = "Computer",
-        KindText = "Local registry",
-        MatchText = "Select a key to see what it is, where the information comes from and how trustworthy it is.",
+        DisplayName = Strings.Computer,
+        KindText = Strings.LocalRegistry,
+        MatchText = Strings.SelectAKeyToSeeWhat_dc62,
     };
 
     public static InspectorViewModel ForKey(RegistryPath path, RegistryViewKind view, KnowledgeResolutionResult result, RegistryKeyInfo? info)
@@ -121,23 +123,23 @@ public sealed record InspectorViewModel
         var record = result.Record as RegistryKeyKnowledge;
         var technical = new List<FactRow>
         {
-            new("Full path", path.FullPath),
-            new("Short path", path.ShortPath),
-            new("Registry view", view.DisplayName()),
+            new(Strings.FullPath, path.FullPath),
+            new(Strings.ShortPath, path.ShortPath),
+            new(Strings.RegistryView2, view.DisplayName()),
         };
         if (info is not null)
         {
-            if (info.AccessDenied) technical.Add(new("Access", "Denied for the current user"));
+            if (info.AccessDenied) technical.Add(new(Strings.Access, Strings.DeniedForTheCurrentUser));
             else
             {
-                technical.Add(new("Subkeys", info.SubKeyCount.ToString(CultureInfo.CurrentCulture)));
-                technical.Add(new("Values", info.ValueCount.ToString(CultureInfo.CurrentCulture)));
+                technical.Add(new(Strings.Subkeys, info.SubKeyCount.ToString(CultureInfo.CurrentCulture)));
+                technical.Add(new(Strings.Values, info.ValueCount.ToString(CultureInfo.CurrentCulture)));
             }
-            if (info.LastWriteTimeUtc is { } t) technical.Add(new("Last modified", t.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)));
+            if (info.LastWriteTimeUtc is { } t) technical.Add(new(Strings.LastModified, t.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)));
         }
         AddRecordTechnical(technical, result.Record);
 
-        return Build(result, path.Name, "Registry key", path.FullPath, technical) with
+        return Build(result, path.Name, Strings.RegistryKey, path.FullPath, technical) with
         {
             CommonChildKeys = record?.CommonChildKeys ?? [],
             CommonValues = record?.CommonValues ?? [],
@@ -150,16 +152,16 @@ public sealed record InspectorViewModel
         var data = item.Data;
         var technical = new List<FactRow>
         {
-            new("Key", item.KeyPath.FullPath),
-            new("Value name", item.IsDefault ? "(Default) — the key's unnamed value" : item.ValueName),
-            new("Type", data is null ? "Not set" : $"{data.TypeName} ({RegValueTypeInfo.Describe(data.RawType)})"),
-            new("Data size", data is null ? "—" : $"{data.Data.Length.ToString(CultureInfo.CurrentCulture)} bytes"),
-            new("Registry view", item.View.DisplayName()),
+            new(Strings.Key2, item.KeyPath.FullPath),
+            new(Strings.ValueName, item.IsDefault ? Strings.DefaultTheKeySUnnamedValue : item.ValueName),
+            new(Strings.Type, data is null ? Strings.NotSet : $"{data.TypeName} ({RegValueTypeInfo.Describe(data.RawType)})"),
+            new(Strings.DataSize, data is null ? "—" : $"{data.Data.Length.ToString(CultureInfo.CurrentCulture)} bytes"),
+            new(Strings.RegistryView2, item.View.DisplayName()),
         };
         if (data is not null)
         {
             var observed = RegValueTypeInfo.IsStringType(data.RawType) ? ValueFormatDetector.Detect(data.GetString()) : ObservedFormat.None;
-            if (observed is not ObservedFormat.None and not ObservedFormat.Empty) technical.Add(new("Observed format", ValueFormatDetector.Describe(observed)));
+            if (observed is not ObservedFormat.None and not ObservedFormat.Empty) technical.Add(new(Strings.ObservedFormat, ValueFormatDetector.Describe(observed)));
         }
         AddRecordTechnical(technical, result.Record);
 
@@ -171,7 +173,7 @@ public sealed record InspectorViewModel
 
         if (data is null)
         {
-            currentText = item.IsUnsetDefault ? RegistryValueFormatter.ValueNotSet : "Not present";
+            currentText = item.IsUnsetDefault ? RegistryValueFormatter.ValueNotSet : Strings.NotPresent;
         }
         else
         {
@@ -192,37 +194,37 @@ public sealed record InspectorViewModel
             {
                 var state = data is null ? "—" : ValueInterpretationHelper.IsFlagSet(flag, data) switch
                 {
-                    true => "Set",
-                    false => "Not set",
+                    true => Strings.Set,
+                    false => Strings.NotSet,
                     null => "—",
                 };
                 flags.Add(new FlagRow(flag.Mask, flag.Name ?? string.Empty, flag.Meaning, state));
             }
             if (data is not null && ValueInterpretationHelper.UndocumentedBits(record, data) is { } extra && extra != 0)
-                valueFacts.Add(new("Undocumented bits", string.Create(CultureInfo.InvariantCulture, $"0x{extra:x} are set but not described by the knowledge record")));
+                valueFacts.Add(new(Strings.UndocumentedBits, string.Format(CultureInfo.CurrentCulture, Strings.N0xAreSetButNotDescribed_9c28Format, extra)));
             if (data is not null && meaning is null && record.SupportedValues.Count > 0)
-                meaning = "The current data is not one of the documented values.";
+                meaning = Strings.TheCurrentDataIsNotOne_6c93;
 
-            valueFacts.Add(new("Interpretation", record.Interpretation.DisplayName()));
-            valueFacts.Add(new("Default", record.DefaultValue ?? "Unknown"));
-            valueFacts.Add(new("When absent", record.AbsentBehavior ?? "Unknown — an absent value is not assumed to equal zero"));
+            valueFacts.Add(new(Strings.Interpretation, record.Interpretation.DisplayName()));
+            valueFacts.Add(new(Strings.Default, record.DefaultValue ?? Strings.RiskLevelUnknown));
+            valueFacts.Add(new(Strings.WhenAbsent, record.AbsentBehavior ?? Strings.UnknownAnAbsentValueIsNot_dabb));
             if (record.MinValue is not null || record.MaxValue is not null)
             {
                 var range = $"{record.MinValue?.ToString(CultureInfo.CurrentCulture) ?? "…"} – {record.MaxValue?.ToString(CultureInfo.CurrentCulture) ?? "…"}";
                 if (record.Units is not null) range += " " + record.Units;
-                valueFacts.Add(new("Documented range", range));
+                valueFacts.Add(new(Strings.DocumentedRange, range));
                 if (data is not null && ValueInterpretationHelper.IsWithinRange(record, data) == false)
-                    valueFacts.Add(new("Range check", "The current data is outside the documented range."));
+                    valueFacts.Add(new(Strings.RangeCheck, Strings.TheCurrentDataIsOutsideThe_b224));
             }
             else if (record.Units is not null)
             {
-                valueFacts.Add(new("Units", record.Units));
+                valueFacts.Add(new(Strings.Units, record.Units));
             }
-            if (record.ValueFormat is not null) valueFacts.Add(new("Format", record.ValueFormat));
-            if (record.Constraints is not null) valueFacts.Add(new("Constraints", record.Constraints));
+            if (record.ValueFormat is not null) valueFacts.Add(new(Strings.Format, record.ValueFormat));
+            if (record.Constraints is not null) valueFacts.Add(new(Strings.Constraints, record.Constraints));
         }
 
-        var kind = $"Registry value · {item.TypeName}";
+        var kind = string.Format(CultureInfo.CurrentCulture, Strings.RegistryValueFormat, item.TypeName);
         return Build(result, item.DisplayName, kind, item.KeyPath.FullPath, technical) with
         {
             IsValue = true,
@@ -239,28 +241,28 @@ public sealed record InspectorViewModel
         var record = result.Record;
         var warnings = new List<string>(result.Warnings);
         if (result.IsConflicting && record?.Verification.ConflictDetails is null && !warnings.Any(w => w.Contains("disagree", StringComparison.OrdinalIgnoreCase)))
-            warnings.Add("Knowledge sources disagree about this entry. Review the Sources tab before relying on it.");
+            warnings.Add(Strings.KnowledgeSourcesDisagreeAboutThisEntry_ea4b);
 
         string matchText;
         if (result.Primary is { } primary)
         {
             matchText = primary.MatchType switch
             {
-                KnowledgeMatchType.Exact => "Exact match for this entry",
-                KnowledgeMatchType.Alias => "Matched through an equivalent path" + (primary.MatchNote is null ? string.Empty : $" ({primary.MatchNote})"),
-                KnowledgeMatchType.Pattern => $"Pattern match: {primary.Record.Target.Path}",
+                KnowledgeMatchType.Exact => Strings.ExactMatchForThisEntry,
+                KnowledgeMatchType.Alias => Strings.MatchedThroughAnEquivalentPath + (primary.MatchNote is null ? string.Empty : $" ({primary.MatchNote})"),
+                KnowledgeMatchType.Pattern => string.Format(CultureInfo.CurrentCulture, Strings.PatternMatchFormat, primary.Record.Target.Path),
                 _ => string.Empty,
             };
         }
         else
         {
-            matchText = "No knowledge exists for this entry in the local knowledge base.";
+            matchText = Strings.NoKnowledgeExistsForThisEntry_dcfd;
         }
 
         string? inheritedHeading = null, inheritedTitle = null, inheritedDescription = null;
         if (result.Primary is null && result.Inherited is { } inherited)
         {
-            inheritedHeading = $"Context from parent key {inherited.AncestorPath.ShortPath} — this describes the parent, not this entry";
+            inheritedHeading = string.Format(CultureInfo.CurrentCulture, Strings.ContextFromParentKeyThisDescribes_3e93Format, inherited.AncestorPath.ShortPath);
             inheritedTitle = inherited.Record.Title ?? inherited.AncestorPath.Name;
             inheritedDescription = inherited.Record.ShortDescription ?? inherited.Record.PlainLanguageDescription;
         }
@@ -274,26 +276,26 @@ public sealed record InspectorViewModel
             foreach (var s in record.Sources)
             {
                 var dates = new List<string>();
-                if (s.AcquiredOn is { } a) dates.Add("Retrieved " + a.ToLocalTime().ToString("d", CultureInfo.CurrentCulture));
-                if (s.VerifiedOn is { } v) dates.Add("Verified " + v.ToLocalTime().ToString("d", CultureInfo.CurrentCulture));
-                if (s.ApplicableWindowsVersions is not null) dates.Add("Applies to " + s.ApplicableWindowsVersions);
+                if (s.AcquiredOn is { } a) dates.Add(string.Format(CultureInfo.CurrentCulture, Strings.RetrievedOnFormat, a.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)));
+                if (s.VerifiedOn is { } v) dates.Add(string.Format(CultureInfo.CurrentCulture, Strings.VerifiedOnFormat, v.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)));
+                if (s.ApplicableWindowsVersions is not null) dates.Add(Strings.AppliesTo + s.ApplicableWindowsVersions);
                 sources.Add(new SourceRow(s.Title, s.Publisher, AuthorityText(s.Authority), s.Url, s.LocalReference, s.Section,
                     dates.Count == 0 ? null : string.Join(" · ", dates)));
             }
 
             var outcome = VerificationRules.Evaluate(record);
-            verification.Add(new("Status", result.EffectiveStatus.DisplayName()));
-            if (outcome.Reason is not null) verification.Add(new("Basis", outcome.Reason));
-            if (record.Verification.LastVerified is { } lv) verification.Add(new("Last verified", lv.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)));
-            if (record.Verification.Notes is not null) verification.Add(new("Notes", record.Verification.Notes));
-            if (record.Verification.ConflictDetails is not null) verification.Add(new("Conflict", record.Verification.ConflictDetails));
-            verification.Add(new("Origin", OriginText(record.Origin)));
+            verification.Add(new(Strings.Status, result.EffectiveStatus.DisplayName()));
+            if (outcome.Reason is not null) verification.Add(new(Strings.Basis, outcome.Reason));
+            if (record.Verification.LastVerified is { } lv) verification.Add(new(Strings.LastVerified, lv.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)));
+            if (record.Verification.Notes is not null) verification.Add(new(Strings.Notes, record.Verification.Notes));
+            if (record.Verification.ConflictDetails is not null) verification.Add(new(Strings.Conflict, record.Verification.ConflictDetails));
+            verification.Add(new(Strings.Origin, OriginText(record.Origin)));
 
-            recordFacts.Add(new("Knowledge ID", record.Id));
-            if (record.Provenance is not null) recordFacts.Add(new("Provenance", record.Provenance));
-            recordFacts.Add(new("Revision", record.Revision.ToString(CultureInfo.CurrentCulture)));
-            recordFacts.Add(new("Updated", record.UpdatedUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)));
-            recordFacts.Add(new("Target", record.Target.Path + (record.Target.ValueName is null ? string.Empty : $" : {RegistryValueFormatter.DisplayName(record.Target.ValueName)}")));
+            recordFacts.Add(new(Strings.KnowledgeID, record.Id));
+            if (record.Provenance is not null) recordFacts.Add(new(Strings.Provenance, record.Provenance));
+            recordFacts.Add(new(Strings.Revision, record.Revision.ToString(CultureInfo.CurrentCulture)));
+            recordFacts.Add(new(Strings.Updated, record.UpdatedUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)));
+            recordFacts.Add(new(Strings.Target, record.Target.Path + (record.Target.ValueName is null ? string.Empty : $" : {RegistryValueFormatter.DisplayName(record.Target.ValueName)}")));
 
             foreach (var alt in result.Alternatives)
             {
@@ -312,9 +314,9 @@ public sealed record InspectorViewModel
             Identity = result.Identity,
             HasKnowledge = record is not null,
             StatusKey = record is null ? "None" : result.EffectiveStatus.ToString(),
-            StatusText = record is null ? "No knowledge" : result.EffectiveStatus.DisplayName(),
+            StatusText = record is null ? Strings.NoKnowledge : result.EffectiveStatus.DisplayName(),
             RiskKey = (record?.RiskLevel ?? RiskLevel.Unknown).ToString(),
-            RiskText = record is null || record.RiskLevel == RiskLevel.Unknown ? "Risk unknown" : $"{record.RiskLevel} risk",
+            RiskText = record is null || record.RiskLevel == RiskLevel.Unknown ? Strings.RiskUnknown : string.Format(CultureInfo.CurrentCulture, Strings.RiskLevelFormat, DisplayNames.Risk(record.RiskLevel)),
             MatchText = matchText,
             Warnings = warnings,
             Title = record?.Title,
@@ -341,40 +343,40 @@ public sealed record InspectorViewModel
     private static void AddRecordTechnical(List<FactRow> facts, KnowledgeRecord? record)
     {
         if (record is null) return;
-        if (record.Category is not null) facts.Add(new("Category", record.Category));
-        if (record.Owner is not null) facts.Add(new("Owner", record.Owner));
-        if (record.Scope is not null) facts.Add(new("Scope", record.Scope));
-        if (record.AffectedComponents.Count > 0) facts.Add(new("Affected components", string.Join(", ", record.AffectedComponents)));
-        facts.Add(new("Required permissions", record.Technical.RequiredPermissions ?? NotDocumented));
-        facts.Add(new("Takes effect", record.Technical.RestartRequirement ?? NotDocumented));
-        if (record.Technical.GroupPolicy is not null) facts.Add(new("Group Policy", record.Technical.GroupPolicy));
-        if (record.Technical.Mdm is not null) facts.Add(new("MDM / CSP", record.Technical.Mdm));
-        if (record.Technical.Dependencies.Count > 0) facts.Add(new("Dependencies", string.Join(", ", record.Technical.Dependencies)));
+        if (record.Category is not null) facts.Add(new(Strings.Category, record.Category));
+        if (record.Owner is not null) facts.Add(new(Strings.Owner, record.Owner));
+        if (record.Scope is not null) facts.Add(new(Strings.Scope, record.Scope));
+        if (record.AffectedComponents.Count > 0) facts.Add(new(Strings.AffectedComponents, string.Join(", ", record.AffectedComponents)));
+        facts.Add(new(Strings.RequiredPermissions, record.Technical.RequiredPermissions ?? NotDocumented));
+        facts.Add(new(Strings.TakesEffect, record.Technical.RestartRequirement ?? NotDocumented));
+        if (record.Technical.GroupPolicy is not null) facts.Add(new(Strings.GroupPolicy, record.Technical.GroupPolicy));
+        if (record.Technical.Mdm is not null) facts.Add(new(Strings.MDMCSP, record.Technical.Mdm));
+        if (record.Technical.Dependencies.Count > 0) facts.Add(new(Strings.Dependencies, string.Join(", ", record.Technical.Dependencies)));
         var compat = record.Compatibility;
         var compatText = compat.WindowsVersions
             ?? (compat.MinWindowsBuild is null && compat.MaxWindowsBuild is null ? NotDocumented
-                : $"Build {compat.MinWindowsBuild?.ToString(CultureInfo.InvariantCulture) ?? "…"} – {compat.MaxWindowsBuild?.ToString(CultureInfo.InvariantCulture) ?? "…"}");
-        facts.Add(new("Windows versions", compatText));
-        if (compat.ApplicationVersions is not null) facts.Add(new("Application versions", compat.ApplicationVersions));
+                : (Strings.BuildPrefix + $"{compat.MinWindowsBuild?.ToString(CultureInfo.InvariantCulture) ?? "…"} – {compat.MaxWindowsBuild?.ToString(CultureInfo.InvariantCulture) ?? "…"}"));
+        facts.Add(new(Strings.WindowsVersions, compatText));
+        if (compat.ApplicationVersions is not null) facts.Add(new(Strings.ApplicationVersions, compat.ApplicationVersions));
     }
 
     public static string AuthorityText(SourceAuthority authority) => authority switch
     {
-        SourceAuthority.Official => "Official Microsoft documentation",
-        SourceAuthority.Vendor => "Vendor documentation",
-        SourceAuthority.Community => "Community source",
-        SourceAuthority.User => "User provided",
-        SourceAuthority.AIGenerated => "AI generated",
-        _ => "Unknown authority",
+        SourceAuthority.Official => Strings.OfficialMicrosoftDocumentation,
+        SourceAuthority.Vendor => Strings.VendorDocumentation,
+        SourceAuthority.Community => Strings.CommunitySource,
+        SourceAuthority.User => Strings.UserProvided,
+        SourceAuthority.AIGenerated => Strings.AIGenerated,
+        _ => Strings.UnknownAuthority,
     };
 
     public static string OriginText(KnowledgeOrigin origin) => origin switch
     {
-        KnowledgeOrigin.Curated => "Curated RegLens knowledge",
-        KnowledgeOrigin.AdministrativeTemplate => "Administrative template (ADMX/ADML)",
-        KnowledgeOrigin.AI => "AI enrichment",
-        KnowledgeOrigin.User => "User provided",
-        KnowledgeOrigin.Remote => "Imported knowledge package",
+        KnowledgeOrigin.Curated => Strings.CuratedRegLensKnowledge,
+        KnowledgeOrigin.AdministrativeTemplate => Strings.AdministrativeTemplateADMXADML,
+        KnowledgeOrigin.AI => Strings.AIEnrichment,
+        KnowledgeOrigin.User => Strings.UserProvided,
+        KnowledgeOrigin.Remote => Strings.ImportedKnowledgePackage,
         _ => origin.ToString(),
     };
 }

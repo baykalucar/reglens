@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.App.Resources;
 using System.ComponentModel;
 using RegLens.AI;
 using RegLens.App.Infrastructure;
@@ -25,7 +27,7 @@ public sealed class AiResearchServices(
 
     /// <summary>Only the Windows family and build are sent; the edition is omitted.</summary>
     public string WindowsVersionForRequests => version.CurrentBuild is { } build
-        ? (build >= 22000 ? "Windows 11" : "Windows 10") + $" (build {build})"
+        ? (build >= 22000 ? "Windows 11" : "Windows 10") + string.Format(CultureInfo.CurrentCulture, Strings.BuildFormat, build)
         : "Windows (build unknown)";
 
     public AiUsageLimits Limits => new(Current.MaxRequestsPerDay, Current.MonthlyTokenBudget);
@@ -63,7 +65,7 @@ public sealed class AiResearchServices(
                 }
                 catch (Win32Exception ex)
                 {
-                    throw new AiProviderException(AiFailureKind.NotConfigured, "The API key could not be read from Windows Credential Manager: " + ex.Message, ex);
+                    throw new AiProviderException(AiFailureKind.NotConfigured, Strings.TheAPIKeyCouldNotBe_0006 + ex.Message, ex);
                 }
             });
         return provider == "OpenAICompatible" ? new OpenAICompatibleProvider(options) : new AnthropicProvider(options);
@@ -73,15 +75,15 @@ public sealed class AiResearchServices(
     public string? ConfigurationProblem()
     {
         var s = Current;
-        if (!s.Enabled) return "AI research is turned off.";
-        if (!Providers.Contains(s.Provider)) return $"The provider '{s.Provider}' is not supported.";
+        if (!s.Enabled) return Strings.AIResearchIsTurnedOff;
+        if (!Providers.Contains(s.Provider)) return string.Format(CultureInfo.CurrentCulture, Strings.TheProviderIsNotSupportedFormat, s.Provider);
         if (s.Provider == "OpenAICompatible")
         {
-            if (string.IsNullOrWhiteSpace(s.Model)) return "No model is configured.";
-            if (!OpenAICompatibleProvider.IsAllowedEndpoint(s.Endpoint, out var uri)) return "The endpoint must be an HTTPS address (HTTP is allowed only for this computer).";
-            if (!uri!.IsLoopback && !HasStoredKey(s.Provider)) return "No API key is stored.";
+            if (string.IsNullOrWhiteSpace(s.Model)) return Strings.NoModelIsConfigured;
+            if (!OpenAICompatibleProvider.IsAllowedEndpoint(s.Endpoint, out var uri)) return Strings.TheEndpointMustBeAnHTTPS_6e11;
+            if (!uri!.IsLoopback && !HasStoredKey(s.Provider)) return Strings.NoAPIKeyIsStored;
             return null;
         }
-        return HasStoredKey(s.Provider) ? null : "No API key is stored.";
+        return HasStoredKey(s.Provider) ? null : Strings.NoAPIKeyIsStored;
     }
 }

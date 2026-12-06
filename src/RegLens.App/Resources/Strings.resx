@@ -303,4 +303,429 @@
   <data name="MatchFormat" xml:space="preserve"><value>, {0} match</value></data>
   <data name="Collapse" xml:space="preserve"><value>Collapse</value></data>
   <data name="Expand" xml:space="preserve"><value>Expand</value></data>
+  <data name="RegLensCouldNotPrepareItsData_0e0cFormat" xml:space="preserve"><value>RegLens could not prepare its data folder.
+
+{0}</value></data>
+  <data name="RegLensCouldNotOpenItsDatabasesFormat" xml:space="preserve"><value>RegLens could not open its databases.
+
+{0}</value></data>
+  <data name="DatabaseRecovered" xml:space="preserve"><value>Database recovered</value></data>
+  <data name="TheBundledKnowledgeBaseCouldNot_354aFormat" xml:space="preserve"><value>The bundled knowledge base could not be installed. Browsing still works, but descriptions may be missing.
+
+{0}</value></data>
+  <data name="AnUnexpectedErrorOccurredDetailsWere_8360Format" xml:space="preserve"><value>An unexpected error occurred. Details were written to the log.
+
+{0}</value></data>
+  <data name="AddToFavorites2" xml:space="preserve"><value>_Add to Favorites...</value></data>
+  <data name="RemoveFavorite" xml:space="preserve"><value>_Remove Favorite</value></data>
+  <data name="OrganizeFavorites2" xml:space="preserve"><value>_Organize Favorites...</value></data>
+  <data name="RecentLocations" xml:space="preserve"><value>Recent _Locations</value></data>
+  <data name="ClearRecentLocations" xml:space="preserve"><value>_Clear Recent Locations</value></data>
+  <data name="RegLensUnderstandYourRegistryAWindows_7fccFormat" xml:space="preserve"><value>RegLens {0}
+Understand your registry.
+
+A Windows Registry explorer with an offline knowledge base. RegLens starts in read-only mode and sends no data anywhere unless you explicitly ask it to.
+
+Data folder: {1}</value></data>
+  <data name="AboutRegLens2" xml:space="preserve"><value>About RegLens</value></data>
+  <data name="TheAPIKeyCouldNotBe_0006" xml:space="preserve"><value>The API key could not be read from Windows Credential Manager: </value></data>
+  <data name="AIResearchIsTurnedOff" xml:space="preserve"><value>AI research is turned off.</value></data>
+  <data name="TheProviderIsNotSupportedFormat" xml:space="preserve"><value>The provider '{0}' is not supported.</value></data>
+  <data name="NoModelIsConfigured" xml:space="preserve"><value>No model is configured.</value></data>
+  <data name="TheEndpointMustBeAnHTTPS_6e11" xml:space="preserve"><value>The endpoint must be an HTTPS address (HTTP is allowed only for this computer).</value></data>
+  <data name="NoAPIKeyIsStored" xml:space="preserve"><value>No API key is stored.</value></data>
+  <data name="TheKeyNoLongerExists" xml:space="preserve"><value>The key no longer exists.</value></data>
+  <data name="AccessIsDeniedViewingThisKey_217f" xml:space="preserve"><value>Access is denied. Viewing this key requires additional permissions.</value></data>
+  <data name="LeaveEmptyForTheStandardAnthropic_73f5" xml:space="preserve"><value>Leave empty for the standard Anthropic endpoint.</value></data>
+  <data name="ChatCompletionsAddressForExampleHttps_b51a" xml:space="preserve"><value>Chat Completions address, for example https://api.openai.com/v1/chat/completions or a local server. An Azure OpenAI resource address (https://&lt;name&gt;.openai.azure.com) uses the v1 API; enter the deployment name as the model.</value></data>
+  <data name="AKeyIsStoredInWindows_5c3b" xml:space="preserve"><value>A key is stored in Windows Credential Manager. Type a new key to replace it.</value></data>
+  <data name="NoKeyIsStoredTheKey_d579" xml:space="preserve"><value>No key is stored. The key is kept in Windows Credential Manager.</value></data>
+  <data name="UsedTodayRequestsUsedThisMonth_a6efFormat" xml:space="preserve"><value>Used today: {0} requests. Used this month: {1:N0} tokens.</value></data>
+  <data name="EnterAnHTTPSEndpointAddressHTTP_114e" xml:space="preserve"><value>Enter an HTTPS endpoint address (HTTP is allowed only for this computer).</value></data>
+  <data name="EnterAModelName" xml:space="preserve"><value>Enter a model name.</value></data>
+  <data name="TheEndpointMustBeAnHTTPS_cdd0" xml:space="preserve"><value>The endpoint must be an HTTPS address, or empty.</value></data>
+  <data name="TimeoutMustBeBetween10And_4186" xml:space="preserve"><value>Timeout must be between 10 and 600 seconds.</value></data>
+  <data name="OutputTokenLimitMustBeBetween_e9c9" xml:space="preserve"><value>Output token limit must be between 1000 and 64000.</value></data>
+  <data name="RequestsPerDayMustBeBetween_7288" xml:space="preserve"><value>Requests per day must be between 0 and 10000.</value></data>
+  <data name="MonthlyTokenBudgetMustBeA_e257" xml:space="preserve"><value>Monthly token budget must be a positive number, or empty for no budget.</value></data>
+  <data name="TheKeyCouldNotBeStored_d4dc" xml:space="preserve"><value>The key could not be stored in Windows Credential Manager: </value></data>
+  <data name="TheStoredKeyWasRemovedFrom_4b0a" xml:space="preserve"><value>The stored key was removed from Windows Credential Manager.</value></data>
+  <data name="TheKeyCouldNotBeRemoved" xml:space="preserve"><value>The key could not be removed: </value></data>
+  <data name="TestingTheConnection" xml:space="preserve"><value>Testing the connection…</value></data>
+  <data name="ConnectionSucceededFormat" xml:space="preserve"><value>Connection succeeded ({0}).</value></data>
+  <data name="TheProviderAnsweredButNotIn_08d6" xml:space="preserve"><value>The provider answered, but not in the requested format. Research answers may be rejected.</value></data>
+  <data name="ConnectionFailed" xml:space="preserve"><value>Connection failed: </value></data>
+  <data name="TheProviderAnsweredButNotWith_0f3d" xml:space="preserve"><value>The provider answered, but not with JSON. Structured output may not be supported by this model.</value></data>
+  <data name="ConnectionFailedTheRequestTimedOut" xml:space="preserve"><value>Connection failed: the request timed out.</value></data>
+  <data name="CreateKey" xml:space="preserve"><value>Create key</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Delete key</value></data>
+  <data name="RenameKey" xml:space="preserve"><value>Rename key</value></data>
+  <data name="SetValue" xml:space="preserve"><value>Set value</value></data>
+  <data name="DeleteValue" xml:space="preserve"><value>Delete value</value></data>
+  <data name="RenameValue" xml:space="preserve"><value>Rename value</value></data>
+  <data name="NoChangesHaveBeenMadeWith_4446" xml:space="preserve"><value>No changes have been made with RegLens.</value></data>
+  <data name="RecordedChangesBackupsAreKeptInFormat" xml:space="preserve"><value>{0} recorded changes. Backups are kept in {1}.</value></data>
+  <data name="RegLensIsInReadOnlyMode_08ae" xml:space="preserve"><value>RegLens is in read-only mode. Choose Edit &gt; Enable Editing before undoing a change.</value></data>
+  <data name="UndoChange" xml:space="preserve"><value>Undo Change</value></data>
+  <data name="UndoThisChangeTheStateBefore_63feFormat" xml:space="preserve"><value>Undo this change?
+
+{0}
+
+The state before the change is restored:
+{1}
+
+Undo is refused if the entry was changed again after this change.</value></data>
+  <data name="TheChangeWasUndone" xml:space="preserve"><value>The change was undone. </value></data>
+  <data name="IUnderstandThatTheKeyAnd_9d08" xml:space="preserve"><value>I understand that the key and all of its subkeys and values will be deleted.</value></data>
+  <data name="IUnderstandThatThisChangeCan_fd26" xml:space="preserve"><value>I understand that this change can affect how Windows or applications work.</value></data>
+  <data name="TheCurrentStateOfTheValue_6ddd" xml:space="preserve"><value>The current state of the value, including whether it exists, is saved before the change.</value></data>
+  <data name="TheCurrentStateOfTheKey_caee" xml:space="preserve"><value>The current state of the key is saved before the change.</value></data>
+  <data name="TheKeyAndItsCompleteSubtree_4c6f" xml:space="preserve"><value>The key and its complete subtree (all subkeys and values) are saved before the change.</value></data>
+  <data name="TheChangeCanBeUndoneFrom_0150" xml:space="preserve"><value>The change can be undone from Edit &gt; Change History. Undo is refused if the entry is changed again afterwards, so later changes are never overwritten. Backups of deleted keys include their owner and permissions (not auditing settings); restoring a different owner requires administrator rights. Programs that already read the old data are not notified.</value></data>
+  <data name="ViewBinaryData" xml:space="preserve"><value>View Binary Data</value></data>
+  <data name="EditBinaryData" xml:space="preserve"><value>Edit Binary Data</value></data>
+  <data name="ValueDataHexadecimalBytes" xml:space="preserve"><value>_Value data (hexadecimal bytes):</value></data>
+  <data name="ValueDataOneStringPerLine" xml:space="preserve"><value>_Value data (one string per line):</value></data>
+  <data name="ValueData2" xml:space="preserve"><value>_Value data:</value></data>
+  <data name="EnterAValueName" xml:space="preserve"><value>Enter a value name.</value></data>
+  <data name="ValueNamesCannotBeLongerThan_5af2" xml:space="preserve"><value>Value names cannot be longer than 16,383 characters.</value></data>
+  <data name="AValueNamedAlreadyExistsIn_80cfFormat" xml:space="preserve"><value>A value named '{0}' already exists in this key.</value></data>
+  <data name="EnterPairsOfHexadecimalDigitsFor_dab7" xml:space="preserve"><value>Enter pairs of hexadecimal digits, for example 01 a0 ff.</value></data>
+  <data name="EnterTextToFindTextContaining_927f" xml:space="preserve"><value>Enter text to find. Text containing a backslash also matches key paths.</value></data>
+  <data name="CurrentKey" xml:space="preserve"><value>Current key: </value></data>
+  <data name="CurrentKeyNoneSelectedAllRoot_8657" xml:space="preserve"><value>Current key (none selected: all root keys are searched)</value></data>
+  <data name="SearchingKeysMatchesFormat" xml:space="preserve"><value>Searching… {0:N0} keys, {1:N0} matches. {2}</value></data>
+  <data name="AllRootKeys2" xml:space="preserve"><value>all root keys</value></data>
+  <data name="StoppedAtMatchesNarrowTheSearch_872dFormat" xml:space="preserve"><value>Stopped at {0:N0} matches. Narrow the search or search from a deeper key.</value></data>
+  <data name="KeysCouldNotBeReadAccess_ba7fFormat" xml:space="preserve"><value> {0:N0} keys could not be read (access denied).</value></data>
+  <data name="NotDocumented" xml:space="preserve"><value>Not documented</value></data>
+  <data name="LocalRegistry" xml:space="preserve"><value>Local registry</value></data>
+  <data name="SelectAKeyToSeeWhat_dc62" xml:space="preserve"><value>Select a key to see what it is, where the information comes from and how trustworthy it is.</value></data>
+  <data name="FullPath" xml:space="preserve"><value>Full path</value></data>
+  <data name="ShortPath" xml:space="preserve"><value>Short path</value></data>
+  <data name="RegistryView2" xml:space="preserve"><value>Registry view</value></data>
+  <data name="DeniedForTheCurrentUser" xml:space="preserve"><value>Denied for the current user</value></data>
+  <data name="LastModified" xml:space="preserve"><value>Last modified</value></data>
+  <data name="RegistryKey" xml:space="preserve"><value>Registry key</value></data>
+  <data name="DefaultTheKeySUnnamedValue" xml:space="preserve"><value>(Default) — the key's unnamed value</value></data>
+  <data name="NotSet" xml:space="preserve"><value>Not set</value></data>
+  <data name="DataSize" xml:space="preserve"><value>Data size</value></data>
+  <data name="ObservedFormat" xml:space="preserve"><value>Observed format</value></data>
+  <data name="NotPresent" xml:space="preserve"><value>Not present</value></data>
+  <data name="UndocumentedBits" xml:space="preserve"><value>Undocumented bits</value></data>
+  <data name="N0xAreSetButNotDescribed_9c28Format" xml:space="preserve"><value>0x{0:x} are set but not described by the knowledge record</value></data>
+  <data name="TheCurrentDataIsNotOne_6c93" xml:space="preserve"><value>The current data is not one of the documented values.</value></data>
+  <data name="WhenAbsent" xml:space="preserve"><value>When absent</value></data>
+  <data name="UnknownAnAbsentValueIsNot_dabb" xml:space="preserve"><value>Unknown — an absent value is not assumed to equal zero</value></data>
+  <data name="DocumentedRange" xml:space="preserve"><value>Documented range</value></data>
+  <data name="RangeCheck" xml:space="preserve"><value>Range check</value></data>
+  <data name="TheCurrentDataIsOutsideThe_b224" xml:space="preserve"><value>The current data is outside the documented range.</value></data>
+  <data name="RegistryValueFormat" xml:space="preserve"><value>Registry value · {0}</value></data>
+  <data name="KnowledgeSourcesDisagreeAboutThisEntry_ea4b" xml:space="preserve"><value>Knowledge sources disagree about this entry. Review the Sources tab before relying on it.</value></data>
+  <data name="ExactMatchForThisEntry" xml:space="preserve"><value>Exact match for this entry</value></data>
+  <data name="MatchedThroughAnEquivalentPath" xml:space="preserve"><value>Matched through an equivalent path</value></data>
+  <data name="PatternMatchFormat" xml:space="preserve"><value>Pattern match: {0}</value></data>
+  <data name="NoKnowledgeExistsForThisEntry_dcfd" xml:space="preserve"><value>No knowledge exists for this entry in the local knowledge base.</value></data>
+  <data name="ContextFromParentKeyThisDescribes_3e93Format" xml:space="preserve"><value>Context from parent key {0} — this describes the parent, not this entry</value></data>
+  <data name="AppliesTo" xml:space="preserve"><value>Applies to </value></data>
+  <data name="LastVerified" xml:space="preserve"><value>Last verified</value></data>
+  <data name="KnowledgeID" xml:space="preserve"><value>Knowledge ID</value></data>
+  <data name="NoKnowledge" xml:space="preserve"><value>No knowledge</value></data>
+  <data name="RiskUnknown" xml:space="preserve"><value>Risk unknown</value></data>
+  <data name="AffectedComponents" xml:space="preserve"><value>Affected components</value></data>
+  <data name="RequiredPermissions" xml:space="preserve"><value>Required permissions</value></data>
+  <data name="TakesEffect" xml:space="preserve"><value>Takes effect</value></data>
+  <data name="GroupPolicy" xml:space="preserve"><value>Group Policy</value></data>
+  <data name="MDMCSP" xml:space="preserve"><value>MDM / CSP</value></data>
+  <data name="WindowsVersions" xml:space="preserve"><value>Windows versions</value></data>
+  <data name="ApplicationVersions" xml:space="preserve"><value>Application versions</value></data>
+  <data name="OfficialMicrosoftDocumentation" xml:space="preserve"><value>Official Microsoft documentation</value></data>
+  <data name="VendorDocumentation" xml:space="preserve"><value>Vendor documentation</value></data>
+  <data name="CommunitySource" xml:space="preserve"><value>Community source</value></data>
+  <data name="UserProvided" xml:space="preserve"><value>User provided</value></data>
+  <data name="AIGenerated" xml:space="preserve"><value>AI generated</value></data>
+  <data name="UnknownAuthority" xml:space="preserve"><value>Unknown authority</value></data>
+  <data name="CuratedRegLensKnowledge" xml:space="preserve"><value>Curated RegLens knowledge</value></data>
+  <data name="AdministrativeTemplateADMXADML" xml:space="preserve"><value>Administrative template (ADMX/ADML)</value></data>
+  <data name="AIEnrichment" xml:space="preserve"><value>AI enrichment</value></data>
+  <data name="ImportedKnowledgePackage" xml:space="preserve"><value>Imported knowledge package</value></data>
+  <data name="AdministrativeTemplate" xml:space="preserve"><value>Administrative template</value></data>
+  <data name="AIResearch" xml:space="preserve"><value>AI research</value></data>
+  <data name="DescribeASettingInWordsFor_7d7c" xml:space="preserve"><value>Describe a setting in words, for example "file extension visibility" or "remote desktop".</value></data>
+  <data name="NoDescription" xml:space="preserve"><value>No description.</value></data>
+  <data name="ThisEntryDescribesAFamilyOf_f940" xml:space="preserve"><value>
+This entry describes a family of keys or values matching a pattern.</value></data>
+  <data name="EnterWordsToSearchTheLocal_0234" xml:space="preserve"><value>Enter words to search the local knowledge base.</value></data>
+  <data name="NoLocalKnowledgeMatchesUnknownEntries_dc91" xml:space="preserve"><value>No local knowledge matches. Unknown entries stay unknown; try other words.</value></data>
+  <data name="First200Shown" xml:space="preserve"><value> (first 200 shown).</value></data>
+  <data name="EditingEnabled" xml:space="preserve"><value>Editing enabled</value></data>
+  <data name="StandardUser" xml:space="preserve"><value>Standard user</value></data>
+  <data name="IsNotAValidRegistryPathFormat" xml:space="preserve"><value>'{0}' is not a valid registry path.
+
+{1}</value></data>
+  <data name="GoToKey2" xml:space="preserve"><value>Go to Key</value></data>
+  <data name="KeyNotFoundShowingTheClosest_91a1Format" xml:space="preserve"><value>Key not found: {0}. Showing the closest existing parent.</value></data>
+  <data name="TheKeyNoLongerExistsFormat" xml:space="preserve"><value>The key {0} no longer exists.</value></data>
+  <data name="N5RootKeys" xml:space="preserve"><value>5 root keys</value></data>
+  <data name="SubkeysValuesFormat" xml:space="preserve"><value>{0} subkeys, {1} values</value></data>
+  <data name="TheKeyCouldNotBeRead" xml:space="preserve"><value>The key could not be read: </value></data>
+  <data name="KnowledgeFormat" xml:space="preserve"><value>Knowledge: {0}; {1}</value></data>
+  <data name="CopiedToTheClipboard" xml:space="preserve"><value>Copied to the clipboard.</value></data>
+  <data name="TheClipboardIsInUseBy_eeea" xml:space="preserve"><value>The clipboard is in use by another application. Try again.</value></data>
+  <data name="FavoriteName" xml:space="preserve"><value>_Favorite name:</value></data>
+  <data name="AFavoriteNamedAlreadyExistsFormat" xml:space="preserve"><value>A favorite named '{0}' already exists.</value></data>
+  <data name="AddedToFavoritesFormat" xml:space="preserve"><value>Added '{0}' to Favorites.</value></data>
+  <data name="RemoveFromFavoritesFormat" xml:space="preserve"><value>Remove '{0}' from Favorites?</value></data>
+  <data name="RemoveFavorite2" xml:space="preserve"><value>Remove Favorite</value></data>
+  <data name="CheckingAdministrativeTemplates" xml:space="preserve"><value>Checking administrative templates…</value></data>
+  <data name="IndexingAdministrativeTemplatesFormat" xml:space="preserve"><value>Indexing administrative templates: {0}</value></data>
+  <data name="AdministrativeTemplateIndexingWasCancelled" xml:space="preserve"><value>Administrative template indexing was cancelled.</value></data>
+  <data name="NoAdministrativeTemplatesWereFoundIn_7382" xml:space="preserve"><value>No administrative templates were found in the configured folders.</value></data>
+  <data name="AdministrativeTemplatesIndexedUnchangedFailedEntriesFormat" xml:space="preserve"><value>Administrative templates: {0} indexed, {1} unchanged, {2} failed ({3} entries).</value></data>
+  <data name="RemoveAllKnowledgeDerivedFromAdministrative_7bed" xml:space="preserve"><value>Remove all knowledge derived from administrative templates and index the templates again?
+
+Curated knowledge is not affected.</value></data>
+  <data name="RebuildTemplateKnowledge" xml:space="preserve"><value>Rebuild Template Knowledge</value></data>
+  <data name="KnowledgeUnavailable" xml:space="preserve"><value>Knowledge: unavailable</value></data>
+  <data name="RegLensIsInReadOnlyMode_38c7" xml:space="preserve"><value>RegLens is in read-only mode. Choose Edit &gt; Enable Editing to make changes.</value></data>
+  <data name="EditingDisabledRegLensIsReadOnly" xml:space="preserve"><value>Editing disabled. RegLens is read-only.</value></data>
+  <data name="EnableRegistryEditingIncorrectRegistryChanges_1a42" xml:space="preserve"><value>Enable registry editing?
+
+Incorrect registry changes can prevent Windows or applications from working. Every change is previewed, backed up and recorded before it is applied, and can be undone from Edit &gt; Change History unless the entry is changed again afterwards.</value></data>
+  <data name="EnableEditing2" xml:space="preserve"><value>Enable Editing</value></data>
+  <data name="EditingEnabledChangesArePreviewedBefore_c952" xml:space="preserve"><value>Editing enabled. Changes are previewed before they are applied.</value></data>
+  <data name="TheDataWasNotChanged" xml:space="preserve"><value>The data was not changed.</value></data>
+  <data name="NewValue" xml:space="preserve"><value>New Value</value></data>
+  <data name="RenameValue2" xml:space="preserve"><value>Rename Value</value></data>
+  <data name="NewValueName" xml:space="preserve"><value>_New value name:</value></data>
+  <data name="AValueNameCannotBeEmpty_80ab" xml:space="preserve"><value>A value name cannot be empty. The default value cannot be created by renaming.</value></data>
+  <data name="NewKey" xml:space="preserve"><value>New Key</value></data>
+  <data name="KeyName" xml:space="preserve"><value>_Key name:</value></data>
+  <data name="RenameKey2" xml:space="preserve"><value>Rename Key</value></data>
+  <data name="NewKeyName" xml:space="preserve"><value>_New key name:</value></data>
+  <data name="ReadOnlyMode" xml:space="preserve"><value>Read-only Mode</value></data>
+  <data name="ChangeCancelledNothingWasModified" xml:space="preserve"><value>Change cancelled. Nothing was modified.</value></data>
+  <data name="AppliedAndVerifiedFormat" xml:space="preserve"><value>{0}: applied and verified.</value></data>
+  <data name="ThisKeyCanOnlyBeChanged_4bcd" xml:space="preserve"><value>
+
+This key can only be changed with additional permissions. If you are an administrator, use File &gt; Restart as Administrator.</value></data>
+  <data name="ChangeNotApplied" xml:space="preserve"><value>Change Not Applied</value></data>
+  <data name="TheChangeWasNotApplied" xml:space="preserve"><value>The change was not applied.</value></data>
+  <data name="UndoTheLastChangeTheState_3a4aFormat" xml:space="preserve"><value>Undo the last change?
+
+{0}
+
+The state before the change is restored:
+{1}</value></data>
+  <data name="ThereIsNothingToUndoIn_e4c0" xml:space="preserve"><value>There is nothing to undo in this session. Earlier changes are listed in Edit &gt; Change History.</value></data>
+  <data name="RestartRegLensAsAdministratorANew_197b" xml:space="preserve"><value>Restart RegLens as administrator?
+
+A new elevated window opens at the current location and this window closes. The new window also starts in read-only mode unless your settings say otherwise.</value></data>
+  <data name="RestartAsAdministrator" xml:space="preserve"><value>Restart as Administrator</value></data>
+  <data name="ElevationWasCancelled" xml:space="preserve"><value>Elevation was cancelled.</value></data>
+  <data name="RegistrationFilesRegRegAllFiles" xml:space="preserve"><value>Registration files (*.reg)|*.reg|All files (*.*)|*.*</value></data>
+  <data name="OpenRegistryFile" xml:space="preserve"><value>Open Registry File</value></data>
+  <data name="TheFileCouldNotBeReadFormat" xml:space="preserve"><value>The file could not be read.
+
+{0}</value></data>
+  <data name="ExportRegistryKey" xml:space="preserve"><value>Export Registry Key</value></data>
+  <data name="ExportingFormat" xml:space="preserve"><value>Exporting {0}…</value></data>
+  <data name="SomeKeysCouldNotBeRead_983d" xml:space="preserve"><value>Some keys could not be read and are missing from the exported file:
+
+</value></data>
+  <data name="TheKeyCouldNotBeExportedFormat" xml:space="preserve"><value>The key could not be exported.
+
+{0}</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>Export failed.</value></data>
+  <data name="TheAdministrativeTemplateFoldersOrLanguage_b233" xml:space="preserve"><value>The administrative template folders or language changed. Update template knowledge now?</value></data>
+  <data name="AIResearchIsTurnedOffRegLens_7d3d" xml:space="preserve"><value>AI research is turned off. RegLens works fully without it; research is only used when you ask for it.
+
+Open AI Provider Settings?</value></data>
+  <data name="AIResearchSavedAsAIInferred_438b" xml:space="preserve"><value>AI research saved as AI Inferred knowledge.</value></data>
+  <data name="RenameFavorite" xml:space="preserve"><value>Rename Favorite</value></data>
+  <data name="FolderNameLeaveEmptyForNo_8eb1" xml:space="preserve"><value>_Folder name (leave empty for no folder):</value></data>
+  <data name="MoveToFolder" xml:space="preserve"><value>Move to Folder</value></data>
+  <data name="AFolderNameCannotContainA_c375" xml:space="preserve"><value>A folder name cannot contain a backslash; folders cannot be nested.</value></data>
+  <data name="CreatesKey" xml:space="preserve"><value>Creates key</value></data>
+  <data name="NoChange" xml:space="preserve"><value>No change</value></data>
+  <data name="DeletesKey" xml:space="preserve"><value>Deletes key</value></data>
+  <data name="CreatesValue" xml:space="preserve"><value>Creates value</value></data>
+  <data name="ModifiesValue" xml:space="preserve"><value>Modifies value</value></data>
+  <data name="DeletesValue" xml:space="preserve"><value>Deletes value</value></data>
+  <data name="UnknownCannotRead" xml:space="preserve"><value>Unknown (cannot read)</value></data>
+  <data name="InFile2" xml:space="preserve"><value>
+In file: </value></data>
+  <data name="MeaningOfTheNewData" xml:space="preserve"><value>
+Meaning of the new data: </value></data>
+  <data name="NoLocalKnowledgeDescribesThisEntry_9adb" xml:space="preserve"><value>
+
+No local knowledge describes this entry; its meaning is unknown.</value></data>
+  <data name="LineFormat" xml:space="preserve"><value>Line {0}: {1}</value></data>
+  <data name="RegistryFile" xml:space="preserve"><value>Registry File - </value></data>
+  <data name="ComparedWithTheRegistryViewFormat" xml:space="preserve"><value>compared with the {0} registry view</value></data>
+  <data name="ThisFileContainsErrorSAnd_9fdeFormat" xml:space="preserve"><value>This file contains {0} error(s) and cannot be imported. Nothing is guessed: fix the file or use a different one.</value></data>
+  <data name="SelectAnOperationToSeeWhat_ee36" xml:space="preserve"><value>Select an operation to see what it does.</value></data>
+  <data name="ReadOnlyModeChooseEditEnable_e702" xml:space="preserve"><value>Read-only mode: choose Edit &gt; Enable Editing in the main window to import.</value></data>
+  <data name="ImportAppliesEachChangeShownAs_38d1" xml:space="preserve"><value>Import applies each change shown as Creates, Modifies or Deletes after your confirmation.</value></data>
+  <data name="OperationsCreateModifyDeleteWithoutEffectFormat" xml:space="preserve"><value>{0} operations: {1} create, {2} modify, {3} delete, {4} without effect</value></data>
+  <data name="TheRegistryChangedSinceThisFile_cb98" xml:space="preserve"><value>The registry changed since this file was analyzed. The list has been updated; review it and import again.</value></data>
+  <data name="ImportChangeSFromIntoThe_33d3Format" xml:space="preserve"><value>Import {0} change(s) from {1} into the {2} registry view?
+
+{3}
+
+</value></data>
+  <data name="ChangesAreAppliedInFileOrder_6868" xml:space="preserve"><value>Changes are applied in file order. Each one is backed up, verified and recorded in Change History, where it can be undone individually. If a change fails, the import stops; changes already applied stay applied.</value></data>
+  <data name="IUnderstandThatKeysListedAs_4775" xml:space="preserve"><value>I understand that keys listed as Deletes key are deleted with all of their subkeys and values.</value></data>
+  <data name="IUnderstandThatTheseChangesCan_02f1" xml:space="preserve"><value>I understand that these changes can affect how Windows or applications work.</value></data>
+  <data name="ImportRegistryFile" xml:space="preserve"><value>Import Registry File</value></data>
+  <data name="LineFormat2" xml:space="preserve"><value>Line {0} ({1}): {2}</value></data>
+  <data name="TheImportStoppedAfterOfChange_7e28Format" xml:space="preserve"><value>The import stopped after {0} of {1} change(s).
+
+{2}
+
+</value></data>
+  <data name="ChangesThatWereAppliedAreListed_ebd4" xml:space="preserve"><value>Changes that were applied are listed in Edit &gt; Change History and can be undone there.</value></data>
+  <data name="AccessDenied2" xml:space="preserve"><value> (access denied)</value></data>
+  <data name="OpenAIProviderSettingsToConfigure_d528" xml:space="preserve"><value> Open AI Provider Settings to configure research.</value></data>
+  <data name="AIKnowledgeFromIsAlreadyStored_b15bFormat" xml:space="preserve"><value>AI knowledge from {0:d} is already stored for this entry. Sending again replaces it; verified knowledge is never replaced.</value></data>
+  <data name="NothingHasBeenSentReviewThe_5c1d" xml:space="preserve"><value>Nothing has been sent. Review the request, then choose Send.</value></data>
+  <data name="StandardEndpoint" xml:space="preserve"><value>standard endpoint</value></data>
+  <data name="TodayOfRequestsThisMonthTokensFormat" xml:space="preserve"><value>Today: {0} of {1} requests. This month: {2:N0} tokens</value></data>
+  <data name="OfFormat" xml:space="preserve"><value> of {0:N0}.</value></data>
+  <data name="NoMonthlyBudget" xml:space="preserve"><value> (no monthly budget).</value></data>
+  <data name="NoPersonalIdentifiersWereFoundIn_9f27" xml:space="preserve"><value>No personal identifiers were found in the request.</value></data>
+  <data name="RemovedBeforeSending" xml:space="preserve"><value>Removed before sending: </value></data>
+  <data name="TheAnswerWillBeSavedFor_3877" xml:space="preserve"><value>The answer will be saved for the pattern </value></data>
+  <data name="TheAnswerWillBeSavedTo_e29c" xml:space="preserve"><value>The answer will be saved to the local knowledge base as AI Inferred.</value></data>
+  <data name="TheAnswerWillBeShownBut_c9d7" xml:space="preserve"><value>The answer will be shown but not saved, because the entry name contains identifying information.</value></data>
+  <data name="OnlyMetadataIsSentTheCurrent_c7b8" xml:space="preserve"><value>Only metadata is sent; the current data is never included for keys.</value></data>
+  <data name="SendingTheCurrentDataCanHelp_7f45" xml:space="preserve"><value>Sending the current data can help explain it, but it may contain personal or confidential information.</value></data>
+  <data name="SendingCurrentDataIsTurnedOff_b622" xml:space="preserve"><value>Sending current data is turned off in AI Provider Settings.</value></data>
+  <data name="ResearchingTheRequestHasBeenSent_ee04" xml:space="preserve"><value>Researching… The request has been sent to </value></data>
+  <data name="TheModelDoesNotKnowThis_559d" xml:space="preserve"><value>The model does not know this entry. Nothing was saved; the entry stays unknown.</value></data>
+  <data name="DoneTheAnswerWasValidatedAnd_2a61" xml:space="preserve"><value>Done. The answer was validated and saved as AI Inferred knowledge.</value></data>
+  <data name="DoneTheAnswerWasValidatedBut_617f" xml:space="preserve"><value>Done. The answer was validated but not saved.</value></data>
+  <data name="CancelledAnyAnswerThatArrivesLater_8daf" xml:space="preserve"><value>Cancelled. Any answer that arrives later is discarded.</value></data>
+  <data name="VerificationAIInferred" xml:space="preserve"><value> · Verification: AI Inferred</value></data>
+  <data name="InputAndOutputTokensFormat" xml:space="preserve"><value>{0}: {1:N0} input and {2:N0} output tokens.</value></data>
+  <data name="RegLensKnowledgePackagesJsonJsonAll_51f8" xml:space="preserve"><value>RegLens knowledge packages (*.json)|*.json|All files (*.*)|*.*</value></data>
+  <data name="BrowsingHistoryCleared" xml:space="preserve"><value>Browsing history cleared.</value></data>
+  <data name="DiagnosticsCopiedToTheClipboard" xml:space="preserve"><value>Diagnostics copied to the clipboard.</value></data>
+  <data name="Native64BitOn64Bit_4e32" xml:space="preserve"><value>Native (64-bit on 64-bit Windows)</value></data>
+  <data name="N32BitWOW6432Node" xml:space="preserve"><value>32-bit (WOW6432Node)</value></data>
+  <data name="AIResearchIsTurnedOffRegLens_c4d3" xml:space="preserve"><value>AI research is turned off. RegLens works fully without it.</value></data>
+  <data name="UsedTodayOfRequestsThisMonth_b7e6Format" xml:space="preserve"><value>Used today: {0} of {1} requests; this month: {2:N0} tokens.</value></data>
+  <data name="KeepBackupsFor1To3650_8e6d" xml:space="preserve"><value>Keep backups for 1 to 3650 days.</value></data>
+  <data name="KeepLogsFor1To365_8345" xml:space="preserve"><value>Keep logs for 1 to 365 days.</value></data>
+  <data name="AdministrativeTemplateFolder" xml:space="preserve"><value>Administrative Template Folder</value></data>
+  <data name="ImportKnowledgePackage" xml:space="preserve"><value>Import Knowledge Package</value></data>
+  <data name="ThePackageCannotBeImported" xml:space="preserve"><value>The package cannot be imported.
+
+</value></data>
+  <data name="EntriesAreInvalidAndWillBe_136dFormat" xml:space="preserve"><value>{0} entries are invalid and will be skipped (first: {1}: {2}).</value></data>
+  <data name="EntriesWouldReplaceKnowledgeFromAnother_6e13Format" xml:space="preserve"><value>{0} entries would replace knowledge from another source and will be skipped.</value></data>
+  <data name="VerificationClaimsWereLoweredBecauseThe_38f3Format" xml:space="preserve"><value>{0} verification claims were lowered because the package does not reference matching sources.</value></data>
+  <data name="PackagesAreSharedKnowledgeFromOther_eb21" xml:space="preserve"><value>Packages are shared knowledge from other people. Their verification status is derived from the sources they list. Importing does not change the registry. A previous version of the same package is replaced.</value></data>
+  <data name="ThereIsNoAIResearchedOr_f13b" xml:space="preserve"><value>There is no AI-researched or user knowledge to export.</value></data>
+  <data name="ExportKnowledgePackage" xml:space="preserve"><value>Export Knowledge Package</value></data>
+  <data name="ExportedEntriesToFormat" xml:space="preserve"><value>Exported {0} entries to {1}.</value></data>
+  <data name="ThePackageCouldNotBeWritten" xml:space="preserve"><value>The package could not be written.
+
+</value></data>
+  <data name="CompactingDatabases" xml:space="preserve"><value>Compacting databases…</value></data>
+  <data name="DatabasesCompacted" xml:space="preserve"><value>Databases compacted.</value></data>
+  <data name="ThereIsNoAIResearchedKnowledge" xml:space="preserve"><value>There is no AI-researched knowledge.</value></data>
+  <data name="DeleteEntriesCreatedByAIResearch_1330Format" xml:space="preserve"><value>Delete {0} entries created by AI research? Other knowledge is not affected. New research requests may be sent for these entries later.</value></data>
+  <data name="DeleteAIKnowledge" xml:space="preserve"><value>Delete AI Knowledge</value></data>
+  <data name="DeletedAIResearchedEntriesFormat" xml:space="preserve"><value>Deleted {0} AI-researched entries.</value></data>
+  <data name="EntriesKeysValuesPatternsSourcesFormat" xml:space="preserve"><value>{0:N0} entries ({1:N0} keys, {2:N0} values, {3:N0} patterns), {4:N0} sources. </value></data>
+  <data name="BuildFormat" xml:space="preserve"><value> (build {0})</value></data>
+  <data name="SearchStoppedMatchesSoFarInFormat" xml:space="preserve"><value>Search stopped. {0:N0} matches so far in {1}.</value></data>
+  <data name="MatchesInFormat" xml:space="preserve"><value>{0:N0} matches in {1}.</value></data>
+  <data name="KnowledgeEntriesVerifiedFormat" xml:space="preserve"><value>Knowledge: {0} entries ({1} verified)</value></data>
+  <data name="ExportedKeysAndValuesToFormat" xml:space="preserve"><value>Exported {0:N0} keys and {1:N0} values to {2}.</value></data>
+  <data name="TheKnowledgeEntryRefersToA_5b04Format" xml:space="preserve"><value>The knowledge entry refers to a path that cannot be opened: {0}</value></data>
+  <data name="LineFormat3" xml:space="preserve"><value>Line {0}, {1}, {2} {3}, {4}</value></data>
+  <data name="UnknownCannotBeReadFormat" xml:space="preserve"><value>, {0} unknown (cannot be read)</value></data>
+  <data name="HighestRiskFormat" xml:space="preserve"><value> Highest risk: {0}.</value></data>
+  <data name="ConflictSWithVerifiedKnowledgeFormat" xml:space="preserve"><value> {0} conflict(s) with verified knowledge.</value></data>
+  <data name="ChangeSAppliedAndVerifiedFormat" xml:space="preserve"><value>{0} change(s) applied and verified.</value></data>
+  <data name="IsNotAKnownLanguageName_9395Format" xml:space="preserve"><value>'{0}' is not a known language name (for example en-US). Leave it empty to follow Windows.</value></data>
+  <data name="OfEntriesCanBeImportedFormat" xml:space="preserve"><value>{0} of {1} entries can be imported.</value></data>
+  <data name="ImportedEntriesFromFormat" xml:space="preserve"><value>Imported {0} entries from {1}.</value></data>
+  <data name="RiskLow" xml:space="preserve"><value>Low</value></data>
+  <data name="RiskMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="RiskHigh" xml:space="preserve"><value>High</value></data>
+  <data name="RiskCritical" xml:space="preserve"><value>Critical</value></data>
+  <data name="RiskLevelUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="SortedAscending" xml:space="preserve"><value>Sorted ascending</value></data>
+  <data name="SortedDescending" xml:space="preserve"><value>Sorted descending</value></data>
+  <data name="UndoneAtFormat" xml:space="preserve"><value>Undone {0}</value></data>
+  <data name="FailedWithErrorFormat" xml:space="preserve"><value>Failed: {0}</value></data>
+  <data name="DocumentedValuesFormat" xml:space="preserve"><value>Documented values ({0}: {1})</value></data>
+  <data name="KnowledgeEntry" xml:space="preserve"><value>knowledge entry</value></data>
+  <data name="RetrievedOnFormat" xml:space="preserve"><value>Retrieved {0}</value></data>
+  <data name="VerifiedOnFormat" xml:space="preserve"><value>Verified {0}</value></data>
+  <data name="RiskLevelFormat" xml:space="preserve"><value>{0} risk</value></data>
+  <data name="BuildPrefix" xml:space="preserve"><value>Build </value></data>
+  <data name="EntriesCountFormat" xml:space="preserve"><value>{0} entries</value></data>
+  <data name="CannotOpenContentsNotListedFormat" xml:space="preserve"><value>Cannot open {0}: the contents of {1} cannot be listed ({2}).</value></data>
+  <data name="AccessDeniedLower" xml:space="preserve"><value>access denied</value></data>
+  <data name="SourceLineFormat" xml:space="preserve"><value>Source: {0}</value></data>
+  <data name="UndoneStatusFormat" xml:space="preserve"><value>Undone: {0}</value></data>
+  <data name="FolderNameExistingFoldersFormat" xml:space="preserve"><value>_Folder name (leave empty for no folder).
+Existing folders: {0}</value></data>
+  <data name="RegFileVersion5" xml:space="preserve"><value>Version 5.00</value></data>
+  <data name="RiskLineFormat" xml:space="preserve"><value>Risk: {0}</value></data>
+  <data name="UncertaintyLineFormat" xml:space="preserve"><value>Uncertainty: {0}</value></data>
+  <data name="AiResearchAllowedUsingFormat" xml:space="preserve"><value>AI research is allowed using {0} ({1}). </value></data>
+  <data name="DefaultModel" xml:space="preserve"><value>default model</value></data>
+  <data name="CurrentLine" xml:space="preserve"><value>
+Current: </value></data>
+  <data name="EffectLine" xml:space="preserve"><value>
+Effect: </value></data>
+  <data name="RiskLine" xml:space="preserve"><value>
+Risk: </value></data>
+  <data name="ImpactLine" xml:space="preserve"><value>
+Impact: </value></data>
+  <data name="WarningLine" xml:space="preserve"><value>
+Warning: </value></data>
+  <data name="KnowledgeWord" xml:space="preserve"><value>Knowledge</value></data>
+  <data name="Applied" xml:space="preserve"><value>Applied</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Computer" xml:space="preserve"><value>Computer</value></data>
+  <data name="Access" xml:space="preserve"><value>Access</value></data>
+  <data name="Subkeys" xml:space="preserve"><value>Subkeys</value></data>
+  <data name="Set" xml:space="preserve"><value>Set</value></data>
+  <data name="Interpretation" xml:space="preserve"><value>Interpretation</value></data>
+  <data name="Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Units" xml:space="preserve"><value>Units</value></data>
+  <data name="Format" xml:space="preserve"><value>Format</value></data>
+  <data name="Constraints" xml:space="preserve"><value>Constraints</value></data>
+  <data name="Basis" xml:space="preserve"><value>Basis</value></data>
+  <data name="Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Conflict" xml:space="preserve"><value>Conflict</value></data>
+  <data name="Origin" xml:space="preserve"><value>Origin</value></data>
+  <data name="Provenance" xml:space="preserve"><value>Provenance</value></data>
+  <data name="Revision" xml:space="preserve"><value>Revision</value></data>
+  <data name="Updated" xml:space="preserve"><value>Updated</value></data>
+  <data name="Target" xml:space="preserve"><value>Target</value></data>
+  <data name="Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Scope" xml:space="preserve"><value>Scope</value></data>
+  <data name="Dependencies" xml:space="preserve"><value>Dependencies</value></data>
+  <data name="Curated" xml:space="preserve"><value>Curated</value></data>
+  <data name="User" xml:space="preserve"><value>User</value></data>
+  <data name="Shared" xml:space="preserve"><value>Shared</value></data>
+  <data name="Administrator" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Import" xml:space="preserve"><value>Import</value></data>
+  <data name="UseWindowsSetting" xml:space="preserve"><value>Use Windows setting</value></data>
+  <data name="Light2" xml:space="preserve"><value>Light</value></data>
+  <data name="Dark2" xml:space="preserve"><value>Dark</value></data>
+  <data name="N9PtWindowsDefault" xml:space="preserve"><value>9 pt (Windows default)</value></data>
+  <data name="N10Pt" xml:space="preserve"><value>10 pt</value></data>
+  <data name="N105Pt" xml:space="preserve"><value>10.5 pt</value></data>
+  <data name="N12Pt" xml:space="preserve"><value>12 pt</value></data>
+  <data name="KeyPattern" xml:space="preserve"><value>Key pattern</value></data>
+  <data name="ValuePattern" xml:space="preserve"><value>Value pattern</value></data>
 </root>

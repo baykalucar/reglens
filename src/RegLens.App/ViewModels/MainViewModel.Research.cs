@@ -25,7 +25,7 @@ public sealed partial class MainViewModel
         OnPropertyChanged(nameof(IsThemeDark));
         if (settings.LanguageChanged) _dialogs.ShowInfo(Strings.LanguageChangesAfterRestart, Strings.Settings);
         if (settings.TemplateSourcesChanged && !_templates.IsRunning &&
-            _dialogs.Confirm("The administrative template folders or language changed. Update template knowledge now?", "Settings"))
+            _dialogs.Confirm(Strings.TheAdministrativeTemplateFoldersOrLanguage_b233, Strings.Settings))
             await RunTemplateIngestionAsync(rebuild: false, interactive: true);
     }
 
@@ -44,7 +44,7 @@ public sealed partial class MainViewModel
         if (Inspector.Identity is not { } identity) return;
         if (!_ai.Current.Enabled)
         {
-            if (!_dialogs.Confirm("AI research is turned off. RegLens works fully without it; research is only used when you ask for it.\n\nOpen AI Provider Settings?", "Research Entry")) return;
+            if (!_dialogs.Confirm(Strings.AIResearchIsTurnedOffRegLens_7d3d, Strings.ResearchEntry)) return;
             if (!_dialogs.EditAiSettings(new AiSettingsViewModel(_ai)) || !_ai.Current.Enabled) return;
         }
 
@@ -57,7 +57,7 @@ public sealed partial class MainViewModel
         {
             _resolver.Invalidate();
             if (_selectedNode is { } node) await ReloadKnowledgeAsync(node);
-            StatusText = "AI research saved as AI Inferred knowledge.";
+            StatusText = Strings.AIResearchSavedAsAIInferred_438b;
         }
     }
 }

@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Globalization;
 using System.Text;
 using System.Windows.Input;
@@ -40,12 +41,12 @@ public sealed class ResearchViewModel : ObservableObject
 
         var existing = ai.Enrichment.GetStored(_plan);
         _status = ai.ConfigurationProblem() is { } problem
-            ? problem + " Open AI Provider Settings to configure research."
+            ? problem + Strings.OpenAIProviderSettingsToConfigure_d528
             : ai.Enrichment.CheckLimits(ai.Limits) is { } limit
                 ? limit
                 : existing is not null
-                    ? string.Create(CultureInfo.CurrentCulture, $"AI knowledge from {existing.UpdatedUtc.ToLocalTime():d} is already stored for this entry. Sending again replaces it; verified knowledge is never replaced.")
-                    : "Nothing has been sent. Review the request, then choose Send.";
+                    ? string.Format(CultureInfo.CurrentCulture, Strings.AIKnowledgeFromIsAlreadyStored_b15bFormat, existing.UpdatedUtc.ToLocalTime())
+                    : Strings.NothingHasBeenSentReviewThe_5c1d;
 
         SendCommand = new AsyncRelayCommand(SendAsync, () => CanSend);
         CancelCommand = new RelayCommand(() => _cts?.Cancel(), () => _isRunning);
@@ -64,7 +65,7 @@ public sealed class ResearchViewModel : ObservableObject
         {
             var s = _ai.Current;
             var model = string.IsNullOrWhiteSpace(s.Model) ? AnthropicProvider.DefaultModel : s.Model;
-            var endpoint = string.IsNullOrWhiteSpace(s.Endpoint) ? "standard endpoint" : s.Endpoint;
+            var endpoint = string.IsNullOrWhiteSpace(s.Endpoint) ? Strings.StandardEndpoint : s.Endpoint;
             return $"{AiResearchServices.ProviderDisplayName(s.Provider)} · {model} · {endpoint}";
         }
     }
@@ -75,8 +76,8 @@ public sealed class ResearchViewModel : ObservableObject
         {
             var usage = _ai.Enrichment.GetUsage();
             var limits = _ai.Limits;
-            return string.Create(CultureInfo.CurrentCulture, $"Today: {usage.RequestsToday} of {limits.MaxRequestsPerDay} requests. This month: {usage.TokensThisMonth:N0} tokens")
-                   + (limits.MonthlyTokenBudget is { } b ? string.Create(CultureInfo.CurrentCulture, $" of {b:N0}.") : " (no monthly budget).");
+            return string.Format(CultureInfo.CurrentCulture, Strings.TodayOfRequestsThisMonthTokensFormat, usage.RequestsToday, limits.MaxRequestsPerDay, usage.TokensThisMonth)
+                   + (limits.MonthlyTokenBudget is { } b ? string.Format(CultureInfo.CurrentCulture, Strings.OfFormat, b) : Strings.NoMonthlyBudget);
         }
     }
 
@@ -86,20 +87,20 @@ public sealed class ResearchViewModel : ObservableObject
     public string Instructions => ResearchRequestBuilder.SystemInstructions;
 
     public string RedactionText => _plan.Redactions.Count == 0
-        ? "No personal identifiers were found in the request."
-        : "Removed before sending: " + string.Join(", ", _plan.Redactions) + ".";
+        ? Strings.NoPersonalIdentifiersWereFoundIn_9f27
+        : Strings.RemovedBeforeSending + string.Join(", ", _plan.Redactions) + ".";
 
     public string StorageText => _plan.CanStore
-        ? _plan.TargetIsPattern ? "The answer will be saved for the pattern " + _plan.TargetPath + "." : "The answer will be saved to the local knowledge base as AI Inferred."
-        : "The answer will be shown but not saved, because the entry name contains identifying information.";
+        ? _plan.TargetIsPattern ? Strings.TheAnswerWillBeSavedFor_3877 + _plan.TargetPath + "." : Strings.TheAnswerWillBeSavedTo_e29c
+        : Strings.TheAnswerWillBeShownBut_c9d7;
 
     public bool CanIncludeValue => _ai.Current.AllowCurrentValueSubmission && _currentValue is not null && !_isRunning && !_isFinished;
 
     public string IncludeValueHint => _currentValue is null
-        ? "Only metadata is sent; the current data is never included for keys."
+        ? Strings.OnlyMetadataIsSentTheCurrent_c7b8
         : _ai.Current.AllowCurrentValueSubmission
-            ? "Sending the current data can help explain it, but it may contain personal or confidential information."
-            : "Sending current data is turned off in AI Provider Settings.";
+            ? Strings.SendingTheCurrentDataCanHelp_7f45
+            : Strings.SendingCurrentDataIsTurnedOff_b622;
 
     public bool IncludeValue
     {
@@ -149,19 +150,19 @@ public sealed class ResearchViewModel : ObservableObject
     {
         _cts = new CancellationTokenSource();
         IsRunning = true;
-        Status = "Researching… The request has been sent to " + AiResearchServices.ProviderDisplayName(_ai.Current.Provider) + ".";
+        Status = Strings.ResearchingTheRequestHasBeenSent_ee04 + AiResearchServices.ProviderDisplayName(_ai.Current.Provider) + ".";
         try
         {
             var outcome = await _ai.Enrichment.ResearchAsync(_plan, _ai.CreateProvider(), _ai.Limits, _cts.Token);
             Stored = outcome.Stored;
             Result = Describe(outcome);
             Status = !outcome.Recognized
-                ? "The model does not know this entry. Nothing was saved; the entry stays unknown."
-                : outcome.Stored ? "Done. The answer was validated and saved as AI Inferred knowledge." : "Done. The answer was validated but not saved.";
+                ? Strings.TheModelDoesNotKnowThis_559d
+                : outcome.Stored ? Strings.DoneTheAnswerWasValidatedAnd_2a61 : Strings.DoneTheAnswerWasValidatedBut_617f;
         }
         catch (OperationCanceledException)
         {
-            Status = "Cancelled. Any answer that arrives later is discarded.";
+            Status = Strings.CancelledAnyAnswerThatArrivesLater_8daf;
         }
         catch (AiProviderException ex)
         {
@@ -191,11 +192,11 @@ public sealed class ResearchViewModel : ObservableObject
                 foreach (var s in v.SupportedValues) text.AppendLine($"  {s.Value} = {s.Meaning}");
             }
             text.AppendLine();
-            text.AppendLine("Risk: " + r.RiskLevel + " · Verification: AI Inferred");
+            text.AppendLine(string.Format(CultureInfo.CurrentCulture, Strings.RiskLineFormat, DisplayNames.Risk(r.RiskLevel)) + Strings.VerificationAIInferred);
         }
-        if (outcome.Uncertainty is not null) text.AppendLine("Uncertainty: " + outcome.Uncertainty);
+        if (outcome.Uncertainty is not null) text.AppendLine(string.Format(CultureInfo.CurrentCulture, Strings.UncertaintyLineFormat, outcome.Uncertainty));
         foreach (var note in outcome.Notes) text.AppendLine(note);
-        text.Append(string.Create(CultureInfo.CurrentCulture, $"{outcome.Provider}: {outcome.InputTokens:N0} input and {outcome.OutputTokens:N0} output tokens."));
+        text.Append(string.Format(CultureInfo.CurrentCulture, Strings.InputAndOutputTokensFormat, outcome.Provider, outcome.InputTokens, outcome.OutputTokens));
         return text.ToString().Trim();
     }
 }

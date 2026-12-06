@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows.Input;
@@ -19,7 +20,7 @@ public sealed class KnowledgeHitRow(KnowledgeSearchHit hit)
         ? Record.Target.Path
         : $"{Record.Target.Path} : {RegistryValueFormatter.DisplayName(Record.Target.ValueName)}";
 
-    public string Kind => (Record.Kind == KnowledgeEntryKind.Key ? "Key" : "Value") + (Record.Target.IsPattern ? " pattern" : string.Empty);
+    public string Kind => (Record.Target.IsPattern ? (Record.Kind == KnowledgeEntryKind.Key ? Strings.KeyPattern : Strings.ValuePattern) : Record.Kind == KnowledgeEntryKind.Key ? Strings.Key2 : Strings.Value);
 
     public string StatusKey => Record.Verification.Status.ToString();
 
@@ -27,17 +28,17 @@ public sealed class KnowledgeHitRow(KnowledgeSearchHit hit)
 
     public string Origin => Record.Origin switch
     {
-        KnowledgeOrigin.Curated => "Curated",
-        KnowledgeOrigin.AdministrativeTemplate => "Administrative template",
-        KnowledgeOrigin.AI => "AI research",
-        KnowledgeOrigin.User => "User",
-        KnowledgeOrigin.Remote => "Shared",
+        KnowledgeOrigin.Curated => Strings.Curated,
+        KnowledgeOrigin.AdministrativeTemplate => Strings.AdministrativeTemplate,
+        KnowledgeOrigin.AI => Strings.AIResearch,
+        KnowledgeOrigin.User => Strings.User,
+        KnowledgeOrigin.Remote => Strings.Shared,
         _ => Record.Origin.ToString(),
     };
 
     public string RiskKey => Record.RiskLevel.ToString();
 
-    public string Risk => Record.RiskLevel == RiskLevel.Unknown ? string.Empty : Record.RiskLevel.ToString();
+    public string Risk => Record.RiskLevel == RiskLevel.Unknown ? string.Empty : DisplayNames.Risk(Record.RiskLevel);
 
     public string Snippet { get; } = hit.Snippet ?? string.Empty;
 
@@ -66,7 +67,7 @@ public sealed class KnowledgeSearchViewModel : ObservableObject
     private readonly Func<string, string?, Task> _goTo;
     private readonly DispatcherTimer _debounce;
     private string _query = string.Empty;
-    private string _status = "Describe a setting in words, for example \"file extension visibility\" or \"remote desktop\".";
+    private string _status = Strings.DescribeASettingInWordsFor_7d7c;
     private KnowledgeHitRow? _selected;
     private int _version;
 
@@ -119,10 +120,10 @@ public sealed class KnowledgeSearchViewModel : ObservableObject
         get
         {
             if (_selected?.Record is not { } r) return string.Empty;
-            var text = r.PlainLanguageDescription ?? r.ShortDescription ?? r.TechnicalDescription ?? "No description.";
+            var text = r.PlainLanguageDescription ?? r.ShortDescription ?? r.TechnicalDescription ?? Strings.NoDescription;
             var source = r.Sources.FirstOrDefault() is { } s ? (s.Title.Length > 0 ? s.Title : s.Publisher ?? s.Url ?? s.LocalReference) : null;
             return $"{text}\n\n{_selected.Status} · {_selected.Origin}" + (source is null ? string.Empty : " · " + source)
-                   + (r.Target.IsPattern ? "\nThis entry describes a family of keys or values matching a pattern." : string.Empty);
+                   + (r.Target.IsPattern ? Strings.ThisEntryDescribesAFamilyOf_f940 : string.Empty);
         }
     }
 
@@ -133,7 +134,7 @@ public sealed class KnowledgeSearchViewModel : ObservableObject
         if (query.Length == 0)
         {
             Results.Clear();
-            Status = "Enter words to search the local knowledge base.";
+            Status = Strings.EnterWordsToSearchTheLocal_0234;
             return;
         }
         var hits = await Task.Run(() => _knowledge.Search(query, 200));
@@ -142,8 +143,8 @@ public sealed class KnowledgeSearchViewModel : ObservableObject
         foreach (var hit in hits) Results.Add(new KnowledgeHitRow(hit));
         SelectedResult = Results.FirstOrDefault();
         Status = hits.Count == 0
-            ? "No local knowledge matches. Unknown entries stay unknown; try other words."
-            : string.Create(CultureInfo.CurrentCulture, $"{hits.Count} entries") + (hits.Count == 200 ? " (first 200 shown)." : ".");
+            ? Strings.NoLocalKnowledgeMatchesUnknownEntries_dc91
+            : string.Format(CultureInfo.CurrentCulture, Strings.EntriesCountFormat, hits.Count) + (hits.Count == 200 ? Strings.First200Shown : ".");
     }
 
     private Task GoToAsync() => _selected?.NavigablePath is { } path ? _goTo(path, _selected.Record.Target.IsPattern ? null : _selected.Record.Target.ValueName) : Task.CompletedTask;

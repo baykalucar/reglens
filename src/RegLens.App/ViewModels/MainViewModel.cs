@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows;
@@ -250,9 +251,9 @@ public sealed partial class MainViewModel : ObservableObject
         private set => Set(ref _knowledgeStatusText, value);
     }
 
-    public string AccessModeText => _accessMode.IsEditingEnabled ? "Editing enabled" : "Read-only";
+    public string AccessModeText => _accessMode.IsEditingEnabled ? Strings.EditingEnabled : "Read-only";
 
-    public string ElevationText => Elevation.IsElevated ? "Administrator" : "Standard user";
+    public string ElevationText => Elevation.IsElevated ? Strings.Administrator : Strings.StandardUser;
 
     public RegistryViewKind View => _view;
 
@@ -352,7 +353,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         if (!RegistryPath.TryParse(trimmed, out var path, out var error) || path is null)
         {
-            _dialogs.ShowError($"'{trimmed}' is not a valid registry path.\n\n{error}", "Go to Key");
+            _dialogs.ShowError(string.Format(CultureInfo.CurrentCulture, Strings.IsNotAValidRegistryPathFormat, trimmed, error), Strings.GoToKey2);
             AddressText = CurrentAddress();
             return;
         }
@@ -381,8 +382,8 @@ public sealed partial class MainViewModel : ObservableObject
         if (missing.Length > 0)
         {
             _pendingNotice = node.AccessDenied || node.Error is not null
-                ? $"Cannot open {path.FullPath}: the contents of {node.Path?.ShortPath ?? node.Name} cannot be listed ({node.Error ?? "access denied"})."
-                : $"Key not found: {path.FullPath}. Showing the closest existing parent.";
+                ? string.Format(CultureInfo.CurrentCulture, Strings.CannotOpenContentsNotListedFormat, path.FullPath, node.Path?.ShortPath ?? node.Name, node.Error ?? Strings.AccessDeniedLower)
+                : string.Format(CultureInfo.CurrentCulture, Strings.KeyNotFoundShowingTheClosest_91a1Format, path.FullPath);
         }
 
         var previousSuppress = _suppressHistory;
@@ -473,7 +474,7 @@ public sealed partial class MainViewModel : ObservableObject
                     break;
                 }
             }
-            StatusText = $"The key {path.FullPath} no longer exists.";
+            StatusText = string.Format(CultureInfo.CurrentCulture, Strings.TheKeyNoLongerExistsFormat, path.FullPath);
             return;
         }
         await node.ReloadAsync();
@@ -548,7 +549,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (node.Path is not { } path)
         {
             _keyInspector = Inspector = InspectorViewModel.ForComputer();
-            StatusText = _pendingNotice ?? "5 root keys";
+            StatusText = _pendingNotice ?? Strings.N5RootKeys;
             _pendingNotice = null;
             return;
         }
@@ -567,8 +568,8 @@ public sealed partial class MainViewModel : ObservableObject
             var info = contents.Info;
             _currentKeyInfo = info;
             StatusText = _pendingNotice ?? (contents.AccessDenied
-                ? "Access denied"
-                : string.Create(CultureInfo.CurrentCulture, $"{info.SubKeyCount} subkeys, {info.ValueCount} values"));
+                ? Strings.AccessDenied
+                : string.Format(CultureInfo.CurrentCulture, Strings.SubkeysValuesFormat, info.SubKeyCount, info.ValueCount));
             _pendingNotice = null;
 
             var keyResult = await Task.Run(() => _resolver.Resolve(RegistryEntryIdentity.ForKey(path, _view)), token);
@@ -591,7 +592,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (version != _loadVersion) return;
             _logger.LogError(ex, "Loading a key failed");
-            ValueListMessage = "The key could not be read: " + ex.Message;
+            ValueListMessage = Strings.TheKeyCouldNotBeRead + ex.Message;
         }
         finally
         {
@@ -664,11 +665,11 @@ public sealed partial class MainViewModel : ObservableObject
     private void CopyInspectorSummary()
     {
         var i = Inspector;
-        var lines = new List<string> { i.DisplayName, i.KindText, i.FullPath, $"Knowledge: {i.StatusText}; {i.RiskText}" };
+        var lines = new List<string> { i.DisplayName, i.KindText, i.FullPath, string.Format(CultureInfo.CurrentCulture, Strings.KnowledgeFormat, i.StatusText, i.RiskText) };
         if (i.Title is not null) lines.Add(i.Title);
         if (i.ShortDescription is not null) lines.Add(i.ShortDescription);
         if (i.PlainLanguageDescription is not null) lines.Add(i.PlainLanguageDescription);
-        foreach (var s in i.Sources) lines.Add($"Source: {s.Title}{(s.Url is null ? string.Empty : " — " + s.Url)}");
+        foreach (var s in i.Sources) lines.Add(string.Format(CultureInfo.CurrentCulture, Strings.SourceLineFormat, s.Title + (s.Url is null ? string.Empty : " — " + s.Url)));
         CopyText(string.Join(Environment.NewLine, lines));
     }
 
@@ -677,11 +678,11 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             Clipboard.SetDataObject(text, true);
-            StatusText = "Copied to the clipboard.";
+            StatusText = Strings.CopiedToTheClipboard;
         }
         catch (System.Runtime.InteropServices.COMException)
         {
-            StatusText = "The clipboard is in use by another application. Try again.";
+            StatusText = Strings.TheClipboardIsInUseBy_eeea;
         }
     }
 
@@ -705,16 +706,16 @@ public sealed partial class MainViewModel : ObservableObject
     {
         var path = SelectedNode?.Path;
         if (path is null) return;
-        var name = _dialogs.Prompt("Add to Favorites", "_Favorite name:", path.Name);
+        var name = _dialogs.Prompt(Strings.AddToFavorites, Strings.FavoriteName, path.Name);
         if (string.IsNullOrWhiteSpace(name)) return;
         if (Favorites.Any(f => string.Equals(f.Name, name.Trim(), StringComparison.CurrentCultureIgnoreCase)))
         {
-            _dialogs.ShowError($"A favorite named '{name.Trim()}' already exists.", "Add to Favorites");
+            _dialogs.ShowError(string.Format(CultureInfo.CurrentCulture, Strings.AFavoriteNamedAlreadyExistsFormat, name.Trim()), Strings.AddToFavorites);
             return;
         }
         _userData.AddFavorite(name.Trim(), path.FullPath, null);
         RefreshFavorites();
-        StatusText = $"Added '{name.Trim()}' to Favorites.";
+        StatusText = string.Format(CultureInfo.CurrentCulture, Strings.AddedToFavoritesFormat, name.Trim());
     }
 
     private async Task OrganizeFavoritesAsync()
@@ -728,7 +729,7 @@ public sealed partial class MainViewModel : ObservableObject
     private void RemoveFavorite(Favorite? favorite)
     {
         if (favorite is null) return;
-        if (!_dialogs.Confirm($"Remove '{favorite.Name}' from Favorites?", "Remove Favorite")) return;
+        if (!_dialogs.Confirm(string.Format(CultureInfo.CurrentCulture, Strings.RemoveFromFavoritesFormat, favorite.Name), Strings.RemoveFavorite2)) return;
         _userData.RemoveFavorite(favorite.Id);
         RefreshFavorites();
     }
@@ -738,21 +739,21 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>Indexes administrative templates in the background. Unchanged templates are skipped quickly.</summary>
     public async Task RunTemplateIngestionAsync(bool rebuild, bool interactive)
     {
-        BackgroundStatus = "Checking administrative templates…";
+        BackgroundStatus = Strings.CheckingAdministrativeTemplates;
         BackgroundProgress = 0;
         CommandManager.InvalidateRequerySuggested();
         var progress = new Progress<AdmxIngestionProgress>(p =>
         {
             if (p.Total == 0) return;
             BackgroundProgress = 100.0 * p.Processed / p.Total;
-            BackgroundStatus = string.IsNullOrEmpty(p.CurrentFile) ? "Finishing…" : $"Indexing administrative templates: {p.CurrentFile}";
+            BackgroundStatus = string.IsNullOrEmpty(p.CurrentFile) ? "Finishing…" : string.Format(CultureInfo.CurrentCulture, Strings.IndexingAdministrativeTemplatesFormat, p.CurrentFile);
         });
         try
         {
             var summary = await _templates.RunAsync(rebuild, progress);
             if (summary is null)
             {
-                if (interactive) StatusText = "Administrative template indexing was cancelled.";
+                if (interactive) StatusText = Strings.AdministrativeTemplateIndexingWasCancelled;
                 return;
             }
             if (summary.ChangedAnything)
@@ -764,9 +765,9 @@ public sealed partial class MainViewModel : ObservableObject
             if (interactive || summary.ChangedAnything || summary.FilesFailed > 0)
             {
                 StatusText = summary.FilesFound == 0
-                    ? "No administrative templates were found in the configured folders."
-                    : string.Create(CultureInfo.CurrentCulture,
-                        $"Administrative templates: {summary.FilesIngested} indexed, {summary.FilesUnchanged} unchanged, {summary.FilesFailed} failed ({summary.RecordsWritten} entries).");
+                    ? Strings.NoAdministrativeTemplatesWereFoundIn_7382
+                    : (
+                        string.Format(CultureInfo.CurrentCulture, Strings.AdministrativeTemplatesIndexedUnchangedFailedEntriesFormat, summary.FilesIngested, summary.FilesUnchanged, summary.FilesFailed, summary.RecordsWritten));
             }
         }
         finally
@@ -779,8 +780,8 @@ public sealed partial class MainViewModel : ObservableObject
 
     private async Task RebuildTemplatesAsync()
     {
-        if (!_dialogs.Confirm("Remove all knowledge derived from administrative templates and index the templates again?\n\nCurated knowledge is not affected.",
-                "Rebuild Template Knowledge")) return;
+        if (!_dialogs.Confirm(Strings.RemoveAllKnowledgeDerivedFromAdministrative_7bed,
+                Strings.RebuildTemplateKnowledge)) return;
         await RunTemplateIngestionAsync(rebuild: true, interactive: true);
     }
 
@@ -816,12 +817,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             var stats = _knowledge.GetStatistics();
             stats.ByStatus.TryGetValue(VerificationStatus.Verified, out var verified);
-            KnowledgeStatusText = string.Create(CultureInfo.CurrentCulture, $"Knowledge: {stats.TotalEntries} entries ({verified} verified)");
+            KnowledgeStatusText = string.Format(CultureInfo.CurrentCulture, Strings.KnowledgeEntriesVerifiedFormat, stats.TotalEntries, verified);
         }
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Knowledge statistics unavailable");
-            KnowledgeStatusText = "Knowledge: unavailable";
+            KnowledgeStatusText = Strings.KnowledgeUnavailable;
         }
     }
 

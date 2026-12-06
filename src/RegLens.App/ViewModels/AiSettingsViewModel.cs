@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.ComponentModel;
 using System.Globalization;
 using System.Text.Json;
@@ -75,8 +76,8 @@ public sealed class AiSettingsViewModel : ObservableObject
     }
 
     public string EndpointHint => _provider == "Anthropic"
-        ? "Leave empty for the standard Anthropic endpoint."
-        : "Chat Completions address, for example https://api.openai.com/v1/chat/completions or a local server. An Azure OpenAI resource address (https://<name>.openai.azure.com) uses the v1 API; enter the deployment name as the model.";
+        ? Strings.LeaveEmptyForTheStandardAnthropic_73f5
+        : Strings.ChatCompletionsAddressForExampleHttps_b51a;
 
     public string Endpoint { get => _endpoint; set { if (Set(ref _endpoint, value)) Changed(); } }
     public string Model { get => _model; set { if (Set(ref _model, value)) Changed(); } }
@@ -89,15 +90,15 @@ public sealed class AiSettingsViewModel : ObservableObject
     public bool KeyStored => _ai.HasStoredKey(_provider);
 
     public string KeyStatus => KeyStored
-        ? "A key is stored in Windows Credential Manager. Type a new key to replace it."
-        : "No key is stored. The key is kept in Windows Credential Manager.";
+        ? Strings.AKeyIsStoredInWindows_5c3b
+        : Strings.NoKeyIsStoredTheKey_d579;
 
     public string UsageText
     {
         get
         {
             var usage = _ai.Enrichment.GetUsage();
-            return string.Create(CultureInfo.CurrentCulture, $"Used today: {usage.RequestsToday} requests. Used this month: {usage.TokensThisMonth:N0} tokens.");
+            return string.Format(CultureInfo.CurrentCulture, Strings.UsedTodayRequestsUsedThisMonth_a6efFormat, usage.RequestsToday, usage.TokensThisMonth);
         }
     }
 
@@ -118,18 +119,18 @@ public sealed class AiSettingsViewModel : ObservableObject
     {
         if (_provider == "OpenAICompatible")
         {
-            if (!OpenAICompatibleProvider.IsAllowedEndpoint(_endpoint, out _)) return "Enter an HTTPS endpoint address (HTTP is allowed only for this computer).";
-            if (string.IsNullOrWhiteSpace(_model)) return "Enter a model name.";
+            if (!OpenAICompatibleProvider.IsAllowedEndpoint(_endpoint, out _)) return Strings.EnterAnHTTPSEndpointAddressHTTP_114e;
+            if (string.IsNullOrWhiteSpace(_model)) return Strings.EnterAModelName;
         }
         else if (_endpoint.Trim().Length > 0 && !(Uri.TryCreate(_endpoint.Trim(), UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps))
         {
-            return "The endpoint must be an HTTPS address, or empty.";
+            return Strings.TheEndpointMustBeAnHTTPS_cdd0;
         }
-        if (!int.TryParse(_timeout, NumberStyles.Integer, CultureInfo.CurrentCulture, out var t) || t < 10 || t > 600) return "Timeout must be between 10 and 600 seconds.";
-        if (!int.TryParse(_maxOutputTokens, NumberStyles.Integer, CultureInfo.CurrentCulture, out var m) || m < 1000 || m > 64000) return "Output token limit must be between 1000 and 64000.";
-        if (!int.TryParse(_maxRequests, NumberStyles.Integer, CultureInfo.CurrentCulture, out var r) || r < 0 || r > 10000) return "Requests per day must be between 0 and 10000.";
+        if (!int.TryParse(_timeout, NumberStyles.Integer, CultureInfo.CurrentCulture, out var t) || t < 10 || t > 600) return Strings.TimeoutMustBeBetween10And_4186;
+        if (!int.TryParse(_maxOutputTokens, NumberStyles.Integer, CultureInfo.CurrentCulture, out var m) || m < 1000 || m > 64000) return Strings.OutputTokenLimitMustBeBetween_e9c9;
+        if (!int.TryParse(_maxRequests, NumberStyles.Integer, CultureInfo.CurrentCulture, out var r) || r < 0 || r > 10000) return Strings.RequestsPerDayMustBeBetween_7288;
         if (_monthlyBudget.Trim().Length > 0 && (!long.TryParse(_monthlyBudget, NumberStyles.Integer | NumberStyles.AllowThousands, CultureInfo.CurrentCulture, out var b) || b <= 0))
-            return "Monthly token budget must be a positive number, or empty for no budget.";
+            return Strings.MonthlyTokenBudgetMustBeA_e257;
         return null;
     }
 
@@ -157,7 +158,7 @@ public sealed class AiSettingsViewModel : ObservableObject
         }
         catch (Win32Exception ex)
         {
-            Error = "The key could not be stored in Windows Credential Manager: " + ex.Message;
+            Error = Strings.TheKeyCouldNotBeStored_d4dc + ex.Message;
             return false;
         }
         var draft = Draft();
@@ -180,11 +181,11 @@ public sealed class AiSettingsViewModel : ObservableObject
         try
         {
             _ai.Credentials.Delete(WindowsCredentialStore.AiTarget(_provider));
-            Status = "The stored key was removed from Windows Credential Manager.";
+            Status = Strings.TheStoredKeyWasRemovedFrom_4b0a;
         }
         catch (Win32Exception ex)
         {
-            Status = "The key could not be removed: " + ex.Message;
+            Status = Strings.TheKeyCouldNotBeRemoved + ex.Message;
         }
         OnPropertyChanged(nameof(KeyStatus));
         OnPropertyChanged(nameof(KeyStored));
@@ -194,7 +195,7 @@ public sealed class AiSettingsViewModel : ObservableObject
     private async Task TestAsync()
     {
         _testing = true;
-        Status = "Testing the connection…";
+        Status = Strings.TestingTheConnection;
         try
         {
             var provider = _ai.CreateProvider(Draft(), NewKey.Trim().Length > 0 ? NewKey.Trim() : null);
@@ -202,20 +203,20 @@ public sealed class AiSettingsViewModel : ObservableObject
             var completion = await provider.CompleteAsync(new AiPrompt("Answer with JSON that follows the schema.", "Connection test. Set ok to true.", "connection_test", TestSchema, 1000), cts.Token);
             using var document = JsonDocument.Parse(completion.Text);
             Status = document.RootElement.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True
-                ? $"Connection succeeded ({completion.Model})."
-                : "The provider answered, but not in the requested format. Research answers may be rejected.";
+                ? string.Format(CultureInfo.CurrentCulture, Strings.ConnectionSucceededFormat, completion.Model)
+                : Strings.TheProviderAnsweredButNotIn_08d6;
         }
         catch (AiProviderException ex)
         {
-            Status = "Connection failed: " + ex.Message;
+            Status = Strings.ConnectionFailed + ex.Message;
         }
         catch (JsonException)
         {
-            Status = "The provider answered, but not with JSON. Structured output may not be supported by this model.";
+            Status = Strings.TheProviderAnsweredButNotWith_0f3d;
         }
         catch (OperationCanceledException)
         {
-            Status = "Connection failed: the request timed out.";
+            Status = Strings.ConnectionFailedTheRequestTimedOut;
         }
         finally
         {

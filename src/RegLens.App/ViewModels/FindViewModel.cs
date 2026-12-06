@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows.Input;
@@ -15,9 +16,9 @@ public sealed class FindResultRow(RegistrySearchMatch match)
 
     public string Kind => Match.Kind switch
     {
-        RegistrySearchMatchKind.Key => "Key",
-        RegistrySearchMatchKind.ValueName => "Value name",
-        _ => "Data",
+        RegistrySearchMatchKind.Key => Strings.Key2,
+        RegistrySearchMatchKind.ValueName => Strings.ValueName,
+        _ => Strings.Data,
     };
 
     public string ValueName => Match.ValueName is null ? string.Empty : RegistryValueFormatter.DisplayName(Match.ValueName);
@@ -51,7 +52,7 @@ public sealed class FindViewModel : ObservableObject
     private bool _wholeString;
     private bool _caseSensitive;
     private bool _searchAll;
-    private string _status = "Enter text to find. Text containing a backslash also matches key paths.";
+    private string _status = Strings.EnterTextToFindTextContaining_927f;
     private FindResultRow? _selected;
 
     public FindViewModel(RegistrySearchService search, Func<RegistryPath?> currentKey, Func<RegistryViewKind> view, Func<RegistryPath, string?, Task> goTo)
@@ -94,7 +95,7 @@ public sealed class FindViewModel : ObservableObject
         set => SearchAll = !value;
     }
 
-    public string CurrentKeyText => _currentKey()?.FullPath is { } p ? "Current key: " + p : "Current key (none selected: all root keys are searched)";
+    public string CurrentKeyText => _currentKey()?.FullPath is { } p ? Strings.CurrentKey + p : Strings.CurrentKeyNoneSelectedAllRoot_8657;
 
     public bool IsSearching => _cts is not null;
 
@@ -135,7 +136,7 @@ public sealed class FindViewModel : ObservableObject
         var progress = new Progress<RegistrySearchProgress>(p =>
         {
             Flush();
-            Status = string.Create(CultureInfo.CurrentCulture, $"Searching… {visited + p.KeysVisited:N0} keys, {Results.Count:N0} matches. {p.CurrentPath}");
+            Status = string.Format(CultureInfo.CurrentCulture, Strings.SearchingKeysMatchesFormat, visited + p.KeysVisited, Results.Count, p.CurrentPath);
         });
         void OnMatch(RegistrySearchMatch m)
         {
@@ -178,13 +179,13 @@ public sealed class FindViewModel : ObservableObject
             CommandManager.InvalidateRequerySuggested();
         }
 
-        var scope = current?.FullPath ?? "all root keys";
+        var scope = current?.FullPath ?? Strings.AllRootKeys2;
         Status = truncated
-            ? string.Create(CultureInfo.CurrentCulture, $"Stopped at {MaxResults:N0} matches. Narrow the search or search from a deeper key.")
+            ? string.Format(CultureInfo.CurrentCulture, Strings.StoppedAtMatchesNarrowTheSearch_872dFormat, MaxResults)
             : cancelled
-                ? string.Create(CultureInfo.CurrentCulture, $"Search stopped. {Results.Count:N0} matches so far in {scope}.")
-                : string.Create(CultureInfo.CurrentCulture, $"{Results.Count:N0} matches in {scope}.")
-                  + (denied > 0 ? string.Create(CultureInfo.CurrentCulture, $" {denied:N0} keys could not be read (access denied).") : string.Empty);
+                ? string.Format(CultureInfo.CurrentCulture, Strings.SearchStoppedMatchesSoFarInFormat, Results.Count, scope)
+                : string.Format(CultureInfo.CurrentCulture, Strings.MatchesInFormat, Results.Count, scope)
+                  + (denied > 0 ? string.Format(CultureInfo.CurrentCulture, Strings.KeysCouldNotBeReadAccess_ba7fFormat, denied) : string.Empty);
     }
 
     private void Flush()

@@ -1,3 +1,5 @@
+using System.Globalization;
+using RegLens.App.Resources;
 using System.Windows.Input;
 using RegLens.App.Infrastructure;
 using RegLens.App.Views;
@@ -32,7 +34,7 @@ public sealed partial class MainViewModel
     {
         if (!RegistryPath.TryParse(path, out var parsed, out _) || parsed is null)
         {
-            _dialogs.ShowError($"The knowledge entry refers to a path that cannot be opened: {path}", "Search Knowledge");
+            _dialogs.ShowError(string.Format(CultureInfo.CurrentCulture, Strings.TheKnowledgeEntryRefersToA_5b04Format, path), Strings.SearchKnowledge);
             return;
         }
         await GoToFromToolAsync(parsed, valueName);

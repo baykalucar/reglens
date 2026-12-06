@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using Microsoft.Extensions.Logging;
 using RegLens.Core.Abstractions;
 using RegLens.Core.Registry;
@@ -45,8 +46,8 @@ public sealed class RegistryBrowser(IRegistryReader reader, ILogger<RegistryBrow
         Task.Run(() =>
         {
             var info = reader.GetKeyInfo(path, view);
-            if (!info.Exists) return new KeyContents(info, [], "The key no longer exists.", false);
-            if (info.AccessDenied) return new KeyContents(info, [], "Access is denied. Viewing this key requires additional permissions.", true);
+            if (!info.Exists) return new KeyContents(info, [], Strings.TheKeyNoLongerExists, false);
+            if (info.AccessDenied) return new KeyContents(info, [], Strings.AccessIsDeniedViewingThisKey_217f, true);
             try
             {
                 return new KeyContents(info, reader.GetValues(path, view), null, false);

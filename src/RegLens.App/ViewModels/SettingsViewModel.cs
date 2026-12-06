@@ -48,7 +48,7 @@ public sealed class SettingsServices(
 /// </summary>
 public sealed class SettingsViewModel : ObservableObject
 {
-    private const string PackageFilter = "RegLens knowledge packages (*.json)|*.json|All files (*.*)|*.*";
+    private static string PackageFilter => Strings.RegLensKnowledgePackagesJsonJsonAll_51f8;
 
     private readonly SettingsServices _s;
     private readonly Func<Task> _knowledgeChanged;
@@ -92,9 +92,9 @@ public sealed class SettingsViewModel : ObservableObject
         ImportPackageCommand = new AsyncRelayCommand(ImportPackageAsync, onError: Report);
         ExportPackageCommand = new RelayCommand(p => ExportPackage(p as string == "all"));
         ConfigureAiCommand = new RelayCommand(() => { _s.Dialogs.EditAiSettings(new AiSettingsViewModel(_s.Ai)); OnPropertyChanged(nameof(AiSummary)); });
-        ClearHistoryCommand = new RelayCommand(() => { _s.UserData.ClearHistory(); Status = "Browsing history cleared."; });
+        ClearHistoryCommand = new RelayCommand(() => { _s.UserData.ClearHistory(); Status = Strings.BrowsingHistoryCleared; });
         OpenFolderCommand = new RelayCommand(p => OpenFolder(p as string));
-        CopyDiagnosticsCommand = new RelayCommand(() => { Clipboard.SetText(Diagnostics); Status = "Diagnostics copied to the clipboard."; });
+        CopyDiagnosticsCommand = new RelayCommand(() => { Clipboard.SetText(Diagnostics); Status = Strings.DiagnosticsCopiedToTheClipboard; });
         CompactCommand = new AsyncRelayCommand(CompactAsync, onError: Report);
         DeleteAiKnowledgeCommand = new AsyncRelayCommand(DeleteAiKnowledgeAsync, onError: Report);
         RefreshDiagnostics();
@@ -104,19 +104,19 @@ public sealed class SettingsViewModel : ObservableObject
 
     public IReadOnlyList<Choice<RegistryViewKind>> Views { get; } =
     [
-        new(RegistryViewKind.Default, "Native (64-bit on 64-bit Windows)"),
-        new(RegistryViewKind.Registry32, "32-bit (WOW6432Node)"),
+        new(RegistryViewKind.Default, Strings.Native64BitOn64Bit_4e32),
+        new(RegistryViewKind.Registry32, Strings.N32BitWOW6432Node),
     ];
 
     public IReadOnlyList<Choice<ThemePreference>> Themes { get; } =
-        [new(ThemePreference.System, "Use Windows setting"), new(ThemePreference.Light, "Light"), new(ThemePreference.Dark, "Dark")];
+        [new(ThemePreference.System, Strings.UseWindowsSetting), new(ThemePreference.Light, Strings.Light2), new(ThemePreference.Dark, Strings.Dark2)];
 
     public bool RestorePreviousLocation { get => _restoreLocation; set => Set(ref _restoreLocation, value); }
     public RegistryViewKind DefaultView { get => _defaultView; set => Set(ref _defaultView, value); }
     public ThemePreference Theme { get => _theme; set => Set(ref _theme, value); }
 
     public IReadOnlyList<Choice<double>> TextSizes { get; } =
-        [new(12, "9 pt (Windows default)"), new(13, "10 pt"), new(14, "10.5 pt"), new(16, "12 pt")];
+        [new(12, Strings.N9PtWindowsDefault), new(13, Strings.N10Pt), new(14, Strings.N105Pt), new(16, Strings.N12Pt)];
 
     public double TextSize { get => _textSize; set => Set(ref _textSize, value); }
 
@@ -158,10 +158,10 @@ public sealed class SettingsViewModel : ObservableObject
         get
         {
             var ai = _s.Ai.Current;
-            if (!ai.Enabled) return "AI research is turned off. RegLens works fully without it.";
+            if (!ai.Enabled) return Strings.AIResearchIsTurnedOffRegLens_c4d3;
             var usage = _s.Ai.Enrichment.GetUsage();
-            return $"AI research is allowed using {AiResearchServices.ProviderDisplayName(ai.Provider)} ({(ai.Model.Length == 0 ? "default model" : ai.Model)}). "
-                   + string.Create(CultureInfo.CurrentCulture, $"Used today: {usage.RequestsToday} of {ai.MaxRequestsPerDay} requests; this month: {usage.TokensThisMonth:N0} tokens.")
+            return string.Format(CultureInfo.CurrentCulture, Strings.AiResearchAllowedUsingFormat, AiResearchServices.ProviderDisplayName(ai.Provider), ai.Model.Length == 0 ? Strings.DefaultModel : ai.Model)
+                   + string.Format(CultureInfo.CurrentCulture, Strings.UsedTodayOfRequestsThisMonth_b7e6Format, usage.RequestsToday, ai.MaxRequestsPerDay, usage.TokensThisMonth)
                    + (_s.Ai.ConfigurationProblem() is { } problem ? " " + problem : string.Empty);
         }
     }
@@ -199,12 +199,12 @@ public sealed class SettingsViewModel : ObservableObject
     {
         if (!int.TryParse(_backupRetention, NumberStyles.Integer, CultureInfo.CurrentCulture, out var backupDays) || backupDays < 1 || backupDays > 3650)
         {
-            Error = "Keep backups for 1 to 3650 days.";
+            Error = Strings.KeepBackupsFor1To3650_8e6d;
             return false;
         }
         if (!int.TryParse(_logRetention, NumberStyles.Integer, CultureInfo.CurrentCulture, out var logDays) || logDays < 1 || logDays > 365)
         {
-            Error = "Keep logs for 1 to 365 days.";
+            Error = Strings.KeepLogsFor1To365_8345;
             return false;
         }
         var language = _templateLanguage.Trim();
@@ -216,7 +216,7 @@ public sealed class SettingsViewModel : ObservableObject
             }
             catch (CultureNotFoundException)
             {
-                Error = $"'{language}' is not a known language name (for example en-US). Leave it empty to follow Windows.";
+                Error = string.Format(CultureInfo.CurrentCulture, Strings.IsNotAKnownLanguageName_9395Format, language);
                 return false;
             }
         }
@@ -251,7 +251,7 @@ public sealed class SettingsViewModel : ObservableObject
 
     private void AddDirectory()
     {
-        var folder = _s.Dialogs.PickFolder("Administrative Template Folder");
+        var folder = _s.Dialogs.PickFolder(Strings.AdministrativeTemplateFolder);
         if (folder is null || TemplateDirectories.Contains(folder, StringComparer.OrdinalIgnoreCase)) return;
         TemplateDirectories.Add(folder);
         SelectedDirectory = folder;
@@ -266,7 +266,7 @@ public sealed class SettingsViewModel : ObservableObject
 
     private async Task ImportPackageAsync()
     {
-        var file = _s.Dialogs.OpenFile("Import Knowledge Package", PackageFilter);
+        var file = _s.Dialogs.OpenFile(Strings.ImportKnowledgePackage, PackageFilter);
         if (file is null) return;
         KnowledgePackageImportPreview preview;
         IReadOnlyList<string> conflicts;
@@ -277,7 +277,7 @@ public sealed class SettingsViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            _s.Dialogs.ShowError("The package cannot be imported.\n\n" + ex.Message, "Import Knowledge Package");
+            _s.Dialogs.ShowError(Strings.ThePackageCannotBeImported + ex.Message, Strings.ImportKnowledgePackage);
             return;
         }
 
@@ -287,25 +287,24 @@ public sealed class SettingsViewModel : ObservableObject
         text.AppendLine($"{m.Name} {m.Version}" + (m.Publisher is null ? string.Empty : " from " + m.Publisher));
         if (!string.IsNullOrWhiteSpace(m.Description)) text.AppendLine(m.Description);
         text.AppendLine();
-        text.AppendLine(string.Create(CultureInfo.CurrentCulture, $"{importable} of {preview.Package.Entries.Count} entries can be imported."));
+        text.AppendLine(string.Format(CultureInfo.CurrentCulture, Strings.OfEntriesCanBeImportedFormat, importable, preview.Package.Entries.Count));
         if (preview.RejectedEntries.Count > 0)
-            text.AppendLine(string.Create(CultureInfo.CurrentCulture, $"{preview.RejectedEntries.Count} entries are invalid and will be skipped (first: {preview.RejectedEntries[0].Id}: {preview.RejectedEntries[0].Reason})."));
+            text.AppendLine(string.Format(CultureInfo.CurrentCulture, Strings.EntriesAreInvalidAndWillBe_136dFormat, preview.RejectedEntries.Count, preview.RejectedEntries[0].Id, preview.RejectedEntries[0].Reason));
         if (conflicts.Count > 0)
-            text.AppendLine(string.Create(CultureInfo.CurrentCulture, $"{conflicts.Count} entries would replace knowledge from another source and will be skipped."));
+            text.AppendLine(string.Format(CultureInfo.CurrentCulture, Strings.EntriesWouldReplaceKnowledgeFromAnother_6e13Format, conflicts.Count));
         if (preview.Notices.Count > 0)
-            text.AppendLine(string.Create(CultureInfo.CurrentCulture, $"{preview.Notices.Count} verification claims were lowered because the package does not reference matching sources."));
+            text.AppendLine(string.Format(CultureInfo.CurrentCulture, Strings.VerificationClaimsWereLoweredBecauseThe_38f3Format, preview.Notices.Count));
         text.AppendLine();
-        text.Append("Packages are shared knowledge from other people. Their verification status is derived from the sources they list. "
-                    + "Importing does not change the registry. A previous version of the same package is replaced.");
+        text.Append(Strings.PackagesAreSharedKnowledgeFromOther_eb21);
         if (importable <= 0)
         {
-            _s.Dialogs.ShowInfo(text.ToString(), "Import Knowledge Package");
+            _s.Dialogs.ShowInfo(text.ToString(), Strings.ImportKnowledgePackage);
             return;
         }
-        if (!_s.Dialogs.ConfirmWithAcknowledgement("Import Knowledge Package", text.ToString(), null, "Import")) return;
+        if (!_s.Dialogs.ConfirmWithAcknowledgement(Strings.ImportKnowledgePackage, text.ToString(), null, Strings.Import)) return;
 
         var count = await Task.Run(() => _s.Packages.Commit(preview));
-        Status = string.Create(CultureInfo.CurrentCulture, $"Imported {count} entries from {m.Name}.");
+        Status = string.Format(CultureInfo.CurrentCulture, Strings.ImportedEntriesFromFormat, count, m.Name);
         RefreshDiagnostics();
         await _knowledgeChanged();
     }
@@ -317,11 +316,11 @@ public sealed class SettingsViewModel : ObservableObject
             : _s.Knowledge.GetAll(KnowledgeOrigin.AI).Concat(_s.Knowledge.GetAll(KnowledgeOrigin.User)).ToList();
         if (records.Count == 0)
         {
-            _s.Dialogs.ShowInfo("There is no AI-researched or user knowledge to export.", "Export Knowledge Package");
+            _s.Dialogs.ShowInfo(Strings.ThereIsNoAIResearchedOr_f13b, Strings.ExportKnowledgePackage);
             return;
         }
         var stamp = DateTime.Now.ToString("yyyyMMdd-HHmm", CultureInfo.InvariantCulture);
-        var file = _s.Dialogs.SaveFile("Export Knowledge Package", PackageFilter, $"RegLens-knowledge-{stamp}.json");
+        var file = _s.Dialogs.SaveFile(Strings.ExportKnowledgePackage, PackageFilter, $"RegLens-knowledge-{stamp}.json");
         if (file is null) return;
         var manifest = new KnowledgePackageManifest
         {
@@ -332,24 +331,24 @@ public sealed class SettingsViewModel : ObservableObject
         try
         {
             _s.Packages.Export(file, manifest, records);
-            Status = string.Create(CultureInfo.CurrentCulture, $"Exported {records.Count} entries to {Path.GetFileName(file)}.");
+            Status = string.Format(CultureInfo.CurrentCulture, Strings.ExportedEntriesToFormat, records.Count, Path.GetFileName(file));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            _s.Dialogs.ShowError("The package could not be written.\n\n" + ex.Message, "Export Knowledge Package");
+            _s.Dialogs.ShowError(Strings.ThePackageCouldNotBeWritten + ex.Message, Strings.ExportKnowledgePackage);
         }
     }
 
     private async Task CompactAsync()
     {
-        Status = "Compacting databases…";
+        Status = Strings.CompactingDatabases;
         await Task.Run(() =>
         {
             _s.Knowledge.Compact();
             _s.UserData.Compact();
         });
         RefreshDiagnostics();
-        Status = "Databases compacted.";
+        Status = Strings.DatabasesCompacted;
     }
 
     private async Task DeleteAiKnowledgeAsync()
@@ -358,12 +357,12 @@ public sealed class SettingsViewModel : ObservableObject
         var researched = records.Where(r => r.Provenance?.StartsWith("ai:", StringComparison.Ordinal) == true).ToList();
         if (researched.Count == 0)
         {
-            Status = "There is no AI-researched knowledge.";
+            Status = Strings.ThereIsNoAIResearchedKnowledge;
             return;
         }
-        if (!_s.Dialogs.Confirm(string.Create(CultureInfo.CurrentCulture, $"Delete {researched.Count} entries created by AI research? Other knowledge is not affected. New research requests may be sent for these entries later."), "Delete AI Knowledge", warning: true)) return;
+        if (!_s.Dialogs.Confirm(string.Format(CultureInfo.CurrentCulture, Strings.DeleteEntriesCreatedByAIResearch_1330Format, researched.Count), Strings.DeleteAIKnowledge, warning: true)) return;
         await Task.Run(() => { foreach (var r in researched) _s.Knowledge.Delete(r.Id); });
-        Status = string.Create(CultureInfo.CurrentCulture, $"Deleted {researched.Count} AI-researched entries.");
+        Status = string.Format(CultureInfo.CurrentCulture, Strings.DeletedAIResearchedEntriesFormat, researched.Count);
         RefreshDiagnostics();
         await _knowledgeChanged();
     }
@@ -373,8 +372,8 @@ public sealed class SettingsViewModel : ObservableObject
         var stats = _s.Knowledge.GetStatistics();
         Packages.Clear();
         foreach (var p in _s.Knowledge.GetPackages()) Packages.Add(p);
-        KnowledgeStatistics = string.Create(CultureInfo.CurrentCulture,
-            $"{stats.TotalEntries:N0} entries ({stats.KeyEntries:N0} keys, {stats.ValueEntries:N0} values, {stats.PatternEntries:N0} patterns), {stats.Sources:N0} sources. ")
+        KnowledgeStatistics = (
+            string.Format(CultureInfo.CurrentCulture, Strings.EntriesKeysValuesPatternsSourcesFormat, stats.TotalEntries, stats.KeyEntries, stats.ValueEntries, stats.PatternEntries, stats.Sources))
             + string.Join(", ", stats.ByStatus.Where(kv => kv.Value > 0).Select(kv => string.Create(CultureInfo.CurrentCulture, $"{kv.Key.DisplayName()}: {kv.Value:N0}")));
         OnPropertyChanged(nameof(KnowledgeStatistics));
 
@@ -383,7 +382,7 @@ public sealed class SettingsViewModel : ObservableObject
         text.AppendLine("RegLens " + (Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "unknown"));
         text.AppendLine(".NET " + Environment.Version + ", " + RuntimeInformation.ProcessArchitecture);
         text.AppendLine(_s.Version.DisplayVersion);
-        text.AppendLine("Running as: " + (Elevation.IsElevated ? "Administrator" : "Standard user"));
+        text.AppendLine("Running as: " + (Elevation.IsElevated ? "Administrator" : Strings.StandardUser));
         text.AppendLine();
         text.AppendLine("Data folder: " + _s.Paths.Root);
         text.AppendLine(string.Create(CultureInfo.InvariantCulture, $"Knowledge database: {_s.Knowledge.FilePath} (schema {_s.Knowledge.SchemaVersion}, {FileSize(_s.Knowledge.FilePath)})"));

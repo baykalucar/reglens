@@ -1,3 +1,4 @@
+using RegLens.App.Resources;
 using System.Globalization;
 using RegLens.App.Infrastructure;
 using RegLens.Core.Knowledge;
@@ -59,7 +60,7 @@ public sealed class EditValueViewModel : ObservableObject
                 .Select(s => new DocumentedChoice(s.Value, s.Meaning, ValueInterpretationHelper.TryParseNumber(s.Value, out var n) ? n : null))
                 .Where(c => EditorKind != ValueEditorKind.Number || c.Number is not null)
                 .ToList();
-            ChoicesCaption = $"Documented values ({knowledge.EffectiveStatus.DisplayName()}: {record.Title ?? "knowledge entry"})";
+            ChoicesCaption = string.Format(CultureInfo.CurrentCulture, Strings.DocumentedValuesFormat, knowledge.EffectiveStatus.DisplayName(), record.Title ?? Strings.KnowledgeEntry);
         }
         else
         {
@@ -83,7 +84,7 @@ public sealed class EditValueViewModel : ObservableObject
     /// <summary>True when the data is malformed for its type and is therefore shown as bytes.</summary>
     public bool IsFallbackBinary => !_asBinary && EditorKind == ValueEditorKind.Binary && RegistryValueEditing.EditorFor(RawType) != ValueEditorKind.Binary;
 
-    public string Title => _asBinary ? (IsReadOnly ? "View Binary Data" : "Edit Binary Data") : IsReadOnly
+    public string Title => _asBinary ? (IsReadOnly ? Strings.ViewBinaryData : Strings.EditBinaryData) : IsReadOnly
         ? RegistryValueEditing.EditorTitle(RawType).Replace("Edit ", "View ", StringComparison.Ordinal)
         : RegistryValueEditing.EditorTitle(RawType);
 
@@ -97,9 +98,9 @@ public sealed class EditValueViewModel : ObservableObject
 
     public string DataLabel => EditorKind switch
     {
-        ValueEditorKind.Binary => "_Value data (hexadecimal bytes):",
-        ValueEditorKind.MultiString => "_Value data (one string per line):",
-        _ => "_Value data:",
+        ValueEditorKind.Binary => Strings.ValueDataHexadecimalBytes,
+        ValueEditorKind.MultiString => Strings.ValueDataOneStringPerLine,
+        _ => Strings.ValueData2,
     };
 
     public IReadOnlyList<DocumentedChoice> Choices { get; }
@@ -206,9 +207,9 @@ public sealed class EditValueViewModel : ObservableObject
         _result = null;
         if (IsNew)
         {
-            if (_name.Length == 0) error = "Enter a value name.";
-            else if (_name.Length > 16383) error = "Value names cannot be longer than 16,383 characters.";
-            else if (_existingNames.Contains(_name)) error = $"A value named '{_name}' already exists in this key.";
+            if (_name.Length == 0) error = Strings.EnterAValueName;
+            else if (_name.Length > 16383) error = Strings.ValueNamesCannotBeLongerThan_5af2;
+            else if (_existingNames.Contains(_name)) error = string.Format(CultureInfo.CurrentCulture, Strings.AValueNamedAlreadyExistsIn_80cfFormat, _name);
         }
         if (error is null)
         {
@@ -216,7 +217,7 @@ public sealed class EditValueViewModel : ObservableObject
             if (EditorKind == ValueEditorKind.Binary)
             {
                 if (RegistryValueFormatter.TryParseHex(_text, out var bytes)) _result = new RegistryValueData(_name, RawType, bytes);
-                else error = "Enter pairs of hexadecimal digits, for example 01 a0 ff.";
+                else error = Strings.EnterPairsOfHexadecimalDigitsFor_dab7;
             }
             else if (RegistryValueEditing.TryBuild(_name, RawType, _text, _isHex, out var built, out var buildError)) _result = built;
             else error = buildError;
