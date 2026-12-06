@@ -313,6 +313,7 @@ var ui = new Thread(() =>
         await Task.Delay(300);
         for (var i = 0; i < 100 && uvm.IsBusy; i++) await Task.Delay(100);
         Log("REPORT: " + uvm.Status + " -> " + string.Join("; ", uvm.Rows.Take(8).Select(r => $"{r.KeyPath.Split('\\')[^1]} {r.ValueName} {r.TypeText} {r.StatusText}")));
+        Check("report progress row hidden when idle", !uvm.IsBusy && !uvm.IsProgressIndeterminate && ((ProgressBar)report.FindName("Progress")).IsVisible == false);
         Check("report lists undescribed subkeys and values", uvm.Rows.Any(r => r.KeyPath.EndsWith(@"\Sub") && r.ValueName.Length == 0) && uvm.Rows.Any(r => r.ValueName == "Mode2"));
         Check("report reaches nested keys", uvm.Rows.Any(r => r.KeyPath.EndsWith(@"Sub\Deeper")));
         Check("nothing checked and nothing researched yet", uvm.CheckedCount == 0 && !uvm.ResearchCommand.CanExecute(null));

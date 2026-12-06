@@ -34,7 +34,7 @@ dotnet build tests/UiHarness/WorkflowHarness.cs
 <harness exe> --data=<folder> --path=HKCU\Software\RegLensTests\<new guid> --log=<log file>
 ```
 
-The log lists `PASS`/`FAIL` lines and ends with `ALL PASSED`. Coverage (86 checks): value editing for every editor
+The log lists `PASS`/`FAIL` lines and ends with `ALL PASSED`. Coverage (87 checks): value editing for every editor
 and validation, hexadecimal/decimal switching, preview cancel, new/rename/delete of values and keys, acknowledgement
 for key deletion, subtree backup and undo, undo refusal after a concurrent change, change history, read-only
 enforcement, Find, the undescribed entries report (listing, request preview without data, CSV, Go to), Knowledge Search, the registry file viewer and import, Credential Manager round trip with a

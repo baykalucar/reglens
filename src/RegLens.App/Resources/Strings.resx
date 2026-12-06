@@ -768,4 +768,6 @@ Requests used today: {2} of {3}.</value></data>
   <data name="UndescribedStatusNotRecognized" xml:space="preserve"><value>The model does not know this entry</value></data>
   <data name="UndescribedStatusFailedFormat" xml:space="preserve"><value>Failed: {0}</value></data>
   <data name="UndescribedStatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="UndescribedProgress" xml:space="preserve"><value>Progress</value></data>
+  <data name="UndescribedProgressCountFormat" xml:space="preserve"><value>{0} of {1}</value></data>
 </root>

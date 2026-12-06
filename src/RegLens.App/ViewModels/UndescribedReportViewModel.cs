@@ -105,6 +105,8 @@ public sealed class UndescribedReportViewModel : ObservableObject
     private bool _includeValues = true;
     private int _depth = 3;
     private bool _isResearching;
+    private int _progressValue;
+    private int _progressMaximum = 1;
     private string _status = Strings.UndescribedIntro;
     private UndescribedRow? _selected;
     private RegistryPath? _scannedKey;
@@ -153,6 +155,17 @@ public sealed class UndescribedReportViewModel : ObservableObject
 
     public bool IsResearching { get => _isResearching; private set => Set(ref _isResearching, value); }
 
+    /// <summary>Reading the registry has no known total; research counts entries.</summary>
+    public bool IsProgressIndeterminate => IsBusy && !_isResearching;
+
+    public int ProgressValue { get => _progressValue; private set => Set(ref _progressValue, value); }
+
+    public int ProgressMaximum { get => _progressMaximum; private set => Set(ref _progressMaximum, value); }
+
+    public string ProgressText => _isResearching
+        ? string.Format(CultureInfo.CurrentCulture, Strings.UndescribedProgressCountFormat, _progressValue, _progressMaximum)
+        : string.Empty;
+
     public string Status { get => _status; private set => Set(ref _status, value); }
 
     public UndescribedRow? SelectedRow
@@ -197,10 +210,17 @@ public sealed class UndescribedReportViewModel : ObservableObject
         CommandManager.InvalidateRequerySuggested();
     }
 
+    private void SetProgress(int done)
+    {
+        ProgressValue = done;
+        OnPropertyChanged(nameof(ProgressText));
+    }
+
     private CancellationTokenSource Begin()
     {
         var cts = _cts = new CancellationTokenSource();
         OnPropertyChanged(nameof(IsBusy));
+        OnPropertyChanged(nameof(IsProgressIndeterminate));
         CommandManager.InvalidateRequerySuggested();
         return cts;
     }
@@ -210,6 +230,7 @@ public sealed class UndescribedReportViewModel : ObservableObject
         _cts = null;
         cts.Dispose();
         OnPropertyChanged(nameof(IsBusy));
+        OnPropertyChanged(nameof(IsProgressIndeterminate));
         CommandManager.InvalidateRequerySuggested();
     }
 
@@ -223,6 +244,7 @@ public sealed class UndescribedReportViewModel : ObservableObject
         SelectedRow = null;
         lock (_pending) _pending.Clear();
         _scannedKey = start;
+        RowsChanged();
         var cts = Begin();
 
         var progress = new Progress<UndescribedScanProgress>(p =>
@@ -331,8 +353,10 @@ public sealed class UndescribedReportViewModel : ObservableObject
         var message = string.Format(CultureInfo.CurrentCulture, Strings.UndescribedConfirmFormat, batch.Count, provider, usage.RequestsToday, _ai.Limits.MaxRequestsPerDay);
         if (!_dialogs.Confirm(message, Strings.UndescribedEntries)) return;
 
-        var cts = Begin();
+        ProgressMaximum = batch.Count;
+        SetProgress(0);
         IsResearching = true;
+        var cts = Begin();
         foreach (var row in batch) row.State = UndescribedRowState.Waiting;
         int described = 0, notDescribed = 0, failed = 0;
         string? stopReason = null;
@@ -347,6 +371,7 @@ public sealed class UndescribedReportViewModel : ObservableObject
                     row.State = UndescribedRowState.Cancelled;
                     continue;
                 }
+                SetProgress(i);
                 Status = string.Format(CultureInfo.CurrentCulture, Strings.UndescribedResearchingFormat, i + 1, batch.Count, row.KeyPath);
                 row.State = UndescribedRowState.Researching;
                 try
@@ -382,7 +407,9 @@ public sealed class UndescribedReportViewModel : ObservableObject
         }
         finally
         {
+            SetProgress(batch.Count);
             IsResearching = false;
+            OnPropertyChanged(nameof(ProgressText));
             End(cts);
             RowsChanged();
         }

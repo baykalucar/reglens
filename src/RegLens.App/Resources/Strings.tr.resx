@@ -768,4 +768,6 @@ Bugün kullanılan istek: {2} / {3}.</value></data>
   <data name="UndescribedStatusNotRecognized" xml:space="preserve"><value>Model bu girdiyi tanımıyor</value></data>
   <data name="UndescribedStatusFailedFormat" xml:space="preserve"><value>Başarısız: {0}</value></data>
   <data name="UndescribedStatusCancelled" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="UndescribedProgress" xml:space="preserve"><value>İlerleme</value></data>
+  <data name="UndescribedProgressCountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
 </root>

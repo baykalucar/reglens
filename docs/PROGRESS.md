@@ -30,7 +30,7 @@ _Last updated: 2026-12-06_
 ## Test results
 
 - `dotnet test RegLens.sln`: 258 passed (244 unit, 14 registry integration), 0 failed.
-- `tests/UiHarness/WorkflowHarness.cs`: 86 checks of the editing, undo, history, Find, undescribed entries report, Knowledge Search, registry file, AI research, Settings and navigation (sort indicators, address suggestions, Organize Favorites, large-key listing, expander names) workflows in the real application, all passed.
+- `tests/UiHarness/WorkflowHarness.cs`: 87 checks of the editing, undo, history, Find, undescribed entries report, Knowledge Search, registry file, AI research, Settings and navigation (sort indicators, address suggestions, Organize Favorites, large-key listing, expander names) workflows in the real application, all passed.
 
 ## Verification of the UI
 

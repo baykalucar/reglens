@@ -5713,6 +5713,24 @@ namespace RegLens.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Progress.
+        /// </summary>
+        public static string UndescribedProgress {
+            get {
+                return ResourceManager.GetString("UndescribedProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        public static string UndescribedProgressCountFormat {
+            get {
+                return ResourceManager.GetString("UndescribedProgressCountFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Re_quest that would be sent for the selected entry:.
         /// </summary>
         public static string UndescribedRequestPreview {

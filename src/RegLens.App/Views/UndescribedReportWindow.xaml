@@ -27,12 +27,21 @@
             <TextBlock DockPanel.Dock="Right" Text="{Binding CheckedText}" Style="{StaticResource SecondaryText}"
                        VerticalAlignment="Center" Margin="0,0,10,0" />
         </DockPanel>
-        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,6,0,0"
-                   AutomationProperties.Name="{l:Loc Status}" AutomationProperties.LiveSetting="Polite" />
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,2,10,0"
+                        Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}">
+                <ProgressBar x:Name="Progress" Width="160" Height="10" IsIndeterminate="{Binding IsProgressIndeterminate, Mode=OneWay}"
+                             Value="{Binding ProgressValue, Mode=OneWay}" Maximum="{Binding ProgressMaximum, Mode=OneWay}"
+                             AutomationProperties.Name="{l:Loc UndescribedProgress}" />
+                <TextBlock Text="{Binding ProgressText}" Style="{StaticResource SecondaryText}" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="{Binding Status}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                       AutomationProperties.Name="{l:Loc Status}" AutomationProperties.LiveSetting="Polite" />
+        </DockPanel>
         <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <Label DockPanel.Dock="Top" Content="{l:Loc UndescribedRequestPreview}" Target="{Binding ElementName=PreviewBox}" Padding="0" Margin="0,0,0,3"
                    Foreground="{DynamicResource Window.Foreground}" />
-            <TextBox x:Name="PreviewBox" Text="{Binding PreviewText, Mode=OneWay}" IsReadOnly="True" Height="130" TextWrapping="Wrap"
+            <TextBox x:Name="PreviewBox" Text="{Binding PreviewText, Mode=OneWay}" IsReadOnly="True" Height="130" TextWrapping="Wrap" VerticalContentAlignment="Top"
                      VerticalScrollBarVisibility="Auto" FontFamily="Consolas" AutomationProperties.Name="{l:Loc UndescribedRequestPreview}" />
         </DockPanel>
 
