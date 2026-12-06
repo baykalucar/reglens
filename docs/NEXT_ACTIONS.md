@@ -19,3 +19,12 @@ Update this list as work completes. The first unchecked item is the next task.
 10. [x] Installer (MSI via WiX SDK), publish profile, README, architecture/knowledge/threat-model/testing docs.
 11. [x] Navigation polish: address bar autocomplete for subkeys, Favorites folders and an Organize Favorites dialog,
        sort indicators in column headers.
+
+## Remaining (needs an interactive desktop, credentials or a certificate)
+
+12. [ ] Manual desktop pass (docs/TESTING.md "Manual checks"): menus and accelerators, light/dark/high-contrast at
+        100/150/200 % scaling and each text size, common file dialogs, Restart as Administrator.
+13. [ ] Live AI check: Tools > AI Provider Settings > Test Connection, then Research This Entry, with an Anthropic key
+        and with an OpenAI-compatible endpoint (see KNOWN_ISSUES on `max_tokens`).
+14. [ ] Install, upgrade (build with a higher version) and uninstall the MSI on a clean machine or VM.
+15. [ ] Release signing: sign `RegLens.exe` and the MSI with the project's code-signing certificate.
