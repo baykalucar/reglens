@@ -326,6 +326,41 @@ public class ResearchTests
         Assert.DoesNotContain("secret-key", ex.Message);
     }
 
+    [Theory]
+    [InlineData("https://res.openai.azure.com", "https://res.openai.azure.com/openai/v1/chat/completions")]
+    [InlineData("https://res.openai.azure.com/", "https://res.openai.azure.com/openai/v1/chat/completions")]
+    [InlineData("https://res.cognitiveservices.azure.com", "https://res.cognitiveservices.azure.com/openai/v1/chat/completions")]
+    [InlineData("https://res.openai.azure.com/openai/v1", "https://res.openai.azure.com/openai/v1/chat/completions")]
+    [InlineData("https://api.example.test", "https://api.example.test/v1/chat/completions")]
+    [InlineData("https://api.example.test/v1/", "https://api.example.test/v1/chat/completions")]
+    [InlineData("http://localhost:11434/v1", "http://localhost:11434/v1/chat/completions")]
+    [InlineData("https://api.example.test/v1/chat/completions", "https://api.example.test/v1/chat/completions")]
+    [InlineData("https://res.openai.azure.com/openai/deployments/d/chat/completions?api-version=2024-10-21",
+        "https://res.openai.azure.com/openai/deployments/d/chat/completions?api-version=2024-10-21")]
+    public void Base_addresses_are_completed_to_chat_completions(string endpoint, string expected)
+    {
+        Assert.True(OpenAICompatibleProvider.IsAllowedEndpoint(endpoint, out var uri));
+        Assert.Equal(expected, OpenAICompatibleProvider.ResolveChatCompletionsUri(uri!).AbsoluteUri);
+    }
+
+    [Fact]
+    public async Task Azure_resource_address_uses_v1_route_and_api_key_header()
+    {
+        var handler = new StubHandler(HttpStatusCode.OK, "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":\"{}\"}}]}");
+        await OpenAI(handler, "https://res.openai.azure.com").CompleteAsync(TestPrompt, CancellationToken.None);
+        Assert.Equal("https://res.openai.azure.com/openai/v1/chat/completions", handler.Request!.RequestUri!.AbsoluteUri);
+        Assert.True(handler.Request.Headers.Contains("api-key"));
+        Assert.Null(handler.Request.Headers.Authorization);
+    }
+
+    [Fact]
+    public async Task Empty_success_response_points_to_the_endpoint()
+    {
+        var ex = await Assert.ThrowsAsync<AiProviderException>(() => OpenAI(new StubHandler(HttpStatusCode.OK, "")).CompleteAsync(TestPrompt, CancellationToken.None));
+        Assert.Equal(AiFailureKind.InvalidResponse, ex.Kind);
+        Assert.Contains("empty response", ex.Message);
+    }
+
     [Fact]
     public async Task Plain_http_is_refused_except_for_this_computer()
     {

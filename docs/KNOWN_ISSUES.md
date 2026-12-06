@@ -54,6 +54,9 @@
 
 ## Resolved
 
+- AI research against an Azure OpenAI resource address (`https://<name>.openai.azure.com`) failed with "The
+  provider's response could not be read": base addresses are now completed to the Chat Completions address, and
+  an empty or non-Chat-Completions answer names the endpoint as the likely cause.
 - The text size setting was not used: Settings > General > Text size (9, 10, 10.5 or 12 pt) now applies to all
   windows, menus and popups immediately; icon glyphs keep their size.
 

@@ -179,3 +179,12 @@ window, menu and popup styles, so it reaches menus and context menus (separate v
 code. Only four sizes are offered (12, 13, 14 and 16 px, that is 9 to 12 pt); stored values are snapped to the
 nearest one. Icon glyph sizes stay fixed so toolbars keep their native proportions. It adds to Windows display
 scaling, which WPF already honors per monitor.
+
+## D26. OpenAI-compatible endpoint completion
+A base address is completed to the Chat Completions address before sending: an Azure resource address without a
+path (`*.openai.azure.com`, `*.cognitiveservices.azure.com`, `*.services.ai.azure.com`) becomes
+`/openai/v1/chat/completions` (Azure OpenAI v1 API, model = deployment name), another address without a path gets
+`/v1/chat/completions`, and a path ending in `/v1` gets `/chat/completions`. Other paths are used unchanged, so
+deployment-style Azure URLs with `api-version` keep working. Azure hosts authenticate with the `api-key` header.
+A bare Azure resource address answers a POST with an empty 200 response, which previously surfaced only as
+"The provider's response could not be read".

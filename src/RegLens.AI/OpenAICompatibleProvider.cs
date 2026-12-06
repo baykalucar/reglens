@@ -29,10 +29,33 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
         return false;
     }
 
+    /// <summary>True for Azure OpenAI / Azure AI Foundry resource hosts, which authenticate with an api-key header.</summary>
+    public static bool IsAzureHost(Uri uri) =>
+        uri.Host.EndsWith(".openai.azure.com", StringComparison.OrdinalIgnoreCase)
+        || uri.Host.EndsWith(".cognitiveservices.azure.com", StringComparison.OrdinalIgnoreCase)
+        || uri.Host.EndsWith(".services.ai.azure.com", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Completes a base address to the Chat Completions address: an Azure resource address without a path becomes
+    /// <c>/openai/v1/chat/completions</c> (the Azure OpenAI v1 API, where the model is the deployment name); another
+    /// address without a path, or one ending in <c>/v1</c>, gets <c>/v1/chat/completions</c> or <c>/chat/completions</c>.
+    /// Any other path is used as entered.
+    /// </summary>
+    public static Uri ResolveChatCompletionsUri(Uri uri)
+    {
+        var path = uri.AbsolutePath.TrimEnd('/');
+        string? completed = null;
+        if (path.Length == 0) completed = IsAzureHost(uri) ? "/openai/v1/chat/completions" : "/v1/chat/completions";
+        else if (path.EndsWith("/v1", StringComparison.OrdinalIgnoreCase)) completed = path + "/chat/completions";
+        if (completed is null) return uri;
+        return new UriBuilder(uri) { Path = completed }.Uri;
+    }
+
     public async Task<AiCompletion> CompleteAsync(AiPrompt prompt, CancellationToken cancellationToken)
     {
         if (!IsAllowedEndpoint(options.Endpoint, out var uri))
             throw new AiProviderException(AiFailureKind.NotConfigured, "The endpoint must be an HTTPS address (HTTP is allowed only for this computer).");
+        uri = ResolveChatCompletionsUri(uri!);
         var key = options.ApiKey();
         if (string.IsNullOrWhiteSpace(key) && !uri!.IsLoopback)
             throw new AiProviderException(AiFailureKind.NotConfigured, "No API key is stored for this provider. Enter one in Tools > AI Provider Settings.");
@@ -64,7 +87,7 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
         if (!string.IsNullOrWhiteSpace(key))
         {
             // Azure OpenAI uses an api-key header; other services use a bearer token.
-            if (uri!.Host.EndsWith(".openai.azure.com", StringComparison.OrdinalIgnoreCase)) request.Headers.Add("api-key", key);
+            if (IsAzureHost(uri)) request.Headers.Add("api-key", key);
             else request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", key);
         }
 
@@ -131,7 +154,10 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or IndexOutOfRangeException)
         {
-            throw new AiProviderException(AiFailureKind.InvalidResponse, "The provider's response could not be read.", ex);
+            throw new AiProviderException(AiFailureKind.InvalidResponse,
+                string.IsNullOrWhiteSpace(text)
+                    ? "The provider returned an empty response. Check that the endpoint is the Chat Completions address (for example …/v1/chat/completions)."
+                    : "The provider's response is not a Chat Completions answer. Check that the endpoint is the Chat Completions address (for example …/v1/chat/completions).", ex);
         }
     }
 

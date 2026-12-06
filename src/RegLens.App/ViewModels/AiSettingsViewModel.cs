@@ -76,7 +76,7 @@ public sealed class AiSettingsViewModel : ObservableObject
 
     public string EndpointHint => _provider == "Anthropic"
         ? "Leave empty for the standard Anthropic endpoint."
-        : "Full Chat Completions address, for example https://api.openai.com/v1/chat/completions or a local server.";
+        : "Chat Completions address, for example https://api.openai.com/v1/chat/completions or a local server. An Azure OpenAI resource address (https://<name>.openai.azure.com) uses the v1 API; enter the deployment name as the model.";
 
     public string Endpoint { get => _endpoint; set { if (Set(ref _endpoint, value)) Changed(); } }
     public string Model { get => _model; set { if (Set(ref _model, value)) Changed(); } }
