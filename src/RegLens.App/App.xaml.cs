@@ -89,6 +89,8 @@ public partial class App : Application
             sp.GetRequiredService<IUserDataRepository>(), KnowledgeRecordValidator.Validate,
             sp.GetRequiredService<ILogger<RegLens.AI.KnowledgeEnrichmentService>>()));
         services.AddSingleton<AiResearchServices>();
+        services.AddSingleton(sp => new KnowledgePackageService(sp.GetRequiredService<IKnowledgeRepository>(), sp.GetRequiredService<IKnowledgePackageRegistry>()));
+        services.AddSingleton<SettingsServices>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<MainWindow>();

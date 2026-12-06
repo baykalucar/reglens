@@ -146,3 +146,14 @@ keys that could not be read.
 - Limits (requests per day, optional monthly token budget) are enforced before sending; usage counters live in
   userdata.db. Concurrent requests for the same entry are merged. API keys are stored only in Windows Credential
   Manager (generic credentials, per user); OpenAI-compatible endpoints must be HTTPS except loopback.
+
+## D23. Settings window and knowledge packages UI
+Tools > Settings has General, Knowledge, AI, Security, Privacy and Advanced tabs. Only settings that the application
+honors are shown; values are applied on OK, while actions (package import/export, clearing history, compacting
+databases, deleting AI-researched knowledge) run immediately and report their result. Log level and log retention
+apply at the next start. Package import shows a summary (valid, invalid, conflicting entries and lowered
+verification claims) and asks for confirmation. Entries whose identifier already belongs to other knowledge are
+skipped (`KnowledgePackageService.FindConflicts`), so a package can never replace curated, template, AI or user
+knowledge; re-importing a package replaces only its own entries. Export offers researched knowledge (AI and user) or
+all knowledge. Diagnostics list versions, data locations, database schema and sizes, knowledge statistics and the AI
+state (never keys or registry data) and can be copied.

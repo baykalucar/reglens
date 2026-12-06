@@ -153,14 +153,29 @@ public sealed class KnowledgePackageService(IKnowledgeRepository repository, IKn
 
     public static string ProvenanceFor(string packageId) => "package:" + packageId;
 
-    /// <summary>Replaces any previous content of the same package and records the import.</summary>
+    /// <summary>
+    /// Accepted entries whose identifier already belongs to other knowledge (another package, administrative
+    /// templates, AI research or the user). They are skipped on import so a package never replaces other knowledge.
+    /// </summary>
+    public IReadOnlyList<string> FindConflicts(KnowledgePackageImportPreview preview)
+    {
+        var own = ProvenanceFor(preview.Package.Manifest.Id);
+        return preview.AcceptedEntries
+            .Where(e => repository.GetById(e.Id) is { } existing && !string.Equals(existing.Provenance, own, StringComparison.Ordinal))
+            .Select(e => e.Id)
+            .ToList();
+    }
+
+    /// <summary>Replaces any previous content of the same package, skips conflicting entries and records the import.</summary>
     public int Commit(KnowledgePackageImportPreview preview)
     {
         var m = preview.Package.Manifest;
+        var conflicts = FindConflicts(preview).ToHashSet(StringComparer.Ordinal);
+        var entries = preview.AcceptedEntries.Where(e => !conflicts.Contains(e.Id)).ToList();
         repository.DeleteByProvenance(ProvenanceFor(m.Id));
-        repository.UpsertMany(preview.AcceptedEntries, "package:" + m.Id + "@" + m.Version);
+        repository.UpsertMany(entries, "package:" + m.Id + "@" + m.Version);
         var manifestJson = JsonSerializer.Serialize(m, KnowledgeJson.Options);
-        registry.RecordPackage(new KnowledgePackageInfo(m.Id, m.Name, m.Version, m.Publisher, DateTimeOffset.UtcNow, preview.AcceptedEntries.Count), manifestJson);
-        return preview.AcceptedEntries.Count;
+        registry.RecordPackage(new KnowledgePackageInfo(m.Id, m.Name, m.Version, m.Publisher, DateTimeOffset.UtcNow, entries.Count), manifestJson);
+        return entries.Count;
     }
 }

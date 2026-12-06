@@ -2,6 +2,12 @@
 
 ## Open
 
+- **Package import/export and folder selection are not automated.** They use the common Open, Save and folder
+  dialogs, which the UI harness does not drive. Package loading, validation, integrity, conflict handling and
+  commit are covered by unit tests.
+- **The `Appearance.FontSize` setting is not used.** Text size follows WPF defaults and system DPI; the setting is
+  not shown in the Settings window.
+
 - **AI providers are not tested against the live services.** No credentials are available in development, so the
   Anthropic provider is verified only by compilation and its pre-send checks, and the OpenAI-compatible provider
   against a local loopback stub (UI harness) and HTTP stubs (unit tests). The first real use should start with

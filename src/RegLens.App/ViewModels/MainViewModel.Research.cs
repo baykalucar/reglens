@@ -10,6 +10,28 @@ public sealed partial class MainViewModel
     private readonly AiResearchServices _ai;
     private ICommand? _researchCommand;
     private ICommand? _aiSettingsCommand;
+    private readonly SettingsServices _settingsServices;
+    private ICommand? _settingsCommand;
+
+    public ICommand SettingsCommand => _settingsCommand ??= new AsyncRelayCommand(ShowSettingsAsync, onError: ReportError);
+
+    private async Task ShowSettingsAsync()
+    {
+        var settings = new SettingsViewModel(_settingsServices, ReloadAfterKnowledgeChangeAsync);
+        if (!_dialogs.EditSettings(settings)) return;
+        OnPropertyChanged(nameof(IsThemeSystem));
+        OnPropertyChanged(nameof(IsThemeLight));
+        OnPropertyChanged(nameof(IsThemeDark));
+        if (settings.TemplateSourcesChanged && !_templates.IsRunning &&
+            _dialogs.Confirm("The administrative template folders or language changed. Update template knowledge now?", "Settings"))
+            await RunTemplateIngestionAsync(rebuild: false, interactive: true);
+    }
+
+    private async Task ReloadAfterKnowledgeChangeAsync()
+    {
+        _resolver.Invalidate();
+        if (_selectedNode is { } node) await ReloadKnowledgeAsync(node);
+    }
 
     public ICommand ResearchCommand => _researchCommand ??= new AsyncRelayCommand(ResearchSelectedAsync, () => Inspector is { IsEmpty: false, Identity: not null }, ReportError);
 

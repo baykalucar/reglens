@@ -69,7 +69,7 @@ public sealed partial class MainViewModel : ObservableObject
     public MainViewModel(RegistryBrowser browser, IKnowledgeResolver resolver, IKnowledgeRepository knowledge, IUserDataRepository userData,
         SettingsStore settings, AccessModeState accessMode, ThemeManager theme, IDialogService dialogs, TemplateIngestionRunner templates,
         RegistryChangeService changes, RegistrySearchService search, IRegistryReader reader, RegFileAnalyzer regFileAnalyzer, AppPaths paths,
-        AiResearchServices ai, ILogger<MainViewModel> logger)
+        AiResearchServices ai, SettingsServices settingsServices, ILogger<MainViewModel> logger)
     {
         _browser = browser;
         _resolver = resolver;
@@ -86,6 +86,7 @@ public sealed partial class MainViewModel : ObservableObject
         _regFileAnalyzer = regFileAnalyzer;
         _paths = paths;
         _ai = ai;
+        _settingsServices = settingsServices;
         _logger = logger;
         _view = Environment.Is64BitOperatingSystem ? settings.Current.General.DefaultView : RegistryViewKind.Default;
         _computer = CreateComputer();

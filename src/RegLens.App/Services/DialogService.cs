@@ -29,6 +29,11 @@ public interface IDialogService
     /// <summary>Shows the AI provider settings. Returns true when they were saved.</summary>
     bool EditAiSettings(AiSettingsViewModel settings);
 
+    /// <summary>Shows the Settings window. Returns true when settings were saved.</summary>
+    bool EditSettings(SettingsViewModel settings);
+
+    string? PickFolder(string title);
+
     string? OpenFile(string title, string filter);
 
     string? SaveFile(string title, string filter, string fileName);
@@ -91,6 +96,14 @@ public sealed class DialogService(ThemeManager theme) : IDialogService
     public void ShowResearch(ResearchViewModel research) => Prepare(new ResearchDialog(research), Owner).ShowDialog();
 
     public bool EditAiSettings(AiSettingsViewModel settings) => Prepare(new AiSettingsDialog(settings), Owner).ShowDialog() == true;
+
+    public bool EditSettings(SettingsViewModel settings) => Prepare(new SettingsDialog(settings), Owner).ShowDialog() == true;
+
+    public string? PickFolder(string title)
+    {
+        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = title };
+        return (Owner is { } owner ? dialog.ShowDialog(owner) : dialog.ShowDialog()) == true ? dialog.FolderName : null;
+    }
 
     public string? OpenFile(string title, string filter)
     {

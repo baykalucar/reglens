@@ -437,6 +437,29 @@ var ui = new Thread(() =>
         await serve;
         listener.Stop();
 
+        // r. Settings: diagnostics without registry data, validation, saving, deleting AI-researched knowledge.
+        Expect<RegLens.App.Views.SettingsDialog>(async d =>
+        {
+            var s = (SettingsViewModel)d.DataContext;
+            Log("DIAGNOSTICS: " + s.Diagnostics.Replace("\r\n", " / ").Replace("\n", " / "));
+            Check("diagnostics report no telemetry and AI state", s.Diagnostics.Contains("Telemetry: none") && s.Diagnostics.Contains("AI research: OpenAI-compatible"));
+            Check("diagnostics contain no value data", !s.Diagnostics.Contains("Harness counter"));
+            s.LogRetentionDays = "0";
+            Press((Button)d.FindName("OkButton")); // the automation click is posted, so wait for it
+            await Task.Delay(600);
+            Check("invalid retention refused", d.IsVisible && s.Error is not null);
+            s.LogRetentionDays = "21";
+            s.DeleteAiKnowledgeCommand.Execute(null); // confirmation answered by the message box helper
+            for (var i = 0; i < 50 && !s.Status.StartsWith("Deleted"); i++) await Task.Delay(100);
+            Log("SETTINGS STATUS: " + s.Status);
+            Check("AI-researched knowledge deleted", s.Status == "Deleted 1 AI-researched entries.");
+            Press((Button)d.FindName("OkButton"));
+        });
+        vm.SettingsCommand.Execute(null);
+        await WaitFor(() => vm.Inspector.StatusText != "AI Inferred", "Inspector no longer shows deleted AI knowledge", 10000);
+        var dataFolder = args.First(a => a.StartsWith("--data=")).Substring(7);
+        await WaitFor(() => File.ReadAllText(Path.Combine(dataFolder, "settings.json")).Contains("\"LogRetentionDays\": 21"), "settings saved");
+
         // m. Read-only mode: viewer only, editing commands disabled.
         await vm.NavigateToTextAsync(pathArg);
         await Task.Delay(800);

@@ -127,4 +127,28 @@ public class PackageTests : IDisposable
             Assert.True(resolver.Resolve(RegistryEntryIdentity.ForKey(RegistryPath.Parse(path))).HasKnowledge, path);
         }
     }
+
+    [Fact]
+    public void Packages_never_replace_knowledge_from_other_sources()
+    {
+        var verified = Records.Value("shared.id", @"HKEY_CURRENT_USER\Software\A", "X");
+        verified.Provenance = "admx:test";
+        _db.Knowledge.Upsert(verified, "test");
+        var service = new KnowledgePackageService(_db.Knowledge, _db.Knowledge);
+        var imposter = Records.Value("shared.id", @"HKEY_CURRENT_USER\Software\A", "X");
+        imposter.ShortDescription = "Replaced";
+        var package = KnowledgePackageService.CreatePackage(new KnowledgePackageManifest { Id = "other", Name = "Other" },
+            [imposter, Records.Key("fresh.id", @"HKEY_CURRENT_USER\Software\B")]);
+        var preview = KnowledgePackageService.Load(JsonSerializer.Serialize(package, KnowledgeJson.Options), trusted: false);
+
+        Assert.Equal(["shared.id"], service.FindConflicts(preview));
+        Assert.Equal(1, service.Commit(preview));
+        Assert.Equal("Value shared.id", _db.Knowledge.GetById("shared.id")!.ShortDescription);
+        Assert.NotNull(_db.Knowledge.GetById("fresh.id"));
+
+        // Re-importing the same package replaces only its own entries.
+        Assert.Empty(service.FindConflicts(KnowledgePackageService.Load(JsonSerializer.Serialize(
+            KnowledgePackageService.CreatePackage(new KnowledgePackageManifest { Id = "other", Name = "Other" }, [Records.Key("fresh.id", @"HKEY_CURRENT_USER\Software\B")]),
+            KnowledgeJson.Options), trusted: false)));
+    }
 }
