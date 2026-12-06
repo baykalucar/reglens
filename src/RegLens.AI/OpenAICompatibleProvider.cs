@@ -66,22 +66,32 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
         // Models without structured outputs reject json_schema with a 400 that names response_format. The same
         // request is then repeated with JSON mode and the schema in the instructions, and finally without a format;
         // every answer is still validated by ResearchResponseParser.
-        for (var mode = OutputMode.JsonSchema; ; mode++)
+        // Newer models reject max_tokens and ask for max_completion_tokens; that switch is made once, independently.
+        var mode = OutputMode.JsonSchema;
+        var completionTokens = false;
+        while (true)
         {
             try
             {
-                var completion = await SendAsync(http, uri!, key, BuildBody(prompt, mode), cancellationToken).ConfigureAwait(false);
+                var completion = await SendAsync(http, uri!, key, BuildBody(prompt, mode, completionTokens), cancellationToken).ConfigureAwait(false);
                 return mode == OutputMode.None ? completion with { Text = StripCodeFence(completion.Text) } : completion;
             }
-            catch (AiProviderException ex) when (ex.Kind == AiFailureKind.InvalidRequest && mode < OutputMode.None && ex.Message.Contains("response_format", StringComparison.OrdinalIgnoreCase))
+            catch (AiProviderException ex) when (ex.Kind == AiFailureKind.InvalidRequest && !completionTokens && Names(ex, "max_tokens"))
             {
+                completionTokens = true;
+            }
+            catch (AiProviderException ex) when (ex.Kind == AiFailureKind.InvalidRequest && mode < OutputMode.None && Names(ex, "response_format"))
+            {
+                mode++;
             }
         }
+
+        static bool Names(AiProviderException ex, string parameter) => ex.Message.Contains(parameter, StringComparison.OrdinalIgnoreCase);
     }
 
     private enum OutputMode { JsonSchema, JsonObject, None }
 
-    private JsonObject BuildBody(AiPrompt prompt, OutputMode mode)
+    private JsonObject BuildBody(AiPrompt prompt, OutputMode mode, bool completionTokens)
     {
         var system = mode == OutputMode.JsonSchema
             ? prompt.System
@@ -89,7 +99,7 @@ public sealed class OpenAICompatibleProvider(AiProviderOptions options, HttpMess
         var body = new JsonObject
         {
             ["model"] = options.Model,
-            ["max_tokens"] = prompt.MaxOutputTokens,
+            [completionTokens ? "max_completion_tokens" : "max_tokens"] = prompt.MaxOutputTokens,
             ["messages"] = new JsonArray
             {
                 new JsonObject { ["role"] = "system", ["content"] = system },

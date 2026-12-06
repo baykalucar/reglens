@@ -334,6 +334,23 @@ public class ResearchTests
     }
 
     [Fact]
+    public async Task Rejected_max_tokens_switches_to_max_completion_tokens_and_keeps_the_format()
+    {
+        const string tokensRejected = "{\"error\":{\"message\":\"Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.\"}}";
+        var handler = new SequenceHandler((HttpStatusCode.BadRequest, tokensRejected), (HttpStatusCode.BadRequest, FormatRejected),
+            (HttpStatusCode.OK, "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":\"{}\"}}]}"));
+        await OpenAI(handler).CompleteAsync(TestPrompt, CancellationToken.None);
+        Assert.Equal(3, handler.RequestBodies.Count);
+        var second = JsonNode.Parse(handler.RequestBodies[1])!;
+        Assert.Null(second["max_tokens"]);
+        Assert.Equal(1000, (int)second["max_completion_tokens"]!);
+        Assert.Equal("json_schema", (string?)second["response_format"]!["type"]);
+        var third = JsonNode.Parse(handler.RequestBodies[2])!;
+        Assert.Equal(1000, (int)third["max_completion_tokens"]!);
+        Assert.Equal("json_object", (string?)third["response_format"]!["type"]);
+    }
+
+    [Fact]
     public async Task Other_bad_requests_are_not_retried()
     {
         var handler = new SequenceHandler((HttpStatusCode.BadRequest, "{\"error\":{\"message\":\"Unknown model.\"}}"));
