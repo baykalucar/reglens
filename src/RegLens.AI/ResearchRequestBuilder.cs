@@ -62,8 +62,10 @@ public sealed class ResearchRequestBuilder(SensitiveDataRedactor redactor)
         object that follows the provided schema.
 
         Rules:
-        - Set "recognized" to false when you do not have specific knowledge of this exact entry. Do not describe what
-          an entry with a similar name might do. An honest "not recognized" is a correct answer.
+        - Set "recognized" to true when you know what this key or value is for, from Microsoft documentation or
+          established technical knowledge, even if some details are unknown; put the gaps in "uncertainty".
+          Set it to false only when you would have to guess from the name alone. Do not describe what an entry
+          with a similar name might do. An honest "not recognized" is a correct answer.
         - Use null (or an empty list) for anything you do not know. Never invent default values, value ranges,
           supported values, examples or sources. Do not assume a DWORD is a Boolean or that an absent value means 0.
         - Only list sources that you are confident exist. Leave "url" null unless the exact address appears in the

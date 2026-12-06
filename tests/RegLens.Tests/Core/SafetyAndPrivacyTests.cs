@@ -74,6 +74,26 @@ public class SafetyAndPrivacyTests
         Assert.Contains("<token>", r.Text);
     }
 
+    [Theory]
+    [InlineData("Source: Predefined Keys <https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys>")]
+    [InlineData(@"HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Microsoft-Windows-Kernel-Power-Diagnostics-Operational")]
+    public void Keeps_readable_url_paths_and_long_names(string input)
+    {
+        var r = new SensitiveDataRedactor("zz_nobody_zz", "zz_nohost_zz").Redact(input);
+        Assert.Equal(input, r.Text);
+        Assert.False(r.WasRedacted);
+    }
+
+    [Theory]
+    [InlineData("sig=" + "dGhpcyBpcyBhIHNlY3JldCB0b2tlbiB2YWx1ZQ/x9Zk4Pq")]
+    [InlineData("3f9a7c2e5b8d1f4a6c9e2b5d8f1a4c7e9b2d5f8a")]
+    [InlineData("ab12-cd34ef56-gh78ij90-kl12mn34-op56qr78st")]
+    public void Still_redacts_random_tokens_with_separators(string input)
+    {
+        var r = new SensitiveDataRedactor("zz_nobody_zz", "zz_nohost_zz").Redact(input);
+        Assert.Contains("<token>", r.Text);
+    }
+
     private static RegistryValueKnowledge Record(VerificationStatus status, KnowledgeOrigin origin, params KnowledgeSource[] sources) => new()
     {
         Id = "x",

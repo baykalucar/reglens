@@ -39,7 +39,7 @@ public sealed partial class SensitiveDataRedactor
         text = Replace(text, ProfilePathRegex(), m => IsSharedProfile(m.Groups[2].Value) ? m.Value : m.Groups[1].Value + "<user>", "User profile path", applied);
         text = Replace(text, EmailRegex(), _ => "<email>", "Email address", applied);
         text = Replace(text, EnumInstanceRegex(), m => m.Groups[1].Value + "<device-instance>", "Device instance identifier", applied);
-        text = Replace(text, TokenRegex(), _ => "<token>", "Long token-like string", applied);
+        text = Replace(text, TokenRegex(), m => IsWordPath(m.Value) ? m.Value : "<token>", "Long token-like string", applied);
 
         if (_userName is not null && text.Contains(_userName, StringComparison.OrdinalIgnoreCase))
         {
@@ -54,6 +54,20 @@ public sealed partial class SensitiveDataRedactor
 
         return new RedactionResult(text, applied.Distinct().ToList());
     }
+
+    /// <summary>
+    /// Readable sequences of short words joined by separators (URL paths such as
+    /// <c>com/en-us/windows/win32/sysinfo/predefined-keys</c>, long identifiers such as <c>Microsoft-Windows-Kernel-Power</c>)
+    /// are not tokens. Random base64 or hex runs have long segments between separators, or none at all.
+    /// </summary>
+    private static bool IsWordPath(string value)
+    {
+        var segments = value.Split(['/', '-', '_', '+', '=', '.'], StringSplitOptions.RemoveEmptyEntries);
+        return segments.Length >= 3 && segments.All(s => s.Length <= 20 && s.Any(char.IsLetter) && !LooksRandom(s));
+    }
+
+    // A segment mixing letters with several digits (for example "a8F3k9Q2") is random-looking; "win32" or "x64" are not.
+    private static bool LooksRandom(string segment) => segment.Count(char.IsDigit) > 3 && segment.Any(char.IsLetter);
 
     private static bool IsSharedProfile(string name) =>
         name.Equals("Public", StringComparison.OrdinalIgnoreCase) || name.Equals("Default", StringComparison.OrdinalIgnoreCase) ||

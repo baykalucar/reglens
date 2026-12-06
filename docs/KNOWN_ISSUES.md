@@ -54,6 +54,9 @@
 
 ## Resolved
 
+- Documentation links in research requests were sent as `https://learn.microsoft.<token>`: the token redaction now
+  keeps readable URL paths. The model was also told to decline anything it lacked exact knowledge of; it now answers
+  when it knows what the entry is for and states the gaps.
 - OpenAI-compatible models without structured outputs rejected research with "'response_format' of type
   'json_schema' is not supported with this model": RegLens now falls back to JSON mode, then to no format.
 - AI research against an Azure OpenAI resource address (`https://<name>.openai.azure.com`) failed with "The

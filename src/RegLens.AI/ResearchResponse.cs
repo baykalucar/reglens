@@ -30,7 +30,7 @@ public static class ResearchResponseSchema
                    "riskLevel", "examples", "sources", "uncertainty"],
       "properties": {
         "schemaVersion": { "type": "integer", "enum": [1] },
-        "recognized": { "type": "boolean", "description": "True only when you have specific knowledge of this exact entry. False when you would have to guess." },
+        "recognized": { "type": "boolean", "description": "True when you know what this key or value is for, even if some details are unknown. False when you would have to guess from the name alone." },
         "title": { "type": ["string", "null"] },
         "shortDescription": { "type": ["string", "null"] },
         "plainLanguageDescription": { "type": ["string", "null"] },

@@ -195,3 +195,13 @@ gpt-4o deployments) answer with a 400 that names `response_format`; only that er
 `json_object` mode and the schema appended to the system instructions, and then one without a format (a surrounding
 Markdown code fence is removed). Each attempt sends the same approved request; the schema text contains no
 registry data. All answers still pass `ResearchResponseParser`, so the weaker modes cannot store unvalidated output.
+
+## D28. Recognition threshold and readable paths in redaction
+The research instructions first asked for "recognized: false" unless the model had specific knowledge of the exact
+entry. Models applied this too strictly (gpt-4o declined `HKEY_CURRENT_CONFIG\Software\Fonts`). The rule is now:
+recognized when the model knows what the key or value is for from documentation or established knowledge, with gaps
+in `uncertainty`; not recognized when it would have to guess from the name. Answers remain AI Inferred and validated,
+so verified knowledge is never overridden.
+The token rule of `SensitiveDataRedactor` redacted readable URL paths (documentation links became
+`https://learn.microsoft.<token>`). Runs made of at least three short word segments joined by separators are now
+kept; random base64/hex runs (long segments, or segments mixing letters with several digits) are still redacted.
